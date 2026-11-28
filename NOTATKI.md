@@ -426,6 +426,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Historie NIE mają być sensowne — mają być maksymalnie głupie/absurdalne.
 - Proces: (1) przeanalizować (nie oceniać) filmy-wzorce: głos, animacje, cięcia, ruch kamery, wszystko; (2) dać 3 historie do wyboru; (3) dać próbkę głosu do zatwierdzenia; (4) dopiero wtedy robić filmy.
 - Pisać krótko: tylko najważniejsze (próbka głosu, pełny skrypt itp.), nie marnować tokenów.
+- (28.11) „nie odpowiadam na pytania” po próbce lektora → lektor zaakceptowany domyślnie; nie zadawać pytań, robić sam.
 - Użytkownik wysłał 2 dodatkowe filmy — NIE dotarły (w uploads jest tylko wzorzec z TikToka b161559a). Poproszono o ponowne wysłanie.
 - (28.11) Dotarły 2 nowe wzorce (4c5ef446 „neck/no”, fda056bb „almost/bell”), kopie w scratchpad/ref2/{a,b}. Analiza:
   - Narrator 1-os. dzieciak (chłopak / Lily), JEDEN głos także w dialogach (aktorstwo, skoki do ~280 Hz). F0 mediana 229/258 Hz (mój Liam 115 Hz!). Tempo ~190 słów/min mowy, ~350 słów / ~2 min.
