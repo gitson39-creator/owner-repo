@@ -420,3 +420,10 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Render: q_rb.sh (time-box 6900 s, RESUME), klatki w scratchpad/rb/frames, potem finish.sh, wynik out/roblox_curfew.mp4.
 - (28.11) Roblox horror: render w toku (q_rb.sh, partie po ~2 h, RESUME). Przegląd klatek 1–414 OK poza ujęciem `window_stern` (przepalone okno za twarzą) — poprawione w build.py (okno 1.1, kamera na wprost, cała postać); po głównym renderze przerenderować f0082–f0112 bez RESUME. Też `two_under_globe` (twarz Maksa ucięta) poprawione → przerenderować f0573–f0618.
 - (28.11) Roblox horror GOTOWY: `roblox_curfew.mp4` (1080×1920, 30 fps, 43,7 s, −13,9 LUFS, 31 MB). Poprawki przed oddaniem: kadry `window_stern` i `two_under_globe` przerenderowane; „He” przed „pounds” było ucięte przez skracanie pauz (bezdźwięczne H < −44 dB) — doklejone z surowego nagrania (fix_he.py), timing bez zmian. Whisper na gotowym lektorze = cały scenariusz słowo w słowo. Głos: ElevenLabs Liam, darmowy plan → brak licencji komercyjnej.
+
+### Uwagi użytkownika do Roblox horror (28.11, po oddaniu roblox_curfew.mp4)
+- Głos był za wolny i za poważny. Ma być WYSOKI, SZYBKI, jak dzieciak (jak w TikToku-wzorcu).
+- Historie NIE mają być sensowne — mają być maksymalnie głupie/absurdalne.
+- Proces: (1) przeanalizować (nie oceniać) filmy-wzorce: głos, animacje, cięcia, ruch kamery, wszystko; (2) dać 3 historie do wyboru; (3) dać próbkę głosu do zatwierdzenia; (4) dopiero wtedy robić filmy.
+- Pisać krótko: tylko najważniejsze (próbka głosu, pełny skrypt itp.), nie marnować tokenów.
+- Użytkownik wysłał 2 dodatkowe filmy — NIE dotarły (w uploads jest tylko wzorzec z TikToka b161559a). Poproszono o ponowne wysłanie.
