@@ -427,3 +427,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Proces: (1) przeanalizować (nie oceniać) filmy-wzorce: głos, animacje, cięcia, ruch kamery, wszystko; (2) dać 3 historie do wyboru; (3) dać próbkę głosu do zatwierdzenia; (4) dopiero wtedy robić filmy.
 - Pisać krótko: tylko najważniejsze (próbka głosu, pełny skrypt itp.), nie marnować tokenów.
 - Użytkownik wysłał 2 dodatkowe filmy — NIE dotarły (w uploads jest tylko wzorzec z TikToka b161559a). Poproszono o ponowne wysłanie.
+- (28.11) Dotarły 2 nowe wzorce (4c5ef446 „neck/no”, fda056bb „almost/bell”), kopie w scratchpad/ref2/{a,b}. Analiza:
+  - Narrator 1-os. dzieciak (chłopak / Lily), JEDEN głos także w dialogach (aktorstwo, skoki do ~280 Hz). F0 mediana 229/258 Hz (mój Liam 115 Hz!). Tempo ~190 słów/min mowy, ~350 słów / ~2 min.
+  - Struktura: „In this town, [absurdalna zasada]” → gagi-przykłady (1 zdanie = 1 ujęcie) → „But me? I'm X” → montaż powtórzeń → zdarzenie → absurdalna eskalacja → callback-twist na końcu. Wesołe, nie horror.
+  - Cięcia twarde co ~2,1–2,4 s (mediana 1,8–2,3), bez przejść. Kamera: statyczna albo wolny najazd/pan za postacią; szerokie plany miasta, średnie postaci, zbliżenia rekwizytów z napisami w świecie (tablice, telefon, los).
+  - Dzień, jasne słońce, kolorowo (a: miasto Roblox, b: low-poly góry). Napisy 1 słowo na środku: a żółto-zielone z czarnym obrysem, b białe z obrysem.
+  - Muzyka ciągła ~10 dB pod głosem, SFX na gagach.
