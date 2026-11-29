@@ -440,3 +440,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - Dźwięk (audio.py): muzyka Mixkit „Gummies” (m1142) ~11 dB pod głosem, cisza przed „achoo”; SFX Mixkit: kichnięcia 2209/747/2211/2212/2213/2216 (giganci pitch w dół), czkawka 10, boing 2894, pop 2358/2887, eksplozje 1704/2186/2759, ptaki 23/21/2697, woda 3126/1311, syrena 1646, fanfara 226, tłum 462/531, trąbka-porażka 744, joke drums 578. Mix −14 LUFS, whisper na miksie = cały tekst.
   - Napisy: 1 słowo, Nunito Black 150, żółtozielone z czarnym obrysem (jak wzorzec a / neyroblox).
   - Render: q_sn.sh (partie ~2 h, RESUME), 1951 klatek × ~12 s.
+- (29.11) **Film SNEEZE GOTOWY**: `sneeze_town.mp4` (1080×1920, 30 fps, 65,0 s, −14 LUFS, bez czarnych/zamrożonych klatek). Po renderze poprawione ujęcie „bookmark” (książka zasłaniała pół kadru → kamera z boku, widać kartki). Głos z darmowego ElevenLabs = brak licencji komercyjnej (do monetyzacji potrzebny płatny plan).
