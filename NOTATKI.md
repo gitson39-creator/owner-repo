@@ -517,3 +517,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - Ostatnie poprawki: 'shake' (obie chmury nad ulicą), 'drop' (kropla miała skalę 1 → biały ekran; teraz skala ustawiana w ujęciu).
   - **Lekcja: 12 Mb/s × 150 s = 225 MB – za dużo do repo. Dla filmów ~150 s kopia do repo w 4,9 Mb/s.** Wersja 12 Mb/s: scratchpad/mr/out/money_rain_web.mp4.
   - **Lekcja: użytkownik jest zirytowany długim czasem renderu (10+ h). Przy kolejnych filmach od początku renderować 3 procesami równolegle i informować o realnym czasie.**
+- 2026-12-01 19:53 UTC GROWN-UP SCHOOL: render ruszył od razu na 3 procesach (scratchpad/gs/q3.sh; każdy proces ma własny katalog _tmp$WID – wspólny _tmp powodował kolizje). Pełna jakość 720p/6 próbek, ~5,7 s/klatkę łącznie, 3138 klatek → koniec ~00:50 UTC, potem przegląd, finish (kopia do repo ≤100 MB) i wysyłka.
