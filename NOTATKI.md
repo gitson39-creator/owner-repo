@@ -505,3 +505,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - (01.12, 09:15) GROWN-UP SCHOOL: klatki kontrolne przejrzane i poprawione (scratchpad/gs, mk.sh używa ../mr/parts/b_mr.py). Render w kolejce: gs/q.sh czeka na „MR RENDER DONE” w mr/work/q.out i sam rusza (~3150 kl. × ~10,5 s ≈ 9 h). Muzyka/napisy/miks gotowe (gs/work).
 - Poprawka w MONEY RAIN w trakcie renderu: zbliżenia mamy/taty przy stole (rule/run/whatever/remember) zasłaniała głowa dziecka po przesunięciu krzeseł → yaw ±28/24/30; render zrestartowany (RESUME), klatki 0–187 sprzed poprawki nie obejmują tych ujęć.
 - Lekcje: park_all nie może resetować skali obiektów zrobionych przez box() (skala = wymiar!); dłonie przed sobą: obrót barku (x=-80°, z=±40° do środka), nie wokół y.
+
+- 2026-12-01 MONEY RAIN przegląd klatek 0–1150: poprawione ujęcia 'whatever' (zbliżenie mamy: yaw 26, dist 5.0, fov 36 – wcześniej ręka/blat zasłaniały twarz) i 'pick' (plan średni przestraszonego dziecka od przodu zamiast niejasnego zbliżenia ręki). Klatki 1063–1138 usunięte; pętla q.sh dorenderuje je nowym build.py w kolejnym przebiegu (bez zabijania bieżącego Blendera).
