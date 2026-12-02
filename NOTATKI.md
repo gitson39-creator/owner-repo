@@ -553,3 +553,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Pierwsze ~320 klatek SP2 OK. Poprawki: ujęcie `ceiling` (tort na suficie prześwietlony przez key-light 0.5 m pod sufitem) → mechanizm `KEYMUL` w l_look (mnożnik key-lightu per ujęcie, reset w look()); w s_ceiling CKEY=0.25.
 - `twinsmerge`: ręce bliźniaków zasłaniały twarze → arm −172, side TSIDE=−35 (na zewnątrz). Klatki 627–662 i 1250–1302 usunięte → przerenderują się w pass 2 q4.sh.
 - DRAGON TOWN: dg/mk.sh ma już l_look (kopia mk.sh.v1); stills testowe w lk/dg1 (nice 19).
+- (~11:45 PL) l_look: ściemnianie białych materiałów działa teraz na WSZYSTKIE duplikaty (plaza2.001 itd.) i na materiały z rampą kolorów; place (plaza/plaza2) mają kostkę brukową (Brick texture w world-space, PAVS 0.8, bump). Dotyczy AT i DG (SP renderuje się na wcześniejszym buildzie).
+- DRAGON TOWN LOOK 2.0: dg/frames → dg/frames_v1; kolejka `q4.sh dg DG2` startuje sama po "AT2 RENDER DONE". Stills wszystkich 42 ujęć DG sprawdzone (lk/dg1, rv/dg1_*.jpg).
