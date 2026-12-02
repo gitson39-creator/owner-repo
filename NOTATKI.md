@@ -555,3 +555,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - DRAGON TOWN: dg/mk.sh ma już l_look (kopia mk.sh.v1); stills testowe w lk/dg1 (nice 19).
 - (~11:45 PL) l_look: ściemnianie białych materiałów działa teraz na WSZYSTKIE duplikaty (plaza2.001 itd.) i na materiały z rampą kolorów; place (plaza/plaza2) mają kostkę brukową (Brick texture w world-space, PAVS 0.8, bump). Dotyczy AT i DG (SP renderuje się na wcześniejszym buildzie).
 - DRAGON TOWN LOOK 2.0: dg/frames → dg/frames_v1; kolejka `q4.sh dg DG2` startuje sama po "AT2 RENDER DONE". Stills wszystkich 42 ujęć DG sprawdzone (lk/dg1, rv/dg1_*.jpg).
+- (~13:45 PL) SP2 przegląd #2: plac przed szkołą (ujęcie `late`) prześwietlony → SP przebudowany z kostką brukową; `dogfall`: kamera DFX=13, pies po upadku leży na boku (DGR 90, przesunięty cx−2.3), widać pyszczek. q4 SP2 zrestartowany 12:43 UTC na nowym buildzie (usunięte klatki 117–160, 1300–1353). Tempo realne ~28.6 s/klatkę.
