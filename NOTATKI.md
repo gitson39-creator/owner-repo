@@ -576,3 +576,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Wzorzec głosu = **DRAGON TOWN** (Max v3 + kidproc ×1.27 +1 półton). Obniżanie tonu było błędem → cofnięte (AT/DG wróciły do wersji +1 półton).
 - ElevenLabs v3 (stability 0.5) daje różne „wykonania” między nagraniami – ucho słyszy inny głos, choć resemblyzer mówi „ten sam mówca”. SUPERPOWER TOWN przegłosowany: 3 nowe nagrania, wybrane najbardziej równe względem DRAGON TOWN (t1), obróbka identyczna jak DRAGON, obraz dopasowany warpem (sp/warp.py, bez renderu). Film 64,7 s.
 - Speech-to-speech ElevenLabs pogarszał podobieństwo – nie używać.
+- ANIMAL TALK: też nowe nagranie (t2, najbardziej równe względem DRAGON TOWN), obróbka jak DRAGON (+1 półton ×1.27), 57,0 s. Render AT zrestartowany od zera na nowych czasach (QSAMP=3) ~21:12 PL; stare klatki at/frames_oldtake. DRAGON TOWN LOOK 2.0 po nim też na 3 próbkach.
