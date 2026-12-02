@@ -531,3 +531,20 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - Poprawki po przeglądzie klatek: w ujęciu „row” ukryty zaparkowany samochód i usunięty słupek przed kamerą (krótszy przejazd); zbliżenia rybki (blinks/cheerio/drop/one/disguise) bez szkła, wody i obręczy kuli, bo wcześniej były zamglone i blade (noglass()); „tosteve” – wcześniej cały niebieski ekran (kamera w smoku), teraz smoki kłaniają się za wózkiem, a kamera patrzy na rybkę z przodu; „end” – kamera nie ucieka już w górę, rybka w koronie zostaje w kadrze; napis „His name is Steve” podniesiony nad tabliczkę STEVE.
   - Restart kontenera w trakcie renderu: scratchpad przetrwał, procesy zginęły → wznowić dg/q3b.sh (renderuje brakujące klatki 3 procesami), sp/q3.sh i at/q3.sh (czekają na znaczniki DONE). **Lekcja: po restarcie zawsze sprawdzić pgrep i wznowić kolejki.**
   - Lekcja: kamera blisko obiektu za przezroczystym szkłem/wodą (alpha) = mleczny, blady obraz – w zbliżeniach chować szkło.
+- 2026-12-02 ~07:30 PL **KRYTYKA JAKOŚCI:** „czemu te filmy wyglądają tak biednie? jakby je malował 8-latek na plastyce. Lepsze światło, cienie, lepsze modele, animacje – mówiłem, żebyś się postarał.” → **ZASADA: wygląd ma być „premium Roblox animation”, nie płaski kolorowy blok. Zawsze: kontrastowe światło (AgX, ostre słońce + niebo, bez płaskiego światła z kamery), AO/kontaktowe cienie, natywne 1080×1920, głębia ostrości w zbliżeniach, plastikowe materiały z połyskiem, detale otoczenia (trawa, krzaki, drzewa z brył), żywa animacja (oddech, mruganie, ruchy wtórne, antycypacja, squash).** Zatrzymałem render ANIMAL TALK i poprawki SP w starym wyglądzie; robię LOOK 2.0 i renderuję SP i AT od nowa.
+- 2026-12-02 ~08:20 PL **LOOK 2.0 (scratchpad/common/l_look.py, wspólny dla SP i AT, wpięty w mk.sh po d.py):**
+  - Kolor: Standard + „Medium High Contrast”, saturacja ×1,1, lekka krzywa S.
+    - AgX odrzucony: wypłowiały, szary obraz.
+  - Raytracing ekranowy + fast GI (4 promienie, pełna rozdzielczość): kontaktowe cienie i odbite światło.
+  - Ostre cienie: shadow res 1.0, 2 promienie, 6 kroków, sun angle 3°.
+  - Słońce ×1,35. Chłodne światło konturowe od tyłu. Światło z kamery osłabione do 30%, bo spłaszczało postacie.
+  - Głębia ostrości w ujęciach < 16 m (f/1.2 × dystans/4).
+  - Materiały: plastik z połyskiem na postaciach (roughness ≤ 0,42, coat 0,18). Trawa i asfalt z plamami i bumpem. Chodnik, piasek i biel przyciemnione, bo się przepalały.
+  - Kępki trawy instancjonowane (geometry nodes) na trawnikach. Drzewa z kul zamiast sześcianów.
+  - Wnętrza:
+    - Podłoga podniesiona o 3 cm. Wcześniej z-fight z zewnętrzną trawą dawał szaro-zieloną podłogę!
+    - Panele z bumpem, listwy, okna.
+    - Ciepła lampa sufitowa 1300 W + chłodne okno 750 W. 9000/5000 = przepalone.
+  - Animacja: oddech, kołysanie rąk i głowy w bezruchu, podskok i skręt tułowia w biegu.
+  - Render 900×1600 (skalowany do 1080×1920), 6 próbek. ~25–35 s/klatkę na 1 proces.
+  - Kolejka: common/q4.sh (3 procesy, brakujące klatki). Stare klatki w frames_v1.
