@@ -548,3 +548,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - Animacja: oddech, kołysanie rąk i głowy w bezruchu, podskok i skręt tułowia w biegu.
   - Render 900×1600 (skalowany do 1080×1920), 6 próbek. ~25–35 s/klatkę na 1 proces.
   - Kolejka: common/q4.sh (3 procesy, brakujące klatki). Stare klatki w frames_v1.
+
+## 2026-12-02 ~10:50 PL — przegląd SP2 (LOOK 2.0)
+- Pierwsze ~320 klatek SP2 OK. Poprawki: ujęcie `ceiling` (tort na suficie prześwietlony przez key-light 0.5 m pod sufitem) → mechanizm `KEYMUL` w l_look (mnożnik key-lightu per ujęcie, reset w look()); w s_ceiling CKEY=0.25.
+- `twinsmerge`: ręce bliźniaków zasłaniały twarze → arm −172, side TSIDE=−35 (na zewnątrz). Klatki 627–662 i 1250–1302 usunięte → przerenderują się w pass 2 q4.sh.
+- DRAGON TOWN: dg/mk.sh ma już l_look (kopia mk.sh.v1); stills testowe w lk/dg1 (nice 19).
