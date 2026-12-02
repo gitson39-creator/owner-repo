@@ -571,3 +571,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - **ZASADA: KAŻDY film ten sam głos co zawsze = Max (ElevenLabs) w NATURALNEJ wysokości. NIGDY nie przesuwać tonu (żadnych półtonów, asetrate, rubberband).** Dozwolone tylko przyspieszenie tempa (atempo) i skracanie pauz.
 - Przyczyna: w DRAGON/SUPERPOWER/ANIMAL dodawałem +1 półton (asetrate przesuwa też formanty) → podobieństwo do Maxa z MONEY RAIN spadło do 0,93; bez przesunięcia 0,97.
 - SUPERPOWER TOWN przemiksowany z naturalnym głosem (kidproc tempo 1.27, SEMI 0; czasy słów bez zmian, sprawdzone korelacją). ANIMAL TALK i DRAGON TOWN też przestawione na naturalny głos (work/voice*.wav, mix.wav; stare *_p1.wav).
+
+### 2026-12-02 ~21:10 PL — GŁOS c.d. (użytkownik: „to KOMPLETNIE INNY głos niż w poprzednim filmie”, „NIC nie obniżać”)
+- Wzorzec głosu = **DRAGON TOWN** (Max v3 + kidproc ×1.27 +1 półton). Obniżanie tonu było błędem → cofnięte (AT/DG wróciły do wersji +1 półton).
+- ElevenLabs v3 (stability 0.5) daje różne „wykonania” między nagraniami – ucho słyszy inny głos, choć resemblyzer mówi „ten sam mówca”. SUPERPOWER TOWN przegłosowany: 3 nowe nagrania, wybrane najbardziej równe względem DRAGON TOWN (t1), obróbka identyczna jak DRAGON, obraz dopasowany warpem (sp/warp.py, bez renderu). Film 64,7 s.
+- Speech-to-speech ElevenLabs pogarszał podobieństwo – nie używać.
