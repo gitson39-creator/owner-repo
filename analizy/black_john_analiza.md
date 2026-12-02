@@ -131,3 +131,29 @@ Plik: `scratchpad/ref5/ref.mp4` (576×1024, 30 fps, 130,9 s; treść do 126,6 s,
 | 118–122 | twarz bohatera (pewna) → czerwona buźka I KNOW WHAT YOU DID YEARS AGO | czerwony błysk |
 | 122–124 | twarz: uśmiech znika → szok | |
 | 124–126,6 | kamera monitoringu w rogu sufitu (najazd) → czerwony ekran → złoczyńca przed monitorami CAM 02, oświetlony na czerwono, uśmiech, ciemność | czerwone światło, bass hit |
+
+## 13. Przejścia – szczegóły klatkowe
+- **Przez włosy** (2034–2057): kamera przyspiesza do przodu w tył głowy (ease-in ~12 klatek), włosy wypełniają kadr (~5 klatek), cięcie wewnątrz na ekstremalne zbliżenie twarzy, które dalej leci w oko (kolejne przejście).
+- **Przez oko → czerń → nowa scena z ostrością** (894–923): mrugnięcie (3 klatki zamknięte oczy), najazd w źrenicę, czerń 6–7 klatek, cięcie na prześwietlony, rozmyty kadr (bokeh) i powolne ostrzenie (rack focus) na nową scenę.
+- **Glitch → odsłona → czerwony błysk** (3396–3410): 3 klatki pasków RGB, cięcie na buźkę, potem **półprzezroczysta czerwona nakładka 4 klatki** na słowie grozy.
+- **Finał** (3720–3797): przyspieszający najazd na czerwoną diodę kamery (20 klatek) aż wypełni ekran → czerwień ciemnieje do czerni (~10 klatek) → rozjaśnienie na złoczyńcę, powolny najazd, czerwony puls 5 klatek na „was watching”, uśmiech rośnie w szeroki na „me”.
+- Postacie **mrugają** (3 klatki), miny zmieniają się na słowie.
+- Napis: każde nowe słowo wchodzi w 1. klatce większe (~×1,15) i od razu wraca do normy (pop); napisy zostają także na czarnych klatkach.
+
+## 14. Akcenty w głosie (pomiar wysokości/głośności słów)
+- Akcentowane: pierwsze słowo zdania („Every”, „My”, „One”, „She”) i przymiotniki/słowa-klucze („mysterious”, „creepy”, „scariest”, „nobody”, „always”, „tiny”, „straight”, „noticed”, „killer”).
+- Końce zdań opadają (średnio −1,4 półtonu, do −7,8), pytania idą w górę (+1 do +4 półtonów).
+- Dla ElevenLabs v3: interpunkcja (pytajniki, wielokropki, wykrzykniki), krótkie zdania, ewentualnie tagi v3 ([excited], [whispers], [mischievously]) oszczędnie – żeby uzyskać ten sam efekt.
+
+## 15. Animacja postaci i ruch – szczegóły
+- Otwarcie: jedno ciągłe ujęcie dźwigowe 0–2,3 s (z wysoka nad dachami, kamera opada i obraca się na ulicę), w kadrze idzie złoczyńca prosto na kamerę, kamera dalej się cofa → płynne „wejście” w historię bez cięcia.
+- Gesty ilustrują słowa: „I don't carry a gun” = postać rozkłada ręce (wzruszenie), kamera odjeżdża od twarzy do planu średniego; ręka postaci wjeżdża w obiektyw = przejście („need fancy equipment”).
+- Chód: klasyczny chód Roblox (wymach rąk i nóg), postacie wchodzą w kadr i z niego wychodzą.
+- Zasada: w każdej klatce coś się rusza – kamera, postać, światło lub tekst.
+
+## 16. Podsumowanie – czego nam brakowało (porównanie z naszymi filmami)
+1. Głos: Max przyspieszony + przesunięty ton → „robot”. Wzorzec: głos chłopięcy (≈Scruffy) z naturalną intonacją ×1,23.
+2. Kolory: nasze 2× za nasycone i prześwietlone → wzorzec stonowany, realistyczne światło.
+3. Muzyka: my – ciągła muzyka; wzorzec – cisza i tylko głos, SFX w zwrotach.
+4. Historia: my – lista gagów i prosty twist; wzorzec – detektywistyczne napięcie, bohater z umiejętnością, drużyna z imionami, dedukcja, fałszywe zwycięstwo i osobisty cliffhanger.
+5. Montaż: przejścia przez obiekty, błyski, glitch, tabliczki z imionami, ekrany z tekstem pisanym w rytm mowy, mruganie.
