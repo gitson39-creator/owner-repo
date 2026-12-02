@@ -560,3 +560,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ### 2026-12-02 ~15:10 PL — deadline SUPERPOWER TOWN
 - Użytkownik: SUPERPOWER TOWN ma być gotowy **najpóźniej do 21:30 PL** (twardy termin).
 - Render przestawiony na SAMPLES=3 (test: jakość praktycznie bez różnicy vs 6, ~1,6× szybciej). Skrypt `common/q4f.sh` (QSAMP=…). ANIMAL TALK i DRAGON TOWN dalej na 6 próbkach.
+
+### 2026-12-02 ~20:10 PL — SUPERPOWER TOWN DOSTARCZONY
+- `superpower_town.mp4` (59 s, 1080x1920, 75 MB, -14 LUFS, bez zamrożeń/czerni). Dostarczony przed terminem 21:30.
+- Poprawki w trakcie: kamera w ujęciu `achoo` (ACX 2.5, ACY -8, ACZ 4.0) — wcześniej zasłaniał ją czerwony obiekt.
+- Znany błąd w starych filmach: `random.Random(hash(name))` (kolce włosów) losowe między procesami → poprawione w at/ i dg/ (deterministyczny seed).
+- ANIMAL TALK renderuje się (6 próbek) od ~20:05 PL, potem DRAGON TOWN LOOK 2.0.
