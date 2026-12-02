@@ -566,3 +566,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Poprawki w trakcie: kamera w ujęciu `achoo` (ACX 2.5, ACY -8, ACZ 4.0) — wcześniej zasłaniał ją czerwony obiekt.
 - Znany błąd w starych filmach: `random.Random(hash(name))` (kolce włosów) losowe między procesami → poprawione w at/ i dg/ (deterministyczny seed).
 - ANIMAL TALK renderuje się (6 próbek) od ~20:05 PL, potem DRAGON TOWN LOOK 2.0.
+
+### 2026-12-02 ~20:25 PL — GŁOS: UŻYTKOWNIK WŚCIEKŁY, ŻE GŁOS SIĘ ZMIENIA
+- **ZASADA: KAŻDY film ten sam głos co zawsze = Max (ElevenLabs) w NATURALNEJ wysokości. NIGDY nie przesuwać tonu (żadnych półtonów, asetrate, rubberband).** Dozwolone tylko przyspieszenie tempa (atempo) i skracanie pauz.
+- Przyczyna: w DRAGON/SUPERPOWER/ANIMAL dodawałem +1 półton (asetrate przesuwa też formanty) → podobieństwo do Maxa z MONEY RAIN spadło do 0,93; bez przesunięcia 0,97.
+- SUPERPOWER TOWN przemiksowany z naturalnym głosem (kidproc tempo 1.27, SEMI 0; czasy słów bez zmian, sprawdzone korelacją). ANIMAL TALK i DRAGON TOWN też przestawione na naturalny głos (work/voice*.wav, mix.wav; stare *_p1.wav).
