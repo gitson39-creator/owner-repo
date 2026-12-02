@@ -586,3 +586,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - **Montaż:** ujęcie co ~1 s, obraz = dosłownie słowo lektora, przejścia przez obiekty (włosy/twarz), 1-klatkowe czerwone błyski, glitch RGB, kaskady zbliżeń; tabliczki z imieniem i rolą przy przedstawianiu postaci; tekst na ekranach pisany w rytm mowy; napisy 1 słowo, biała zaokrąglona czcionka z cieniem ~78% wysokości.
 - **Historia:** hook w 1. zdaniu → 3 fakty → bohater i jego „moc” → incydent/wyzwanie → drużyna (imię + cecha) → dedukcja na detalach → sprytny plan/triumf → fałszywe zwycięstwo → zwrot → osobisty cliffhanger + bass hit.
 - ANIMAL TALK i DRAGON TOWN LOOK 2.0: render wstrzymany (głos Max do wymiany na nowy).
+
+### 2026-12-02 ~22:20 PL — WEATHER GIANT (scratchpad/wg) w budowie
+- Historia (337 słów, 93 s): Leo Parker (zauważa detale) + gigant Boomer (pogoda: szczęśliwy=cukierki, smutny=spaghetti, zły=kowadła). TV: „Boomer is furious”, kowadła miażdżą auta burmistrza, „challenge accepted”, Mia (boi się wszystkiego) + dziadek Joe (ciężarówka z metalowym dachem), jazda pod górę, 3 detale (trzyma policzek, papierki po cukierkach, mokre oczy) → ból zęba → lina + największe kowadło → POP → deszcz lodów, medal i kask → noc, czerwony gigant patrzy na mnie (cliffhanger).
+- Lektor: Scruffy Duck v3 0.5, tempo ×1,23, pauzy >0,32 s skrócone (voiceproc.py). Próbka: probki_kid/weather_giant_lektor.wav.
+- Nowe: twarze w stylu wzorca (wg/faces3.py), warstwowe fryzury 'swoop'/'bob' z teksturą pasm, tabliczki z imionami, ekrany TV, grade AgX + nasycenie 0,78 (pomiar = wzorzec), bez muzyki, efekty montażowe ffmpeg (fx.py: czerwone błyski, glitch RGB, biały błysk, czerń).
