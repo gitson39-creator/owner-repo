@@ -157,3 +157,12 @@ Plik: `scratchpad/ref5/ref.mp4` (576×1024, 30 fps, 130,9 s; treść do 126,6 s,
 3. Muzyka: my – ciągła muzyka; wzorzec – cisza i tylko głos, SFX w zwrotach.
 4. Historia: my – lista gagów i prosty twist; wzorzec – detektywistyczne napięcie, bohater z umiejętnością, drużyna z imionami, dedukcja, fałszywe zwycięstwo i osobisty cliffhanger.
 5. Montaż: przejścia przez obiekty, błyski, glitch, tabliczki z imionami, ekrany z tekstem pisanym w rytm mowy, mruganie.
+
+## 17. Dodatkowe obserwacje z pełnego przeglądu 6 kl./s (cały film)
+- **Zmiana miejsca = przejście przez niebo**: kamera szybko odchyla się w górę na niebo z ptakami/chmurami i opada w nowej lokacji (16,3–17,2 s).
+- **Rekwizyty-metafory pojawiają się nad głową** (otwarta książka przy „read people like an open book”, iskierki przy „my brain”).
+- Ujęcia nisko przy ziemi (stopy przechodniów przy „tiny details”) – zmiana perspektywy.
+- **Dialogi**: przeciwujęcia twarzy, usta otwierają się na sylabach (kłapanie), brwi i oczy reagują, mrugnięcie lub mrugnięcie jednym okiem (wink) na puentę; postać mówiąca dostaje 2–3 s w jednym ujęciu z lekkim najazdem.
+- Tabliczka imienia wskakuje w chwili wypowiedzenia imienia (linia „wyrasta” do głowy).
+- Pokój przesłuchań: jasna lampa nad stołem, ciemne szare ściany, mocny kontrast – kino noir.
+- Para nad kubkiem kawy, unoszące się drobinki (liście, kurz) – żywe tło.
