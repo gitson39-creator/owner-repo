@@ -17,6 +17,11 @@
   - Film 64: przebudować scenografię na pełną (zasada pełnej scenografii) i wyrenderować ponownie.
   - Nowe filmy: kolejne z listy 7, czyli 67 (ketchup jako lekarstwo) i 68 (homary jako jedzenie więźniów), od razu z pełną scenografią.
 
+## !!! DWA SPOSOBY ROBIENIA FILMÓW — NIGDY ICH NIE MIESZAĆ (03.12.2026) !!!
+- **„roblox”** → `sposoby/roblox.md` (wzorzec Black John; głos Scruffy Duck v3 ×1.23; Blender, postacie Roblox).
+- **„kreskowka”** → `sposoby/kreskowka.md` (wzorzec „Why Perfect Railroads Don't Work”; własny głos ustalony z analizy).
+- Przed każdym filmem ustalić, którego sposobu dotyczy, i brać głos, wygląd, montaż i historię WYŁĄCZNIE z jego pliku. Głos Roblox ≠ głos kreskówki.
+
 ## Filmy (styl ricksclips)
 - Pionowo, 1080x1920, 30 fps.
 - Długość 60 s lub więcej, najlepiej około 61 s.
@@ -633,3 +638,10 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Przejrzane OK: 282–394 (babcia, babcia w ogniu, policja), 814–857 (szkoła), 908–938 (cheerio), 1443–1545 (flew, turns).
 - POPRAWKA s_zoo: głowa smoka ucięta przy lewej krawędzi, skrzydło poza kadrem, widok z boku/tyłu. Teraz kamera 3/4 z przodu (p+(-24,-20,3) → p+(-6.5,0,4.5), fov 60) — pysk, dzieci, szkoła widoczne. Stare klatki 858–907 usunięte.
 - s_grandma zostawione (smok przycięty z boku, ale babcia = temat ujęcia, czytelne).
+
+### 03.12 ~20:45 UTC — NOWE ZLECENIE (po DRAGON TOWN)
+- Użytkownik przesłał „Why_Perfect_Railroads_Dont_Work.mp4” (kopia: scratchpad/ref6/ref.mp4). Po skończeniu DRAGON TOWN:
+  1. PRZEANALIZOWAĆ cały film (nie ocenić — przeanalizować) min. 1 h, 100%: głos, animacje, światło, modele, wygląd, przejścia, ruch kamery, cięcia, szybkość mowy, dźwięki, efekty, historia, ułożenie historii, jak trzyma w napięciu i podsyca ciekawość. Wszystko zapisać.
+  2. GŁOS: znaleźć dokładnie ten sam w ElevenLabs + te same ustawienia.
+  3. Od razu zrobić 3 filmy pod rząd w tym stylu, pomysły wymyślić samemu (użytkownik nie odpowiada na pytania).
+- Zapisać dwa osobne sposoby: „roblox” i „kreskowka” — osobne notatki, nie mieszać (szczególnie głosów).
