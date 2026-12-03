@@ -651,3 +651,10 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - POPRAWKA s_fires: smok był od tyłu (plecy zamiast pyska). Teraz kamera z boku ulicy (świat: (-7.5,144,11) → (-9.5,101,6.5), fov 56) — smok z profilu zieje w dach, dach płonie. Stare klatki 494–547 usunięte.
 - LEKCJA: dom BH obrócony o 90° (lokalne (a,b) → świat (-21-b, 100+a)). Przy kamerach względem obróconych obiektów najpierw wypisać współrzędne świata (debug print), nie zgadywać osi.
 - KRESKÓWKA: analiza zapisana w analizy/railroads_analiza.md, trwa szukanie głosu.
+
+### 03.12 22:30 — DRAGON TOWN, kontrola klatek + 2 ukryte błędy
+- BŁĄD 1 (render ze starej sceny): kolejka q4f.sh wystartowała o 16:36 i jej procesy Blendera wczytały build.py RAZ — poprawki bowed/zoo/fires (18:41–21:41) NIE trafiały do renderu, usunięte klatki renderowały się od nowa w STAREJ wersji. Naprawa: zabity q4f + workery, ponowny start q4f (czyta aktualny build.py). LEKCJA: po każdej poprawce ujęcia w trakcie renderu → zatrzymać kolejkę, usunąć klatki ujęcia, wystartować q4f od nowa. Samo usunięcie klatek NIE wystarcza.
+- BŁĄD 2 (białe płomienie): grading grade.py = AgX + sat 0.78 + ekspozycja 0.3 → jasna emisja (9–12) wychodzi BIAŁA (jak kryształy lodu). Płomienie (flame_obj: sweter babci, dachy) dostały materiały RFLM/RFLY: czarna baza, roughness 1, specular 0, emisja '#FF3A00' 0.45 i '#FFA000' 0.6 → czerwono-pomarańczowe. LEKCJA: pod AgX kolor emisji trzymać w średniej jasności (≤ ~0.7), bazę czarną. Ogień z paszczy (FIREM/FIREY) zostawiony dla spójności z gotowymi ujęciami.
+- s_fires przebudowane: kamera po drugiej stronie ulicy zza ramienia smoka (świat (20,108,10) → (-14,103,8), fov 56): cały front domu + płonący dach + dym; po zionięciu smok obraca się o 150° do kamery z uśmiechem (szyja/głowa prostują się).
+- Do ponownego renderu: onfire 321–371, fires 494–547, zoo 858–907, bowed 1373–1403 (+ wcześniej brakujące). Restart 22:28 UTC, ~606 klatek, ~5,5 h.
+- KRESKÓWKA głos: przeszukane 12 098 głosów (embeddingi + F0 z 8852 próbek). Nowe testy TTS (11 głosów) nie pobiły liderów: Alloway m2 (0.874/0.888), Pharaoh 3 v3 (0.859/0.891). Dalej: strojenie ustawień Alloway.
