@@ -595,3 +595,10 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - (01:25 PL) Kontrola klatek: car2 – kamera stała za obcym czerwonym autem, zgniecenia nie było widać → kamera z boku (auto+kowadło+płaczący burmistrz w kadrze); whisper – głowy Mii i Leo ucięte → kamera dalej (8,5–9,5 j.). Klatki 1020–1082 i 1874–1945 do przerenderu. ZASADA: w pionowym kadrze dwie głowy obok siebie wymagają ≥8 j. odległości; główna akcja zdania (zgniecenie, upadek) MUSI być w kadrze – sprawdzać na klatkach przed/po akcji.
 - (03:55 PL) Kolejne poprawki WG: push – Mia teraz twarzą do kowadła (pcha je), kamera z boku; tabliczki MIA i GRANDPA JOE ucięte u góry → kamera fcam wyżej (dz 1,6–1,7, dystans 9). ZASADA: tabliczka nad głową wymaga dz ≥1,5 przy fcam z bliska – sprawdzać ostatnią klatkę ujęcia (push-in ucina tabliczkę).
 - UWAGA: kontener bywa restartowany/odzyskiwany gdy sesja jest bezczynna → zawsze trzymać działające zadanie w tle (waiter ≤2 h) + cykliczną kontrolę send_later co 60 min, która wznawia q4f i chain.sh.
+
+## WEATHER GIANT — dostarczony 2026-12-03 ~07:40 UTC
+- Plik: `weather_giant.mp4` (93,3 s, 1080x1920, 75,7 MB, −13,7 LUFS). Głos Scruffy Duck v3 ×1.23, styl referencji (Black John).
+- Dostarczam MASTER (CRF 17) gdy < 100 MB — wersja „web” (9 Mb/s) wyszła większa (105,8 MB) i gorsza.
+- Lekcja: ujęcie skali olbrzyma = dzieci MAŁE na pierwszym planie, kamera ~20 j. za nimi, nisko (z 0,6), fov 72; kamera tuż za plecami postaci = plecy zasłaniają kadr.
+- Lekcja: twarz w ujęciu portretowym centrować — cel kamery na wysokości głowy, nie wyżej.
+- Kontener restartuje się przy bezczynności: zawsze waiter w tle (≤2 h, odnawiany z zakładką) + kontrola co godzinę (send_later).
