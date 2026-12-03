@@ -602,3 +602,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Lekcja: ujęcie skali olbrzyma = dzieci MAŁE na pierwszym planie, kamera ~20 j. za nimi, nisko (z 0,6), fov 72; kamera tuż za plecami postaci = plecy zasłaniają kadr.
 - Lekcja: twarz w ujęciu portretowym centrować — cel kamery na wysokości głowy, nie wyżej.
 - Kontener restartuje się przy bezczynności: zawsze waiter w tle (≤2 h, odnawiany z zakładką) + kontrola co godzinę (send_later).
+
+## ANIMAL TALK v3 (styl wzorca) — 2026-12-03 ~09:00 PL
+- Lektor: Scruffy Duck v3 0.5 ×1.23 (voiceproc.py), 6 nagrań, wybrane t4 (F0 i widmo najbliższe WEATHER GIANT — porównanie `scratchpad/vfeat.py` na odcinkach 20 s, bo F0 rośnie w trakcie filmu 190→229 Hz). 60,5 s, Whisper 100% zgodny.
+- Styl: części a/b_base/c/grade z WG (wyciszone kolory, AgX, twarze faces3, fryzury swoop/bob), tabliczki z imionami (rolnik, policjant, mama, tata, ja, lodówka, burmistrz) z automatycznym wpasowaniem w kadr (`fit_tag`: rzut na ekran, przycięcie do kadru, przybliżenie 25% do kamery żeby nic ich nie zasłaniało), mruganie, napisy jak WG, fx (czerwone błyski, glitch, białe błyski, ściemnienia), dźwięk bez muzyki.
+- Błąd naprawiony: `hash()` w Pythonie jest losowy w każdym procesie → faza oddechu/kolce fryzury mogły się różnić między workerami renderu. Zamienione na deterministyczną sumę znaków (common/l_look.py, wg/parts/c.py).
+- Render AT3 ruszył 08:02 UTC (1817 klatek, 3 procesy, 3 próbki), montaż automatyczny (at/chain.sh).
