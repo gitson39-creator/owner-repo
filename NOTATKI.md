@@ -612,3 +612,10 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 03.12 11:20 kontrola AT3: seeall (237–275) — połać dachu zajmowała pół kadru → kamera ridge+(-10,-1.2,3.0)→(-8.6,-0.9,2.6), cel ridge+(0,-0.4,1.5), fov 32 (gołębie na tle miasta). asklights (1404–1462) — bohater od tyłu, fryzura jak bryła → kamera z perspektywy sygnalizatora TL+(-0.2,3.0,7.6)→(-0.5,2.4,7.3), cel TL+(-3.1,-3.0,4.5), fov 36 (twarz widoczna). Uwaga: 3. argument look() to FOV w stopniach (mniej = ciaśniej). Stare klatki usunięte; reszta do ~297/~875/~1527 OK.
 - 03.12 12:30 kontrola AT3: momcat (276–345) — mama ucięta lewą krawędzią → kamera COUCHP+(7,-14.5,4.8)→(6.4,-13.5,4.6), cel (-4.1,-2.8,3.2), fov 52. toaster (908–958) — toster ucięty → kamera TOASTER+(2.4,-11.5,2.0), cel (2.4,0,1.7), fov 54. Stare klatki usunięte. Reszta do ~403/~991/~1650 OK.
 - 03.12 13:40 kontrola AT3: chess (390–439) — tata ucięty prawą krawędzią → kamera CHESST+(-17,-0.6,7.4)→(-15.8,-0.6,7.2), cel (0,-0.3,4.2), fov 54. undefeated (440–484) — pies od tyłu → kamera CHESST+(-6.6,-5.4,7.0)→(-5.8,-4.6,6.8), cel (0.4,3.0,4.6), fov 44 (pysk psa + trofea). Stare klatki usunięte. Reszta do ~510/~1099/~1757 OK.
+
+## OCENA WEATHER GIANT od użytkownika (03.12, ~13:45 UTC) — ZAPAMIĘTAĆ NA STAŁE
+- „Jest świetnie. Głos idealny” → głos Scruffy Duck (8VJBrRk4O7tFoB5kqxa6, eleven_v3, stab 0.5, sim 0.8 + voiceproc atempo ×1.23 bez zmiany pitch, pauzy >0.32 s) jest OSTATECZNY. NIGDY go nie zmieniać w żaden sposób (żadnego pitch, innego głosu, innych ustawień, innego tempa).
+- Historia świetnie ułożona — trzymać ten sposób budowania historii (styl wzorca, analizy/black_john_analiza.md).
+- Jedyna uwaga: obraz „troszkę” za ciemny i za mało kolorów (TROSZKĘ, nie dużo). Od teraz w KAŻDYM filmie: ok. +4% jasności i ok. +4–6% koloru/kontrastu — NIE WIĘCEJ.
+  - Realizacja: w finish.sh przed fx: `eq=gamma=1.06:contrast=1.04:saturation=1.06` (zmierzone na klatkach AT: luma +3,5–3,9%, chroma +5–8%, odchylenie lumy +2–3%).
+  - Zastosowane już w at/finish.sh i dg/finish.sh (ANIMAL TALK i DRAGON TOWN wyjdą z tą korektą).
