@@ -628,3 +628,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Przejrzane OK: 0–281, 614–813, 1229–1442 (pizza, kichnięcie, babcia, mrugająca rybka, zastygnięcie, flew).
 - POPRAWKA s_bowed: smoki kłaniały się bokiem w wózek, zasłaniały Steve'a, zielony ucięty. Teraz półkole jak w s_tosteve (spread 0.95, R 8×7), kamera z przodu wyżej, fov 62. Stare klatki 1373–1403 usunięte.
 - LEKCJA: po edycji parts/*.py ZAWSZE `bash mk.sh` przed testowymi stills (stills czytają build.py).
+
+### 03.12 20:10 — DRAGON TOWN, kontrola klatek
+- Przejrzane OK: 282–394 (babcia, babcia w ogniu, policja), 814–857 (szkoła), 908–938 (cheerio), 1443–1545 (flew, turns).
+- POPRAWKA s_zoo: głowa smoka ucięta przy lewej krawędzi, skrzydło poza kadrem, widok z boku/tyłu. Teraz kamera 3/4 z przodu (p+(-24,-20,3) → p+(-6.5,0,4.5), fov 60) — pysk, dzieci, szkoła widoczne. Stare klatki 858–907 usunięte.
+- s_grandma zostawione (smok przycięty z boku, ale babcia = temat ujęcia, czytelne).
