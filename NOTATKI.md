@@ -623,3 +623,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - Ujęcie toaster było statyczne (freezedetect 0,6 s) → cyfrowy najazd 1.00→1.06 + przesunięcie w prawo na klatkach 908–958 (oryginały w at/frames_toaster_orig). Na przyszłość: każde ujęcie musi mieć ruch kamery (vlerp), nigdy statyczne.
 - DRAGON TOWN: render DG3 ruszył 15:50 UTC (1844 klatek), montaż automatyczny dg/chain.sh, grading +4% w dg/finish.sh.
 - 03.12 16:37 DRAGON TOWN: 14 statycznych ujęć (mail, window, sneeze, fires, cantfly, cantfire, zoo, cheerio, drop, froze, bowed, flew, king, disguise) dostało helper drift() w e_dg.py — delikatny najazd 7% odległości (max 1,4 j.), żeby nic nie stało w miejscu (lekcja z tostera AT). Render DG3 zrestartowany (RESUME, 154 gotowe klatki zachowane), chain.sh dalej czeka na „DG3 RENDER DONE”. Zasada na przyszłość: przy pisaniu ujęć zawsze ruch kamery.
+
+### 03.12 18:50 — DRAGON TOWN, kontrola klatek
+- Przejrzane OK: 0–281, 614–813, 1229–1442 (pizza, kichnięcie, babcia, mrugająca rybka, zastygnięcie, flew).
+- POPRAWKA s_bowed: smoki kłaniały się bokiem w wózek, zasłaniały Steve'a, zielony ucięty. Teraz półkole jak w s_tosteve (spread 0.95, R 8×7), kamera z przodu wyżej, fov 62. Stare klatki 1373–1403 usunięte.
+- LEKCJA: po edycji parts/*.py ZAWSZE `bash mk.sh` przed testowymi stills (stills czytają build.py).
