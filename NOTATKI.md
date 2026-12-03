@@ -619,3 +619,6 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Jedyna uwaga: obraz „troszkę” za ciemny i za mało kolorów (TROSZKĘ, nie dużo). Od teraz w KAŻDYM filmie: ok. +4% jasności i ok. +4–6% koloru/kontrastu — NIE WIĘCEJ.
   - Realizacja: w finish.sh przed fx: `eq=gamma=1.06:contrast=1.04:saturation=1.06` (zmierzone na klatkach AT: luma +3,5–3,9%, chroma +5–8%, odchylenie lumy +2–3%).
   - Zastosowane już w at/finish.sh i dg/finish.sh (ANIMAL TALK i DRAGON TOWN wyjdą z tą korektą).
+- 03.12 15:53 ANIMAL TALK v3 GOTOWY: animal_talk.mp4 w repo — 60,54 s, 42,6 MB (CRF 17, master), −14,0 LUFS, LRA 2,5; bez zamrożeń (czarny tylko zamierzony fade końcowy 59,87–60,5). Głos Scruffy t4 (jak WG), grading +4% (eq=gamma=1.06:contrast=1.04:saturation=1.06), 7 ujęć poprawionych podczas renderu (farm, seeall, momcat, chess, undefeated, toaster, asklights).
+  - Ujęcie toaster było statyczne (freezedetect 0,6 s) → cyfrowy najazd 1.00→1.06 + przesunięcie w prawo na klatkach 908–958 (oryginały w at/frames_toaster_orig). Na przyszłość: każde ujęcie musi mieć ruch kamery (vlerp), nigdy statyczne.
+- DRAGON TOWN: render DG3 ruszył 15:50 UTC (1844 klatek), montaż automatyczny dg/chain.sh, grading +4% w dg/finish.sh.
