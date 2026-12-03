@@ -645,3 +645,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   2. GŁOS: znaleźć dokładnie ten sam w ElevenLabs + te same ustawienia.
   3. Od razu zrobić 3 filmy pod rząd w tym stylu, pomysły wymyślić samemu (użytkownik nie odpowiada na pytania).
 - Zapisać dwa osobne sposoby: „roblox” i „kreskowka” — osobne notatki, nie mieszać (szczególnie głosów).
+
+### 03.12 21:45 — DRAGON TOWN, kontrola klatek
+- Przejrzane OK: 395–493 (policja, strażacy), 939–1041 (cheerio, drop, burmistrz), 1546–1645 (turns, król, przebranie, wygrana).
+- POPRAWKA s_fires: smok był od tyłu (plecy zamiast pyska). Teraz kamera z boku ulicy (świat: (-7.5,144,11) → (-9.5,101,6.5), fov 56) — smok z profilu zieje w dach, dach płonie. Stare klatki 494–547 usunięte.
+- LEKCJA: dom BH obrócony o 90° (lokalne (a,b) → świat (-21-b, 100+a)). Przy kamerach względem obróconych obiektów najpierw wypisać współrzędne świata (debug print), nie zgadywać osi.
+- KRESKÓWKA: analiza zapisana w analizy/railroads_analiza.md, trwa szukanie głosu.
