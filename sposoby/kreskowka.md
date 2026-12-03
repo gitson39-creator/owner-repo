@@ -5,8 +5,15 @@ Pełna analiza wzorca: `analizy/railroads_analiza.md`. Starsza analiza tego same
 
 ## 1. GŁOS KRESKÓWKA (≠ głos Roblox Scruffy Duck!)
 - Cel (pomiar wzorca): mężczyzna ~20–30 lat, jasny, uśmiechnięty, amerykański; F0 ~197 Hz, rozpiętość ~19 półtonów, ~201 słów/min, pauzy 0,16–0,30 s.
-- Klon głosu twórcy NIE (prawdziwa osoba, brak zgody). Najbliższy głos z biblioteki ElevenLabs: **[USTALANY — wpisać po teście]**.
-- Obróbka: tylko atempo (bez zmiany tonu — przyspieszenie z tonem pogarsza podobieństwo, test 03.12), pauzy > 0,30 s skracane do ~0,25 s.
+- Klon głosu twórcy NIE (prawdziwa osoba, brak zgody). Najbliższy głos z biblioteki ElevenLabs:
+  **GŁOS KRESKÓWKA = „Alloway – Expressive and Upbeat”, voice_id `0OxMUDKJ89sOQwHSDFPx`** (ustalone 03.12.2026 ~22:45 UTC)
+  - model: **eleven_multilingual_v2**
+  - ustawienia: **stability 0.30, similarity_boost 0.95, style 0.50, use_speaker_boost true, speed 1.15**
+  - wynik vs wzorzec (resemblyzer): sim 0.882 / simFull 0.908 — NAJLEPSZY z 12 098 przeszukanych głosów i ~40 testów TTS; tempo ×1.04 (≈ wzorzec, ~207 słów/min), F0 ~179 Hz.
+  - Każdy fragment generować 2× i brać ujęcie z wyższym sim (rozrzut między ujęciami ~0.01–0.02). Skrypt: `scratchpad/ref6/tts_s.py`, ocena: `scratchpad/ref6/cmp.py`.
+  - Odrzucone (gorsze): Pharaoh 3 (Qziuou6kCJ2R3w53L2Zs) v3/m2, Murph, Crofty, Skylar, Supernal, Jamie, Dexter, David, Motivational Coach, Bilbop, George, Liam; Alloway v3 (0.826).
+- Obróbka: BEZ przyspieszania (speed 1.15 w ElevenLabs już daje tempo wzorca). Jeśli trzeba dociąć długość: tylko atempo ≤ 1.05, nigdy zmiana tonu. Pauzy > 0,30 s skracane do ~0,25 s.
+- !!! NIGDY nie używać tu głosu Roblox (Scruffy Duck 8VJBrRk4O7tFoB5kqxa6) ani jego obróbki ×1.23. I odwrotnie: Alloway NIGDY w filmach Roblox.
 
 ## 2. Historia (formuła)
 - Tytuł: „Why …” / „The … Who/That …” / „How … Worked” — paradoks, nie zdradza odpowiedzi. Opis = tytuł.

@@ -19,7 +19,7 @@
 
 ## !!! DWA SPOSOBY ROBIENIA FILMÓW — NIGDY ICH NIE MIESZAĆ (03.12.2026) !!!
 - **„roblox”** → `sposoby/roblox.md` (wzorzec Black John; głos Scruffy Duck v3 ×1.23; Blender, postacie Roblox).
-- **„kreskowka”** → `sposoby/kreskowka.md` (wzorzec „Why Perfect Railroads Don't Work”; własny głos ustalony z analizy).
+- **„kreskowka”** → `sposoby/kreskowka.md` (wzorzec „Why Perfect Railroads Don't Work”; głos **Alloway `0OxMUDKJ89sOQwHSDFPx`, eleven_multilingual_v2, stab 0.30 / sim 0.95 / style 0.50 / speaker boost / speed 1.15, BEZ przyspieszania**).
 - Przed każdym filmem ustalić, którego sposobu dotyczy, i brać głos, wygląd, montaż i historię WYŁĄCZNIE z jego pliku. Głos Roblox ≠ głos kreskówki.
 
 ## Filmy (styl ricksclips)
@@ -658,3 +658,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - s_fires przebudowane: kamera po drugiej stronie ulicy zza ramienia smoka (świat (20,108,10) → (-14,103,8), fov 56): cały front domu + płonący dach + dym; po zionięciu smok obraca się o 150° do kamery z uśmiechem (szyja/głowa prostują się).
 - Do ponownego renderu: onfire 321–371, fires 494–547, zoo 858–907, bowed 1373–1403 (+ wcześniej brakujące). Restart 22:28 UTC, ~606 klatek, ~5,5 h.
 - KRESKÓWKA głos: przeszukane 12 098 głosów (embeddingi + F0 z 8852 próbek). Nowe testy TTS (11 głosów) nie pobiły liderów: Alloway m2 (0.874/0.888), Pharaoh 3 v3 (0.859/0.891). Dalej: strojenie ustawień Alloway.
+
+### 03.12 ~22:45 — GŁOS KRESKÓWKA USTALONY
+- Alloway (0OxMUDKJ89sOQwHSDFPx), eleven_multilingual_v2, stability 0.30, similarity 0.95, style 0.50, speaker boost, speed 1.15. Bez obróbki tempa. sim 0.882 / simFull 0.908 (najlepszy z ~40 testów, 12 098 głosów). Szczegóły w sposoby/kreskowka.md §1.
+- Lekcja: natywny parametr `speed` w ElevenLabs (do 1.2) zamiast atempo podniósł podobieństwo z 0.888 do 0.908. Limit: max 3 równoczesne zapytania (starter).
+- Limit znaków po testach: ~12,9 tys. z 39 178 (reset wg subskrypcji). Na 3 filmy × ~1250 znaków × 2 ujęcia ≈ 7,5 tys. — mieści się.
