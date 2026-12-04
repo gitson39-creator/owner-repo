@@ -672,3 +672,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 
 ### ZASADA KOMUNIKACJI (04.12, od użytkownika)
 - NIE pisać dużo na czacie. Pisać TYLKO przy wysyłaniu gotowego filmu + najbardziej przydatne informacje (krótko). Żadnych raportów pośrednich.
+- 04.12 00:15 LEKCJA (OOM): worker DG 321–871 zabity przez brak pamięci (3 workery DG po ~3,5 GB + testowe Blendery). Zasada: przy 3 workerach DG najwyżej JEDEN testowy Blender naraz. Dorobiony worker WID=3 na 368–871 (RESUME).
