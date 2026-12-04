@@ -682,3 +682,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 04.12 ~03:00 UTC — DRAGON TOWN GOTOWY
 - `dragon_town.mp4` (61,5 s, 1080×1920, 55 MB, −14,0 LUFS, bez zamrożeń; 0,6 s wyciemnienia tylko na końcu). Wysłany użytkownikowi.
 - Dalej automatycznie: K1 rock_ship → K2 cheese_wall → K3 glass_palace.
+
+## 04.12 ~09:00 UTC — KRESKÓWKA 1/3 GOTOWA: rock_ship.mp4
+- 65 s, 1080×1920, 50 MB, −14,2 LUFS, bez zamrożeń/czerni. Głos Alloway (sposób "kreskowka"). Wysłany.
+- K2 cheese_wall renderuje się od 08:53 (~5,5 h), potem K3 glass_palace.
