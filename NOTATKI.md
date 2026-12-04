@@ -686,3 +686,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 04.12 ~09:00 UTC — KRESKÓWKA 1/3 GOTOWA: rock_ship.mp4
 - 65 s, 1080×1920, 50 MB, −14,2 LUFS, bez zamrożeń/czerni. Głos Alloway (sposób "kreskowka"). Wysłany.
 - K2 cheese_wall renderuje się od 08:53 (~5,5 h), potem K3 glass_palace.
+
+## 04.12 ~15:30 UTC — KRESKÓWKA 2/3 GOTOWA: cheese_wall.mp4
+- 63,6 s, 1080×1920, 52 MB, −14,2 LUFS, bez zamrożeń/czerni. Wysłany.
+- UWAGA: o 15:17 zapełnił się dysk (limit sesji). Usunięte klatki oddanych filmów (dg, k1, k2, mr, sp, at, wg, hc), ref2/prev (podglądy głosów), cache pip/uv. Lekcja: po każdym oddanym filmie kasować jego frames/.
+- K3 glass_palace renderuje się od 15:18 (~6 h).
