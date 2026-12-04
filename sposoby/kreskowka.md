@@ -67,3 +67,4 @@ LEKCJE: słońce musi świecić OD STRONY KAMERY na główne fasady (inaczej fro
 - Zamglone szkło: blisko szyby `fog()` ≤ 0.15, inaczej cały kadr jest mleczny.
 - Fala/woda przy kamerze na wysokości butów: niska (z-skala ~0.05), inaczej wygląda jak niebieskie pagórki.
 - **Prędkość renderu (EEVEE na CPU):** ~90% czasu klatki to cienie (test: bez cieni 9 s vs 83 s). `EE.shadow_resolution_scale = 0.5` (już w `common/kb.py`) → 3–4× szybciej, różnica wizualnie zerowa (średnio 0.1–2.5/255, tylko szum tekstur). Przed długim renderem zawsze zmierzyć czas 1 klatki; jeśli >45 s — najpierw profilować (warianty TV w `k3/ptest/tb.py`).
+- **Martwe końce ujęć:** `k = smooth(t/d)` ma zerową prędkość na początku i końcu → przy statycznych postaciach kadr stoi ~1 s (freezedetect). Używać `k = 0.5*t/d + 0.5*smooth(t/d)` albo dodać liniowy dryf kamery. Po renderze skanować klatki (runy ≥12 klatek z różnicą <0.3/255) i poprawiać przed wysłaniem.

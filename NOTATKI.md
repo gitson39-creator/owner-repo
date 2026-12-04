@@ -695,3 +695,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 04.12 ~18:20 UTC — K3 render za wolny → naprawione w locie
 - K3 szedł ~100 s/klatkę (K2 ~45 s) → szacunek ~20 h. Profilowanie: cienie = ~90% czasu.
 - `shadow_resolution_scale = 0.5` dodane do common/kb.py (wizualnie identycznie, 3–4× szybciej). Workery zrestartowane o 18:16, gotowe klatki (254) zachowane.
+
+## 04.12 ~23:45 UTC — KRESKÓWKA 3/3 GOTOWA: glass_palace.mp4 → zadanie #52 ZAKOŃCZONE
+- 64,9 s, 1080×1920, 74 MB, −14,3 LUFS, bez zamrożeń/czerni. Wysłany. Wszystkie 3 kreskówki: rock_ship, cheese_wall, glass_palace.
+- Po pierwszym renderze QA wykryło 4 nieruchome odcinki 0,6–1,4 s (wyścig: start/koniec, gazeta po wylądowaniu, szopa „cold”). Naprawa: stały wolny ruch kamery przez całe ujęcie (dryf liniowy + smooth), gazeta po wylądowaniu lekko się oddala (zbliżenie ucinało nagłówek). Przerenderowane tylko te klatki + ich przejścia.
+- Lekcja: po renderze ZAWSZE skan różnic klatka-po-klatce (runy ≥12 klatek z różnicą <0.3) — smooth(t/d) daje martwe końce ujęć; używać 0.5·t/d + 0.5·smooth(t/d).
