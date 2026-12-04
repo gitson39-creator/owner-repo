@@ -691,3 +691,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 63,6 s, 1080×1920, 52 MB, −14,2 LUFS, bez zamrożeń/czerni. Wysłany.
 - UWAGA: o 15:17 zapełnił się dysk (limit sesji). Usunięte klatki oddanych filmów (dg, k1, k2, mr, sp, at, wg, hc), ref2/prev (podglądy głosów), cache pip/uv. Lekcja: po każdym oddanym filmie kasować jego frames/.
 - K3 glass_palace renderuje się od 15:18 (~6 h).
+
+## 04.12 ~18:20 UTC — K3 render za wolny → naprawione w locie
+- K3 szedł ~100 s/klatkę (K2 ~45 s) → szacunek ~20 h. Profilowanie: cienie = ~90% czasu.
+- `shadow_resolution_scale = 0.5` dodane do common/kb.py (wizualnie identycznie, 3–4× szybciej). Workery zrestartowane o 18:16, gotowe klatki (254) zachowane.

@@ -66,3 +66,4 @@ LEKCJE: słońce musi świecić OD STRONY KAMERY na główne fasady (inaczej fro
 - Panorama między dwoma obiektami (szopa ↔ pałac): ruch kamery skoncentrowany w środku ujęcia `k = smooth(clamp((t/d-0.38)/0.24))`, żeby kadr nie stał na pustym tle.
 - Zamglone szkło: blisko szyby `fog()` ≤ 0.15, inaczej cały kadr jest mleczny.
 - Fala/woda przy kamerze na wysokości butów: niska (z-skala ~0.05), inaczej wygląda jak niebieskie pagórki.
+- **Prędkość renderu (EEVEE na CPU):** ~90% czasu klatki to cienie (test: bez cieni 9 s vs 83 s). `EE.shadow_resolution_scale = 0.5` (już w `common/kb.py`) → 3–4× szybciej, różnica wizualnie zerowa (średnio 0.1–2.5/255, tylko szum tekstur). Przed długim renderem zawsze zmierzyć czas 1 klatki; jeśli >45 s — najpierw profilować (warianty TV w `k3/ptest/tb.py`).
