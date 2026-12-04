@@ -59,3 +59,10 @@ Pełna analiza wzorca: `analizy/railroads_analiza.md`. Starsza analiza tego same
 8. Muzyka: `music.py out.wav czas [napięcie_od] [ziarno] [napięcie_do]` — własna kompozycja (dzwonki + pizzicato Karplus-Strong + bas + shaker, 117 BPM, G-Em-C-D; w napięciu Em-C-Am-B).
 9. SFX: Mixkit (podglądy `assets.mixkit.co/active_storage/sfx/<id>/<id>-preview.mp3`), katalog `snd4/cat.json`, pliki `snd4/sfx/s<id>.mp3`; własne syntetyczne od id 9001 (9001 = korek „pop”). Każdy film: `kN/sfx.py` → `sfx.json`; kontrola `fxcheck.py` (okna, gdzie tło zbliża się do głosu).
 LEKCJE: słońce musi świecić OD STRONY KAMERY na główne fasady (inaczej front w cieniu i niebieskie podłoże od nieba); skala obiektów z `cyl/box` = wymiar/2 — przy animacji skali mnożyć bazę, nie wpisywać 1; deszcz blisko obiektywu wygląda jak słupy → `rain_cull` w POST; kamera nie może wchodzić w markizy/dachy (sprawdzać y kamery względem budynków); w kadrze 9:16 szerokość = wysokość × 0,56 — postacie trzymać blisko środka.
+
+### Lekcje 04.12 (k3)
+- `look(pos, tgt, fov)` — fov to PIONOWY kąt w stopniach: WIĘKSZY = SZERZEJ. Kadr 9:16: poziomy ≈ tan(v/2)·0.5625. Napis 8–9 m z ~12 m → fov ≈ 70.
+- `sign()` domyślnie (90,0,0) patrzy na −Y. Szyld oglądany od strony +Y (fronty sklepów na południu ulicy) wymaga `rot=(90, 0, 180)`, inaczej napis jest lustrzany (błąd złapany w k2 i k3 przed renderem).
+- Panorama między dwoma obiektami (szopa ↔ pałac): ruch kamery skoncentrowany w środku ujęcia `k = smooth(clamp((t/d-0.38)/0.24))`, żeby kadr nie stał na pustym tle.
+- Zamglone szkło: blisko szyby `fog()` ≤ 0.15, inaczej cały kadr jest mleczny.
+- Fala/woda przy kamerze na wysokości butów: niska (z-skala ~0.05), inaczej wygląda jak niebieskie pagórki.
