@@ -663,3 +663,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Alloway (0OxMUDKJ89sOQwHSDFPx), eleven_multilingual_v2, stability 0.30, similarity 0.95, style 0.50, speaker boost, speed 1.15. Bez obróbki tempa. sim 0.882 / simFull 0.908 (najlepszy z ~40 testów, 12 098 głosów). Szczegóły w sposoby/kreskowka.md §1.
 - Lekcja: natywny parametr `speed` w ElevenLabs (do 1.2) zamiast atempo podniósł podobieństwo z 0.888 do 0.908. Limit: max 3 równoczesne zapytania (starter).
 - Limit znaków po testach: ~12,9 tys. z 39 178 (reset wg subskrypcji). Na 3 filmy × ~1250 znaków × 2 ujęcia ≈ 7,5 tys. — mieści się.
+
+### 04.12 ~00:30 — KRESKÓWKA #52: stan 3 filmów
+- k1 „Why He Filled His Ship With Rocks”: ujęcia zatwierdzone, 45 SFX, muzyka z napięciem od sztormu, miks −14,2 LUFS z duckingiem; kolejka `qk.sh` czeka na koniec DRAGON TOWN (FINISH DONE) i sama renderuje → rock_ship.mp4. Próba łańcucha (klatki+ogony+finish) przeszła.
+- k2 „cheese wall”: świat (ulica, zbocze, 2 ściany: kamienna z 10 dziurami / biała malowana wałkiem, przechylanie, pękanie, kamień-korek), 23 ujęcia, 46 SFX (własny korek 9001), muzyka napięcie 34,1–55,3 s, miks −14,1 LUFS. Klatki testowe: poprawki słońca, kałuż, deszczu, kadrów.
+- k3 „glass ice palace”: świat (rzeka, pomost, szopa z górą lodu w trocinach, szklany pałac z piramidą lodu, topnienie, pocenie się szyb, fala ciepłej wody), 23 ujęcia, 45 SFX, miks −14,2 LUFS. Testy klatek do zrobienia.
+- Pełny opis potoku: sposoby/kreskowka.md §7.

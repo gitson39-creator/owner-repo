@@ -47,3 +47,15 @@ Pełna analiza wzorca: `analizy/railroads_analiza.md`. Starsza analiza tego same
 
 ## 6. Grading
 - Zasada ogólna użytkownika (+4% jasności i koloru) dotyczyła Roblox; tu obraz z założenia jasny i nasycony jak wzorzec (jasność ~0,44, nasycenie ~0,48) — mierzyć i dopasować do wzorca.
+
+## 7. POTOK PRODUKCJI (narzędzia — scratchpad kr/common/, kopia opisu tutaj)
+1. Scenariusz `kN/script.txt` (~220 słów) → głos Alloway (2 ujęcia `vo_a/vo_b.mp3`) → `vosc.py` (ocena: podobieństwo, tempo, F0, przerwy, błędy ASR) → wybór lepszego → `pausetrim.py` (cisze >0,30 s skracane do 0,25 s, energia, nie znaczniki whispera) → ewent. atempo ≤1,04 → `vo.wav` → `asrw.py` → `words.json` (słowa + czasy).
+2. Postacie: `cast.py` (głowa: fryzura/kapelusz/wąsy/rzęsy/kolor skóry; tułów: strój) → `gen_art.py` → `art/chars/<postać>_<mina>.png` (14 min). Czerwona twarz = osobna mina z `skin=(242,92,78)` (np. `k2_mayor_red`, `_redyell`).
+3. Napisy w świecie: `signs.py` (`banner`, `newspaper(pic=…)` z własnym obrazkiem, `label`, `calendar`) → `kN/mktex.py` → `kN/tex/`.
+4. Blender: `kb.py` (rdzeń: materiały, prymitywy, karty-postacie `Char`, `look()`, `shot()`, tryby `stills`/`frames`/`tails`, haki `POST`) + `kN/world.py` (świat) + `kN/shots.py` (ujęcia od czasów słów, granica ujęcia = start słowa − 0,05 s) → `kN/mk.sh` skleja `build.py`.
+5. Testy: `kN/stills.sh "0,1,2"` (360 px, 4 próbki) → przegląd WSZYSTKICH ujęć przed renderem.
+6. Render: `common/qk.sh <film> <TAG> <plik.mp4> [czekaj_na_plik napis]` — 3 procesy, klatki 720×1280 SAMPLES 8, powtarza do kompletu, potem „ogony” (7 klatek poprzedniego ujęcia dalej → przenikania z ruchem), potem `finish.py`.
+7. `finish.py`: przenikania 7 klatek (wyjątki `hardcuts.json`), napisy 1–2 słowa (Nunito Black 66 px, biały + czarny obrys 7 + cień, 70% wysokości), skalowanie Lanczos do 1080×1920 + wyostrzenie, grading (nasycenie 1,12, kontrast 1,05, lekko ciepło), x264 crf 19; audio: głos + muzyka (−20 dB pod głosem) + SFX z `sfx.json` (poziom względem głosu) + **ducking** (SFX nigdy bliżej niż 7 dB od głosu, gdy lektor mówi) + kompresor + loudnorm −14 LUFS. Tryb `AUDIO_ONLY=1` do sprawdzenia miksu, `MAXF=n` do próby.
+8. Muzyka: `music.py out.wav czas [napięcie_od] [ziarno] [napięcie_do]` — własna kompozycja (dzwonki + pizzicato Karplus-Strong + bas + shaker, 117 BPM, G-Em-C-D; w napięciu Em-C-Am-B).
+9. SFX: Mixkit (podglądy `assets.mixkit.co/active_storage/sfx/<id>/<id>-preview.mp3`), katalog `snd4/cat.json`, pliki `snd4/sfx/s<id>.mp3`; własne syntetyczne od id 9001 (9001 = korek „pop”). Każdy film: `kN/sfx.py` → `sfx.json`; kontrola `fxcheck.py` (okna, gdzie tło zbliża się do głosu).
+LEKCJE: słońce musi świecić OD STRONY KAMERY na główne fasady (inaczej front w cieniu i niebieskie podłoże od nieba); skala obiektów z `cyl/box` = wymiar/2 — przy animacji skali mnożyć bazę, nie wpisywać 1; deszcz blisko obiektywu wygląda jak słupy → `rain_cull` w POST; kamera nie może wchodzić w markizy/dachy (sprawdzać y kamery względem budynków); w kadrze 9:16 szerokość = wysokość × 0,56 — postacie trzymać blisko środka.
