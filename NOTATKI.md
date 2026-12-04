@@ -678,3 +678,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - DRAGON TOWN: render trwa (restart kontenera o 00:49, wznowione 527–1843); poprawione zakresy (pożary, zoo, ukłon) sprawdzone — OK.
 - K3 (glass_palace) próbne klatki poprawione (kamery, fov, lustrzane szyldy, fala), w kolejce po K2. K2 też dostało poprawkę lustrzanych szyldów (przed renderem).
 - Kolejka: DG → K1 rock_ship → K2 cheese_wall → K3 glass_palace (wszystko automatycznie).
+
+## 04.12 ~03:00 UTC — DRAGON TOWN GOTOWY
+- `dragon_town.mp4` (61,5 s, 1080×1920, 55 MB, −14,0 LUFS, bez zamrożeń; 0,6 s wyciemnienia tylko na końcu). Wysłany użytkownikowi.
+- Dalej automatycznie: K1 rock_ship → K2 cheese_wall → K3 glass_palace.
