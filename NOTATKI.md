@@ -669,3 +669,6 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - k2 „cheese wall”: świat (ulica, zbocze, 2 ściany: kamienna z 10 dziurami / biała malowana wałkiem, przechylanie, pękanie, kamień-korek), 23 ujęcia, 46 SFX (własny korek 9001), muzyka napięcie 34,1–55,3 s, miks −14,1 LUFS. Klatki testowe: poprawki słońca, kałuż, deszczu, kadrów.
 - k3 „glass ice palace”: świat (rzeka, pomost, szopa z górą lodu w trocinach, szklany pałac z piramidą lodu, topnienie, pocenie się szyb, fala ciepłej wody), 23 ujęcia, 45 SFX, miks −14,2 LUFS. Testy klatek do zrobienia.
 - Pełny opis potoku: sposoby/kreskowka.md §7.
+
+### ZASADA KOMUNIKACJI (04.12, od użytkownika)
+- NIE pisać dużo na czacie. Pisać TYLKO przy wysyłaniu gotowego filmu + najbardziej przydatne informacje (krótko). Żadnych raportów pośrednich.
