@@ -707,3 +707,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 3. CLONE TOWN — każdy ma klona do roboty, oprócz mnie; klony zamieniają się z oryginałami, tylko ja je rozróżniam (detal: klony nie mrugają); zwrot: w lustrze ja nie mrugam.
 4. FREEZE TOWN — na dzwon czas staje dla wszystkich oprócz mnie; złodziej rusza się w zatrzymanym czasie; zwrot: złodziej to ja z przyszłości.
 5. LIAR TOWN — każde kłamstwo zmniejsza o 2 cm; burmistrz-olbrzym „najuczciwszy” → odkrywam szczudła; zwrot: kłamię, by kogoś ratować, i maleję.
+
+## 05.12 — ZLECENIE: „rob najpierw 4 potem 5 nie odpowiadam na pytania”
+- Robić FREEZE TOWN (pomysł 4), potem LIAR TOWN (pomysł 5). Sposób ROBLOX (sposoby/roblox.md), głos Roblox. Bez pytań.
+- FREEZE TOWN (scratchpad/fz): głos t1 (85,7 s), 60 ujęć, audio_fz.py/caps.py/fx.py (odbarwienie+niebieski ton w zamrożonym czasie) gotowe; trwa QA klatek kontrolnych. Usunięty patyczek pod plakietkami (przecinał twarze).
+- LIAR TOWN (scratchpad/lt): scenariusz 286 słów (końcówka: „Want to know how I got so small? I saved someone too.”), 3 ujęcia głosu Scruffy, wybrany t2 (najbliższy wzorcowi), timing gotowy (koniec 89,6 s). ElevenLabs: zużyte ~32,6k z 39,2k.
