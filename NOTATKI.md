@@ -711,6 +711,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 05.12 — ZLECENIE: „rob najpierw 4 potem 5 nie odpowiadam na pytania”
 - Robić FREEZE TOWN (pomysł 4), potem LIAR TOWN (pomysł 5). Sposób ROBLOX (sposoby/roblox.md), głos Roblox. Bez pytań.
 - FREEZE TOWN (scratchpad/fz): głos t1 (85,7 s), 60 ujęć, audio_fz.py/caps.py/fx.py (odbarwienie+niebieski ton w zamrożonym czasie) gotowe; trwa QA klatek kontrolnych. Usunięty patyczek pod plakietkami (przecinał twarze).
-- FREEZE TOWN: klatki kontrolne zatwierdzone (poprawione kawa/sznurówki/lupa), pełny render ruszył 11:20 (TAG FZ, ~7 h), potem chain → out/freeze_town.mp4.
+- FREEZE TOWN: GOTOWY i wysłany (freeze_town.mp4, 87,4 s, −14,0 LUFS, 88,5 MB). Render ~9,5 h (jeden proces zabity OOM przez równoległe stills; poprawione ujęcie 'prints' — kamera w otwartych drzwiach skarbca).
+- Pytanie o laptopy: Intel MBP 16" 2019 ~1,5–3 h/film; M1 Max 32 GPU/64 GB ~1,5–3 h w DUŻO wyższej jakości (pełne 1080×1920, 32–64 próbki, ray tracing). Użytkownik rozważa zakup.
 - LIAR TOWN: wszystkie 59 klatek kontrolnych poprawione (burmistrz na placu zwrócony do widowni MH=π+0,25, lustrzane napisy, żyłka, łazienka, noc w pudełku); render w kolejce po FZ (q4f czeka na „FZ RENDER DONE”), chain → out/liar_town.mp4.
 - LIAR TOWN (scratchpad/lt): scenariusz 286 słów (końcówka: „Want to know how I got so small? I saved someone too.”), 3 ujęcia głosu Scruffy, wybrany t2 (najbliższy wzorcowi), timing gotowy (koniec 89,6 s). ElevenLabs: zużyte ~32,6k z 39,2k.
