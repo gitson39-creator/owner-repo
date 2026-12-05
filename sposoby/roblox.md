@@ -37,6 +37,7 @@ Wariant „In this town, [absurdalna zasada]… except me” → gagi → zdarze
 - Kontener restartuje się przy bezczynności: waiter w tle (≤2 h) + send_later co 60 min.
 - Świat bazowy (b_base) ma pierścień wzgórz (Hill, R 300–420 wokół (0,200)): plan postawiony poza miastem (np. y < −90) może znaleźć się WEWNĄTRZ wzgórza (zielony „sufit” w kadrze). Przy nowym planie zawsze usuwać Hill/Mtn/Cap w promieniu ~190 od niego.
 - Plakietki z imieniem: bez patyczka pod spodem (fit_tag przesuwa plakietkę i patyczek przecina twarz).
+- Podczas pełnego renderu (3 procesy) NIE puszczać równolegle stills — OOM zabija proces renderu (sprawdzać `dmesg`, liczyć klatki na zakres).
 - Kontrolne klatki: szukać tyłu głowy, kamery wewnątrz ściany (szara pustka), filarów zasłaniających obiekt, ucięte popupy.
 - tex_plane jest zwrócony do −Y: napis oglądany od +Y jest lustrzany (obrócić rot z=π); płaski na podłodze: rot x=−90°, z=π.
 - Rekwizyty skalowane w park_all wracają do skali 1 — skalę (krople, żyłka) ustawiać jawnie w każdym ujęciu. Żyłka: line() ze skalą 0,045.
