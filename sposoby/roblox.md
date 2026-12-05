@@ -38,3 +38,7 @@ Wariant „In this town, [absurdalna zasada]… except me” → gagi → zdarze
 - Świat bazowy (b_base) ma pierścień wzgórz (Hill, R 300–420 wokół (0,200)): plan postawiony poza miastem (np. y < −90) może znaleźć się WEWNĄTRZ wzgórza (zielony „sufit” w kadrze). Przy nowym planie zawsze usuwać Hill/Mtn/Cap w promieniu ~190 od niego.
 - Plakietki z imieniem: bez patyczka pod spodem (fit_tag przesuwa plakietkę i patyczek przecina twarz).
 - Kontrolne klatki: szukać tyłu głowy, kamery wewnątrz ściany (szara pustka), filarów zasłaniających obiekt, ucięte popupy.
+- tex_plane jest zwrócony do −Y: napis oglądany od +Y jest lustrzany (obrócić rot z=π); płaski na podłodze: rot x=−90°, z=π.
+- Rekwizyty skalowane w park_all wracają do skali 1 — skalę (krople, żyłka) ustawiać jawnie w każdym ujęciu. Żyłka: line() ze skalą 0,045.
+- Zagadkowy obiekt w kadrze → skrypt-sonda (build.py + apply(t) + lista obiektów przy punkcie/kamerze) zamiast zgadywania.
+- Pion 9:16: poziome pole widzenia ~30°, więc dwie postacie stawiać w głębi (jedna za drugą), nie obok siebie.
