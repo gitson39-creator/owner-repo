@@ -700,3 +700,10 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 64,9 s, 1080×1920, 74 MB, −14,3 LUFS, bez zamrożeń/czerni. Wysłany. Wszystkie 3 kreskówki: rock_ship, cheese_wall, glass_palace.
 - Po pierwszym renderze QA wykryło 4 nieruchome odcinki 0,6–1,4 s (wyścig: start/koniec, gazeta po wylądowaniu, szopa „cold”). Naprawa: stały wolny ruch kamery przez całe ujęcie (dryf liniowy + smooth), gazeta po wylądowaniu lekko się oddala (zbliżenie ucinało nagłówek). Przerenderowane tylko te klatki + ich przejścia.
 - Lekcja: po renderze ZAWSZE skan różnic klatka-po-klatce (runy ≥12 klatek z różnicą <0.3) — smooth(t/d) daje martwe końce ujęć; używać 0.5·t/d + 0.5·smooth(t/d).
+
+## 05.12 — Użytkownik: „daj mi 5 pomyslow na filmy roblox” → zaproponowane (sposób ROBLOX, formuła „In this town… except me”):
+1. GRAVITY TOWN — grawitacja wyłącza się codziennie w południe, oprócz mnie; awaria → wszyscy odlatują, ratuję liną; zwrot: grawitacja wraca dla wszystkich oprócz mnie.
+2. LAVA TOWN — o 18:00 podłoga zmienia się w lawę, tylko ja jestem odporny (dostawca wszystkiego); lawa nie znika rano → dedukcja: kot burmistrza siedzi na termostacie wulkanu; zwrot: odporność znika.
+3. CLONE TOWN — każdy ma klona do roboty, oprócz mnie; klony zamieniają się z oryginałami, tylko ja je rozróżniam (detal: klony nie mrugają); zwrot: w lustrze ja nie mrugam.
+4. FREEZE TOWN — na dzwon czas staje dla wszystkich oprócz mnie; złodziej rusza się w zatrzymanym czasie; zwrot: złodziej to ja z przyszłości.
+5. LIAR TOWN — każde kłamstwo zmniejsza o 2 cm; burmistrz-olbrzym „najuczciwszy” → odkrywam szczudła; zwrot: kłamię, by kogoś ratować, i maleję.
