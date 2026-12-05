@@ -35,3 +35,6 @@ Wariant „In this town, [absurdalna zasada]… except me” → gagi → zdarze
 - Render: `common/q4f.sh <dir> <TAG>` (3 procesy, QSAMP=3), montaż `chain.sh` → `finish.sh`.
 - Przegląd klatek co godzinę, poprawa złych ujęć (ucięte postacie, tył głowy, puste połowy kadru), usuwanie starych klatek.
 - Kontener restartuje się przy bezczynności: waiter w tle (≤2 h) + send_later co 60 min.
+- Świat bazowy (b_base) ma pierścień wzgórz (Hill, R 300–420 wokół (0,200)): plan postawiony poza miastem (np. y < −90) może znaleźć się WEWNĄTRZ wzgórza (zielony „sufit” w kadrze). Przy nowym planie zawsze usuwać Hill/Mtn/Cap w promieniu ~190 od niego.
+- Plakietki z imieniem: bez patyczka pod spodem (fit_tag przesuwa plakietkę i patyczek przecina twarz).
+- Kontrolne klatki: szukać tyłu głowy, kamery wewnątrz ściany (szara pustka), filarów zasłaniających obiekt, ucięte popupy.
