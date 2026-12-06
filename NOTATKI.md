@@ -713,5 +713,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - FREEZE TOWN (scratchpad/fz): głos t1 (85,7 s), 60 ujęć, audio_fz.py/caps.py/fx.py (odbarwienie+niebieski ton w zamrożonym czasie) gotowe; trwa QA klatek kontrolnych. Usunięty patyczek pod plakietkami (przecinał twarze).
 - FREEZE TOWN: GOTOWY i wysłany (freeze_town.mp4, 87,4 s, −14,0 LUFS, 88,5 MB). Render ~9,5 h (jeden proces zabity OOM przez równoległe stills; poprawione ujęcie 'prints' — kamera w otwartych drzwiach skarbca).
 - Pytanie o laptopy: Intel MBP 16" 2019 ~1,5–3 h/film; M1 Max 32 GPU/64 GB ~1,5–3 h w DUŻO wyższej jakości (pełne 1080×1920, 32–64 próbki, ray tracing). Użytkownik rozważa zakup.
-- LIAR TOWN: wszystkie 59 klatek kontrolnych poprawione (burmistrz na placu zwrócony do widowni MH=π+0,25, lustrzane napisy, żyłka, łazienka, noc w pudełku); render w kolejce po FZ (q4f czeka na „FZ RENDER DONE”), chain → out/liar_town.mp4.
+- LIAR TOWN: GOTOWY — liar_town.mp4 (89,6 s, −14,1 LUFS, 74,3 MB, 1080×1920 30 fps), w repo, wysłany użytkownikowi. Render 7 h (3 workery, SRES 0,5). Oba filmy z zamówienia „4 potem 5” zrobione.
 - LIAR TOWN (scratchpad/lt): scenariusz 286 słów (końcówka: „Want to know how I got so small? I saved someone too.”), 3 ujęcia głosu Scruffy, wybrany t2 (najbliższy wzorcowi), timing gotowy (koniec 89,6 s). ElevenLabs: zużyte ~32,6k z 39,2k.
