@@ -17,6 +17,7 @@ Pełna analiza wzorca: `analizy/railroads_analiza.md`. Starsza analiza tego same
 
 ## 2. Historia (formuła)
 - Tytuł: „Why …” / „The … Who/That …” / „How … Worked” — paradoks, nie zdradza odpowiedzi. Opis = tytuł.
+- !!! (07.12, użytkownik) NIE zaczynać każdego tytułu/haka od „Why he…”. „Why” było tylko jednym przykładem z wzorca. Hak ma być RÓŻNY za każdym razem i maksymalnie zachęcający: szokujące zdanie, liczba, absurdalny fakt, kontrast („Lions ate every cow in the village. Except the ones with eyes on their butts.”). Historie mają być SZALONE / pojebane, z prawdziwym faktem w zwrocie.
 - 1. zdanie = dziwne działanie bohatera bez wyjaśnienia (hak-zagadka).
 - „You see,” → świat i stawka (2 zdania).
 - Bezimienny bohater („he/she”), czas teraźniejszy, 3. osoba, mowa potoczna.
