@@ -740,3 +740,10 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Fakt: „efekt kobry” (Delhi, czasy kolonialne Brytyjczyków): nagroda za martwe kobry → ludzie hodowali kobry.
 - QA: freezedetect wykrył ~0,6 s zastoju kamery w ujęciu „50, then 100, then 300” → dodany ciągły dryf kamery, ujęcie przerenderowane. Lekcja: po punch-inie (zoom) kamera zawsze musi dalej się ruszać.
 - Render: 3 przeplatane workery (FOFF/FSTEP) ≈ 13 klatek/min na 4 rdzeniach; całość ~3 h + przejścia + montaż.
+
+## 2026-12-07 ~21:00 PL — NOWE ZLECENIE: 3 filmy Roblox + 3 kreskówki, po kolei (na przemian)
+- Cytat: „lec dalej po kolei filmy roblox i kreskowki, zrob tak ze 3 takie i 3 takie. tylko dobre pomysly historie do robloxa maja byc w huj pojebane z hookiem dobrym nie musza miec w ogole sensu mozesz tez szukac tiktoka itp w celu znalezenia co trenduje. a kreskowki maja miec lepsza jakosc bo sa obrzydliwe. modele 3d to maja byc a nie rysowanka jak dla dzieci. nie odpowiadam na pytania dzialaj”
+- ZASADY Z TEGO:
+  - Roblox: historie MAKSYMALNIE pojebane/absurdalne, mocny hook, sens NIE jest wymagany. Szukać trendów (TikTok, YT Shorts) przed wyborem pomysłu.
+  - Kreskówka: rysowane karty 2D (głowy-naklejki) są ODRZUCONE („obrzydliwe”, „rysowanka jak dla dzieci”). Postacie mają być prawdziwymi MODELAMI 3D (bryły, oczy 3D, nosy, dłonie, ubrania), lepsza jakość obrazu.
+  - Pomysły wybieram sam (użytkownik nie odpowiada) — działać bez pytań.
