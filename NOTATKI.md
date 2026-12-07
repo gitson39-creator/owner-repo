@@ -734,3 +734,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 2026-12-07 — pytanie o laptopa nr 2 (Allegro Lokalnie)
 - MacBook Pro 14" A2442, M1 Pro 8CPU (6P+2E, GPU 14-rdzeniowe), 32 GB / 512 GB, 3899 zł, osoba prywatna (brak zwrotu), bateria 81%, mikrorysy ekranu, otarcia spodu, pełny zestaw z pudełkiem.
 - Moja ocena: do kodowania i agentów AI OK. Blender ok. 15–20% wolniej niż wersja 10CPU/16GPU. 512 GB to mało, potrzebny zewnętrzny SSD. Bateria blisko progu wymiany, więc negocjować do ~3500–3600 zł. Sprawdzić osobiście: liczbę cykli, liczbę rdzeni GPU, MDM/iCloud, piksele.
+
+## 2026-12-07 — DOSTARCZONO: COBRA FARM (kreskówka, pomysł 3)
+- Plik: cobra_farm.mp4 (65,1 s, 1080×1920, 30 fps, −14 LUFS, 45 MB). Głos Alloway, 27 ujęć, render 576/6 px → Lanczos 1080.
+- Fakt: „efekt kobry” (Delhi, czasy kolonialne Brytyjczyków): nagroda za martwe kobry → ludzie hodowali kobry.
+- QA: freezedetect wykrył ~0,6 s zastoju kamery w ujęciu „50, then 100, then 300” → dodany ciągły dryf kamery, ujęcie przerenderowane. Lekcja: po punch-inie (zoom) kamera zawsze musi dalej się ruszać.
+- Render: 3 przeplatane workery (FOFF/FSTEP) ≈ 13 klatek/min na 4 rdzeniach; całość ~3 h + przejścia + montaż.
