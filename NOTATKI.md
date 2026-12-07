@@ -729,3 +729,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Render: RESX=576, SAMPLES=6 (720/8 za wolne: ~25 s/klatkę przy 150 wężach), qk.sh start 16:26 UTC.
 - Własne SFX syntetyczne: 9002 syk, 9003 moneta, 9004 sypanie monet, 9005 syk roju, 9006 młotek w gwóźdź (snd4/synth/mk.py).
 - LEKCJE: kontener został odświeżony → brak resemblyzer/torch (vosc_nosim.py bez podobieństwa), dysk pełny → kasować klatki starych filmów + pip cache. Kamery: sprawdzać, czy nie stoją pod markizami sklepów (y −9…−7,2, z<3,5) ani w szopie.
+- 07.12 16:29 UTC: użytkownik: „do 21:30 ma byc gotowy” (COBRA FARM, czas polski → 20:30 UTC). TERMIN!
