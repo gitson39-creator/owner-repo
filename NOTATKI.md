@@ -721,3 +721,11 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - LIAR TOWN: GOTOWY — liar_town.mp4 (89,6 s, −14,1 LUFS, 74,3 MB, 1080×1920 30 fps), w repo, wysłany użytkownikowi. Render 7 h (3 workery, SRES 0,5). Oba filmy z zamówienia „4 potem 5” zrobione.
 - LIAR TOWN (scratchpad/lt): scenariusz 286 słów (końcówka: „Want to know how I got so small? I saved someone too.”), 3 ujęcia głosu Scruffy, wybrany t2 (najbliższy wzorcowi), timing gotowy (koniec 89,6 s). ElevenLabs: zużyte ~32,6k z 39,2k.
 - 07.12: drugi zestaw (oczy na tyłkach krów, góra moczu → proch, hodowla kobr, syn wysłany pocztą, kot burmistrzem) — historie OK, ale skrytykowane, że wszystkie tytuły „Why he…”. LEKCJA zapisana w sposoby/kreskowka.md §2: hak różny i maksymalnie zachęcający, nie zawsze „Why”.
+
+## 07.12 — KRESKÓWKA „COBRA FARM” (pomysł 3, wybrany przez użytkownika)
+- Hak: „The king paid one gold coin for every dead cobra. So one guy opened a cobra farm.” Zwrot: efekt kobry (nagroda → hodowla → odwołanie → wypuszczenie). Koniec w akcji: otwiera drzwi stodoły.
+- Scenariusz 222 słowa, głos Alloway (ujęcie b), 64,8 s. Projekt: scratchpad/kr/k4. 27 ujęć, nowe postacie k4_hero/advisor/king/baker (dodana korona, łaty, szata w chars2d).
+- Kobry: modele z krzywych NURBS złączone w 3 szablony (up/dead/sl), instancje współdzielą siatkę (pule 14/90/150).
+- Render: RESX=576, SAMPLES=6 (720/8 za wolne: ~25 s/klatkę przy 150 wężach), qk.sh start 16:26 UTC.
+- Własne SFX syntetyczne: 9002 syk, 9003 moneta, 9004 sypanie monet, 9005 syk roju, 9006 młotek w gwóźdź (snd4/synth/mk.py).
+- LEKCJE: kontener został odświeżony → brak resemblyzer/torch (vosc_nosim.py bez podobieństwa), dysk pełny → kasować klatki starych filmów + pip cache. Kamery: sprawdzać, czy nie stoją pod markizami sklepów (y −9…−7,2, z<3,5) ani w szopie.
