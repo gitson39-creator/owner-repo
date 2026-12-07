@@ -730,3 +730,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Własne SFX syntetyczne: 9002 syk, 9003 moneta, 9004 sypanie monet, 9005 syk roju, 9006 młotek w gwóźdź (snd4/synth/mk.py).
 - LEKCJE: kontener został odświeżony → brak resemblyzer/torch (vosc_nosim.py bez podobieństwa), dysk pełny → kasować klatki starych filmów + pip cache. Kamery: sprawdzać, czy nie stoją pod markizami sklepów (y −9…−7,2, z<3,5) ani w szopie.
 - 07.12 16:29 UTC: użytkownik: „do 21:30 ma byc gotowy” (COBRA FARM, czas polski → 20:30 UTC). TERMIN!
+
+## 2026-12-07 — pytanie o laptopa nr 2 (Allegro Lokalnie)
+- MacBook Pro 14" A2442, M1 Pro 8CPU (6P+2E, GPU 14-rdzeniowe), 32 GB / 512 GB, 3899 zł, osoba prywatna (brak zwrotu), bateria 81%, mikrorysy ekranu, otarcia spodu, pełny zestaw z pudełkiem.
+- Moja ocena: do kodowania i agentów AI OK. Blender ok. 15–20% wolniej niż wersja 10CPU/16GPU. 512 GB to mało, potrzebny zewnętrzny SSD. Bateria blisko progu wymiany, więc negocjować do ~3500–3600 zł. Sprawdzić osobiście: liczbę cykli, liczbę rdzeni GPU, MDM/iCloud, piksele.
