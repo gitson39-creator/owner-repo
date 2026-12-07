@@ -747,3 +747,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - Roblox: historie MAKSYMALNIE pojebane/absurdalne, mocny hook, sens NIE jest wymagany. Szukać trendów (TikTok, YT Shorts) przed wyborem pomysłu.
   - Kreskówka: rysowane karty 2D (głowy-naklejki) są ODRZUCONE („obrzydliwe”, „rysowanka jak dla dzieci”). Postacie mają być prawdziwymi MODELAMI 3D (bryły, oczy 3D, nosy, dłonie, ubrania), lepsza jakość obrazu.
   - Pomysły wybieram sam (użytkownik nie odpowiada) — działać bez pytań.
+- Plan zamówienia: Roblox VENDING DAD → kreskówka 3D EIFFEL SALE (Lustig sprzedał wieżę Eiffla 2×) → Roblox TOASTER HEAD → PIG WAR (3D) → Roblox SHADOW CRIMINAL → NAPOLEON RABBITS (3D).
+- NOWY PIPELINE KRESKÓWEK 3D: scratchpad/kr/common/mh.py — własny loader danych MakeHuman (CC0: base.obj, targety, rig standard, proxy ubrań/włosów/oczu/zębów), szkielet + wagi, miny jako shape keys (MH_EXPR), mh_pose/mh_expr/mh_attach/mh_park. Kodu MPFB NIE instalować ani importować (klasyfikator zablokował).
+  - Lekcje: kierunek MH: heading 0 = patrzy w −Y; ręce: przód 20–35° + łokieć 30–55° = dłonie na wysokości stołu (45°+60° = dłoń przy twarzy); propsy: nie resetować skali do (1,1,1) (BASE_SC/bsc); siedzenie: root −0.44·sit.
+  - PAMIĘĆ: jedna klatka EIFFEL ≈ 6,5 GB RAM (Eevee na CPU), worker VD ≈ 3,1 GB. 16 GB łącznie → nie puszczać stills obok 3 workerów VD (2× OOM). Zabity 3. worker VD (jego zakres zrobi 2. przebieg q4f).
