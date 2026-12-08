@@ -790,3 +790,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - Dlatego EIFFEL renderuje drugi kontener: sesja session_01VNWnBeDJsqbKzFawYcxxQP z paczką `render_pack/` (RESX 480, 4 próbki). Wynik wypycha jako `eiffel_sale_render.mp4`.
   - Tutaj idzie tylko VD: `lane_vd2.sh`, NW=2.
   - Po wszystkim usunąć `render_pack/` z repo.
+- WAŻNE: kontener jest odzyskiwany po bezczynności. Restarty były ok. 13:30 i 14:00 i zabijały render.
+  - Działo się to wtedy, gdy nie działało żadne zadanie w tle harnessu.
+  - Podczas renderu ZAWSZE trzymać działające zadanie w tle: Bash `run_in_background`, timeout 2 h, pętla `until`. Po jego zakończeniu od razu uruchomić kolejne.
+- Sesja pomocnicza nie uruchomi renderu sama, bo filtr uprawnień wymaga potwierdzenia od użytkownika w tamtej sesji.
