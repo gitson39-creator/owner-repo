@@ -776,3 +776,12 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 08.12 ~09:20: kapelusze MH: nowa funkcja `mh_hat(C, obj, sink, scl)` w kr/common/mh.py — sadza kapelusz na realnym czubku czaszki (max Z body − sink 0.068; bicorne 0.045; pickel 0.05). Zweryfikowane sondą kr/probe/ph.py. Admirał: bicorne(True).
 - Kolejka: chain_f (SC render NW=1 → finish → TH render NW=1 → finish), vd_run (VD NW=2), chain_g (po VD_ALL_DONE: k5 → k6 → k7, qk.sh NW=1, RESX 576). MH proces ~6.5 GB → max 1 naraz.
 - ZASADA (user 08.12): "rob po kolei jeden roblox, jedna kreskowka zebym mial co wrzucac" → renderować i oddawać naprzemiennie, jeden film naraz na pełnym CPU. Kolejka chain_h: VD → EIFFEL → SC → PIG WAR → TH → NAPOLEON.
+
+## 2026-12-08 — dwa filmy naraz
+- Użytkownik: "mozesz renderowac 2 filmy naraz? potrzebuje na dzis wieczor tez kreskowki".
+- Kontener zrestartował się ok. 13:30 UTC (procesy padły, scratchpad został).
+- Teraz renderują się DWA TORY równolegle, każdy z 1 workerem:
+  - `lane_rb.sh`: VD → SC → TH.
+  - `lane_kr.sh`: EIFFEL → PIG WAR → NAPOLEON, RESX 432 i 4 próbki (szybciej, jakość OK, finish skaluje do 1080x1920).
+- Pamięć: roblox ok. 3 GB, MakeHuman ok. 7,6 GB. Nie uruchamiać więcej niż 1 workera MakeHuman i 1 roblox naraz.
+- Po restarcie kontenera: `cd $S && nohup bash lane_rb.sh & nohup bash lane_kr.sh &`. Skrypty pomijają filmy już ukończone.
