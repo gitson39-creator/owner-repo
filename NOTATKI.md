@@ -773,3 +773,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - PIG WAR: hook przerobiony na niskie ujęcie armaty wycelowanej w okręt.
 - LEKCJA: nigdy `sed -i` na uruchomionym skrypcie bash (nowy inode → skrypt nie widzi zmian ani późniejszych dopisków `>>`). Dopisywać tylko `>>` do oryginału albo tworzyć nowy chain.
 - LEKCJA: w look()/lk() parametr "fov" to PIONOWY kąt widzenia w stopniach (większy = szerszy kadr), NIE ogniskowa. W pionie 9:16 kadr poziomo jest wąski — dla dwóch postaci używać 50–60.
+- 08.12 ~09:20: kapelusze MH: nowa funkcja `mh_hat(C, obj, sink, scl)` w kr/common/mh.py — sadza kapelusz na realnym czubku czaszki (max Z body − sink 0.068; bicorne 0.045; pickel 0.05). Zweryfikowane sondą kr/probe/ph.py. Admirał: bicorne(True).
+- Kolejka: chain_f (SC render NW=1 → finish → TH render NW=1 → finish), vd_run (VD NW=2), chain_g (po VD_ALL_DONE: k5 → k6 → k7, qk.sh NW=1, RESX 576). MH proces ~6.5 GB → max 1 naraz.
