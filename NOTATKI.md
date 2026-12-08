@@ -766,3 +766,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - NAPOLEON RABBITS (kr/k7): scenariusz 204 słowa, głos Alloway ujęcie a (pausetrim + atempo 1.021 → 63,5 s), words.json (202 tokeny po scaleniu „3,000”), tekstury (mktex.py), world.py (łąka, 14 klatek, namiot cesarski, powóz + 2 konie, farma, 520 królików na 4 wspólnych siatkach), shots.py (36 ujęć), sfx.py (65), music.wav. Limit ElevenLabs po tym: ~3 070 znaków zostało (39 178 − ~36 100).
   - TOASTER HEAD: 7 ujęć miało kamerę zasłoniętą przez postacie/ławki → dodane `clear_view(tgt, keep)` (chowa postacie między obiektywem a celem) + nowe kamery (gary, emma, dogin, sat, medal, knife, butter). LEKCJA: każde stills przeglądać pod kątem zasłoniętego obiektywu.
   - PAMIĘĆ: worker VD ≈ 3,3 GB, stills SC ≈ 3,2 GB, stills MH ≈ 6,5 GB → przy 2 workerach VD tylko JEDNO stills naraz (łańcuchy chain_b → chain_c → chain_d).
+
+### 08.12 ~06:15 UTC — postęp
+- SHADOW CRIMINAL: poprawione 12 zasłoniętych ujęć (thumb, cant, cctv, door, slap, news, proof, steal, hate, park, flashon, empty); dodane drzewa w parku, doświetlenie celi (JCL per ujęcie) i księżycowe światło BRJ przy słoiku. Re-stills st2 w kolejce chain_d.
+- EIFFEL: Capone dostał własny prymitywny fedora (mh_attach head (0,-0.055,0.016), rot (-90,0,0), scale (1.12,1.32,1.12)) zamiast clothes/fedora01 (przebijał głowę). Re-stills 22/29/30/31 w chain_d.
+- PIG WAR: hook przerobiony na niskie ujęcie armaty wycelowanej w okręt.
