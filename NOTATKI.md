@@ -800,3 +800,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Piszę TYLKO: (1) połowa renderu filmu, (2) gotowy film (SendUserFile), (3) coś wymagającego odpowiedzi. Nic więcej (żadnych statusów, keep-alive, restartów).
 - Po skończeniu filmu od razu startuje kolejny. Kolejka lokalna: $S/after_vd2.sh = po VD: SC -> PIGWAR(480/4) -> TH -> NAPOLEON(480/4). EIFFEL robi sesja pomocnicza (session_01VNWnBeDJsqbKzFawYcxxQP).
 - Tail-imbalance: gdy jeden worker q4f skończy zakres, zabić drugi blender -> q4f sam robi pass 2 i dzieli resztę na NW workerów (przyspiesza końcówkę).
+- AKTUALIZACJA 20:37 UTC: podział pracy — lokalnie tylko Robloxy ($S/after_vd3.sh: po VD -> SC -> TH, NW=2). Sesja pomocnicza: EIFFEL -> PIG WAR -> NAPOLEON (render_pack/run_kr67.sh; paczki kr67_pack + mh_targets_pack). Helper wypycha *_render.mp4, ja robię QA + wysyłkę. Po zakończeniu kreskówek usunąć render_pack/ z repo.
