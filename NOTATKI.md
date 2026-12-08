@@ -794,3 +794,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - Działo się to wtedy, gdy nie działało żadne zadanie w tle harnessu.
   - Podczas renderu ZAWSZE trzymać działające zadanie w tle: Bash `run_in_background`, timeout 2 h, pętla `until`. Po jego zakończeniu od razu uruchomić kolejne.
 - Sesja pomocnicza nie uruchomi renderu sama, bo filtr uprawnień wymaga potwierdzenia od użytkownika w tamtej sesji.
+
+## ZASADA CZATU (2026-12-08, twarda)
+- Użytkownik: "jak skonczysz lec od razu kolejne filmy, masz nie pisac nic co nie jest wazna informacja. informujesz tylko o polowie skonczenia i o skonczonym filmie lub o czyms co wymaga mojej odpowiedzi."
+- Piszę TYLKO: (1) połowa renderu filmu, (2) gotowy film (SendUserFile), (3) coś wymagającego odpowiedzi. Nic więcej (żadnych statusów, keep-alive, restartów).
+- Po skończeniu filmu od razu startuje kolejny. Kolejka lokalna: $S/after_vd2.sh = po VD: SC -> PIGWAR(480/4) -> TH -> NAPOLEON(480/4). EIFFEL robi sesja pomocnicza (session_01VNWnBeDJsqbKzFawYcxxQP).
+- Tail-imbalance: gdy jeden worker q4f skończy zakres, zabić drugi blender -> q4f sam robi pass 2 i dzieli resztę na NW workerów (przyspiesza końcówkę).
