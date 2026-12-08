@@ -785,3 +785,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - `lane_kr.sh`: EIFFEL → PIG WAR → NAPOLEON, RESX 432 i 4 próbki (szybciej, jakość OK, finish skaluje do 1080x1920).
 - Pamięć: roblox ok. 3 GB, MakeHuman ok. 7,6 GB. Nie uruchamiać więcej niż 1 workera MakeHuman i 1 roblox naraz.
 - Po restarcie kontenera: `cd $S && nohup bash lane_rb.sh & nohup bash lane_kr.sh &`. Skrypty pomijają filmy już ukończone.
+- Termin od użytkownika: OBA filmy (VD + EIFFEL) na 21:00 czasu polskiego (20:00 UTC), bez straty jakości.
+  - Jeden kontener nie zdąży: VD potrzebuje sam ok. 5,5 h na pełnym CPU.
+  - Dlatego EIFFEL renderuje drugi kontener: sesja session_01VNWnBeDJsqbKzFawYcxxQP z paczką `render_pack/` (RESX 480, 4 próbki). Wynik wypycha jako `eiffel_sale_render.mp4`.
+  - Tutaj idzie tylko VD: `lane_vd2.sh`, NW=2.
+  - Po wszystkim usunąć `render_pack/` z repo.
