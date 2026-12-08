@@ -771,3 +771,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - SHADOW CRIMINAL: poprawione 12 zasłoniętych ujęć (thumb, cant, cctv, door, slap, news, proof, steal, hate, park, flashon, empty); dodane drzewa w parku, doświetlenie celi (JCL per ujęcie) i księżycowe światło BRJ przy słoiku. Re-stills st2 w kolejce chain_d.
 - EIFFEL: Capone dostał własny prymitywny fedora (mh_attach head (0,-0.055,0.016), rot (-90,0,0), scale (1.12,1.32,1.12)) zamiast clothes/fedora01 (przebijał głowę). Re-stills 22/29/30/31 w chain_d.
 - PIG WAR: hook przerobiony na niskie ujęcie armaty wycelowanej w okręt.
+- LEKCJA: nigdy `sed -i` na uruchomionym skrypcie bash (nowy inode → skrypt nie widzi zmian ani późniejszych dopisków `>>`). Dopisywać tylko `>>` do oryginału albo tworzyć nowy chain.
