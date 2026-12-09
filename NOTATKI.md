@@ -807,3 +807,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 05:25 UTC 9.12: PIG WAR gotowy (helper, 64.6 s, -14 LUFS, 45 MB) -> pig_war.mp4, wysłany. Helper: NAPOLEON od 05:20 UTC. Lokalnie SC (restart 04:22), potem TH.
 - 05:55 UTC 9.12: SHADOW CRIMINAL gotowy (53 s, -14 LUFS, 63 MB) -> shadow_criminal.mp4, wysłany. Lokalnie ruszył TH (NW=2).
 - 05:55 UTC: TH (1866 kl.) dzielony: lokalnie 0-1229, helper 1230-1865 po NAPOLEON (render_pack/th_pack + run_th_part.sh, wypycha th_frames/th_chunk_XX.tar). Po scaleniu: q4f brakujące + finish.sh lokalnie. Po wszystkim usunąć render_pack/ i th_frames/ z repo.
+- 07:00 UTC: restart; TH lokalnie teraz przez $S/lane_th.sh (tylko 0-1229, kończy TH_LOCAL_DONE). after_vd3 NIE wznawiać. Po restarcie: usuń th/frames/_tmp*, nohup bash lane_th.sh.
