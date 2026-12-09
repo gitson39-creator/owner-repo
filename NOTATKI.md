@@ -805,3 +805,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 00:45 UTC 9.12: restart kontenera mimo działającego keep-alive (restarty zdarzają się i tak). Wznowiono after_vd3 (SC 584/1599). Kontrole przez send_later co ~100 min.
 - 01:55 UTC 9.12: EIFFEL SALE gotowy (sesja pomocnicza, 72 s, -14 LUFS, 68 MB) -> eiffel_sale.mp4, wysłany. Helper renderuje PIG WAR -> NAPOLEON.
 - 05:25 UTC 9.12: PIG WAR gotowy (helper, 64.6 s, -14 LUFS, 45 MB) -> pig_war.mp4, wysłany. Helper: NAPOLEON od 05:20 UTC. Lokalnie SC (restart 04:22), potem TH.
+- 05:55 UTC 9.12: SHADOW CRIMINAL gotowy (53 s, -14 LUFS, 63 MB) -> shadow_criminal.mp4, wysłany. Lokalnie ruszył TH (NW=2).
