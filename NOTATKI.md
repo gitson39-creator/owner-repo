@@ -805,6 +805,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 00:45 UTC 9.12: restart kontenera mimo działającego keep-alive (restarty zdarzają się i tak). Wznowiono after_vd3 (SC 584/1599). Kontrole przez send_later co ~100 min.
 - 01:55 UTC 9.12: EIFFEL SALE gotowy (sesja pomocnicza, 72 s, -14 LUFS, 68 MB) -> eiffel_sale.mp4, wysłany. Helper renderuje PIG WAR -> NAPOLEON.
 - 05:25 UTC 9.12: PIG WAR gotowy (helper, 64.6 s, -14 LUFS, 45 MB) -> pig_war.mp4, wysłany. Helper: NAPOLEON od 05:20 UTC. Lokalnie SC (restart 04:22), potem TH.
+- 10:47 UTC 9.12: NAPOLEON RABBITS gotowy (helper, 63.8 s, -14.1 LUFS, 45 MB, 0 freeze) -> napoleon_rabbits.mp4, wysłany. Helper renderuje TH 1230-1865 (th_frames/*.tar); lokalnie TH 0-1229 (restart 10:31, lane_th.sh wznowiony).
 - 05:55 UTC 9.12: SHADOW CRIMINAL gotowy (53 s, -14 LUFS, 63 MB) -> shadow_criminal.mp4, wysłany. Lokalnie ruszył TH (NW=2).
 - 05:55 UTC: TH (1866 kl.) dzielony: lokalnie 0-1229, helper 1230-1865 po NAPOLEON (render_pack/th_pack + run_th_part.sh, wypycha th_frames/th_chunk_XX.tar). Po scaleniu: q4f brakujące + finish.sh lokalnie. Po wszystkim usunąć render_pack/ i th_frames/ z repo.
 - 07:00 UTC: restart; TH lokalnie teraz przez $S/lane_th.sh (tylko 0-1229, kończy TH_LOCAL_DONE). after_vd3 NIE wznawiać. Po restarcie: usuń th/frames/_tmp*, nohup bash lane_th.sh.
