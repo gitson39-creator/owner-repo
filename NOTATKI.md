@@ -803,3 +803,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - AKTUALIZACJA 20:37 UTC: podział pracy — lokalnie tylko Robloxy ($S/after_vd3.sh: po VD -> SC -> TH, NW=2). Sesja pomocnicza: EIFFEL -> PIG WAR -> NAPOLEON (render_pack/run_kr67.sh; paczki kr67_pack + mh_targets_pack). Helper wypycha *_render.mp4, ja robię QA + wysyłkę. Po zakończeniu kreskówek usunąć render_pack/ z repo.
 - 21:20 UTC VENDING DAD gotowy (65 s, -14 LUFS, 77 MB) -> vending_dad.mp4 w repo, wysłany. Lokalnie ruszył SC (NW=2).
 - 00:45 UTC 9.12: restart kontenera mimo działającego keep-alive (restarty zdarzają się i tak). Wznowiono after_vd3 (SC 584/1599). Kontrole przez send_later co ~100 min.
+- 01:55 UTC 9.12: EIFFEL SALE gotowy (sesja pomocnicza, 72 s, -14 LUFS, 68 MB) -> eiffel_sale.mp4, wysłany. Helper renderuje PIG WAR -> NAPOLEON.
