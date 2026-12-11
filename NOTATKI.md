@@ -827,3 +827,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Kreskówki 3D: THE GREAT STINK (nr 10) + HEADLESS CHICKEN (nr 8).
 - Bez pytań. Jakość maksymalna („postaraj sie”). Chat: tylko połowa / gotowy film / coś wymagającego odpowiedzi.
 - Porządki dysku: usunięte klatki/wyjścia filmów już dostarczonych (vd/sc/th frames, proj*/out, mr/out, kok) → 7,5 GB wolne.
+- 11.12 ~22:00 PL: ElevenLabs — zostało tylko ~4480 znaków do 29.12 (plan Starter 39 178). Scenariusze skrócone, by zmieścić 4 filmy w jednym podejściu: CT 1024 zn. (głos ×1.23 → 59,9 s), BN 956+125 zn. (szybkie nagranie → dograne 2 zdania, sklejone, tempo ×1.15 zamiast ×1.23, by trafić we wzorcowe ~233 sł./min → 54,1 s), k8 STINK 1078 zn. (59,7 s), k9 CHICKEN 1012 zn. (56,8 s). Zostało ~285 znaków. Po tych filmach brak kredytów do 29.12 (chyba że użytkownik dokupi).
+- Katalogi: Roblox ct/ (CEILING TOWN), bn/ (BANANA); kreskówki kr/k8 (GREAT STINK), kr/k9 (HEADLESS CHICKEN). Skrypty w work/script.txt i kN/script.txt.
