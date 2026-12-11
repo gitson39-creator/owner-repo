@@ -5,6 +5,9 @@ set -e
 S=/tmp/claude-0/-home-user-owner-repo/3c88b56e-3afe-5f26-aa10-b67078d5c087/scratchpad
 R=$(cd "$(dirname "$0")/.." && pwd); TAG=$1; RANGES=$2
 tar -xJf $R/render_pack/ct_pack.tar.xz -P
+mkdir -p $S/rb; if [ ! -x $S/rb/blender-4.2.23-linux-x64/blender ]; then
+  (cd $S/rb && curl -fsSL -o b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz && tar -xJf b.tar.xz && rm b.tar.xz); fi
+python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow
 cd $S/ct; export EGL_PLATFORM=surfaceless; mkdir -p frames work
 want() { python3 -c "
 import os,sys
