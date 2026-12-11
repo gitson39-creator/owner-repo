@@ -820,3 +820,10 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 2026-12-11 — „daj mi 10 pomyslow na filmy kreskowka i roblox” → dane 10 + 10 (czekam na wybór, nie zaczynać)
 - ROBLOX: 1 TOOTH DOGS (każdy wypadnięty ząb = pies), 2 WIFI HAIR (włosy = router, ja łysy), 3 PIZZA FLOORS (pizza = +1 piętro domu → kosmos), 4 HIDE AND SEEK (brat chowa się 9 lat), 5 NOSE MONEY (z nosa pieniądze, u mnie maleńcy ludzie), 6 CEILING TOWN (wszyscy chodzą po suficie oprócz mnie), 7 STOP = BOOM (kto stanie, wybucha), 8 TOILET DAD (tata spłukał się przed podatkami, król kanałów), 9 BIRTHDAY SWAP (w urodziny zamiana w zwierzę, ja w toaletę), 10 3 AM BANANAS (banany = telefony, dzwonią o 3:00).
 - KRESKÓWKA (prawdziwe fakty): 1 Wybuchający wieloryb (Oregon 1970), 2 Bomby z nietoperzy (spaliły własne lotnisko armii), 3 Rakieta sterowana gołębiami, 4 Pogrzeb nogi generała (Santa Anna), 5 Wojna o wiadro (Modena–Bolonia 1325), 6 Plaga tańca 1518 (lekarstwo: więcej muzyki), 7 Fala melasy (Boston 1919), 8 Kurczak bez głowy Mike (18 mies., trasa koncertowa), 9 Ludzie-nietoperze na Księżycu (gazeta 1835), 10 Wielki Smród (Londyn 1858, parlament).
+
+## 2026-12-11 ~21:40 PL — NOWE ZLECENIE (4 filmy)
+- Cytat: „z robloxa zrob numer 6 i numer 10 ale zmien go calkowicie na cos pojebanego z bananami innego. z kreskowek zrob 10 i 8. nie odpowiadam na pytania. postaraj sie”
+- Roblox: CEILING TOWN (nr 6) + NOWY pomysł z bananami (całkiem inny niż „3 AM BANANAS”, maksymalnie pojebany).
+- Kreskówki 3D: THE GREAT STINK (nr 10) + HEADLESS CHICKEN (nr 8).
+- Bez pytań. Jakość maksymalna („postaraj sie”). Chat: tylko połowa / gotowy film / coś wymagającego odpowiedzi.
+- Porządki dysku: usunięte klatki/wyjścia filmów już dostarczonych (vd/sc/th frames, proj*/out, mr/out, kok) → 7,5 GB wolne.
