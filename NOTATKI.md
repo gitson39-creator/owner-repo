@@ -869,3 +869,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 12.12 13:02 UTC — LEKCJA: render uruchomiony przez setsid nohup (bez zadania śledzonego przez harness) zginął, bo kontener zrestartował się w bezczynności sesji (~6 min po końcu tury). ZASADA: podczas renderu zawsze trzymać zadanie Bash run_in_background (waiter ≤115 min, wychodzi przy zmianie render_all.log) i ponawiać je po każdym wybudzeniu. qk.sh/q4f.sh wznawiają brakujące klatki.
 - 12.12 18:45 UTC: MEAT SHOWER gotowy i wysłany (meat_shower.mp4, 64,8 s, −14,2 LUFS, bez zamrożeń/czerni). Render k10: SIMP=0, 2 workery, ~460 kl./h.
 - 12.12 20:00 UTC: k11 — księga szefa (LEDGER) była pionowa i do góry nogami (rot -90,0,180) → płasko na biurku rot (0,0,0), czytelna dla kamery („PROFITS”). UWAGA: w k11/k10 mk.sh skleja world.py (NIE world_head/world_body) — edytować world.py. Klatki 560–755 usunięte i renderowane ponownie. render_all.sh: linia k10 zakomentowana (gotowe).
+
+- 2026-12-12 23:20 BEER FLOOD (k11) gotowy i wysłany: 66.8 s, 1080x1920, -14.2 LUFS, bez freeze/black. 2/4 zamówienia. Dalej MINUS AURA, DANCE TOWN (kolejka render_all.sh).
