@@ -9,16 +9,17 @@ mkdir -p $S/rb; if [ ! -x $S/rb/blender-4.2.23-linux-x64/blender ]; then
   (cd $S/rb && curl -fsSL -o b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz && tar -xJf b.tar.xz && rm b.tar.xz); fi
 python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow
 B=$S/rb/blender-4.2.23-linux-x64/blender; D=$S/kr/$F; cd $D; export EGL_PLATFORM=surfaceless RESX=${RESX:-480} SAMPLES=${SAMPLES:-4}; mkdir -p frames work
-for RG in $RANGES; do A=${RG%-*}; Z=${RG#*-}
-  for pass in 1 2 3; do
-    M=$(python3 -c "
-import os
-m=[f for f in range($A,$Z+1) if not os.path.exists('frames/f%04d.jpg'%f)]
-print('%d-%d'%(m[0],m[-1]) if m else '')")
-    [ -z "$M" ] && break
-    mkdir -p frames/_tmp0; find frames/_tmp0 -type f -delete
-    WID=0 $B -b --factory-startup --python build.py -- frames $PWD/frames $M >> work/r_$TAG.log 2>&1 || true
-  done
+NW=${NW:-3}
+for pass in 1 2 3; do
+  M=$(python3 -c "
+import os,sys
+m=[f for r in sys.argv[1].split() for f in range(int(r.split('-')[0]),int(r.split('-')[1])+1) if not os.path.exists('frames/f%04d.jpg'%f)]
+n=len(m); W=int(sys.argv[2])
+print(' '.join('%d-%d'%(m[n*w//W],m[n*(w+1)//W-1]) for w in range(W) if n*w//W < n*(w+1)//W))" "$RANGES" $NW)
+  [ -z "$M" ] && break
+  w=0; for RG in $M; do mkdir -p frames/_tmp$w; find frames/_tmp$w -type f -delete
+    WID=$w RESUME=1 $B -b --factory-startup --python build.py -- frames $PWD/frames $RG >> work/r_${TAG}_$w.log 2>&1 &
+    w=$((w+1)); done; wait
 done
 if [ "$TAILS" = "1" ]; then $B -b --factory-startup --python build.py -- tails $PWD/frames 1-999 >> work/r_$TAG.log 2>&1 || true; fi
 python3 -c "
