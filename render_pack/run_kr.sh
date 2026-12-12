@@ -7,6 +7,7 @@ R=$(cd "$(dirname "$0")/.." && pwd); F=$1; TAG=$2; RANGES=$3
 tar -xJf $R/render_pack/${F}_pack.tar.xz -P
 mkdir -p $S/rb; if [ ! -x $S/rb/blender-4.2.23-linux-x64/blender ]; then
   (cd $S/rb && curl -fsSL -o b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz && tar -xJf b.tar.xz && rm b.tar.xz); fi
+ldconfig -p | grep -q libEGL.so.1 || (apt-get install -y -q libegl1 libegl-mesa0 libgbm1 libgl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null 2>&1 || true)
 python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow
 B=$S/rb/blender-4.2.23-linux-x64/blender; D=$S/kr/$F; cd $D; export EGL_PLATFORM=surfaceless RESX=${RESX:-480} SAMPLES=${SAMPLES:-4}; mkdir -p frames work
 NW=${NW:-3}
