@@ -838,3 +838,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - k8/k9: `world_body.py` → `mh_mustache` przemianowane na `mh_mustache_mh` (używana wersja z c3mh). Kopie: `*.bak_mh`.
 - Helpery 5/6 (render k8 w starym wyglądzie) zatrzymane wiadomością 12.12.
 - 12.12 02:40 UTC: HEADLESS CHICKEN gotowy i wysłany (headless_chicken.mp4, 62,1 s, −14,3 LUFS, nowe postacie c3mh). Klatki: helper 2 (0–932+ogony), lokalnie 933–1864.
+- 12.12 03:25 UTC: CEILING TOWN gotowy i wysłany (ceiling_town.mp4, 60,3 s, −14 LUFS). Klatki: lokalnie 0–899 (część helper 2), helper 1 900–1796. finish.sh: +12 klatek, by przekroczyć 60 s.
