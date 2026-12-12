@@ -831,3 +831,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Katalogi: Roblox ct/ (CEILING TOWN), bn/ (BANANA); kreskówki kr/k8 (GREAT STINK), kr/k9 (HEADLESS CHICKEN). Skrypty w work/script.txt i kN/script.txt.
 - 11.12 22:35: BN (BANANA) zatwierdzony na stillach; render klatek: pomocnik 3 `session_01VNWnBfmDYQyuNvTVbh5To2` (0-919) i pomocnik 4 `session_01VNWnBdmQeECFBojF2cJrBr` (920-1844) przez `render_pack/run_ranges.sh bn <TAG> "<zakresy>"` (+ `bn_pack.tar.xz`) → `bn_frames/bn_chunk_*.tar`, komunikaty "BN H3/H4 DONE". Lokalny CT lane ograniczony do 0-259, 512-559.
 - LEKCJE kreskówki 3D: box/cyl/sph/plane mają rozmiar w object.scale → nigdy nie ustawiać o.scale=(s,s,s) absolutnie, tylko bsc(o,k); pliki kalendarza czytelne od -Y gdy rot=(90,0,0); MH proces ~6.5 GB → tylko jeden render MH naraz (stills też!). Sonda kamer: `kr/k8/probe.py` (ray-cast siatki 5×3 z kamery, PIDS=...) szybko pokazuje kamerę w ścianie / zasłonięcie.
+
+## 12.12 — UWAGA UŻYTKOWNIKA: kreskówki bez „ludzi”
+- Użytkownik: „w kreskowkach modele maja byc takie jak wczesniej malowane nienwiem co odjebales ze sa jacys ludzie”. → Postacie MakeHuman (realistyczni ludzie) są ODRZUCONE w kreskówkach. Mają być kreskówkowe, „malowane” modele 3D.
+- Rozwiązanie: `kr/common/c3mh.py` — to samo API co mh.py (mh_char/mh_pose/mh_expr/mh_hat/mh_park/mh_headw/mh_handw/mh_mustache) zbudowane na `c3d.py` (stylizowane postacie: duża okrągła głowa ×2.0 z zachowaniem wzrostu, malowane oczy/brwi/usta, grubsze kończyny ×1.32, dłonie ×1.4) + wygląd „malowany”: cieniowanie cel (Shader to RGB → rampa CONSTANT → emisja) i czarny kontur (Solidify, odwrócony kadłub, materiał c3_ink). mk.sh: `kb.py c3d.py c3mh.py world.py shots.py` (zamiast mh.py). Pamięć: ~0,6 GB zamiast 6,5 GB.
+- k8/k9: `world_body.py` → `mh_mustache` przemianowane na `mh_mustache_mh` (używana wersja z c3mh). Kopie: `*.bak_mh`.
+- Helpery 5/6 (render k8 w starym wyglądzie) zatrzymane wiadomością 12.12.
