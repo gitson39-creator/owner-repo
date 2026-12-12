@@ -840,3 +840,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 12.12 02:40 UTC: HEADLESS CHICKEN gotowy i wysłany (headless_chicken.mp4, 62,1 s, −14,3 LUFS, nowe postacie c3mh). Klatki: helper 2 (0–932+ogony), lokalnie 933–1864.
 - 12.12 03:25 UTC: CEILING TOWN gotowy i wysłany (ceiling_town.mp4, 60,3 s, −14 LUFS). Klatki: lokalnie 0–899 (część helper 2), helper 1 900–1796. finish.sh: +12 klatek, by przekroczyć 60 s.
 - 12.12 03:50 UTC: THE GREAT STINK gotowy i wysłany (great_stink.mp4, 63,3 s, −14,1 LUFS, postacie c3mh). Klatki: helper 5 (0–949+ogony), helper 6 (950–1898), ogony też lokalnie.
+- 12.12 04:15 UTC: BANANA gotowy i wysłany (banana_kid.mp4, 61,5 s, −14 LUFS). Wszystkie 4 filmy z zamówienia (CT, BN, k8, k9) dostarczone. Do sprzątnięcia: render_pack/ i *_frames/ z repo.
