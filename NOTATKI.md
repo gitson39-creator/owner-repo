@@ -871,3 +871,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 12.12 20:00 UTC: k11 — księga szefa (LEDGER) była pionowa i do góry nogami (rot -90,0,180) → płasko na biurku rot (0,0,0), czytelna dla kamery („PROFITS”). UWAGA: w k11/k10 mk.sh skleja world.py (NIE world_head/world_body) — edytować world.py. Klatki 560–755 usunięte i renderowane ponownie. render_all.sh: linia k10 zakomentowana (gotowe).
 
 - 2026-12-12 23:20 BEER FLOOD (k11) gotowy i wysłany: 66.8 s, 1080x1920, -14.2 LUFS, bez freeze/black. 2/4 zamówienia. Dalej MINUS AURA, DANCE TOWN (kolejka render_all.sh).
+- 2026-12-13 03:35 MINUS AURA (Roblox) gotowy i wysłany: 76.8 s, 1080x1920, -14.0 LUFS, bez freeze; czerń na końcu = celowe wyciemnienie. 3/4. Dalej DANCE TOWN.
