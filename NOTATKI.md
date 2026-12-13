@@ -872,3 +872,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 
 - 2026-12-12 23:20 BEER FLOOD (k11) gotowy i wysłany: 66.8 s, 1080x1920, -14.2 LUFS, bez freeze/black. 2/4 zamówienia. Dalej MINUS AURA, DANCE TOWN (kolejka render_all.sh).
 - 2026-12-13 03:35 MINUS AURA (Roblox) gotowy i wysłany: 76.8 s, 1080x1920, -14.0 LUFS, bez freeze; czerń na końcu = celowe wyciemnienie. 3/4. Dalej DANCE TOWN.
+- 2026-12-13 09:00 DANCE TOWN gotowy: 76.1 s, -14.0 LUFS. crf17 dał 103 MB (>100 MB limit repo) → finish_c19.sh (crf 19) = 73.8 MB. 4/4 zamówienia GOTOWE.
+- LEKCJA (Roblox): pop_cam(..., up<0) stawia tabliczkę nisko i koliduje z napisem (y=1498). Poprawka w caps.py (dt, ma): capy() przesuwa napis na y=1735 w ujęciach z niską tabliczką (dt: statue/plan/plan3; ma: plan/allergic/ma1-3). caps.py NIE jest wołany przez finish.sh — uruchomić ręcznie przed finish. MINUS AURA ponownie zfinishowany i podmieniony w repo.
