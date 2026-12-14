@@ -912,3 +912,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - Camera dust (46 motes).
   - Cameras in s01, s04, s14, s18 and s21 adjusted.
 - Full render v4 started at 19:35 with the same finish settings as v3.
+
+## 2026-12-14 22:05 UTC — k12 round 5
+- v4 QA: edge 0.124 (gate passed), but the fortune teller's face was too pale under the tent light. Faces in 72% of frames against 84% in the reference; gold 0.196.
+- Fixes: yellower skin (FT #F2C463, everyone else #F5C766), weaker "turned pale" effect, s20 camera now in front of her face. Rendering v5 (from 22:05). Details: analizy/k12_runda5.md.
