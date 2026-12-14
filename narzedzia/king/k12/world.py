@@ -147,7 +147,7 @@ for k in range(10):      # gold chains of beads hanging from the roof
     for j in range(7): ball('bead', 0.045, (r0 * math.cos(a), r0 * math.sin(a), 3.1 - 0.12 * j), cmat('bead%d' % (k % 3), ['#E8A61C', '#D81030', '#20A060'][k % 3], 0.4, 0.4), seg=8)
 pouf_m = cmat('poufm', '#E2A01A', 0.7, 0.1)
 for (x, y) in ((0, 1.3), (0, -0.62)): o = ball('pouf', 0.36, (x, y, 0.1), pouf_m, (1, 1, 0.42)); add_ink(o, 0.015)
-FT = KChar('ft', FC + 'ft_atlas.png', (0, 1.25, 0), H=1.45, skin='#EAC88C', cloth_tex=FC + 'ft_cloth.png', sleeve='#1E3A1E', girth=1.15, skirt=0.2, hair='hood', hairc='#1E3A1E', expr='mystic')
+FT = KChar('ft', FC + 'ft_atlas.png', (0, 1.25, 0), H=1.45, skin='#F2C463', cloth_tex=FC + 'ft_cloth.png', sleeve='#1E3A1E', girth=1.15, skirt=0.2, hair='hood', hairc='#1E3A1E', expr='mystic')
 for sx in (-1, 1):   # big gold hoop earrings
     bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.12, major_segments=24, minor_segments=6); e = bpy.context.object
     e.parent = FT.headr; e.location = (sx * FT.R * 1.0, 0, -FT.R * 0.45); e.scale = (FT.R * 0.22,) * 3; e.rotation_euler = (0, math.radians(90), 0); e.data.materials.append(GOLD); add_ink(e, FT.R * 0.05)
@@ -159,8 +159,8 @@ _vr = wedge('vroof', 0.12, 0.11, 0.05, (0, 0, 0), cmat('vroofm', '#E0402A', 0.6,
 VHEAD = ball('vhead', 0.035, (0, 0, -0.06), cmat('vheadm', '#F2BD6F', 0.6, 0.6), parent=VISION)
 
 # ===================================================================== characters: Aeschylus young/old, friends
-AESY = KChar('aesY', FC + 'aesY_atlas.png', PARK, H=1.6, skin='#F2BD6F', cloth_tex=FC + 'aes_cloth.png', sleeve='#F4EFE2', skirt=0.12, hair='cap', hairc='#1A1010', hat='wreath', expr='neutral')
-AESO = KChar('aes', FC + 'aes_atlas.png', PARK, H=1.55, skin='#F2BD6F', cloth_tex=FC + 'aeso_cloth.png', sleeve='#6C117F', legc='#6C117F', skirt=0.12, hair='fringe', hairc='#F4F2EC', beard='long', beardc='#F6F4EE', hat='wreath', expr='calm')
+AESY = KChar('aesY', FC + 'aesY_atlas.png', PARK, H=1.6, skin='#F5C766', cloth_tex=FC + 'aes_cloth.png', sleeve='#F4EFE2', skirt=0.12, hair='cap', hairc='#1A1010', hat='wreath', expr='neutral')
+AESO = KChar('aes', FC + 'aes_atlas.png', PARK, H=1.55, skin='#F5C766', cloth_tex=FC + 'aeso_cloth.png', sleeve='#6C117F', legc='#6C117F', skirt=0.12, hair='fringe', hairc='#F4F2EC', beard='long', beardc='#F6F4EE', hat='wreath', expr='calm')
 _lm = cmat('laurel', '#7A9A2E', 0.7, 0.3)
 for k in range(16):      # gold-green laurel leaves on the old man's band
     a = 2 * math.pi * k / 16; lf = ball('laurel', 1.0, (AESO.R * 0.88 * math.cos(a), AESO.R * 0.84 * math.sin(a), AESO.R * 0.58), _lm, (AESO.R * 0.07, AESO.R * 0.07, AESO.R * 0.16), AESO.headr, seg=8)
@@ -285,7 +285,7 @@ for k in range(140):
 _crowd_head = None
 def crowd_person(name, loc, cloth, hairc='#2A1A14', H=1.45, yaw=180, parent=None):
     global _crowd_head
-    if _crowd_head is None: _crowd_head = head_mat('crowd_head', '#F0BE78', FC + 'crowd_atlas.png')
+    if _crowd_head is None: _crowd_head = head_mat('crowd_head', '#F5C766', FC + 'crowd_atlas.png')
     root = empty(name, loc, parent); root.rotation_euler = (0, 0, math.radians(yaw)); R = H / 6.6
     cm = soft_mat('cl_' + cloth, '#FFFFFF', 0.7, 0.25, 0.1, tex=FC + cloth + '.png')
     tor = lathe(name + 't', [(R * 0.95, 0), (R * 1.0, R * 0.6), (R * 0.85, R * 1.3), (R * 0.4, R * 1.6), (R * 0.2, R * 1.65)], 20, cm, root)
@@ -294,7 +294,7 @@ def crowd_person(name, loc, cloth, hairc='#2A1A14', H=1.45, yaw=180, parent=None
     hr = uvsphere(name + 'hr', 1.0, 20, 10, hm, root); hr.location = (0, R * 0.18, R * 2.52); hr.scale = (R * 1.1, R * 1.06, R * 0.92)
     arms = []
     for sx in (-1, 1):
-        sh = empty(name + 'sh', (sx * R * 0.9, 0, R * 1.3), root); a = capsule(name + 'a', R * 0.13, R * 1.0, soft_mat('crowd_skin', '#F0BE78', 0.5, 0.35, 0.12), sh); arms.append(sh)
+        sh = empty(name + 'sh', (sx * R * 0.9, 0, R * 1.3), root); a = capsule(name + 'a', R * 0.13, R * 1.0, soft_mat('crowd_skin', '#F5C766', 0.5, 0.35, 0.12), sh); arms.append(sh)
     bpy.context.view_layer.update()
     for o in (tor, hd, hr): add_ink(o, R * 0.08)
     return dict(root=root, arms=arms, R=R)
@@ -354,7 +354,7 @@ def crown(C, n=8):
         ball('cgem', C.R * 0.07, (r0 * 1.12 * math.cos(a), r0 * 1.07 * math.sin(a), z0), cmat('gem%d' % (k % 3), ['#D81030', '#20A060', '#2060E0'][k % 3], 0.3, 0.6), (1, 1, 1.2), C.headr, seg=8)
 KINGS = []
 for k, (at, ct, hc, dx) in enumerate([('fr2', 'king_cloth', '#1A1010', -2.4), ('crowd', 'king2_cloth', '#2A1410', 0.0), ('fr1', 'king_cloth', '#1A1010', 2.4)]):
-    C = KChar('king%d' % k, FC + at + '_atlas.png', TH0 + Vector((dx, 1.2 + 0.4 * (k == 1), 0.5)), H=1.6, skin='#F2BD6F', cloth_tex=FC + ct + '.png', sleeve='#6C117F', legc='#6C117F',
+    C = KChar('king%d' % k, FC + at + '_atlas.png', TH0 + Vector((dx, 1.2 + 0.4 * (k == 1), 0.5)), H=1.6, skin='#F5C766', cloth_tex=FC + ct + '.png', sleeve='#6C117F', legc='#6C117F',
               girth=1.15, skirt=0.12, hair='cap', hairc=hc, beard='short', beardc=hc, expr='happy')
     crown(C, 8 + (k == 1)); KINGS.append(C)
     tp = TH0 + Vector((dx, 1.55 + 0.4 * (k == 1), 0))

@@ -199,7 +199,7 @@ def s04(lt, d):
     FT.pose(FTP, FTY, t, sit=1.0, lean=12 * g, armL=(55 + 30 * g, 10, 40 - 30 * g), armR=(55 + 30 * g, 10, 40 - 30 * g))
     AESY.pose(AYP, AYY - 4, t, sit=1.0, lean=8 * g, armL=(20, 15, 50), armR=(20 + 55 * g, 5, 50 - 40 * g))
     pale = smooth((t - TP('turned pale')) / 0.5)
-    set_skin(FT.headm, mix_hex(FT.skin, '#D8F0E0', pale))
+    set_skin(FT.headm, mix_hex(FT.skin, '#D8F0E0', 0.45 * pale))
     exseq(FT, t, [(0, 'mystic'), (TP('grabbed'), 'think'), (TP('turned pale'), 'shock'), (TP('he believed') - 0.1, 'scared')])
     exseq(AESY, t, [(0, 'think'), (TP('turned pale'), 'worried'), (TP('he believed'), 'scared')])
     hands = lambda: (FT.handw('R') + AESY.handw('R')) * 0.5
@@ -462,7 +462,7 @@ def s20(lt, d):
     exseq(FT, t, [(0, 'smug'), (TP('house did'), 'mystic'), (TP('fall on his head', 2), 'grin')])
     _orb_b.inputs['Emission Color'].default_value = lin('#3CFF6A'); _orb_b.inputs['Emission Strength'].default_value = 0.7
     fh = HD(FT, -0.05)
-    camseq(lt, [(0.0, ORBIT(fh, 1.8, FTY - 45, 55, 0.45, 68, 0.2)), (1.4, ORBIT(fh, 1.15, FTY + 15, -45, 0.6, 62, 0.2, 1.4))])
+    camseq(lt, [(0.0, ORBIT(fh, 1.8, FTY + 75, -20, 0.45, 68, 0.2)), (1.4, ORBIT(fh, 1.15, FTY + 40, 20, 0.4, 62, 0.2, 1.4))])   # round 5: always her face, never the back of the hood
 
 # ===================================================================== S21 TENT: it was just the turtle's house (turtle on the table by the orb)
 def s21(lt, d):
