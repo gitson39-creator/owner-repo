@@ -114,7 +114,7 @@ cylr('tabtop', 0.70, 0.04, (0, 0.35, 0.78), tmat('tabtopm', TX + 'rug.png', 0.8,
 cylr('tabrim', 0.72, 0.025, (0, 0.35, 0.765), GOLD)
 cylr('ballstand', 0.12, 0.08, (0, 0.35, 0.82), GOLD, r2=0.07)
 orbm = bpy.data.materials.new('orb'); orbm.use_nodes = True; _b = orbm.node_tree.nodes['Principled BSDF']
-_b.inputs['Base Color'].default_value = lin('#B48CFF'); _b.inputs['Emission Color'].default_value = lin('#9F6BFF'); _b.inputs['Emission Strength'].default_value = 2.5
+_b.inputs['Base Color'].default_value = lin('#B48CFF'); _b.inputs['Emission Color'].default_value = lin('#9F6BFF'); _b.inputs['Emission Strength'].default_value = 1.2
 _b.inputs['Roughness'].default_value = 0.05; _b.inputs['Coat Weight'].default_value = 1.0
 ORB = ball('orb', 0.2, (0, 0.35, 1.04), orbm, seg=32)
 ORBL = plight('orbL', (0, 0.35, 1.05), '#A070FF', 45, 0.15)
@@ -439,7 +439,7 @@ HILL = ball('shill', 30, H0 + Vector((0, 0, -29.6)), dg_m, (1.2, 1.2, 1), seg=96
 def hz(x, y):
     r2 = ((x - H0.x) ** 2 + (y - H0.y) ** 2) / 36.0 ** 2
     return -29.6 + 30 * math.sqrt(max(0.0, 1 - r2))
-seam = cmat('sea', '#5A3A8A', 0.3, 0.12)
+seam = tmat('sea', TX + 'sea.png', 0.3, 0.12, box=0.08)   # round 4: wave crests instead of a flat purple plane
 rbox('seaplane', (600, 600, 0.1), H0 + Vector((0, 0, -14)), seam, bev=0)
 ROCKS = []
 for k, (x, y, s) in enumerate([(0.9, 0.3, 0.55), (-2.5, 1.8, 0.8), (3.0, 2.5, 0.6), (-1.2, -3.0, 0.5), (4.5, -1.5, 0.9)]):
@@ -483,10 +483,10 @@ for k in range(18):     # lollipop trees
 
 # ---------------------------------------------------------------- animals: bird builder + turtle
 class Bird:
-    def __init__(self, key, atlas, s=1.0, body='#7A4A22', head='#F4F0E6', wing='#5A3416', tip='#2A1A10', beak='#F0B429', legc='#F0B429', expr='angry'):
+    def __init__(self, key, atlas, s=1.0, body='#7A4A22', head='#F4F0E6', wing='#5A3416', tip='#2A1A10', beak='#F0B429', legc='#F0B429', expr='angry', ftex=('feath_eagle', 'feath_wing', 'feath_tip')):
         self.s = s; self.root = empty(key, PARK)
         self.body = empty(key + '_b', (0, 0, 0), self.root)
-        bm_ = soft_mat(key + '_body', body, 0.7, 0.3, 0.1); wm = soft_mat(key + '_wing', wing, 0.7, 0.3, 0.1); tm = soft_mat(key + '_tip', tip, 0.7, 0.3, 0.08)
+        bm_ = soft_mat(key + '_body', body, 0.7, 0.3, 0.1, tex=TX + ftex[0] + '.png'); wm = soft_mat(key + '_wing', wing, 0.7, 0.3, 0.1, tex=TX + ftex[1] + '.png'); tm = soft_mat(key + '_tip', tip, 0.7, 0.3, 0.08, tex=TX + ftex[2] + '.png')   # round 4: feather textures
         bk = soft_mat(key + '_beak', beak, 0.4, 0.5, 0.12)
         tor = uvsphere(key + '_tor', 1.0, 32, 16, bm_, self.body); tor.scale = (0.32 * s, 0.55 * s, 0.3 * s)
         self.headr = empty(key + '_hr', (0, -0.55 * s, 0.22 * s), self.body)
@@ -512,8 +512,8 @@ class Bird:
         for p, sx in self.wings: p.rotation_euler = (0, math.radians(-sx * a), 0)
         if expr: set_face(self.headm, expr)
 EAGLE = Bird('eagle', FC + 'eagle_atlas.png', 1.0, expr='angry')
-GULL = Bird('gull', FC + 'gull_atlas.png', 0.55, body='#F4F4F0', head='#FFFFFF', wing='#A8B0BC', tip='#2A2A30', beak='#F0B429', legc='#E89A50', expr='happy')
-PIGEONS = [Bird('pig%d' % k, FC + 'gull_atlas.png', 0.22, body='#8A8E9E', head='#9AA0B0', wing='#7A7E8E', tip='#4A4E5E', beak='#3A3A40', legc='#E07A8A', expr='calm') for k in range(3)]
+GULL = Bird('gull', FC + 'gull_atlas.png', 0.55, body='#F4F4F0', head='#FFFFFF', wing='#A8B0BC', tip='#2A2A30', beak='#F0B429', legc='#E89A50', expr='happy', ftex=('feath_gull', 'feath_gullw', 'feath_tip'))
+PIGEONS = [Bird('pig%d' % k, FC + 'gull_atlas.png', 0.22, body='#8A8E9E', head='#9AA0B0', wing='#7A7E8E', tip='#4A4E5E', beak='#3A3A40', legc='#E07A8A', expr='calm', ftex=('feath_pig', 'feath_pig', 'feath_tip')) for k in range(3)]
 class Turtle:
     def __init__(self):
         self.root = empty('turtle', PARK)
@@ -521,8 +521,8 @@ class Turtle:
         sh = uvsphere('shell', 1.0, 32, 16, shm, self.root)
         bm = bmesh.new(); bm.from_mesh(sh.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.05], context='VERTS'); bm.to_mesh(sh.data); bm.free()
         sh.scale = (0.3, 0.36, 0.22); self.shell = sh
-        pl = cylr('plast', 0.3, 0.05, (0, 0, -0.03), soft_mat('plastm', '#E8D27A', 0.6, 0.3, 0.12), self.root, seg=24); pl.scale = (1, 1.2, 1)
-        sk = soft_mat('tskin', '#9CC24A', 0.5, 0.35, 0.12)
+        pl = cylr('plast', 0.3, 0.05, (0, 0, -0.03), soft_mat('plastm', '#E8D27A', 0.6, 0.3, 0.12, tex=TX + 'plastron.png'), self.root, seg=24); pl.scale = (1, 1.2, 1)
+        sk = soft_mat('tskin', '#9CC24A', 0.5, 0.35, 0.12, tex=TX + 'tskin.png')
         self.headr = empty('t_hr', (0, -0.4, 0.06), self.root)
         hd = uvsphere('t_head', 1.0, 32, 16, None, self.headr); hd.scale = (0.12, 0.13, 0.11)
         self.headm = head_mat('t_headm', '#9CC24A', FC + 'turtle_atlas.png'); hd.data.materials.append(self.headm)
@@ -616,14 +616,76 @@ for k in range(6):
     ball('bfruit', 0.14, BAR0 + Vector((-1.6 + 0.6 * k, -0.6, 1.28)), cmat('bfr%d' % (k % 3), ['#FF5A2A', '#F1B441', '#E8343A'][k % 3], 0.6, 0.2), (1, 1, 0.7), seg=10)
 CLAM = empty('clam', PARK)
 for k in (0, 1):
-    hm_ = ball('clamh', 0.11, (0, 0, 0), cmat('clamm', '#E8D6B8', 0.5, 0.12), (1, 0.85, 0.35), CLAM); add_ink(hm_, 0.01)
+    hm_ = ball('clamh', 0.11, (0, 0, 0), tmat('clamm', TX + 'clam.png', 0.5, 0.12), (1, 0.85, 0.35), CLAM); add_ink(hm_, 0.01)
 CLAM_TOP = CLAM.children[1]
+
+# ===================================================================== ROUND 4: surface density for the flat shots (analysis k12_runda4.md)
+# fortune teller hood: embroidered gold moons (was a flat dark green blob)
+for _o in bpy.data.objects:
+    if _o.name.startswith('ft_hood'): _o.data.materials[0] = soft_mat('ft_hoodtex', '#1E3A1E', 1.0, 0.0, 0.12, tex=TX + 'hood.png')
+# hill: dense near-ground dressing around the seat and the drop rock (stones with ink, tufts, flowers), fence, temple ruin
+_r4 = random.Random(404)
+for (cx, cy, n) in ((0.9, 0.3, 140), (4.5, -1.5, 110)):
+    for k in range(n):
+        a = _r4.uniform(0, 2 * math.pi); r = _r4.uniform(0.7, 4.5); x, y = H0.x + cx + r * math.cos(a), H0.y + cy + r * math.sin(a)
+        kk = k % 4
+        if kk == 0: st_ = ball('r4st', _r4.uniform(0.05, 0.16), Vector((x, y, hz(x, y) + 0.02)), cmat('hst%d' % (k % 3), ['#B8A88A', '#9A8E7A', '#C8B090'][k % 3], 0.8, 0.1), (1.3, 1, 0.6), seg=8); add_ink(st_, 0.01)
+        elif kk == 1: cylr('r4tuft', _r4.uniform(0.05, 0.1), _r4.uniform(0.2, 0.42), Vector((x, y, hz(x, y) - 0.02)), cmat('tuft%d' % (k % 3), ['#8AAA2E', '#C8A040', '#6A8A2A'][k % 3], 0.8, 0.12), r2=0.0, seg=5)
+        else:
+            z = hz(x, y); cylr('r4stem', 0.008, 0.16, Vector((x, y, z - 0.01)), cmat('stem', '#4E7A22', 0.8, 0.1), seg=4)
+            ball('r4fl', 0.045, Vector((x, y, z + 0.16)), cmat('hfl%d' % (k % 4), ['#FF5E8A', '#FFD84A', '#FFFFFF', '#B05AE0'][k % 4], 0.5, 0.25), (1, 1, 0.6), seg=8)
+_fence_m = cmat('fencem', '#8A5A32', 0.8, 0.1)
+for k in range(9):      # little shepherd fence behind the seat
+    x, y = H0.x - 1.6 + 0.55 * k, H0.y + 2.6 + 0.12 * k; z = hz(x, y)
+    p_ = cylr('fpost', 0.04, 0.7, Vector((x, y, z - 0.05)), _fence_m, seg=6); add_ink(p_, 0.008)
+    if k < 8:
+        for zz in (0.3, 0.55): r_ = rbox('frail', (0.58, 0.04, 0.05), Vector((x + 0.275, y + 0.06, z + zz)), _fence_m, rot=(0, 0, 12), bev=0.005); add_ink(r_, 0.006)
+for k in range(5):      # temple ruin: columns + fallen drums
+    x, y = H0.x - 5.0 + 1.1 * k, H0.y - 2.5 - 0.3 * k; z = hz(x, y)
+    c_ = cylr('r4col', 0.26, (2.4, 1.6, 2.6, 0.9, 2.0)[k], Vector((x, y, z - 0.1)), col_m, r2=0.23, seg=16); add_ink(c_, 0.012)
+    if k % 2: d_ = cylr('r4drum', 0.26, 0.45, Vector((x + 0.5, y - 0.6, z + 0.25)), col_m, seg=16, rot=(90, 0, 30)); add_ink(d_, 0.012)
+# parking lot: bunting over the lot, more cars, sign boards, three modern kids watching the gull
+for k, (a, b) in enumerate([((-9, 13, 5.2), (9, 13, 5.2)), ((-9, 13, 5.0), (0, -6, 4.0)), ((9, 13, 5.0), (0, -6, 4.0))]):
+    bunting(P0 + Vector(a), P0 + Vector(b), 18, 0.9, 0.38, seed=k + 3)
+for k, (x, y, c) in enumerate([(-6.8, 2.0, '#F0B429'), (7.2, 2.2, '#D8342E'), (-6.8, 7.5, '#2E9C96'), (7.4, 7.8, '#7A3FA0'), (3.8, -4.0, '#2F7FD8'), (-6.8, -4.0, '#E0607A')]):
+    root = empty('car', P0 + Vector((x, y, 0))); cm = cmat('car%d' % (k % 5), c, 0.25, 0.08)
+    rbox('cbody', (1.9, 4.2, 0.8), (0, 0, 0.65), cm, root, bev=0.25); rbox('ccab', (1.7, 2.2, 0.7), (0, 0.3, 1.35), cm, root, bev=0.25)
+    for wy in (-1.05, 1.05): rbox('cwin', (1.72, 0.1, 0.5), (0, 0.3 + wy * 1.05, 1.38), cmat('glass', '#9FD0F0', 0.1, 0.15), root, bev=0.05)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            w = cylr('wheel', 0.36, 0.3, (sx * 0.7, sy * 1.35, 0.36), cmat('tyre', '#1A1A1E', 0.8, 0.02), root, seg=20); w.rotation_euler = (0, math.radians(90), 0)
+    bpy.context.view_layer.update()
+    for ch in root.children: add_ink(ch, 0.03)
+for k in range(5):      # coloured sign boards on the shop front
+    sb = rbox('sign', (3.6, 0.15, 1.0), P0 + Vector((-10 + 5 * k, 14.85, 4.4)), cmat('sign%d' % (k % 3), ['#2E9C96', '#E03A3A', '#7A3FA0'][k % 3], 0.6, 0.25), bev=0.04); add_ink(sb, 0.02)
+    for j in range(4): ball('signdot', 0.13, P0 + Vector((-11.2 + 5 * k + 0.8 * j, 14.7, 4.4)), cmat('signd', '#F2C14A', 0.5, 0.4), (1, 0.4, 1), seg=10)
+for k in range(10):     # planters + bollards along the kerb
+    x = -9 + 2 * k; bo = cylr('bollard', 0.12, 0.8, P0 + Vector((x, 11.5, 0)), cmat('bollm', ['#F2C14A', '#E03A3A'][k % 2], 0.5, 0.15), seg=12); add_ink(bo, 0.012)
+PKIDS = []
+for k, (x, y, cl, yaw) in enumerate([(-1.6, 2.6, 'crowd_2F6FC0', 200), (2.3, 2.9, 'crowd_E0B030', 160), (-2.9, 0.6, 'crowd_3E9A4A', 230)]):
+    PKIDS.append(crowd_person('pkid%d' % k, P0 + Vector((x, y, 0)), cl, HAIRS[k % 4], H=1.5, yaw=yaw))
+    PKIDS[-1]['home'] = P0 + Vector((x, y, 0))
+# floating sparkle dust in front of the lens (reference has motes/glitter in most frames)
+DUST = []
+_dm = [cmat('dust%d' % k, c, 0.5, 0.0, glow=g) for k, (c, g) in enumerate([('#FFE6A0', 3.0), ('#FFFFFF', 2.5), ('#FFB84A', 3.0)])]
+_rd = random.Random(77)
+for k in range(46):
+    o = ball('dust', 1.0, (0, 0, 0), _dm[k % 3], seg=6); o.parent = CAM
+    DUST.append((o, _rd.uniform(-0.5, 0.5), _rd.uniform(-0.5, 0.5), _rd.uniform(1.2, 7.0), _rd.uniform(0, 6.28), _rd.uniform(0.4, 1.0)))
+DUSTT = [0.0]
+def dust_update():
+    t = DUSTT[0]; th = 12.0 / CAM.data.lens      # tan(vfov/2)
+    for o, u, v, z, ph, sz in DUST:
+        zz = z; x = (u + 0.05 * math.sin(t * 0.7 + ph)) * 2 * zz * th * 9 / 16; y = (v + 0.06 * math.sin(t * 0.5 + ph * 1.3) + ((t * 0.03 + ph) % 1.0) * 0.12) * 2 * zz * th
+        o.location = (x, y, -zz); r = 0.0045 * zz * th * 1.6 * sz * (0.7 + 0.3 * math.sin(t * 3 + ph)); o.scale = (r, r, r)
+POST.append(dust_update)
 
 ALLC = [FT, AESY, AESO, FR1, FR2]
 def hide_all_chars():
     for C in ALLC: C.root.location = PARK
     for b in [EAGLE, GULL] + PIGEONS: b.root.location = PARK
     TURT.root.location = PARK; CLAM.location = PARK
+    for c in PKIDS: c['root'].location = PARK
     for o in [SCROLL, QUILL, BUNDLE, OLIVE_BOWL, BEDROLL, SNOWCAP, MOON, VISION]: o.location = PARK
     STARS.location = PARK
     for o in SHARDS: o.location = PARK

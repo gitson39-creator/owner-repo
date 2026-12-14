@@ -897,3 +897,18 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 14.12 13:00 k12 runda 2: stille + 2 podglądy. Metryki po gradzie (stille 540 px): nasycenie 0,87, luminancja 0,27, ciemne 0,15, czerwień+złoto+fiolet ≈0,7, błękit 0, krawędzie 0,089 (wzorzec 0,145 — główne źródło: wzorzec patrzy z góry na wzorzyste posadzki; dodane kafle z rombami, kamera wyżej 25–35°, RK=1,3). Ruch kamery mierzony co 2 klatki (uczciwie, tak samo jak wzorzec): wzorzec 4,81/p90 8,95; k12 4,13/p90 6,79 → RATEK 1,8, WHIPA 50 (łuki-szarpnięcia co 1,2 s w ORBIT). Kod potoku KING zapisany w narzedzia/king/ (bez kluczy). Pełny render start 13:00 (RESX 720, SAMPLES 8, BLOOM 0,6).
 - 14.12 15:30 k12 v2 wyrenderowany (72,5 s, 117 MB), ale NIE identyczny → runda 3 analizy (analizy/k12_runda3.md). Pomiary film vs wzorzec: krawędzie 0,041 vs 0,144; luminancja 0,235 vs 0,317; złoto 0,11 vs 0,30; czerwień 0,39 vs 0,28; TWARZ w kadrze mediana 0,013 vs 0,100 (wzorzec: 84% klatek z twarzą >3%, u nas 31%); jasne światła 0,04 vs 0,14. Wnioski: (1) finish: MB=1 rozmywa (edge −35%), GEXP=1.18 jako wykładnik PRZYCIEMNIA — używać GEXP<1 (0,85), MB≈0,25, unsharp 150%; (2) BŁĄD rundy 2: RK=1,3 oddalił kamerę — wzorzec to plany średnie/zbliżenia z twarzą 25–45% szerokości → RK=0,62; (3) twarze mają być najjaśniejsze: charlight(fill,key) + lampa „camkey” na kamerze; (4) bruk złoty zamiast czerwonego. Narzędzie: kr/k12/qa/r3.py (twarz, jasne światła, kontrast lokalny, krawędzie w pasach). Zasada: pełny render dopiero gdy stille przejdą progi z k12_runda3.md §F.
 - 14.12 16:58 k12 runda 3 — poprawki i pełny render v3. Kamera: RK 0,85, RMIN 1,35 (nigdy bliżej niż 1,35 m od postaci, chyba że rmin podany dla małych obiektów), cel na wys. głowy, przejścia camseq obracają się WOKÓŁ obiektu (slerp), RATEK 1,9, WHIPA 62. Audyt kamery bez renderu: kr/k12/camcheck.py (promień przed obiektywem <0,3 m = kamera w obiekcie; szerokość głowy w kadrze). Światło: charlight(fill,key) per preset + lampa camkey na kamerze; namiot jaśniejszy (ambient 0,9, TFILL 600). Pochodnie #FFC24A (mniej czerwieni). Ściany ochra/złoto. Kaptur wróżki z owalnym otworem, skóra #EAC88C. Finish: MB 0,25, BLOOM 0,5, SAT 1,3, CON 1,08, GEXP 0,95, UR 1,6, UP 200, PSH 0,7 (fioletowe cienie), HSH 0,4 (złote światła) — split-tone w finish_king.py. Stille 720 po gradzie: edge 0,134 (wzorzec 0,144), lum 0,33, twarz mediana 0,068. Podgląd: ruch 4,41/p90 6,95 (wzorzec 4,81/8,95).
+
+## 2026-12-14 19:35 — k12 runda 4
+- The v3 film (turtle_house_v3.mp4) is NOT identical to the reference. edge 0.081 vs 0.144; face share >3% 69% vs 84%; gold 0.193. Lum, red, face median and highlights pass.
+- Cause (analizy/k12_runda4.md): smooth surfaces in 10 of 21 shots (sky, orb, eagle, turtle, asphalt). Finishing is not to blame; it raises edge 1.7×.
+- **Key bug:** `uvsphere()` in kgc.py created no UV layer, so textures on spheres (turtle shell, hood) never rendered. Fixed with `bm.loops.layers.uv.new('UV')`.
+- R4 changes:
+  - Feathers on the birds; strong shell scutes; spotted skin; ribbed clam.
+  - Detailed asphalt and wave-textured sea.
+  - Hill: +250 elements, a fence and a ruin.
+  - Parking lot: bunting, 11 cars, signs, 3 kids.
+  - Hood with moons; tablecloth with Greek-key bands.
+  - Orb light 40→18, emission ~0.35–0.9.
+  - Camera dust (46 motes).
+  - Cameras in s01, s04, s14, s18 and s21 adjusted.
+- Full render v4 started at 19:35 with the same finish settings as v3.

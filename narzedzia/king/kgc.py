@@ -34,7 +34,8 @@ def lathe(name, prof, seg=32, m=None, parent=None, cap_top=True, cap_bot=True):
     return _mesh_obj(name, bm, m, parent)
 
 def uvsphere(name, r=1.0, seg=48, ring=24, m=None, parent=None):
-    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=ring, radius=r, calc_uvs=True)
+    bm = bmesh.new(); bm.loops.layers.uv.new('UV')   # round 4: without a UV layer calc_uvs did nothing (textures on spheres never showed)
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=ring, radius=r, calc_uvs=True)
     return _mesh_obj(name, bm, m, parent)
 
 def capsule(name, r, length, m=None, parent=None, seg=16):
