@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; { cat ../common/kb.py; grep -v '^from kb import' ../common/kgc.py; cat world.py shots.py; } > build.py; echo "run(sys.argv[sys.argv.index('--') + 2] if len(ARGV) > 1 else KR + 'k12/stills', pre=pre_all)" >> build.py
