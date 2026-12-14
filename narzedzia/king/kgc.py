@@ -208,7 +208,7 @@ class KChar:
             hm = soft_mat(key + '_hair', hairc, 1.0, 0.0, 0.12)
             h = uvsphere(key + '_hood', 1.0, 48, 24, hm, self.headr); h.scale = (R * 1.16, R * 1.13, R * 1.15)
             bm = bmesh.new(); bm.from_mesh(h.data)
-            kill = [v for v in bm.verts if v.co.y < -0.15 and abs(v.co.x) < 0.76 - 0.25 * max(0.0, v.co.z - 0.3) and -0.82 < v.co.z < 0.64]
+            kill = [v for v in bm.verts if v.co.y < -0.15 and (v.co.x / 0.78) ** 2 + ((v.co.z + 0.1) / 0.76) ** 2 < 1.0]   # round 3: oval face opening
             bmesh.ops.delete(bm, geom=kill, context='VERTS'); bm.to_mesh(h.data); bm.free()
             pk = lathe(key + '_peak', [(R * 0.55, 0), (R * 0.3, R * 0.45), (R * 0.02, R * 0.8)], 24, hm, self.headr)
             pk.location = (0, R * 0.35, R * 0.75); pk.rotation_euler = (math.radians(35), 0, 0)

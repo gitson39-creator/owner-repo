@@ -13,8 +13,14 @@ def grade(im):
     a = np.asarray(im).astype(np.float32) / 255.0
     g = a.mean(axis=2, keepdims=True); a = g + (a - g) * SAT
     a = (a - 0.5) * CON + 0.5; a = np.clip(a, 0, 1) ** GEXP; a[..., 0] *= 1.02; a[..., 2] *= 0.985
+    # round 3 (k12): split tone like the reference - purple shadows, gold highlights
+    ps, hs = float(os.environ.get('PSH', '0')), float(os.environ.get('HSH', '0'))
+    if ps or hs:
+        a = np.clip(a, 0, 1); L = (0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2])[..., None]
+        w = np.clip((0.45 - L) / 0.45, 0, 1) * ps; a = a * (1 - w) + L * np.array([1.05, 0.55, 1.45]) * w
+        w = np.clip((L - 0.40) / 0.45, 0, 1) * hs; a = a * (1 - w) + np.clip(L * np.array([1.22, 0.98, 0.5]), 0, 1) * w
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 os.makedirs(sys.argv[2], exist_ok=True)
 for f in sorted(glob.glob(sys.argv[1])):
-    im = bloom(Image.open(f).convert('RGB')).resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+    im = bloom(Image.open(f).convert('RGB')).resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=float(os.environ.get('UR','1.2')), percent=int(os.environ.get('UP','60')), threshold=2))
     grade(im).save(os.path.join(sys.argv[2], os.path.basename(f)), quality=90)

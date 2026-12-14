@@ -1,6 +1,7 @@
 # ===================================================================== K12 TURTLE HOUSE — shots (KING style: continuous moving camera, whips, push-ins)
 W = words(K12 + 'words.json')
 import re as _re
+from mathutils import Quaternion
 _NW = [_re.sub(r"[^a-z0-9']", '', w[0].lower()) for w in W]
 def WI(phrase, n=1):
     ws = [_re.sub(r"[^a-z0-9']", '', x) for x in phrase.lower().split()]; c = 0
@@ -43,15 +44,16 @@ def yaw_to(p, q, off=0.0):
     d = Vector(q) - Vector(p); return math.degrees(math.atan2(d.x, -d.y)) + off
 
 # ---------------------------------------------------------------- round 2 camera: continuous orbits / dollies, a whip every ~1.2 s
-RK = float(os.environ.get('RK', '0.62')); RATEK = float(os.environ.get('RATEK', '1.8')); WHIPA = float(os.environ.get('WHIPA', '50'))
+RK = float(os.environ.get('RK', '0.85')); RATEK = float(os.environ.get('RATEK', '1.9')); WHIPA = float(os.environ.get('WHIPA', '62'))
+RMIN = float(os.environ.get('RMIN', '1.35'))
 WHIPS = (1.0, 2.2, 3.4, 4.6, 5.8, 7.0)
-def ORBIT(c, r, a0, rate, h=0.25, fov=66, push=0.12, t0=0.0, dz=0.0):
+def ORBIT(c, r, a0, rate, h=0.25, fov=66, push=0.12, t0=0.0, dz=0.0, rmin=None):
     """camera circles subject c (Vector or callable) at radius r; a=0 -> camera on the subject's -Y side (in front of a yaw-0 character)"""
     def f(lt):
         cc = c() if callable(c) else Vector(c); u = lt - t0
         R_ = r * RK; H_ = max(h * RK, 0.30 * R_) if h >= 0 else h * RK      # round 3: close (face 25-45% of width), slightly from above
         sg = 1 if rate >= 0 else -1; wk = sum(smooth((u - tw) / 0.3) for tw in WHIPS if tw < u + 0.01)   # whip arcs every ~1.2 s
-        a = math.radians(a0 + rate * RATEK * u + sg * WHIPA * wk); rr = R_ * max(0.35, 1 - push * u)
+        a = math.radians(a0 + rate * RATEK * u + sg * WHIPA * wk); rr = max(R_ * max(0.35, 1 - push * u), RMIN if rmin is None else rmin)      # round 3: push-in never closer than RMIN
         return cc + Vector((rr * math.sin(a), -rr * math.cos(a), H_ * rr / R_)), cc + Vector((0, 0, dz)), fov
     return f
 def LINE(p0, p1, g0, g1, t0, t1, f0=70, f1=None):
@@ -67,17 +69,22 @@ def camseq(lt, segs, whip=0.24, roll=0.0):
     p, g, fv = segs[i][1](lt)
     if i > 0 and lt < segs[i][0] + whip:
         u = smooth((lt - segs[i][0]) / whip); p0, g0, f0 = segs[i - 1][1](lt)
-        p = p0.lerp(p, u); g = g0.lerp(g, u); fv = f0 + (fv - f0) * u
+        gb = g0.lerp(g, u); d0 = p0 - gb; d1 = p - gb          # round 3: whip = swing around the subject (never through it)
+        if d0.length > 1e-4 and d1.length > 1e-4:
+            q = d0.normalized().rotation_difference(d1.normalized()); q = Quaternion().slerp(q, u)
+            p = gb + (q @ d0.normalized()) * (d0.length + (d1.length - d0.length) * u)
+        else: p = p0.lerp(p, u)
+        g = gb; fv = f0 + (fv - f0) * u
     look(p, g, fv, roll)
 def HD(C, dz=0.0): return lambda: C.headw() + Vector((0, 0, dz))
 
 # ---------------------------------------------------------------- lighting presets (round 2: warm interiors, purple nights, golden hour)
 TENT_LIGHTS = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith(('orbL', 'candL', 'lanL'))]
 _orb_b = ORB.data.materials[0].node_tree.nodes['Principled BSDF']
-ORB.data.materials[0].surface_render_method = 'BLENDED'; _orb_b.inputs['Alpha'].default_value = 0.5
+ORB.data.materials[0].surface_render_method = 'BLENDED'; _orb_b.inputs['Alpha'].default_value = 0.35
 def lights(tent=False, torches=False):
-    for o in TENT_LIGHTS: o.data.energy = (28 if o.name.startswith('orbL') else 20 if o.name.startswith('candL') else 24) if tent else 0
-    TFILL.data.energy = 320 if tent else 0
+    for o in TENT_LIGHTS: o.data.energy = (40 if o.name.startswith('orbL') else 40 if o.name.startswith('candL') else 45) if tent else 0
+    TFILL.data.energy = 600 if tent else 0
     for f, L in TORCHES: L.data.energy = 110 if torches else 0
     AHL.data.energy = 0
 # round 3: faces are the brightest thing in every reference frame -> per-preset character fill + a camera-mounted warm key
@@ -101,13 +108,13 @@ FILLK = float(os.environ.get('FILLK', '1.0')); KEYK = float(os.environ.get('KEYK
 def charlight(fill, key):
     for m, b0 in CHAR_MATS.values(): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = b0 / 0.35 * fill * FILLK
     _kd.energy = key * KEYK
-def L_tent(): sky('#5A1A60', '#2A0A40', 1.0, 0.55, 0.0, '#B98CFF', 60, -30); lights(tent=True); charlight(0.6, 60)
-def L_night(clouds=0.35): sky('#5A1FA8', '#1A0848', 1.0, 0.34, 2.0, '#8A6CFF', 38, 60, cloud=('#7A4AC8', clouds)); lights(torches=True); charlight(0.65, 70)
-def L_gold(elev=14, az=-20, e=4.2): sky('#FF8A3A', '#5A2A9A', 1.0, 0.32, e, '#FFA050', elev, az, cloud=('#FFB0B8', 0.85)); lights(); charlight(0.5, 45)
-def L_day(): sky('#BFE8FF', '#1FB7F2', 1.0, 0.36, 5.0, '#FFE6C0', 52, 30, cloud=('#FFFFFF', 0.9)); lights(); charlight(0.4, 25)
+def L_tent(): sky('#5A1A60', '#2A0A40', 1.0, 0.9, 0.0, '#B98CFF', 60, -30); lights(tent=True); charlight(0.55, 22)
+def L_night(clouds=0.35): sky('#5A1FA8', '#1A0848', 1.0, 0.34, 2.0, '#8A6CFF', 38, 60, cloud=('#7A4AC8', clouds)); lights(torches=True); charlight(0.5, 18)
+def L_gold(elev=14, az=-20, e=4.2): sky('#FF8A3A', '#5A2A9A', 1.0, 0.32, e, '#FFA050', elev, az, cloud=('#FFB0B8', 0.85)); lights(); charlight(0.4, 10)
+def L_day(): sky('#BFE8FF', '#1FB7F2', 1.0, 0.36, 5.0, '#FFE6C0', 52, 30, cloud=('#FFFFFF', 0.9)); lights(); charlight(0.35, 6)
 def L_storm(t, flashes=()):
     fl = max([max(0.0, 1 - abs(t - tf) / 0.07) for tf in flashes] + [0.0])
-    sky('#4A2A8A', '#140A36', 1.0 + 2.5 * fl, 0.26 + 1.2 * fl, 1.2 + 14 * fl, '#C8B8FF', 50, 40, cloud=('#5A3A9A', 0.6)); lights(); charlight(0.65, 70)
+    sky('#4A2A8A', '#140A36', 1.0 + 2.5 * fl, 0.26 + 1.2 * fl, 1.2 + 14 * fl, '#C8B8FF', 50, 40, cloud=('#5A3A9A', 0.6)); lights(); charlight(0.5, 18)
 
 def pre_all(t):
     hide_all_chars()
@@ -119,12 +126,13 @@ def pre_all(t):
     TURT.shell.scale = (0.3, 0.36, 0.22)
     for c in CROWD: c['root'].hide_render = False
     CLAM_TOP.rotation_euler = (0, 0, 0)
-    campfire(False); quake_fx(False); kings_pose(t, 'happy')
+    campfire(False); quake_fx(False); kings_pose(t, 'happy'); _LOL.hide_render = False; _LOLT.hide_render = False
     _orb_b.inputs['Emission Color'].default_value = lin('#9F6BFF'); _orb_b.inputs['Base Color'].default_value = lin('#B48CFF')
     set_face(_crowd_head, 'happy')
     for i, c in enumerate(CROWD):
         for k, sh in enumerate(c['arms']): sh.rotation_euler = (math.radians(-10), math.radians((-1 if k == 0 else 1) * 15), 0)
 
+_LOL = bpy.data.objects['lolc.012']; _LOLT = bpy.data.objects['lolt.012']
 FTP, FTY = Vector((0, 1.3, 0.24)), 22
 AYP, AYY = Vector((0, -0.62, 0.02)), 142
 # ===================================================================== S01 TENT: prophecy + hook (vision in the orb at ~2.4 s)
@@ -136,7 +144,7 @@ def s01(lt, d):
     exseq(FT, t, [(0, 'mystic'), (th - 0.2, 'smug'), (TP('fall on'), 'mystic')])
     exseq(AESY, t, [(0, 'neutral'), (TP('most famous'), 'smug'), (th + 0.2, 'shock'), (TP('his head'), 'scream')])
     v = smooth((t - th + 0.5) / 0.4)
-    _orb_b.inputs['Emission Strength'].default_value = 2.0 + 2.5 * v
+    _orb_b.inputs['Emission Strength'].default_value = 0.6 + 0.9 * v
     _orb_b.inputs['Emission Color'].default_value = lin(mix_hex('#9F6BFF', '#3CFF6A', v))
     if t > th - 0.6:      # vision: a tiny house drops onto a tiny head inside the orb
         u = smooth((t - th + 0.1) / 0.35)
@@ -144,7 +152,7 @@ def s01(lt, d):
     fh, ah = HD(FT, -0.05), HD(AESY, -0.04)
     camseq(lt, [(0.0, LINE((1.1, -0.5, 1.15), (-0.2, -0.35, 1.2), (0, 0.35, 1.04), (0, 0.35, 1.1), 0.0, 1.2, 72, 66)),     # orb on the lens
                 (1.2, ORBIT(fh, 1.5, FTY + 30, -40, 0.35, 66, 0.15, 1.2)),                                                     # arc onto the fortune teller
-                (th - 0.45 - S0('s01'), ORBIT(ORB.location, 0.5, -10, 30, 0.12, 60, 0.25, th - 0.45 - S0('s01'))),              # the vision in the orb
+                (th - 0.45 - S0('s01'), ORBIT(ORB.location, 0.75, -10, 30, 0.12, 60, 0.2, th - 0.45 - S0('s01'), rmin=0.62)),              # the vision in the orb
                 (TP('his head') - 0.2 - S0('s01'), ORBIT(ah, 0.8, AYY - 30, 45, 0.25, 68, 0.2, TP('his head') - 0.2 - S0('s01')))])  # whip to his scream
 
 # ===================================================================== S02 STREET NIGHT: never walks into a house again
@@ -194,9 +202,9 @@ def s04(lt, d):
     exseq(FT, t, [(0, 'mystic'), (TP('grabbed'), 'think'), (TP('turned pale'), 'shock'), (TP('he believed') - 0.1, 'scared')])
     exseq(AESY, t, [(0, 'think'), (TP('turned pale'), 'worried'), (TP('he believed'), 'scared')])
     hands = lambda: (FT.handw('R') + AESY.handw('R')) * 0.5
-    camseq(lt, [(0.0, ORBIT(hands, 0.8, 90, -45, 0.6, 64, 0.1)),                                     # macro on the hands
-                (1.1, ORBIT(HD(FT, -0.05), 1.35, FTY + 25, -30, 0.3, 62, 0.3, 1.1)),                     # punch in: she turns pale
-                (2.35, ORBIT(HD(AESY, -0.03), 1.1, AYY - 25, 35, 0.3, 66, 0.25, 2.35))])                  # whip to him
+    camseq(lt, [(0.0, ORBIT(hands, 1.15, 90, -15, 0.95, 64, 0.08, rmin=0.8)),                                     # macro on the hands
+                (1.1, ORBIT(HD(FT, -0.05), 1.35, FTY + 70, -30, 0.3, 62, 0.3, 1.1)),                     # punch in: she turns pale
+                (2.35, ORBIT(HD(AESY, -0.03), 1.6, AYY + 35, 25, 0.7, 66, 0.2, 2.35))])                  # whip to him
 
 # ===================================================================== S05 STREET NIGHT: moves out that night
 def s05(lt, d):
@@ -314,7 +322,7 @@ def s12(lt, d):
     C.pose(SEATW, yw, t, sit=1.0, armL=(40, 10, 60), armR=(40, 10, 60), head=(6, 0, 0))
     exseq(C, t, [(0, 'smug'), (sw, 'calm')])
     camseq(lt, [(0.0, LINE(V3(F0, -5.2, 1.5, 1.6), V3(F0, -1.2, 1.3, 1.5), V3(F0, -4.0, 2.7, 1.4), V3(F0, -0.3, 2.7, 1.3), 0.0, 1.0, 70, 66)),   # fly along the tally wall
-                (1.0, ORBIT(HD(C), 1.0, yw - 40, 70, 0.25, 64, 0.15, 1.0))])
+                (1.0, ORBIT(HD(C), 1.0, yw + 40, -70, 0.25, 64, 0.15, 1.0))])
 
 # ===================================================================== S13 SICILY HILL, GOLDEN HOUR
 SEATH = Vector((H0.x + 0.9, H0.y + 0.3, ROCKS[0].location.z + 0.28))
@@ -337,12 +345,13 @@ def s14(lt, d):
     EAGLE.pose(p, 90, t, flap=2.2, amp=38, expr='angry' if t < TP('holding') else 'smug')
     TURT.pose(p + Vector((0, 0, -0.55)), (0, 0, 90), t, wiggle=1.0, expr='worried' if t < TP('turtle') else 'scared')
     ep = lambda: EAGLE.root.location + Vector((0, 0, -0.2)); tp = lambda: TURT.root.location.copy()
-    camseq(lt, [(0.0, ORBIT(ep, 3.2, 40, -40, 1.6, 72, 0.15)), (1.25, ORBIT(tp, 1.3, 60, -45, 0.7, 64, 0.15, 1.25))])
+    camseq(lt, [(0.0, ORBIT(ep, 5.0, 40, -40, 1.6, 72, 0.15)), (1.25, ORBIT(tp, 3.0, -100, -45, -0.4, 64, 0.1, 1.25))])
 
 # ===================================================================== S15 can't bite the shell -> drop on a rock (golden)
 DROCK = ROCKS[4]
 def s15(lt, d):
     t = S0('s15') + lt; L_gold()
+    _LOL.hide_render = True; _LOLT.hide_render = True
     rk = DROCK.location + Vector((0, 0, 0.72))
     tdrop = TP('drop the turtle') - 0.1; tcrack = TP('cracks')
     if t < TP('so they'):
@@ -364,11 +373,11 @@ def s15(lt, d):
                     a = t * 5 + i * 1.256; s_.location = TURT.root.location + Vector((0.35 * math.cos(a), 0.35 * math.sin(a), 0.4)); s_.rotation_euler = (0, 0, a)
     tz = TP('so they') - S0('s15'); tdz = tdrop - S0('s15'); tcz = tcrack - S0('s15')
     tt = lambda: TURT.root.location + Vector((0, 0, 0.1))
-    camseq(lt, [(0.0, ORBIT(rk + Vector((0.2, -0.1, 0.3)), 1.6, -30, 40, 0.6, 66, 0.12)),
-                (1.3, ORBIT(tt, 1.25, -60, -45, 0.35, 62, 0.12, 1.3)),
+    camseq(lt, [(0.0, ORBIT(rk + Vector((0.2, -0.1, 0.3)), 1.9, 150, 40, 0.6, 66, 0.12)),
+                (1.3, ORBIT(tt, 1.6, -60, -45, 0.35, 62, 0.12, 1.3, rmin=0.85)),
                 (tz, LINE(V3(rk, -1.4, -2.0, 0.3), V3(rk, -1.8, -3.2, 0.8), V3(rk, 0, 0, 1.6), V3(rk, 0, 0, 3.0), tz, tdz + 0.1, 72, 74)),
                 (tdz + 0.1, LINE(V3(rk, -1.8, -3.2, 0.8), V3(rk, -1.1, -1.8, 0.4), tt, rk, tdz + 0.1, tcz, 74, 66)),
-                (tcz, ORBIT(rk, 1.3, -40, 45, 0.45, 60, 0.15, tcz))], whip=0.2)
+                (tcz, ORBIT(rk, 1.6, -40, 45, 0.45, 60, 0.15, tcz, rmin=0.85))], whip=0.2)
     if 0 <= t - tcrack < 0.4: shake(0.04 * (1 - (t - tcrack) / 0.4), t, 20)
 
 # ===================================================================== S16 PARKING LOT (only full-day scene): seagull + clam, colourful bar
@@ -389,8 +398,8 @@ def s16(lt, d):
             if i == 3 and cz <= 0.09: opened = smooth((t - td - 0.75) / 0.3)
     CLAM.location = g0 + Vector((0, 0, cz)); CLAM_TOP.location = (0, 0.0, 0.035); CLAM_TOP.rotation_euler = (math.radians(-70 * opened), 0, 0)
     gl = lambda: GULL.root.location.copy(); cl = lambda: CLAM.location + Vector((0, 0, 0.1))
-    camseq(lt, [(0.0, ORBIT(gl, 2.2, 20, -40, -0.3, 70, 0.15)), (1.3, ORBIT(cl, 1.5, -20, 40, -0.05, 70, 0.15, 1.3)),
-                (2.6, ORBIT(gl, 1.6, 40, -35, -0.3, 66, 0.15, 2.6)), (3.9, ORBIT(cl, 1.0, 10, 35, -0.05, 64, 0.2, 3.9))])
+    camseq(lt, [(0.0, ORBIT(gl, 2.2, 20, -40, -0.3, 70, 0.15)), (1.3, ORBIT(cl, 1.5, -20, 40, -0.05, 70, 0.15, 1.3, rmin=0.8)),
+                (2.6, ORBIT(gl, 1.6, 40, -35, -0.3, 66, 0.15, 2.6)), (3.9, ORBIT(cl, 1.3, 10, 35, -0.05, 64, 0.2, 3.9, rmin=0.8))])
 
 # ===================================================================== S17 EAGLE POV: shiny bald head looks like a rock (golden)
 def s17(lt, d):
@@ -402,7 +411,7 @@ def s17(lt, d):
     TURT.pose(ep + Vector((0, 0, -0.55)), (0, 0, 50), t, wiggle=0.5, expr='worried')
     tl = TP('shiny') - S0('s17')
     camseq(lt, [(0.0, ORBIT(EAGLE.root.location.copy(), 2.0, 140, 40, 0.5, 66, 0.1)),
-                (tl - 0.2, LINE(V3(ep, 0.5, -0.6, 0.3), V3(hp, 0.15, -0.3, 3.0), hp, hp, tl - 0.2, tl + 0.5, 60, 36)),     # dive down past the talons
+                (tl - 0.2, LINE(V3(ep, 1.4, -1.2, 0.3), V3(hp, 0.15, -0.3, 3.0), hp, hp, tl - 0.2, tl + 0.5, 60, 36)),     # dive down past the talons
                 (tl + 0.5, LINE(V3(hp, 0.15, -0.3, 3.0), V3(hp, 0.1, -0.2, 1.4), hp, hp, tl + 0.5, d, 36, 40))], roll=8 * math.sin(lt * 1.5))
 
 # ===================================================================== S18 lets go -> falls -> hits the head (golden)
@@ -439,17 +448,17 @@ def s19(lt, d):
     t = S0('s19') + lt; L_night()
     crowd_react(t, True, False); kings_pose(t, ['cry', 'teary', 'cry'])
     camseq(lt, [(0.0, LINE(V3(TH0, 0.0, -4.5, 6.5), V3(TH0, 0.0, 4.0, 4.0), V3(TH0, 0, 10, 2.0), V3(TH0, -2.5, 10, 2.6), 0.0, 1.3, 74, 70)),
-                (1.3, ORBIT(CRW, 2.0, 30, -40, 0.5, 68, 0.15, 1.3)),
-                (2.3, ORBIT(HD(KINGS[1], -0.15), 1.4, 35, -45, 0.35, 66, 0.15, 2.3))])
+                (1.0, ORBIT(CRW, 2.0, 30, -40, 0.5, 68, 0.15, 1.0)),
+                (1.7, ORBIT(HD(KINGS[1], -0.05), 1.4, 35, -45, 0.35, 66, 0.15, 1.7))])
 
 # ===================================================================== S20 TENT: the fortune teller was right
 def s20(lt, d):
     t = S0('s20') + lt; L_tent()
     FT.pose(FTP, FTY, t, sit=1.0, armL=(55, 18, 40), armR=(55, 18, 40), head=(6 * math.sin(t * 8) if t > TP('was right') else 0, 0, 0))
     exseq(FT, t, [(0, 'smug'), (TP('house did'), 'mystic'), (TP('fall on his head', 2), 'grin')])
-    _orb_b.inputs['Emission Color'].default_value = lin('#3CFF6A'); _orb_b.inputs['Emission Strength'].default_value = 3.0
+    _orb_b.inputs['Emission Color'].default_value = lin('#3CFF6A'); _orb_b.inputs['Emission Strength'].default_value = 1.3
     fh = HD(FT, -0.05)
-    camseq(lt, [(0.0, ORBIT(fh, 1.8, FTY - 45, 55, 0.45, 68, 0.2)), (1.4, ORBIT(fh, 1.15, FTY + 15, -45, 0.25, 62, 0.25, 1.4))])
+    camseq(lt, [(0.0, ORBIT(fh, 1.8, FTY - 45, 55, 0.45, 68, 0.2)), (1.4, ORBIT(fh, 1.15, FTY + 15, -45, 0.6, 62, 0.2, 1.4))])
 
 # ===================================================================== S21 TENT: it was just the turtle's house (turtle on the table by the orb)
 def s21(lt, d):
@@ -459,7 +468,7 @@ def s21(lt, d):
     TURT.pose(p, (0, 0, 15), t, wiggle=0.0, expr='smug' if t < TP("turtle's") else 'grin')
     TURT.headr.location = (0, -0.4 - 0.05 * math.sin(t * 6), 0.06)
     c = p + Vector((0, 0, 0.12))
-    camseq(lt, [(0.0, ORBIT(c, 1.4, 45, -55, 0.45, 62, 0.3))])
+    camseq(lt, [(0.0, ORBIT(c, 1.6, 45, -55, 0.45, 62, 0.3, rmin=0.8))])
 
 PLAN = [('s01', s01, 0.0), ('s02', s02, 4.60), ('s03', s03, TP('you see') - 0.1), ('s04', s04, TP('so when') - 0.15), ('s05', s05, TP('he moved') - 0.12),
         ('s06', s06, TP('he slept') - 0.12), ('s07', s07, TP('he ate') - 0.14), ('s08', s08, TP('he wrote') - 0.1), ('s09', s09, TP('when it rained') - 0.12),

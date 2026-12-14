@@ -40,6 +40,12 @@ def grade(im):
     a = (a - 0.5) * float(os.environ.get('CON', '1.05')) + 0.5
     a = np.clip(a, 0, 1) ** float(os.environ.get('GEXP', '1.0'))
     a[..., 0] *= 1.02; a[..., 2] *= 0.985
+    # round 3 (k12): split tone like the reference - purple shadows, gold highlights
+    ps, hs = float(os.environ.get('PSH', '0')), float(os.environ.get('HSH', '0'))
+    if ps or hs:
+        a = np.clip(a, 0, 1); L = (0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2])[..., None]
+        w = np.clip((0.45 - L) / 0.45, 0, 1) * ps; a = a * (1 - w) + L * np.array([1.05, 0.55, 1.45]) * w
+        w = np.clip((L - 0.40) / 0.45, 0, 1) * hs; a = a * (1 - w) + np.clip(L * np.array([1.22, 0.98, 0.5]), 0, 1) * w
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 _FC = {}
 def raw(f):
@@ -87,7 +93,7 @@ if not AO:
   enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{OUTW}x{OUTH}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', os.path.join(D, 'video_noaudio.mp4')], stdin=subprocess.PIPE)
   for f in range(N):
-    im = frame(f).resize((OUTW, OUTH), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+    im = frame(f).resize((OUTW, OUTH), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=float(os.environ.get('UR', '1.2')), percent=int(os.environ.get('UP', '60')), threshold=2))
     im = grade(im).convert('RGBA'); c = cap_at(f / FPS)
     if c:
         ci = cap_img(c); im.alpha_composite(ci, ((OUTW - ci.width) // 2, int(OUTH * 0.708) - ci.height // 2))

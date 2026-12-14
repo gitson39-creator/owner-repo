@@ -147,7 +147,7 @@ for k in range(10):      # gold chains of beads hanging from the roof
     for j in range(7): ball('bead', 0.045, (r0 * math.cos(a), r0 * math.sin(a), 3.1 - 0.12 * j), cmat('bead%d' % (k % 3), ['#E8A61C', '#D81030', '#20A060'][k % 3], 0.4, 0.4), seg=8)
 pouf_m = cmat('poufm', '#E2A01A', 0.7, 0.1)
 for (x, y) in ((0, 1.3), (0, -0.62)): o = ball('pouf', 0.36, (x, y, 0.1), pouf_m, (1, 1, 0.42)); add_ink(o, 0.015)
-FT = KChar('ft', FC + 'ft_atlas.png', (0, 1.25, 0), H=1.45, skin='#E2C8A0', cloth_tex=FC + 'ft_cloth.png', sleeve='#1E3A1E', girth=1.15, skirt=0.2, hair='hood', hairc='#1E3A1E', expr='mystic')
+FT = KChar('ft', FC + 'ft_atlas.png', (0, 1.25, 0), H=1.45, skin='#EAC88C', cloth_tex=FC + 'ft_cloth.png', sleeve='#1E3A1E', girth=1.15, skirt=0.2, hair='hood', hairc='#1E3A1E', expr='mystic')
 for sx in (-1, 1):   # big gold hoop earrings
     bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.12, major_segments=24, minor_segments=6); e = bpy.context.object
     e.parent = FT.headr; e.location = (sx * FT.R * 1.0, 0, -FT.R * 0.45); e.scale = (FT.R * 0.22,) * 3; e.rotation_euler = (0, math.radians(90), 0); e.data.materials.append(GOLD); add_ink(e, FT.R * 0.05)
@@ -225,7 +225,7 @@ TORCHES = []
 for k, (sx, yy) in enumerate([(-1, -6), (1, 0), (-1, 8), (1, 14)]):
     p = A0 + Vector((sx * 3.6, yy, 0)); cylr('tpost', 0.06, 2.2, p, bpy.data.materials['wood'])
     cylr('tbowl', 0.2, 0.22, p + Vector((0, 0, 2.2)), GOLD, r2=0.28); f = flame('tfl', p + Vector((0, 0, 2.62)), 3.5)
-    L = plight('torchL', p + Vector((0, 0, 2.8)), '#FF9A30', 0, 0.3); TORCHES.append((f, L))
+    L = plight('torchL', p + Vector((0, 0, 2.8)), '#FFC24A', 0, 0.3); TORCHES.append((f, L))
 # ---- dense KING-style dressing: bunting, garlands, lanterns, amphoras, market stall, banners
 BUNT = ['#E8343A', '#FFC93A', '#2F8FE0', '#3EB04A', '#C04AD0', '#FF7A2A']
 def bunting(p0, p1, n=14, sag=0.6, size=0.32, seed=0):
@@ -336,7 +336,7 @@ ban_m = tmat('banner', TX + 'banner.png', 0.8, 0.15)
 for i in range(3): plane('banner', 1.4, 2.8, SK0 + Vector((-5 + 5 * i, 0.05, 3.2)), ban_m, rot=(math.radians(90), 0, 0))
 def torch(p, s=1.0, e=180, name='thT'):
     cylr(name + 'p', 0.05 * s, 1.6 * s, p, bpy.data.materials['wood']); cylr(name + 'b', 0.14 * s, 0.18 * s, p + Vector((0, 0, 1.6 * s)), GOLD, r2=0.2 * s)
-    f = flame(name + 'f', p + Vector((0, 0, 1.92 * s)), 3.0 * s); L = plight(name + 'L', p + Vector((0, 0, 2.1 * s)), '#FF9A30', e, 0.25); return f, L
+    f = flame(name + 'f', p + Vector((0, 0, 1.92 * s)), 3.0 * s); L = plight(name + 'L', p + Vector((0, 0, 2.1 * s)), '#FFC24A', e, 0.25); return f, L
 TH_TORCH = []
 for k in range(11):
     a = math.radians(22 + 136 * k / 10); r = 16.4
@@ -400,7 +400,7 @@ for k in range(5):
 for k in range(8): ball('cfstone', 0.12, CF0 + Vector((0.5 * math.cos(k * 0.785), 0.5 * math.sin(k * 0.785), 0.05)), cmat('rockm', '#9A9AA8', 0.8, 0.08), (1.2, 1, 0.7), seg=10)
 CFIRE = [flame('cff', CF0 + Vector((0.1 * math.cos(k * 2.1), 0.1 * math.sin(k * 2.1), 0.18 + 0.05 * k)), 4.5 - k) for k in range(3)]
 CFS = [f.scale.copy() for f in CFIRE]
-CFL = plight('cfL', CF0 + Vector((0, 0, 0.6)), '#FF8A28', 0, 0.3)
+CFL = plight('cfL', CF0 + Vector((0, 0, 0.6)), '#FFB838', 0, 0.3)
 embm = cmat('ember', '#FFB040', 0.5, 0.0, glow=8.0)
 EMBERS = [ball('ember', 0.012, PARK, embm, seg=6) for k in range(24)]
 def campfire(on, t=0.0, c=None):

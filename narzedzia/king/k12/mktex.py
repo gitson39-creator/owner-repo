@@ -67,8 +67,8 @@ def blocks(name, base, mortar, bw=170, bh=90, W=1024, H=1024, crack=True, vary=0
                 for i in range(3): cx += R.uniform(-18, 18); cy += R.uniform(8, 20); pts.append((cx, cy))
                 d.line(pts, fill=hx(INK), width=4)
     noise(im, 9, 6000); blotch(im); return im
-save(blocks('sandstone', '#D9B878', '#9C7A45'), 'sandstone')
-save(blocks('whitewall', '#F2E6D0', '#C9B89A', 220, 110, crack=True, vary=0.04), 'whitewall')
+save(blocks('sandstone', '#E2B868', '#946A35'), 'sandstone')
+save(blocks('whitewall', '#EED09A', '#A8804A', 220, 110, crack=True, vary=0.05), 'whitewall')
 save(blocks('theatre', '#E8DCC2', '#A8987A', 256, 70, crack=True, vary=0.05), 'theatre')
 # ---- tally wall: sandstone blocks covered in tally marks (groups of 5), scratched dark
 im = blocks('tallyb', '#D9A86A', '#9C7A45', 200, 100); d = ImageDraw.Draw(im)
