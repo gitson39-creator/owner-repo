@@ -874,3 +874,18 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 2026-12-13 03:35 MINUS AURA (Roblox) gotowy i wysłany: 76.8 s, 1080x1920, -14.0 LUFS, bez freeze; czerń na końcu = celowe wyciemnienie. 3/4. Dalej DANCE TOWN.
 - 2026-12-13 09:00 DANCE TOWN gotowy: 76.1 s, -14.0 LUFS. crf17 dał 103 MB (>100 MB limit repo) → finish_c19.sh (crf 19) = 73.8 MB. 4/4 zamówienia GOTOWE.
 - LEKCJA (Roblox): pop_cam(..., up<0) stawia tabliczkę nisko i koliduje z napisem (y=1498). Poprawka w caps.py (dt, ma): capy() przesuwa napis na y=1735 w ujęciach z niską tabliczką (dt: statue/plan/plan3; ma: plan/allergic/ma1-3). caps.py NIE jest wołany przez finish.sh — uruchomić ręcznie przed finish. MINUS AURA ponownie zfinishowany i podmieniony w repo.
+
+## 14.12.2026 — WZORZEC „The Invincible King” (styl KING) — UWAGI UŻYTKOWNIKA
+- Użytkownik (zły): „analiza gotowa” po krótkim czasie = błąd. Analiza wzorca ma trwać MINIMUM 1 GODZINĘ, klatka po klatce, z pomiarami; dopiero potem film.
+- Film ma wyglądać IDENTYCZNIE jak wzorzec (styl), tylko z inną historią. Nasz stary wygląd kreskówek (k10/k11: blade, puste sceny, małe postacie z daleka) jest NIEAKCEPTOWALNY dla tego zamówienia.
+- Nie pisać „gotowe”, dopóki rzecz nie jest naprawdę zrobiona na poziomie wzorca.
+- USTALENIA Z ANALIZY (07:16–08:16 UTC, pełny opis: analizy/king_analiza.md, sposób: sposoby/king.md):
+  - Wzorzec: 480×854, 30 fps, ~74 s, ~14 ciągłych scen, przenikania 4–6 kl., kamera ciągle w ruchu (szarpnięcia ~co 1,2 s, mediana 0,28 s), mocny motion blur, szeroki obiektyw, postacie BLISKO (głowa+tors wypełnia kadr), gęsta, kolorowa scenografia (girlandy, proporczyki, lampiony, rekwizyty w pierwszym planie).
+  - Kolor wzorca: mediana nasycenia 0,69, luminancji 0,34. Nasz grade w finish_king.py: SAT=1.3 GEXP=1.18 CON=1.06 (+ post motion blur MB=1).
+  - Głos KING: Arthur Casual sfJopaWaOtauCD3HKX6Q, eleven_v3, {stability 0.5, similarity 0.9, style 0.5, speaker_boost}, pausetrim + atempo 1.12 → podobieństwo 0,915.
+  - Napisy: Montserrat ExtraBold 76 px @1080, obrys 4 px + cień, środek na 70,8% wysokości, grupy 1–2 słowa, 0,09 s przed słowem.
+  - Muzyka ~25 dB pod głosem (A-dur, ~117,5 BPM), ~12–17 rzadkich SFX, master −14 LUFS.
+  - Technika: obrys (inverted hull) MUSI być przezroczysty dla promieni cienia (Light Path „Is Shadow Ray” → Transparent) — inaczej twarze szare i ziarniste. View transform Standard (nie AgX). Skóra bazowa #F0BE78.
+  - Postacie: kr/common/kgc.py (KChar), twarze-atlas kr/common/faces.py (ATLAS=1), ubrania kr/common/cloth.py; finish: kr/common/finish_king.py (qk.sh z FIN=finish_king.py).
+  - Postacie muszą być zwrócone do kamery (yaw_to w shots.py) — tyłem = błąd.
+- k12 TURTLE HOUSE (Ajschylos i żółw): kr/k12 — vo.wav 72,1 s (Arthur v3), 21 ujęć, stille st4–st6 sprawdzone ze wzorcem.
