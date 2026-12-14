@@ -100,7 +100,7 @@ Wniosek: w stylu KING używamy **Arthura na eleven_v3** (nie Allowaya). Szczegó
 - Repertuar: smug (przymknięte powieki + uśmieszek), śmiech „^^” z zębami, oczy-spirale, „><” z zaciśniętymi zębami, przerażenie (okrągłe oczy, falista buzia), łzy, sen, smutna podkówka, gniew z zębami, skóra **zielono-żółta po otruciu**.
 
 **Kontur i cieniowanie**
-- Gruby czarny kontur (odwrócona powłoka) **tylko na postaciach i ich rekwizytach**, na otoczeniu brak konturu.
+- Gruby kontur (odwrócona powłoka) **tylko na postaciach i ich rekwizytach**; na otoczeniu brak konturu geometrycznego, ale linie krawędzi są **narysowane w teksturach** (runda 2, rozdz. 14). Kolor konturu: ciemny czerwonobrązowy, nie czarny.
 - Cieniowanie **miękkie** (nie twarde cel), ciepłe światło kluczowe, rzucane cienie (słońce, pergola).
 - Tłum: instancje jednego modelu (legion rzymski, goście uczty, żołnierze z pochodniami).
 
@@ -293,3 +293,112 @@ Każdą poprawkę sprawdziłem na stillach k12 ułożonych obok klatek wzorca (`
 | Motion blur na szarpnięciach | silny | brak | post-blur w `finish_king.py` (sąsiednie klatki tego samego ujęcia, waga z różnicy klatek) |
 
 **Wniosek:** dopiero po tych zmianach stille k12 mają tę samą gramatykę obrazu co wzorzec: duże twarze blisko, gęste i kolorowe tło, ciepły i nasycony kolor, rozmyte szarpnięcia.
+
+**Korekta (runda 2):** powyższy wniosek był błędny. Użytkownik ocenił k12 jako niepodobny i miał rację. Pomiary z rozdziału 14 pokazują, że k12 różni się od wzorca jasnością (2×), ilością detalu (3×), paletą (niebiesko-zielona zamiast czerwono-złoto-fioletowej), tempem kamery (2,5× wolniej) i wyglądem postaci (połysk, cienkie kończyny, drobne rysy twarzy).
+
+## 14. Runda 2 (14.12, od 08:14 UTC): pomiary szczegółowe i lista różnic k12 ↔ wzorzec
+
+Materiał: 148 klatek co 0,5 s w natywnej rozdzielczości 480×854 (`ref_king/a2/f_*.png`), zbliżenia twarzy, dłoni i tekstur (`a2/z/`), sekwencje 10 kl./s (mimika, animacja), skrypt metryk `a2/metrics.py`. Notatki robocze: `a2/notes2.md`.
+
+### 14.1 Metryki obrazu (mediany; klatka 270 px, pas 5–62% wysokości, bez napisów)
+
+| | nasycenie | luminancja | gradient | krawędzie | ciemne px | czerwień | złoto/oranż | fiolet | błękit | zieleń |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Wzorzec (148 kl.)** | **0,71** | **0,32** | **0,056** | **0,145** | **0,123** | **0,28** | **0,30** | **0,20** | 0,005 | 0,003 |
+| k12 podgląd (50 kl.) | 0,51 | 0,68 | 0,017 | 0,040 | 0,010 | 0,02 | 0,07 | 0,00 | 0,61 | 0,10 |
+| k12 stille st4+st6 | 0,49 | 0,62 | 0,027 | 0,058 | 0,019 | 0,01 | 0,12 | 0,00 | 0,21 | 0,05 |
+
+Per scena wzorca: wnętrza ciepłe nas. 0,71–0,95, lum. 0,22–0,30, krawędzie 0,12–0,20; noc na zewnątrz lum. 0,28–0,32 z fioletem 0,14–0,50; jedyny dzienny plener historyczny (mury) lum. 0,57, błękit 0,32, krawędzie **0,21** (najwięcej detalu w filmie).
+
+Dodatkowo: ostrość (wariancja Laplasjanu, 270 px) wzorzec 1375, k12 434. Ruch kamery (przepływ, px/kl. przy 270 px) wzorzec 6,55 / mediana 5,0 / p90 14,6, k12 2,46 / 2,40 / 4,48.
+
+**Cele QA na następny film (sprawdzane `metrics.py` na podglądzie przed renderem):** nasycenie ≥0,65; luminancja 0,28–0,38; krawędzie ≥0,12; ciemne px ≥0,08; czerwień+złoto+fiolet ≥0,6; błękit ≤0,10; ruch kamery średnio ≥5,5 px/kl., p90 ≥12.
+
+### 14.2 Udział scenografii i planów
+- Czas: **wnętrza ciepłe ~62%**, noc na zewnątrz ~16%, dzień na zewnątrz ~22% (w tym współczesny food truck 8%). k12: ~75% dzienny plener z niebem.
+- Plany (148 kl.): zbliżenie 21%, plan średni/pełny 1–3 postaci 49% (często dwie postacie ciasno, nachodzące na siebie), plan ogólny lub insert rekwizytu 30%. Makro części ciała (dłonie na brzuchu, rękojeść) z 20–30 cm.
+- Kamera przeważnie lekko z góry (20–45°), z lotu ptaka na salę; z dołu rzadko.
+
+### 14.3 Postacie: pomiary
+- **Kontur**: kolor (41,0,0)…(66,25,21), ciemny czerwonobrązowy; grubość ≈ **3,3% średnicy głowy**. k12: (37,29,27) szaroczarny, 4,7%.
+- **Skóra**: mediana #F2BD6F; rozrzut luminancji na oświetlonej twarzy tylko 0,68–0,79, czyli cieniowanie prawie płaskie i **matowe** (zero odblasków). Chory starzec #DECE6C. k12: wyraźny gradient i połysk na głowie, rękach, włosach.
+- **Kończyny**: rękaw/ręka średnicy **0,23 średnicy głowy**, nogi podobnie grube (fioletowe rurki u króla); k12: 0,13. Dłoń = duża rękawica (~0,35 średnicy głowy) z 3 narysowanymi liniami palców i kciukiem.
+- **Twarz**: rysy grube (2–3% głowy; brwi ~5%), oczy ciężkie półelipsy bez odblasku, pod okiem łuk worka, nos gruby „L” z dziurką, pieprzyk; usta od kreski do szerokich otwartych z zębami (~50% szerokości głowy przy śmiechu). Rumieńce tylko u jednej postaci. k12: rysy ~1,2%, oczy-kropki z odblaskiem, rumieńce i zarost u wszystkich, cienki nos.
+- **Mówienie**: usta zmieniają kształt co 0,1–0,3 s (lip-flap podmianą ust); oczy i brwi co 0,5–1 s; głowa kiwa się ±10–15°, ciało kołysze ±8–10°.
+- **Korona** starca: 9 smukłych szpiców z kulkami, 5 kamieni w obręczy; złoto to jedyny błyszczący materiał postaci.
+- **Brody i wąsy**: futrzane, białe pasma na krawędziach (karty z alfą); wąsy ochroniarza blond kręcone.
+
+### 14.4 Scenografia: pomiary i wygląd
+- Brak konturu geometrycznego na scenografii. Linie są w teksturach: ciemne krawędzie bloków, odręczne pęknięcia, plamy jak akwarela, ornamenty (meander, romby, gwiazdy, półksiężyce).
+- Tekstury niskiej rozdzielczości (schodki pikseli na dywanach), więc wygląd „asset z gry”.
+- Posadzki z lekkim odbiciem; ściany czerwone ze złotym ornamentem; kolumny żłobkowane ze złotymi opaskami; sufity kasetonowe; zasłony fioletowe z fałdami.
+- Niebo dzienne to gradient z **płaskimi malowanymi smugami chmur** (k12: bryły chmur 3D). Noc: fiolet #441595, gwiazdy, księżyc z poświatą.
+- Plener dzienny: białe domy z czerwonymi dachami, drzewa-lizaki, góry low-poly, setki instancji żołnierzy, twarde długie cienie.
+
+### 14.5 Lista poprawek dla k12 (wykonać PO analizie, w tej kolejności)
+1. **Materiały postaci**: skóra, ubranie i włosy matowe (roughness 1, specular 0); skóra = mieszanka diffuse + ok. 40% emisji koloru bazowego, cel: rozrzut luminancji twarzy ≤0,12. Połysk tylko na złocie i metalu.
+2. **Kontur**: kolor #2E0905; grubość głowy 0,066 R, ciała 0,055 R.
+3. **Kończyny**: arm_r 0,23 R, leg_r 0,2 R; rękawy w kolorze stroju z jasnym paskiem; rękawice 0,3×0,2×0,34 R z liniami palców w teksturze.
+4. **Atlas twarzy od nowa**: linie ×2,5; oczy ciężkie powieki bez odblasku; grube brwi-belki; nos „L”; bez rumieńców i zarostu domyślnie; zestaw ust do lip-flapu (kreska, otwarte z zębami, grymas z zębami, falka) zmieniany co 0,1–0,3 s w trakcie mowy.
+5. **Broda Ajschylosa (starzec)**: biała, futrzana, z kart z alfą (postrzępiony brzeg).
+6. **Scenografie przeprojektowane pod udział wzorca**: teatr nocą przy pochodniach z tłumem i królami (zamiast dnia), noc w polu z księżycem, ulica nocą z lampionami, namiot wróżki (wnętrze); dzień tylko dla trzęsienia ziemi, wzgórza na Sycylii, sępa i parkingu (≤25% czasu). Na wzgórzu późne, złote światło.
+7. **Tekstury malowane** (mktex.py): każda bryła z teksturą o rysowanych ciemnych krawędziach, pęknięciach i ornamencie; rozdzielczość 512 px; gęste wzory na każdej powierzchni.
+8. **Niebo**: dzień = gradient #1FB7F2 + płaskie smugi chmur w shaderze świata (usunąć chmury 3D); noc = fiolet, gwiazdy, księżyc z bloomem.
+9. **Światło**: wnętrza ciepłe pomarańczowe + fioletowe wypełnienie, praktyczne źródła z bloomem, odbicia posadzek (SSR); dzień twarde słońce, długie cienie.
+10. **Kamera**: średni przepływ ≥5,5 px/kl., szarpnięcie co ~1,2 s, ciągły najazd, przejścia przez przelot nad przeszkodą + przenikanie 4–6 klatek; kadry lekko z góry; 21/49/30% planów.
+11. **Efekty**: bloom ognia i świec, iskry i żar, krople potu 3D, strumienie łez, para, gruz przy trzęsieniu, smugi światła we wnętrzach.
+12. **Kontrola**: przed pełnym renderem podgląd → `metrics.py` → porównanie z celami z 14.1 i ze stykówką wzorca. Jeśli nie spełnia celów albo nie wygląda tak samo, wracam do analizy (pętla „do skutku”).
+
+### 14.6 Mapowanie ujęć k12 na scenografie zgodne z udziałem wzorca
+Lektor zostaje bez zmian (czasy z `words.json`). Zmienia się tylko obraz. Oznaczenia: W = wnętrze ciepłe, N = noc na zewnątrz, Z = złota godzina / zachód (ciepła paleta mimo pleneru), D = dzień.
+
+| Ujęcie | Czas (s) | Tekst | Było | Będzie |
+|---|---|---|---|---|
+| s01 | 0,0–4,6 | wróżka przepowiada | namiot | **W** namiot: zakapturzona wróżka (jak truciciel), w kuli zielona wizja spadającego domu (hook w 3 s), szarpnięcie na Ajschylosa |
+| s02 | 4,6–6,6 | nigdy nie wszedł do domu | ulica dzień | **N** ulica nocą, ciepło świecące drzwi domu, on odskakuje |
+| s03 | 6,6–11,4 | sztuki, królowie, płaczące tłumy | teatr dzień | **N** teatr nocą: pochodnie, tłum, królowie na złotych tronach, przelot nad tłumem |
+| s04 | 11,4–14,9 | wróżka chwyta dłoń | namiot | **W** namiot, zbliżenia dłoni (makro) i twarzy |
+| s05 | 14,9–16,4 | wyprowadził się tej nocy | ulica | **N** ulica z lampionami, tobołek |
+| s06 | 16,4–17,7 | spał na polach | pole noc | **N** pole, księżyc z poświatą, gwiazdy |
+| s07 | 17,7–18,9 | jadł na ulicy | ulica dzień | **N** stragan nocą, lampiony, girlandy |
+| s08 | 18,9–20,5 | pisał pod drzewem | pole dzień | **Z** drzewo oliwne w zachodzie słońca |
+| s09 | 20,5–23,9 | deszcz, śnieg | pole | **N** burza nocą, fiolet + błyskawica |
+| s10 | 23,9–27,1 | przyjaciele się śmieją, ptaki | ulica dzień | **N** przed tawerną nocą (ciepłe okna), ptaki na łysinie |
+| s11 | 27,1–34,9 | trzęsienie ziemi | miasto dzień | **N** miasto nocą: walące się domy, ogień, gruz, ludzie w koszulach nocnych; on na zewnątrz je oliwki |
+| s12 | 34,9–37,1 | latami żaden dach | ulica | **N/W** kreski liczenia na murze przy ognisku (upływ czasu jak półki z butelkami) |
+| s13 | 37,1–42,5 | starzec na Sycylii | wzgórze dzień | **Z** wzgórze w złotej godzinie, drzewa-lizaki, góry, długie cienie |
+| s14 | 42,5–45,2 | sęp z żółwiem | niebo | **Z** niebo zachodzące, pomarańcz-róż-fiolet, malowane chmury |
+| s15 | 45,2–49,8 | ptaki zrzucają żółwie | skała | **Z** skała w zachodzie |
+| s16 | 49,8–55,1 | mewa i małż na parkingu | parking | **D** współczesny parking jak food truck (jedyny pełny dzień, ~7%): girlandy, kolorowe auta, tekstury |
+| s17 | 55,1–59,3 | łysina jak skała | wzgórze | **Z** widok z góry, łysina błyszczy w słońcu |
+| s18 | 59,3–64,6 | puszcza, spada, uderza | wzgórze | **Z** spadanie z blurem, uderzenie, gwiazdki |
+| s19 | 64,6–67,6 | największy pisarz nie żyje | wzgórze | **N** teatr nocą: płaczący tłum, królowie (powrót do sceny z s03) |
+| s20 | 67,6–70,6 | wróżka miała rację | namiot | **W** namiot, wróżka z uśmieszkiem |
+| s21 | 70,6–72,2 | to był dom żółwia | żółw | **W** żółw na stole wróżki obok kuli, zbliżenie |
+
+Udział po zmianie: W ~22%, N ~44%, Z ~27%, D ~7%. Wnętrza nadal poniżej wzorca (62%), ale paleta całego filmu (czerwień, złoto, fiolet, prawie bez błękitu) mieści się w celach z 14.1, bo noc i zachód dają te same barwy co wnętrza wzorca.
+
+### 14.7 Wzorzec kompozycji dla każdego ujęcia k12 (czas klatki wzorca do odtworzenia)
+| Ujęcie | Klatki wzorca | Co przenieść |
+|---|---|---|
+| s01 | 0,0–3,6 | wolny najazd z rekwizytem na obiektywie (kula zamiast kielicha), łuk kamery odsłania drugą postać, w ~2,4 s „puenta” w kuli, szarpnięcie w górę |
+| s02 | 31,0–32,5 | ulica nocą, pochodnia na ścianie z bloomem, kamera prowadzi idącą postać, płyty z grubym konturem |
+| s03 | 21,5–24,5 + 34,5–35,5 + 17,5–19,5 | przelot nisko nad tłumem, tłum z pochodniami pod księżycem, królowie MS przy złotych tronach |
+| s04 | 9,5 + 40,0–41,5 | przerażona postać z zakapturzoną za plecami; makro dłoni, punch-in na twarz |
+| s05 | 31,0 | idąca postać nocą, wóz, pochodnia |
+| s06 | 5,5–6,0 + 34,5 | księżyc z poświatą, gwiazdy, przenikanie |
+| s07 | 55,5–56,5 | jedzenie przy stoliku pod sznurem żarówek/lampionów, MS |
+| s08 | 27,0–28,5 | MS postaci przed teksturowaną bryłą, miasto w tle, ciepłe światło |
+| s09 | 63,0 + 42,0 | ciepłe źródło (ognisko) w ciemności, insert z efektem (deszcz/śnieg) |
+| s10 | 19,0–21,0 | 3 postacie ciasno wokół bohatera, śmiech z zębami |
+| s11 | 30,0 + 53,0–54,5 + 2,4–3,0 | plan ogólny miasta, gruz i drzazgi, sztywny upadek z kamerą w dół |
+| s12 | 61,0–62,5 + 16,5 | przelot wzdłuż ściany z kreskami liczenia |
+| s13 | 30,0 → 39,5 | plan ogólny wzgórza z drzewami-lizakami i górami → zbliżenie starca z brodą |
+| s14 | 29,5–30,0 | przelot kamery przez przeszkodę do nowej przestrzeni (niebo) |
+| s15 | 42,0–42,5 | insert uderzenia z odpryskami |
+| s16 | 55,0–60,5 | kolorowy bar, chłopak w czapce i bluzie, niebo poza kadrem |
+| s17 | 65,5–67,9 | spocona łysina w zbliżeniu, holenderski przechył, krople potu 3D |
+| s18 | 67,2 + 2,4–3,0 | punch-in z blurem, sztywny upadek |
+| s19 | 44,0–48,0 | płaczące twarze (białe oczy, niebieskie strumienie łez), ciasna grupa |
+| s20 | 7,0 | zbliżenie zakapturzonej z uśmieszkiem i zielonym blaskiem |
+| s21 | 73,5 | koniec w pół akcji, bez outro |

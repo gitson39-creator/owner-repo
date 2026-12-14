@@ -20,10 +20,10 @@ Pełna analiza wzorca z pomiarami: `analizy/king_analiza.md`. Nie mieszać z met
 - `KChar(key, atlas, H=1.55, cloth_tex=..., skirt=..., hair='cap'|'fringe', beard='short'|'long', hat='wreath', ...)`:
   głowa-kula (średnica ≈0,30 wzrostu), tułów-beczka z tokarki (UV: front u=0,75), ręce/nogi-kapsuły na pustych obiektach (ramię, łokieć, biodro, kolano), dłoń-bułka z kciukiem, uszy 3D, włosy-czapka/wianuszek, broda 3D z „guzowatym” Displace.
 - Twarz: **atlas 22 min** (`ATLAS=1 python3 faces.py <dir> <key> '<styl json>'`, siatka 6×4 komórek po 640 px), rzutowany z przodu w przestrzeni obiektu. Zmiana miny: `C.set_expr('laugh')` (przestawia przesunięcie UV, bez przeładowania obrazu). Otrucie/choroba/bladość: `C.set_sick(k)`.
-- Styl twarzy: `FACE_SCALE` 1.32, grube linie, rumieńce; starcy: `wrinkles`, białe brwi z obwódką, `mustache`.
+- Styl twarzy (runda 2): linie 2–3% średnicy głowy, brwi ~5%, oczy ciężkie powieki BEZ odblasku, nos gruby „L”, rumieńce i zarost tylko wyjątkowo; starcy: pełne czarne pionowe owale oczu, zmarszczki łukami, białe wąsy-„kokarda”.
 - Ubrania: `cloth.py` (baza + pasy brzegowe z meandrem/kropkami, szarfa po skosie, pas, emblemat, fałdy).
-- Kontur: odwrócona powłoka (Solidify, flip normals), grubość ≈0,075·R. **Materiał konturu jest przezroczysty dla promieni cienia** (Light Path → Is Shadow Ray) — bez tego kontur rzuca cień na całą postać i twarz robi się szara i ziarnista (to był błąd starych filmów k10/k11).
-- Materiały postaci: Principled + emisja 0,10–0,12 z koloru bazowego (cienie zostają kolorowe, jak we wzorcu).
+- Kontur: odwrócona powłoka (Solidify, flip normals), grubość głowa 0,066·R, ciało 0,055·R (≈3,3% średnicy głowy), kolor **#2E0905** (ciemny czerwonobrązowy, nie czarny). **Materiał konturu jest przezroczysty dla promieni cienia** (Light Path → Is Shadow Ray) — bez tego kontur rzuca cień na całą postać i twarz robi się szara i ziarnista (to był błąd starych filmów k10/k11).
+- Materiały postaci: MATOWE (roughness 1, specular 0); skóra = diffuse + ~40% emisji koloru bazowego (rozrzut luminancji oświetlonej twarzy ≤0,12, jak wzorzec 0,68–0,79). Połysk tylko złoto/metal.
 - Skóra bazowa **#F0BE78** (w renderze daje ~#F8C675 jak wzorzec). Widok kolorów **Standard** (nie AgX — AgX odbarwia, to był jeden z powodów bladości k10/k11).
 - Miny zmieniać co 0,2–0,6 s, na akcentowane słowa. Postać nigdy nie stoi martwo (oddech, kołysanie, gesty).
 
@@ -34,7 +34,7 @@ Pełna analiza wzorca z pomiarami: `analizy/king_analiza.md`. Nie mieszać z met
 - Bloom na ogniu, smugi wolumetryczne gdzie pasuje, DOF z bokeh w części ujęć, cząsteczki (krople, kurz, iskry, płatki śniegu).
 
 ## 5. Kamera
-- Bardzo szeroki obiektyw (pionowe FOV ~70–90°), kamera przy postaci, głowa 25–40% szerokości kadru w planach średnich.
+- Bardzo szeroki obiektyw (pionowe FOV ~70–90°), kamera przy postaci, głowa 25–40% szerokości kadru w planach średnich. Udział planów: zbliżenia 21%, średnie 49%, ogólne/inserty 30%.
 - **Nigdy nie stoi**: ciągły najazd (+8…+60%/s) lub jazda w bok, szarpnięcie/przelot co ~1,2 s (0,2–0,6 s), potem wolny dryf.
 - Scena = ciągły ruch kamery 4–6 s, w scenie przejścia szarpnięciem na kolejne obiekty co 1–2 s.
 - Mocny motion blur (Eevee motion blur lub w post przy szarpnięciach).
@@ -56,7 +56,7 @@ Pełna analiza wzorca z pomiarami: `analizy/king_analiza.md`. Nie mieszać z met
 
 ## Poprawki z kalibracji k12 (obowiązkowe)
 - **Kierunek postaci**: zawsze `yaw_to(poz_postaci, poz_kamery, ±20)` (przód postaci = −Y). Postać tyłem do kamery = błąd.
-- **Kamera**: celować w `C.headw()`, ustawiać ją 0,5–1,3 m od głowy (plan „głowa + tors”), fov 58–72°. Plany ogólne są tylko krótkimi przelotami.
+- **Kamera**: celować w `C.headw()`, ustawiać ją 0,5–1,3 m od głowy (plan „głowa + tors”), fov 58–72°. Plany ogólne to ~30% czasu (przeloty nad tłumem, inserty rekwizytów), ale zawsze w ruchu.
 - **Siedząca postać przy stole**: podnieść ją na pufę (z ≈ 0,24), a kamerę ustawić ~0,15 m nad oczami, żeby blat nie zasłaniał twarzy.
 - **Scenografia**: proporczyki (`bunting`), lampiony, amfory, stragany z pasiastymi markizami, banery na ścianach, krzewy i kwiaty; rekwizyty także na 1. planie.
 - **Wzgórze z kuli**: współrzędne obiektu to jednostkowa kula, więc `box` = gęstość × promień (6,6 dla r=30). Wysokość terenu bierz z `hz(x, y)`.
@@ -64,3 +64,15 @@ Pełna analiza wzorca z pomiarami: `analizy/king_analiza.md`. Nie mieszać z met
 - **Tłum na trybunach**: z = wysokość TOPU stopnia; włosy jako większa kula przesunięta w tył (inaczej z-fighting).
 - **Montaż**: `FIN=finish_king.py SAT=1.3 GEXP=1.18 CON=1.06 MB=1` (post motion blur na szarpnięciach).
 - **Podgląd ruchu**: najpierw `prev.sh` (252 px, co 2. klatka), dopiero potem render końcowy.
+
+## Runda 2 analizy (14.12, nadrzędne wobec powyższego) — szczegóły: `analizy/king_analiza.md` rozdz. 14
+- **Pora i miejsce**: ~62% ciepłe wnętrza, ~16% noc na zewnątrz, ~22% dzień. Jeśli fabuła dzieje się w plenerze, przenieść ją w noc (pochodnie, księżyc) albo w złotą godzinę. Niebo w kadrze ograniczać.
+- **Kończyny**: rękawy/ręce 0,2–0,23 średnicy głowy; nogi cienkie (0,12) albo grube w szatach; dłonie-rękawice ~0,4 średnicy głowy z 3–4 liniami palców i kciukiem.
+- **Broda**: biała „zmięta folia” — drobny, silny szum (noise ~0,02 R, siła ~0,12 R) z postrzępionym brzegiem.
+- **Mówienie**: lip-flap co 0,1–0,3 s; oczy/brwi co 0,5–1 s; głowa ±10–15°, ciało ±8–10°.
+- **Scenografia**: bez konturu geometrycznego; linie krawędzi, pęknięcia, plamy i ornamenty w teksturach 512 px; posadzki z lekkim odbiciem; cienie barwione na fiolet (#220C1F–#3B0F22 wnętrza, #71606A dzień).
+- **Niebo**: dzień = gradient + płaskie malowane smugi chmur (bez chmur 3D); noc = fiolet, gwiazdy, księżyc z poświatą.
+- **Efekty**: bloom ognia/świec/trucizny (emisja rzuca kolor na postać), smugi światła we wnętrzach, drzazgi, dym, para, krople potu 3D, strumienie łez, płynna zmiana koloru skóry przy chorobie.
+- **Przejścia**: przenikanie z ruchem (podwójna ekspozycja ~0,2 s), zasłona/kolumna w 1. planie jako wycierka, przelot przez bramę/mur.
+- **Hook**: puenta lub śmierć widoczna w pierwszych 3 s, jedno ciągłe ujęcie z 3–4 zmianami kadru.
+- **QA liczbowe** (`narzedzia/king_metrics.py` (kopia robocza `ref_king/a2/metrics.py`) na podglądzie): nasycenie ≥0,65; luminancja 0,28–0,38; krawędzie ≥0,12; ciemne px ≥0,08; czerwień+złoto+fiolet ≥0,6; błękit ≤0,10; ruch kamery średnio ≥5,5 px/kl. (270 px), p90 ≥12. Nie spełnia → nie renderować, wrócić do analizy.
