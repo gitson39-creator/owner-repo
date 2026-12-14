@@ -298,7 +298,7 @@ Każdą poprawkę sprawdziłem na stillach k12 ułożonych obok klatek wzorca (`
 
 ## 14. Runda 2 (14.12, od 08:14 UTC): pomiary szczegółowe i lista różnic k12 ↔ wzorzec
 
-Materiał: 148 klatek co 0,5 s w natywnej rozdzielczości 480×854 (`ref_king/a2/f_*.png`), zbliżenia twarzy, dłoni i tekstur (`a2/z/`), sekwencje 10 kl./s (mimika, animacja), skrypt metryk `a2/metrics.py`. Notatki robocze: `a2/notes2.md`.
+Materiał: 148 klatek co 0,5 s w natywnej rozdzielczości 480×854 (`ref_king/a2/f_*.png`), zbliżenia twarzy, dłoni i tekstur (`a2/z/`), sekwencje 10 kl./s (mimika, animacja), skrypt metryk `a2/metrics.py` (kopia w repo: `narzedzia/king_metrics.py`). Notatki robocze: `a2/notes2.md` (kopia: `analizy/king_runda2_notatki.md`).
 
 ### 14.1 Metryki obrazu (mediany; klatka 270 px, pas 5–62% wysokości, bez napisów)
 
@@ -322,11 +322,12 @@ Dodatkowo: ostrość (wariancja Laplasjanu, 270 px) wzorzec 1375, k12 434. Ruch 
 ### 14.3 Postacie: pomiary
 - **Kontur**: kolor (41,0,0)…(66,25,21), ciemny czerwonobrązowy; grubość ≈ **3,3% średnicy głowy**. k12: (37,29,27) szaroczarny, 4,7%.
 - **Skóra**: mediana #F2BD6F; rozrzut luminancji na oświetlonej twarzy tylko 0,68–0,79, czyli cieniowanie prawie płaskie i **matowe** (zero odblasków). Chory starzec #DECE6C. k12: wyraźny gradient i połysk na głowie, rękach, włosach.
-- **Kończyny**: rękaw/ręka średnicy **0,23 średnicy głowy**, nogi podobnie grube (fioletowe rurki u króla); k12: 0,13. Dłoń = duża rękawica (~0,35 średnicy głowy) z 3 narysowanymi liniami palców i kciukiem.
+- **Proporcje** (pomiar linijką, chłopiec 56,4 s): ~2,7–3,0 głowy wzrostu, tułów ~0,9 głowy, nogi ~0,7 głowy, szerokość tułowia ~0,8 głowy; k12 ma 3,3 głowy i nogi 0,86 głowy → R = H/6,0, nogi 0,21 H.
+- **Kończyny**: rękaw/ręka średnicy **0,22–0,23 średnicy głowy** (k12: 0,13). Nogi cienkie ~0,12 (chłopiec) albo grube w szatach/spodniach (król, fioletowe rurki ~0,25). Dłoń = duża rękawica (0,35–0,4 średnicy głowy) z 3–4 narysowanymi liniami palców i kciukiem.
 - **Twarz**: rysy grube (2–3% głowy; brwi ~5%), oczy ciężkie półelipsy bez odblasku, pod okiem łuk worka, nos gruby „L” z dziurką, pieprzyk; usta od kreski do szerokich otwartych z zębami (~50% szerokości głowy przy śmiechu). Rumieńce tylko u jednej postaci. k12: rysy ~1,2%, oczy-kropki z odblaskiem, rumieńce i zarost u wszystkich, cienki nos.
 - **Mówienie**: usta zmieniają kształt co 0,1–0,3 s (lip-flap podmianą ust); oczy i brwi co 0,5–1 s; głowa kiwa się ±10–15°, ciało kołysze ±8–10°.
 - **Korona** starca: 9 smukłych szpiców z kulkami, 5 kamieni w obręczy; złoto to jedyny błyszczący materiał postaci.
-- **Brody i wąsy**: futrzane, białe pasma na krawędziach (karty z alfą); wąsy ochroniarza blond kręcone.
+- **Brody i wąsy**: broda wygląda jak „zmięta folia”: siatka z silnym, drobnym szumem, białe grzbiety, szare zagłębienia, postrzępiony brzeg, bez konturu (makro 41,3 s). Wąsy starca białe w kształcie kokardy z konturem; wąsy ochroniarza blond kręcone.
 
 ### 14.4 Scenografia: pomiary i wygląd
 - Brak konturu geometrycznego na scenografii. Linie są w teksturach: ciemne krawędzie bloków, odręczne pęknięcia, plamy jak akwarela, ornamenty (meander, romby, gwiazdy, półksiężyce).
@@ -338,10 +339,10 @@ Dodatkowo: ostrość (wariancja Laplasjanu, 270 px) wzorzec 1375, k12 434. Ruch 
 ### 14.5 Lista poprawek dla k12 (wykonać PO analizie, w tej kolejności)
 1. **Materiały postaci**: skóra, ubranie i włosy matowe (roughness 1, specular 0); skóra = mieszanka diffuse + ok. 40% emisji koloru bazowego, cel: rozrzut luminancji twarzy ≤0,12. Połysk tylko na złocie i metalu.
 2. **Kontur**: kolor #2E0905; grubość głowy 0,066 R, ciała 0,055 R.
-3. **Kończyny**: arm_r 0,23 R, leg_r 0,2 R; rękawy w kolorze stroju z jasnym paskiem; rękawice 0,3×0,2×0,34 R z liniami palców w teksturze.
+3. **Proporcje i kończyny**: R = H/6,0, nogi 0,21 H; arm_r 0,23 R, leg_r 0,12 R (cienkie) lub 0,2–0,25 R w szatach/spodniach; rękawy w kolorze stroju z jasnym paskiem; rękawice 0,3×0,2×0,34 R z liniami palców w teksturze.
 4. **Atlas twarzy od nowa**: linie ×2,5; oczy ciężkie powieki bez odblasku; grube brwi-belki; nos „L”; bez rumieńców i zarostu domyślnie; zestaw ust do lip-flapu (kreska, otwarte z zębami, grymas z zębami, falka) zmieniany co 0,1–0,3 s w trakcie mowy.
-5. **Broda Ajschylosa (starzec)**: biała, futrzana, z kart z alfą (postrzępiony brzeg).
-6. **Scenografie przeprojektowane pod udział wzorca**: teatr nocą przy pochodniach z tłumem i królami (zamiast dnia), noc w polu z księżycem, ulica nocą z lampionami, namiot wróżki (wnętrze); dzień tylko dla trzęsienia ziemi, wzgórza na Sycylii, sępa i parkingu (≤25% czasu). Na wzgórzu późne, złote światło.
+5. **Broda Ajschylosa (starzec)**: biała „zmięta folia”: klin z subdivision i silnym drobnym szumem (noise ~0,02 R, siła ~0,12 R), postrzępiony brzeg, bez konturu.
+6. **Scenografie przeprojektowane pod udział wzorca**, ujęcie po ujęciu według tabeli 14.6: namiot wróżki (wnętrze), teatr, ulica, pole i miasto nocą, wzgórze i niebo w złotej godzinie, pełny dzień tylko parking (~7%).
 7. **Tekstury malowane** (mktex.py): każda bryła z teksturą o rysowanych ciemnych krawędziach, pęknięciach i ornamencie; rozdzielczość 512 px; gęste wzory na każdej powierzchni.
 8. **Niebo**: dzień = gradient #1FB7F2 + płaskie smugi chmur w shaderze świata (usunąć chmury 3D); noc = fiolet, gwiazdy, księżyc z bloomem.
 9. **Światło**: wnętrza ciepłe pomarańczowe + fioletowe wypełnienie, praktyczne źródła z bloomem, odbicia posadzek (SSR); dzień twarde słońce, długie cienie.
