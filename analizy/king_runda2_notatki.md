@@ -191,3 +191,26 @@ throne2        #220C1F:22% #511C18:15% #E5C6B3:14% #4C2357:12% #936880:11% #8D4F
 # UCZTA → KRÓL 24–27,2 (10 kl/s)
 - Przelot wzdłuż stołu; na „died” szarpnięcie w bok przez stół (goście padają, zielone), posadzka z medalionem księżyc+gwiazda jako przejście, szarpnięcie w górę na króla na tronie pod wielkim półksiężycem; je udko; w 1. planie ciemna misa z zieloną obwódką przy obiektywie; 26,6 przenikanie do murów (dzień).
 # PODSUMOWANIE RUNDY 2: cały film obejrzany 10 kl/s (0–74 s), 148 klatek sklasyfikowanych, zmierzone: kontur, skóra, kończyny, twarze, palety, metryki obrazu, ruch kamery, ostrość. Wnioski i lista poprawek: analizy/king_analiza.md rozdz. 14.
+
+# KATALOG MIN WZORCA (ref_king/a2/z/expr_sheet.jpg) → specyfikacja nowego atlasu
+1. smug (0,2 · 13,5 · 59,6): górna powieka = czarny półowal z płaską dolną krawędzią, pod nią mała źrenica; grube brwi poziome; uśmieszek łukiem w jedną stronę.
+2. sip / oczy zamknięte (1,5 · 14,2): oczy = grube łuki ∪ lub kreski; usta małe „o”.
+3. spirale (2,1): koncentryczne spirale, usta falka.
+4. „><” z zębami (2,3 · 13,5): chevrony, prostokąt zębów z kratką.
+5. śmiech (4,5 · 16,9 · 28,0): oczy ∩ zamknięte, ogromne usta „D” z górnym rzędem zębów i czerwonym językiem.
+6. złośliwy (7,0): ciężkie powieki, jedna brew w górę, szeroki krzywy uśmiech z jednym zębem.
+7. przerażony / płacz (9,8 · 46,0): okrągłe białe oczy z małą czarną źrenicą i konturem, mała falista buzia, krople potu; płacz = + niebieskie pionowe strumienie łez i otwarte usta.
+8. zmartwiony (11,6): małe oczy-kropki, brwi uniesione do środka, małe usta.
+9. szok (19,6): okrągłe białe oczy, brwi wysoko, usta małe kółko / wąs.
+10. gniew z zębami (29,0 · 67,2): brwi w „V”, zaciśnięte zęby w szerokim prostokącie.
+11. surowy (36,8): brwi w dół, usta krótka kreska.
+12. smutny starzec (41,3): pełne czarne pionowe owale oczu, brwi uniesione, usta kreska.
+13. chory grymas (52,4): brwi zmarszczone, ciężkie powieki, odsłonięte zęby, zielona skóra, pot.
+14. cierpiący (65,8): oczy zamknięte łukami w dół, brwi uniesione, płaskie usta.
+15. szeroki uśmiech (56,4): oczy-kropki, uśmiech z rzędem zębów.
+16. płacz z zamkniętymi oczami (71,0): kreski oczu, rumieńce, łzy kapiące.
+- Rozmieszczenie: rysy w dolnych ~60% przedniej półkuli (duże czoło, opaska/korona wysoko), nos w środku długi, usta nisko. Linie ~2–3% średnicy głowy, kolor jak kontur.
+- Usta do lip-flapu (zestaw osobny, podmieniany co 0,1–0,3 s): kreska, małe „o”, otwarte „D” z zębami, prostokąt zębów, falka.
+
+# DŹWIĘK k12 vs wzorzec
+- k12 music.wav: 117,5 BPM, chroma A, F#, E, C# (A-dur) — zgodne z pomiarem wzorca z rundy 1 (117,5 BPM, A). Lektor surowy −15,4 LUFS (finish normalizuje do −14). Głos Arthur v3 podobieństwo 0,915 (runda 1). Dźwięk nie jest źródłem różnicy — różnica jest w obrazie.
