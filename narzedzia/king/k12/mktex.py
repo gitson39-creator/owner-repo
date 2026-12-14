@@ -97,7 +97,7 @@ def flags(name, base, joint):
             x += w
         y += h
     noise(im, 7, 5000); blotch(im); save(im, name)
-flags('street', '#C89A72', '#2A1440')
+flags('street', '#E0B45E', '#2A1440')
 # ---- grass painted with flower dots
 im = Image.new('RGBA', (1024, 1024), hx('#4FA83A')); d = ImageDraw.Draw(im)
 for i in range(2600):

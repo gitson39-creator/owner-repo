@@ -43,16 +43,16 @@ def yaw_to(p, q, off=0.0):
     d = Vector(q) - Vector(p); return math.degrees(math.atan2(d.x, -d.y)) + off
 
 # ---------------------------------------------------------------- round 2 camera: continuous orbits / dollies, a whip every ~1.2 s
-RK = float(os.environ.get('RK', '1.3')); RATEK = float(os.environ.get('RATEK', '1.8')); WHIPA = float(os.environ.get('WHIPA', '50'))
+RK = float(os.environ.get('RK', '0.62')); RATEK = float(os.environ.get('RATEK', '1.8')); WHIPA = float(os.environ.get('WHIPA', '50'))
 WHIPS = (1.0, 2.2, 3.4, 4.6, 5.8, 7.0)
 def ORBIT(c, r, a0, rate, h=0.25, fov=66, push=0.12, t0=0.0, dz=0.0):
     """camera circles subject c (Vector or callable) at radius r; a=0 -> camera on the subject's -Y side (in front of a yaw-0 character)"""
     def f(lt):
         cc = c() if callable(c) else Vector(c); u = lt - t0
-        R_ = r * RK; H_ = max(h * RK, 0.55 * R_) if h >= 0 else h * RK      # round 2: wider, looking down 25-35 deg like the reference
+        R_ = r * RK; H_ = max(h * RK, 0.30 * R_) if h >= 0 else h * RK      # round 3: close (face 25-45% of width), slightly from above
         sg = 1 if rate >= 0 else -1; wk = sum(smooth((u - tw) / 0.3) for tw in WHIPS if tw < u + 0.01)   # whip arcs every ~1.2 s
         a = math.radians(a0 + rate * RATEK * u + sg * WHIPA * wk); rr = R_ * max(0.35, 1 - push * u)
-        return cc + Vector((rr * math.sin(a), -rr * math.cos(a), H_ * rr / R_)), cc + Vector((0, 0, dz - (0.18 * R_ if h >= 0 else 0))), fov
+        return cc + Vector((rr * math.sin(a), -rr * math.cos(a), H_ * rr / R_)), cc + Vector((0, 0, dz)), fov
     return f
 def LINE(p0, p1, g0, g1, t0, t1, f0=70, f1=None):
     def f(lt):
@@ -80,13 +80,34 @@ def lights(tent=False, torches=False):
     TFILL.data.energy = 320 if tent else 0
     for f, L in TORCHES: L.data.energy = 110 if torches else 0
     AHL.data.energy = 0
-def L_tent(): sky('#5A1A60', '#2A0A40', 1.0, 0.55, 0.0, '#B98CFF', 60, -30); lights(tent=True)
-def L_night(clouds=0.35): sky('#5A1FA8', '#1A0848', 1.0, 0.34, 2.0, '#8A6CFF', 38, 60, cloud=('#7A4AC8', clouds)); lights(torches=True)
-def L_gold(elev=14, az=-20, e=4.2): sky('#FF8A3A', '#5A2A9A', 1.0, 0.32, e, '#FFA050', elev, az, cloud=('#FFB0B8', 0.85)); lights()
-def L_day(): sky('#BFE8FF', '#1FB7F2', 1.0, 0.36, 5.0, '#FFE6C0', 52, 30, cloud=('#FFFFFF', 0.9)); lights()
+# round 3: faces are the brightest thing in every reference frame -> per-preset character fill + a camera-mounted warm key
+def _desc(o):
+    out = [o]
+    for c in o.children: out += _desc(c)
+    return out
+_roots = [C.root for C in ALLC + KINGS] + [b.root for b in [EAGLE, GULL] + PIGEONS] + [TURT.root] + [c['root'] for c in CROWD]
+CHAR_MATS = {}
+for r_ in _roots:
+    for o in _desc(r_):
+        for ms in getattr(o, 'material_slots', []):
+            m = ms.material
+            if m and m.use_nodes and m.name not in CHAR_MATS and 'Principled BSDF' in m.node_tree.nodes:
+                CHAR_MATS[m.name] = (m, m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value)
+_kd = bpy.data.lights.new('camkey', 'AREA'); _kd.shape = 'DISK'; _kd.size = 1.2; _kd.color = lin('#FFE6CC')[:3]
+KEYL = bpy.data.objects.new('camkey', _kd); link(KEYL); KEYL.parent = CAM; KEYL.location = (0.35, 0.45, 0.1)
+try: _kd.use_shadow = False
+except Exception: pass
+FILLK = float(os.environ.get('FILLK', '1.0')); KEYK = float(os.environ.get('KEYK', '1.0'))
+def charlight(fill, key):
+    for m, b0 in CHAR_MATS.values(): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = b0 / 0.35 * fill * FILLK
+    _kd.energy = key * KEYK
+def L_tent(): sky('#5A1A60', '#2A0A40', 1.0, 0.55, 0.0, '#B98CFF', 60, -30); lights(tent=True); charlight(0.6, 60)
+def L_night(clouds=0.35): sky('#5A1FA8', '#1A0848', 1.0, 0.34, 2.0, '#8A6CFF', 38, 60, cloud=('#7A4AC8', clouds)); lights(torches=True); charlight(0.65, 70)
+def L_gold(elev=14, az=-20, e=4.2): sky('#FF8A3A', '#5A2A9A', 1.0, 0.32, e, '#FFA050', elev, az, cloud=('#FFB0B8', 0.85)); lights(); charlight(0.5, 45)
+def L_day(): sky('#BFE8FF', '#1FB7F2', 1.0, 0.36, 5.0, '#FFE6C0', 52, 30, cloud=('#FFFFFF', 0.9)); lights(); charlight(0.4, 25)
 def L_storm(t, flashes=()):
     fl = max([max(0.0, 1 - abs(t - tf) / 0.07) for tf in flashes] + [0.0])
-    sky('#4A2A8A', '#140A36', 1.0 + 2.5 * fl, 0.26 + 1.2 * fl, 1.2 + 14 * fl, '#C8B8FF', 50, 40, cloud=('#5A3A9A', 0.6)); lights()
+    sky('#4A2A8A', '#140A36', 1.0 + 2.5 * fl, 0.26 + 1.2 * fl, 1.2 + 14 * fl, '#C8B8FF', 50, 40, cloud=('#5A3A9A', 0.6)); lights(); charlight(0.65, 70)
 
 def pre_all(t):
     hide_all_chars()
