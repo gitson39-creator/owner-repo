@@ -402,3 +402,23 @@ Udział po zmianie: W ~22%, N ~44%, Z ~27%, D ~7%. Wnętrza nadal poniżej wzorc
 | s19 | 44,0–48,0 | płaczące twarze (białe oczy, niebieskie strumienie łez), ciasna grupa |
 | s20 | 7,0 | zbliżenie zakapturzonej z uśmieszkiem i zielonym blaskiem |
 | s21 | 73,5 | koniec w pół akcji, bez outro |
+
+### 14.8 Braki naszego potoku względem wzorca (przegląd kodu kb.py / finish_king.py)
+| Cecha wzorca | Nasz potok dziś | Co dodać |
+|---|---|---|
+| Bloom ognia, świec, trucizny, księżyca | brak (Eevee Next nie ma już przełącznika bloom; brak węzła Glare i brak bloomu w finish) | bloom w `finish_king.py`: progowanie jasnych pikseli, rozmycie gaussa w 2 skalach, dodanie ~0,35–0,6 |
+| Odbicia na posadzkach | `use_raytracing` domyślnie wyłączone (RT=0) | RT=1 tylko w ujęciach z błyszczącą posadzką albo udawane odbicie (lustrzana kopia z niską opacją) |
+| Smugi światła we wnętrzach (god rays) | brak | stożki/klin z materiałem emisyjno-przezroczystym (tani zamiennik wolumetrii na CPU) |
+| Podwójna ekspozycja przy przenikaniu | jest (tails + blend XF klatek) | zostawić 4–6 klatek, zawsze w ruchu kamery |
+| Motion blur szarpnięć | post-blur (`MB`) | zostawić; kamera musi się szybciej ruszać, inaczej blur nie zadziała |
+| Kolor | grade SAT/GEXP/CON | zostaje jako dostrojenie; główna zmiana to treść kadru (rozdz. 14.1) |
+| Cząsteczki (żar, drzazgi, kurz, konfetti) | pojedyncze obiekty ręcznie | prosty system cząstek w Pythonie per klatka (pozycja = f(t), emisja) |
+
+### 14.9 Tablice „wzorzec | nasz” dla wszystkich 21 ujęć (`ref_king/a2/z/board0-2.jpg`)
+Każde ujęcie k12 (stille st3/st4) obok klatki wzorca z tabeli 14.7. Wspólne różnice we wszystkich 21 parach:
+- W 17 z 21 par nasz kadr to zielona trawa i błękitne niebo, a wzorzec to ciemnoczerwone, fioletowe i złote wnętrze albo noc.
+- Nasze tło jest puste (gładkie ściany, trawa z kropkami kwiatów). Wzorzec ma wzór na każdej powierzchni i rekwizyt na 1. planie.
+- Nasza postać wygląda jak „kołek”: wysoki gładki biały walec togi, cienkie patyczki rąk, gładka błyszcząca głowa z rumieńcami. We wzorcu jest beczułka z liniami zbroi lub szaty, grube rękawy, matowa płaska skóra, ciężkie rysy.
+- Nasze zwierzęta (orzeł, żółw, mewa) są gładkie i błyszczące jak zabawki. Trzeba im dać te same reguły: mat, rysowane oczy, tekstury piór i pancerza z liniami.
+- Kompozycja: s03 (teatr) i s11 (trzęsienie ziemi) nie mają żadnego tłumu ani gęstości, a odpowiadające im ujęcia wzorca (uczta, drzwi) są najgęstsze w filmie.
+Wniosek: poprawki z 14.5 i mapowanie z 14.6 trzeba wykonać w całości. Pojedyncze korekty nie wystarczą.
