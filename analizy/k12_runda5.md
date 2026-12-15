@@ -158,3 +158,11 @@ Pomiar ruchu kamery (qa/cammot.py, LK flow + affine, 15 fps, mediany):
 Przyczyna: ORBIT z rundy 2 — RATEK 1.9 (prędkość krążenia ×1.9) + łuk-szarpnięcie WHIPA 62° co 1.2 s wewnątrz każdego ujęcia.
 Wzorzec: dominuje ciągły najazd, szarpnięcie tylko przy przejściu na nowy obiekt (to zostaje: przejścia camseq).
 v13 = RATEK 0.3 WHIPA 0 PUSHK 1.6 ZOOMK 0.2 + MATTE=0 FILLK 2 KEYK 1.3 + grade v12 (start 15:26 UTC).
+
+## Runda 13 (v13, 2026-12-15) — poprawka kamery ("kamera caly czas sie kreci")
+Ustawienia: MATTE=0 FILLK=2.0 KEYK=1.3 RATEK=0.3 WHIPA=0 PUSHK=1.6 ZOOMK=0.2, grade v12.
+Ruch kamery (qa/cammot.py, mediana): pan 23.5 %W/s (p90 59.4) | zoom 19.8 %/s | roll 4.0 deg/s
+  wzorzec: pan 20.8 (p90 97.5) | zoom 23.9 | roll 2.3 ; v12: pan 44.6 | zoom 19.6 | roll 4.6
+Kolor (145 klatek): sat .706 lum .358 edge .140 dark .116 red .233 gold .355 purple .190 hi .095 locstd .069
+  skin med .151 (wzorzec .100), too yellow .015; top/side/centre .322/.335/.479
+Do dalszej pętli: roll 4.0 vs 2.3, lum za wysoka (+.04), skora za duza/jasna (cieniowanie twarzy), red .233 vs .278, hi .095 vs .140.

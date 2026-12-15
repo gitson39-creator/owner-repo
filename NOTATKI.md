@@ -928,3 +928,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 2026-12-15 k12 runda 11: płaskie twarze = MATTE=1 w kgc (round 2). v13 render z MATTE=0 FILLK=2 KEYK=1.3 + grade v12. Użytkownik napisał "?" po długim raporcie — odpowiadać krótko po polsku i nie przerywać pętli.
 - 2026-12-15 użytkownik: "dlaczego kamera cały czas się kręci?" → pan 2× wzorca (ORBIT RATEK 1.9 + WHIPA 62°/1.2 s). v13: RATEK 0.3 WHIPA 0 PUSHK 1.6 ZOOMK 0.2. Zawsze mierzyć ruch kamery qa/cammot.py przed renderem.
 - Użytkownik pisał, że nie dostał filmu — wysłałem ponownie. Po każdym gotowym filmie upewnić się, że plik został wysłany (SendUserFile).
+- 2026-12-15 18:10 UTC: k12 TURTLE HOUSE v13 wyslany (poprawka kamery: orbita x0.3, bez 62° szarpniec, najazd x1.6 + zoom 0.2). Pan 23.5 vs wzorzec 20.8 (v12 44.6). Szczegoly: analizy/k12_runda5.md runda 13.
