@@ -628,3 +628,10 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Siatka parametrów (stroke 1–3, cień dx 0–1, dy 0–5, pozycja): najlepsze dopasowanie **Montserrat ExtraBold 34 px, obrys 2 px, cień czarny przesunięty dx +1, dy +2 px** (przy 480 szer.).
 - Przy 1080×1920 (×2,25): **font 76 px, obrys 4–5 px, cień dx +2, dy +5 px**, cień twardy (bez rozmycia lub rozmycie ≤1 px), czarny 100%.
 - Szerokość „gamestop” z obrysem: wzorzec 184 px, nasz render 183 px ✓.
+
+## 33. Utwór 1 – barwa i rytm do syntezy
+- Onsety: 164 w 27,5 s, **IOI mediana 0,163 s = szesnastki przy 92 BPM** (p25 0,116, p75 0,209).
+- Obwiednia: spadek do −20 dB w **~0,20 s** → krótki pluck (pizzicato/marimba), bez sustainu.
+- Harmoniczne/perkusja: +20,8 dB → prawie bez perkusji; szczyt widma 721 Hz (~F#5), centroid 1328 Hz.
+- Dźwięki (chroma na onsetach): C#, F#, A, D, B, A# – arpeggia akordów **F#m / D / Bm / F#** w oktawie 5, szesnastkami.
+- Synteza: sinus + 2. i 3. harmoniczna (0,4/0,15), atak 3 ms, zanik wykładniczy τ≈0,06 s; drugi głos dzwonek (sinus ×4 częst., cichszy −12 dB) na ćwierćnutach; bez basu i bębnów.
