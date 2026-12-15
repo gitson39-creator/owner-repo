@@ -666,3 +666,9 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Mediana F0 224 Hz. Refren „the entire X”: „entire” 237–262 Hz, X 241–270 Hz (**+10–20% nad medianą**), a na szczycie eskalacji „entire planet!” **329 → 380 Hz (+70%)** – krzyk radości.
 - Słowa z „!” (4): mediana **376 Hz** (+68%). Słowa kończące zdanie: F0 jak reszta (222 Hz), ale **dłuższe: 0,26 s vs 0,18 s** (wydłużenie frazy zamiast spadku tonu).
 - Wniosek do skryptu v3: wykrzykniki TYLKO na szczytach (u nas: „my room was already clean!”, „That worked too!”, „straight to Christmas!”, „free Wi-Fi forever!”), refren „So I skipped…” zwykłą kropką; Scruffy v3 sam podnosi ton na „!” (sprawdzić w nagraniu: F0 słów z „!” ≥ +40%).
+
+## 38. Kroje szyldów – test porównawczy (render vs kadr „SOLD! / OWNED BY”)
+- Porównano Luckiest Guy, Lilita One, Montserrat Black, Fredoka: **wzorzec = Montserrat Black** (geometryczne okrągłe O i D, szerokie litery, płaskie zakończenia) – NIE krój „komiksowy”. To samo: „NUGGETS FREE FOREVER!”, „PRESIDENT PETER”, „PETER PLAYS”, „AMOUNT OWED”.
+- Wyjątki: „BURGER BARN” – skondensowany gruby (≈ Lilita One); „LAW #1…” – maszynowy (≈ Special Elite), brązowy; dopiski – marker (Permanent Marker).
+- Pobrane do `scratchpad/fonts/`: Montserrat-VF (warianty Thin…Black), LilitaOne, LuckiestGuy, SpecialElite, Fredoka-VF, PermanentMarker. (Uwaga: stare Fredoka.ttf/Nunito.ttf miały 378 B – były uszkodzone, usunięte.)
+- Poprawka §12 („gruby, okrągły, ozdobny krój typu Luckiest Guy”) → **Montserrat Black** dla większości szyldów.
