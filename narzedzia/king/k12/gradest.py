@@ -12,7 +12,15 @@ def bloom(im):
 def grade(im):
     a = np.asarray(im).astype(np.float32) / 255.0
     g = a.mean(axis=2, keepdims=True); a = g + (a - g) * SAT
-    P = float(os.environ.get('CPIV', '0.5')); a = (a - P) * CON + P; BP = float(os.environ.get('BP', '0')); a = (a - BP) / (1 - BP); a = np.clip(a, 0, 1) ** GEXP; a[..., 0] *= 1.02; a[..., 2] *= 0.985
+    if os.environ.get('LCON') == '1':
+        P = float(os.environ.get('CPIV', '0.5')); BP = float(os.environ.get('BP', '0')); C = float(os.environ.get('CON', '1.05'))
+        L0 = np.clip(0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2], 1e-4, None)[..., None]
+        L1 = np.clip(((L0 - P) * C + P - BP) / (1 - BP), 0, None); a = np.clip(a, 0, None) * (L1 / L0)
+        m = a.max(axis=2, keepdims=True); a = np.where(m > 1, a / np.maximum(m, 1e-6), a)
+        a = a ** float(os.environ.get('GEXP', '1.0'))
+    else:
+        P = float(os.environ.get('CPIV', '0.5')); a = (a - P) * CON + P; BP = float(os.environ.get('BP', '0')); a = (a - BP) / (1 - BP); a = np.clip(a, 0, 1) ** GEXP
+    a[..., 0] *= float(os.environ.get('RMUL', '1.02')); a[..., 2] *= 0.985
     VG = float(os.environ.get('VIG', '0'))
     if VG:
         hh, ww = a.shape[:2]; yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32); rr = ((xx / ww - 0.5) ** 2 + (yy / hh - 0.45) ** 2) / 0.5

@@ -94,3 +94,18 @@ v8 top .366 side .367 centre .444, dark side .109 dark centre .121.
 Wniosek: wzorzec ma ciemniejszą górę i boki kadru (winieta/cienie przy krawędziach), środek identyczny.
 Kontrast z pivotem 0.5 obniża lum; dodano do finish_king/gradest: CPIV (pivot kontrastu), BP (punkt czerni), VIG (winieta, środek y=0.45).
 v9 = finish na klatkach v8: CON 1.25 CPIV 0.3 VIG 0.6 GEXP 0.82 (reszta jak v7).
+
+## Runda 9/10/11 — grade na klatkach v8 (bez renderu)
+| | v9 (VIG .6, CON 1.25 piv .3, G .82) | v10 (+HSH .6 PSH .88 G .85) | wzorzec |
+|---|---|---|---|
+| sat | .719 | .733 | .712 |
+| lum | .322 | .311 | .317 |
+| edge | .155 | .152 | .144 |
+| dark | .095 | .112 | .128 |
+| red/gold/purple | .252/.347/.161 | .264/.295/**.199** | .278/.305/.199 |
+| hi | .114 | .114 | .140 |
+| top/side/centre | .325/.339/.480 | .318/.331/.474 | .298/.352/.450 |
+| skin med | .117 | **.068** | .100 |
+v10: skóra uciekła w żółć (hue≥48: .066 vs wzorzec .008) — kontrast per-kanał przycina R=1 a G rośnie.
+Poprawka: LCON=1 — kontrast na luminancji z zachowaniem odcienia + kompresja max-kanału (bez przycinania), RMUL = wzmocnienie R.
+v11: LCON=1 RMUL 1.04 SAT 1.9 CON 1.2 CPIV .3 VIG .6 GEXP .8 PSH .82 HSH .85.
