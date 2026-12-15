@@ -146,3 +146,15 @@ Stan: v12 = najlepsza wersja. Dalsze zbliżenie wymaga przebudowy treści (duże
 kgc.soft_mat/head_mat przy MATTE=1: roughness 1, specular 0, emisja 0.35 → brak cieniowania bryły. Wzorzec: miękkie cieniowanie + połysk.
 Stills A/B (6 ujęć, grade v12): MATTE=1 skin .093 hi .090 | MATTE=0 skin .065 hi .049 (twarze za ciemne) | MATTE=0 FILLK 2 KEYK 1.3 skin .081 hi .082, edge bez zmian — twarze jasne z cieniowaniem.
 v13 = pełny render: MATTE=0 FILLK=2.0 KEYK=1.3 + grade v12 (start 14:44 UTC).
+
+## Runda 12 — kamera "cały czas się kręci" (uwaga użytkownika)
+Pomiar ruchu kamery (qa/cammot.py, LK flow + affine, 15 fps, mediany):
+| | pan %W/s (p90) | zoom %/s | roll °/s |
+|---|---|---|---|
+| wzorzec | 20.8 (97.5) | 23.9 | 2.3 |
+| v12 | 44.6 (148.9) | 19.6 | 4.6 |
+| podgląd A: RATEK .6 WHIPA 0 PUSHK 1.6 | 27.1 (60.1) | 10.9 | 3.6 |
+| podgląd B: RATEK .4 WHIPA 0 PUSHK 1.6 ZOOMK .2 | 26.4 (56.8) | 20.7 | 3.5 |
+Przyczyna: ORBIT z rundy 2 — RATEK 1.9 (prędkość krążenia ×1.9) + łuk-szarpnięcie WHIPA 62° co 1.2 s wewnątrz każdego ujęcia.
+Wzorzec: dominuje ciągły najazd, szarpnięcie tylko przy przejściu na nowy obiekt (to zostaje: przejścia camseq).
+v13 = RATEK 0.3 WHIPA 0 PUSHK 1.6 ZOOMK 0.2 + MATTE=0 FILLK 2 KEYK 1.3 + grade v12 (start 15:26 UTC).

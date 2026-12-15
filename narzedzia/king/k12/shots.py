@@ -45,7 +45,7 @@ def yaw_to(p, q, off=0.0):
 
 # ---------------------------------------------------------------- round 2 camera: continuous orbits / dollies, a whip every ~1.2 s
 RK = float(os.environ.get('RK', '0.85')); RATEK = float(os.environ.get('RATEK', '1.9')); WHIPA = float(os.environ.get('WHIPA', '62'))
-RMIN = float(os.environ.get('RMIN', '1.35'))
+RMIN = float(os.environ.get('RMIN', '1.35')); PUSHK = float(os.environ.get('PUSHK', '1.0')); ZOOMK = float(os.environ.get('ZOOMK', '0.0'))
 WHIPS = (1.0, 2.2, 3.4, 4.6, 5.8, 7.0)
 def ORBIT(c, r, a0, rate, h=0.25, fov=66, push=0.12, t0=0.0, dz=0.0, rmin=None):
     """camera circles subject c (Vector or callable) at radius r; a=0 -> camera on the subject's -Y side (in front of a yaw-0 character)"""
@@ -53,8 +53,8 @@ def ORBIT(c, r, a0, rate, h=0.25, fov=66, push=0.12, t0=0.0, dz=0.0, rmin=None):
         cc = c() if callable(c) else Vector(c); u = lt - t0
         R_ = r * RK; H_ = max(h * RK, 0.30 * R_) if h >= 0 else h * RK      # round 3: close (face 25-45% of width), slightly from above
         sg = 1 if rate >= 0 else -1; wk = sum(smooth((u - tw) / 0.3) for tw in WHIPS if tw < u + 0.01)   # whip arcs every ~1.2 s
-        a = math.radians(a0 + rate * RATEK * u + sg * WHIPA * wk); rr = max(R_ * max(0.35, 1 - push * u), RMIN if rmin is None else rmin)      # round 3: push-in never closer than RMIN
-        return cc + Vector((rr * math.sin(a), -rr * math.cos(a), H_ * rr / R_)), cc + Vector((0, 0, dz)), fov
+        a = math.radians(a0 + rate * RATEK * u + sg * WHIPA * wk); rr = max(R_ * max(0.35, 1 - push * PUSHK * u), RMIN if rmin is None else rmin)      # round 3: push-in never closer than RMIN
+        return cc + Vector((rr * math.sin(a), -rr * math.cos(a), H_ * rr / R_)), cc + Vector((0, 0, dz)), math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) / (1 + ZOOMK * max(0.0, u))))
     return f
 def LINE(p0, p1, g0, g1, t0, t1, f0=70, f1=None):
     def f(lt):
