@@ -497,3 +497,26 @@ Ciągłość:
 - Oświetlenie: domyślne Roblox „Future/ShadowMap”, jasne, białe wnętrza, miękkie cienie, lekki bloom lamp sufitowych, połyskliwa marmurowa podłoga (odbicia).
 - Źródła: devforum.roblox.com/t/how-to-make-roblox-animations-for-trailersyoutube/2572053 ; videohighlight.com/v/qGhhl_mp5Pk ; devforum.roblox.com/t/how-to-do-highlight-animation-effect/3935040
 - Wniosek dla nas (Blender): EEVEE, światło dzienne białe (bez niebieskiego nieba w kadrze wnętrz), ambient wysoki, cienie miękkie, bloom na lampach, podłoga z teksturą marmuru + lekki połysk; kamera = statyczne kadry + krótkie liniowe pushe.
+
+## 17. Katalog twarzy (decale) – szczegóły do odtworzenia
+Wszystkie twarze: płaskie czarne kreski na kremowej/beżowej skórze (#F2D9B8–#EAD3B0), BEZ rumieńców, BEZ brwi brązowych (brwi = czarne grube kreski tylko w wybranych minach).
+1. **neutral** – dwa pionowe czarne owale (oczy, ~8% szer. głowy) + krótka pozioma kreska ust. Najczęstsza.
+2. **O / zdziwienie** – oczy-owale + małe czarne „o” usta (czasem czerwone wnętrze).
+3. **smug/grin** – szeroki biały uśmiech z zębami (czarny obrys), oczy łuki ^ ^ lub zmrużone.
+4. **wściekła** – brwi ukośne \ / grube, oczy kreski, usta krzywa lub „O” z zębami; wąsy dla dorosłych.
+5. **zmartwiona** – brwi /\ smutne, oczy z białym błyskiem, usta falista linia (~).
+6. **zakochana** – różowe serca zamiast oczu (półprzezroczyste) + kreska „u”.
+7. **chciwość** – zielone $ w oczach + ogromny biały uśmiech.
+8. **szaleństwo** – żółte gwiazdki w oczach + czerwone otwarte usta z obwódką.
+9. **płacz/pot** – kropla potu niebieska przy skroni (decal dodatkowy).
+10. **zirytowana** (kobieta) – półprzymknięte oczy z rzęsami, płaska kreska.
+Grubość kreski ≈ 3–4% szer. głowy; brak gradientów; twarz zmienia się na słowo-klucz (cięcie, nie morph).
+Fryzury: UGC „strand” (pasma, kępki), jasny blond, brąz, kręcone; dużo objętości ponad głową. Ubrania: tekstury koszul (garnitur czarny z białą koszulą i krawatem, bluzy), spodnie z teksturą dżinsu.
+Głowa: klasyczny walec Roblox z zaokrągleniem, szer. ~1,2× tułowia/2.
+
+## 18. Oświetlenie i plan
+- Wnętrza: biel/kremy, kolorowe akcenty (prostokąty kolorowe na ścianie, czerwona lada, żółty szyld), sufit biały z lampą-bloomem.
+- Cienie: miękkie, krótkie, kontaktowe pod postaciami; brak mocnych kontrastów; twarz zawsze oświetlona frontalnie.
+- Plener: niebo jasnoniebieskie przechodzące w biel przy horyzoncie, mgła/haze rozjaśniająca dal, domki podmiejskie, asfalt szary z białymi pasami.
+- Podłoga: marmur szary/biały z żyłkami i połyskiem.
+- Kolor: niskie nasycenie całości (sat 0.18) – akcenty nasycone, ale tylko na małej powierzchni.
