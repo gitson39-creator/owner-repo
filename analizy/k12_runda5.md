@@ -139,3 +139,5 @@ Finish v12: OUTNAME=… BP=0.05 LMIX=0.3 LCON=1 RMUL=1.06 SAT=1.9 CON=1.3 CPIV=0
 - HDS (rozjaśnienie najjaśniejszych do bieli): hi +.007–.010, przy .5 traci złoto.
 Wniosek: statystyki obrazu v12 ≈ wzorzec; pozostała różnica hi wynika z treści scen (białe/kremowe duże jasne powierzchnie, ogień) i modelowania twarzy (cieniowanie bryły).
 Opcje (domyślnie wyłączone): GLOSS_R/GLOSS_S, TORCHK/MOONK/GOLDK, WALLK (world/shots), HDS/HDT/HWT/LMIX/LCON/RMUL/BP/CPIV/VIG (finish).
+- Światło postaci: FILLK .45/KEYK 1.6 oraz klucz z boku (KEYX 1.8, KEYROT) — twarze wizualnie bez zmian (płaskie przez emisję materiałów postaci), skin spada .092→.056 → odrzucone.
+Stan: v12 = najlepsza wersja. Dalsze zbliżenie wymaga przebudowy treści (duże jasne kremowe/białe powierzchnie, ogień, cieniowanie bryły twarzy bez emisji).

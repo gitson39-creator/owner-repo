@@ -101,7 +101,7 @@ for r_ in _roots:
             if m and m.use_nodes and m.name not in CHAR_MATS and 'Principled BSDF' in m.node_tree.nodes:
                 CHAR_MATS[m.name] = (m, m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value)
 _kd = bpy.data.lights.new('camkey', 'AREA'); _kd.shape = 'DISK'; _kd.size = 1.2; _kd.color = lin('#FFE6CC')[:3]
-KEYL = bpy.data.objects.new('camkey', _kd); link(KEYL); KEYL.parent = CAM; KEYL.location = (0.35, 0.45, 0.1)
+KEYL = bpy.data.objects.new('camkey', _kd); link(KEYL); KEYL.parent = CAM; KEYL.location = (float(os.environ.get('KEYX', '0.35')), float(os.environ.get('KEYY', '0.45')), 0.1); KEYL.rotation_euler = (0, math.atan2(float(os.environ.get('KEYX', '0.35')), 1.5) * float(os.environ.get('KEYROT', '0')), 0)
 try: _kd.use_shadow = False
 except Exception: pass
 FILLK = float(os.environ.get('FILLK', '1.0')); KEYK = float(os.environ.get('KEYK', '1.0'))
