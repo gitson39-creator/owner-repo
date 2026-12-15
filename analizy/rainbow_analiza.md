@@ -464,3 +464,36 @@ Uwagi:
 | 107 | 98.03–99.47 | push | What would you buy if you found this card? | Karta na asfalcie, najazd + flara (pętla) |
 
 **Cięcie na granicy słowa:** mediana 0,000 s od początku najbliższego słowa (p25 −0,032, p75 +0,033), 92% cięć w ±0,1 s. Cięcia często wypadają tuż przed rzeczownikiem-pointą (rainbow, card., McDonald’s, nuggets, forever., F, VIP, entire), który dostaje własne ujęcie z szyldem lub wstawką.
+
+## 15. Kadrowanie wszystkich 107 ujęć (środkowa klatka każdego ujęcia, `ref_rb/mid/sheet_1-3.png`)
+
+| Plan | Liczba | Udział | Numery ujęć |
+|---|---|---|---|
+| CU/ECU (głowa 35–60% szerokości) | 13 | 12% | 7, 15, 16, 18, 47, 50, 56, 61, 77, 78, 81, 102, 104 |
+| MCU (głowa + tors) | 17 | 16% | 3, 4, 8, 10, 11, 12, 27, 37, 39, 40, 49, 59, 88, 92, 95, 98, 105 |
+| MS (cała postać lub 2–3 postacie, często zza biurka/lady) | 30 | 28% | — |
+| WS / fasada / szyld / kosmos / z lotu ptaka | 17 | 16% | — |
+| Wstawka rekwizytu (z góry 45–70° albo od frontu) | 22 | 21% | — |
+| Ekran 2D na cały kadr | 8 | 7% | — |
+
+Wysokość i kierunek kamery:
+- Prawie zawsze na wysokości oczu postaci lub lekko wyżej (5–15° w dół).
+- Szyldy i fasady z dołu lub na wprost. Rekwizyty z góry.
+- Postacie przeważnie od przodu lub w 3/4. Widok zza pleców (≈10 ujęć) tylko gdy grupa patrzy na szyld, tablicę lub ekran.
+- Często pierwszy plan: blat, lada, biurko z plakietką (PRESIDENT PETER, PRINCIPAL), który zasłania dolną część kadru.
+
+Kompozycja:
+- Postać w środku kadru albo lekko z boku.
+- Napis wypada na torsie postaci (62% wysokości), więc głowa jest nad napisem, w pasie 25–50% wysokości.
+
+Ciągłość:
+- Ten sam plan zdjęciowy trwa 2–6 ujęć (np. GameStop: ujęcia 9–17, Gabinet Owalny: 63–100 z przerwami).
+- Po wyjściu na wstawkę albo ekran wraca się do postaci w tym samym planie.
+
+## 16. Jak takie filmy są robione (research)
+- Kanały „In this town…” nagrywają sceny w **Roblox Studio** (własne mapy z darmowych modeli Toolbox), postacie = awatary R6 graczy/UGC.
+- Animacja: **Moon Animator 2** albo wbudowany Animation Editor; kamera ustawiana skryptem / Moon (keyframe'y kamery), stąd 68% statycznych ujęć i krótkie, liniowe pushe.
+- Montaż w CapCut/Premiere: cięcia co ~0,9 s na onsetach słów, napisy jedno słowo (Montserrat ExtraBold, biały + cienki czarny kontur), muzyka biblioteczna pod głosem bez duckingu, głos TTS przyspieszony.
+- Oświetlenie: domyślne Roblox „Future/ShadowMap”, jasne, białe wnętrza, miękkie cienie, lekki bloom lamp sufitowych, połyskliwa marmurowa podłoga (odbicia).
+- Źródła: devforum.roblox.com/t/how-to-make-roblox-animations-for-trailersyoutube/2572053 ; videohighlight.com/v/qGhhl_mp5Pk ; devforum.roblox.com/t/how-to-do-highlight-animation-effect/3935040
+- Wniosek dla nas (Blender): EEVEE, światło dzienne białe (bez niebieskiego nieba w kadrze wnętrz), ambient wysoki, cienie miękkie, bloom na lampach, podłoga z teksturą marmuru + lekki połysk; kamera = statyczne kadry + krótkie liniowe pushe.
