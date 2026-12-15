@@ -583,3 +583,4 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - **Zmiana twarzy w trakcie ujęcia bez cięcia** dokładnie na słowie-kluczu (neutral → serduszka na „crush”, kl. 177→178) – podmiana tekstury w 1 klatce.
 - Postać stojąca w MS: zupełnie nieruchoma przez 1 s (Rose, 184–194).
 - Wniosek do animacji: pose() statyczne, jedna interpolacja ease-out 0,3–0,6 s na ujęcie (ręka/obrót/wjazd szyldu), set_face na onsecie słowa-klucza.
+- z_09 (60–67,5 s): szyld „HAPPY NATIONAL LEO DAY” **pojawia się skokowo** w trakcie ujęcia (kl. 624, bez animacji); nagłówek kalendarza zmienia się skokowo NATIONAL HOLIDAY → EVERY FRIDAY → NEW WEEK dokładnie na słowie (kl. 652, 667) przy niemal stałym kadrze → podmiana tekstur na onsecie słowa = główny gag. Machnięcie ręką Leo 0,3 s (609–612). Ujęcia kalendarza: powolny najazd.
