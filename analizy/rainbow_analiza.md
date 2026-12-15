@@ -520,3 +520,10 @@ Głowa: klasyczny walec Roblox z zaokrągleniem, szer. ~1,2× tułowia/2.
 - Plener: niebo jasnoniebieskie przechodzące w biel przy horyzoncie, mgła/haze rozjaśniająca dal, domki podmiejskie, asfalt szary z białymi pasami.
 - Podłoga: marmur szary/biały z żyłkami i połyskiem.
 - Kolor: niskie nasycenie całości (sat 0.18) – akcenty nasycone, ale tylko na małej powierzchni.
+
+## 19. Parametry ruchów kamery (do skryptu ujęć)
+- push (15×): mediana 1,07 s, zoom 7,8 %/s (≈ +8% skali na ujęcie), dryf 4 %W/s → w Blenderze: dolly-in ~6–8% dystansu na 1 s, liniowo (bez ease).
+- pull (5×): 0,6 s, −4,7 %/s, pan 8,7 %W/s.
+- pan (9×): 0,7 s, 4,2 %W/s – powolny, liniowy.
+- static (74×): pan < 0,5 %W/s → kamera absolutnie nieruchoma (zero szumu/handheld).
+- Brak roll, brak whipów, brak shake.
