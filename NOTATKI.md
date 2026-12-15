@@ -916,3 +916,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 2026-12-14 22:05 UTC — k12 round 5
 - v4 QA: edge 0.124 (gate passed), but the fortune teller's face was too pale under the tent light. Faces in 72% of frames against 84% in the reference; gold 0.196.
 - Fixes: yellower skin (FT #F2C463, everyone else #F5C766), weaker "turned pale" effect, s20 camera now in front of her face. Rendering v5 (from 22:05). Details: analizy/k12_runda5.md.
+
+## 2026-12-15 02:50 UTC — k12 v6
+- v6 passes all round-4 gates (edge 0.124, faces 0.79, gold 0.204). turtle_house.mp4 is in the repo (86 MB) and was sent to the user.
+- Remaining gaps vs reference: gold 0.204 vs 0.305, sat 0.664 vs 0.712 → round 7 continues ("do skutku").
+- The container restarts sometimes: qk.sh can resume from the existing frames (don't delete frames/).

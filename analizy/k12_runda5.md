@@ -37,3 +37,17 @@ Fixes v6:
 - s01 vision: camera on her face (FTY+85), orb out of frame.
 - s20 second segment FTY+85.
 Test stills: face hue 39–45°, sat 0.67–0.74, skinfrac 0.040–0.045 per frame (>0.03) in s01/s20.
+
+## v6 result (turtle_house.mp4 in repo, 1080×1920, 72.49 s, 86 MB)
+| metric | v6 | ref | gate |
+|---|---|---|---|
+| edge | 0.124 | 0.144 | ≥0.11 ✓ |
+| min raw edge per shot | 0.052 (s13) | — | ≥0.04 ✓ |
+| skin >3% | 0.79 | 0.84 | ≥0.75 ✓ |
+| skin median | 0.079 | 0.100 | ≥0.07 ✓ |
+| gold | 0.204 | 0.305 | ≥0.20 ✓ |
+| purple | 0.158 | 0.199 | ≥0.15 ✓ |
+| red | 0.304 | 0.278 | ≤0.33 ✓ |
+| lum | 0.301 | 0.317 | 0.28–0.36 ✓ |
+| hi | 0.106 | 0.140 | ≥0.10 ✓ |
+All round-4 gates passed. Remaining gaps vs reference: gold −0.10, sat −0.05, edge −0.02, purple −0.04, highlights −0.03 → round 7.
