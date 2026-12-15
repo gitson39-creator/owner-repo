@@ -672,3 +672,10 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Wyjątki: „BURGER BARN” – skondensowany gruby (≈ Lilita One); „LAW #1…” – maszynowy (≈ Special Elite), brązowy; dopiski – marker (Permanent Marker).
 - Pobrane do `scratchpad/fonts/`: Montserrat-VF (warianty Thin…Black), LilitaOne, LuckiestGuy, SpecialElite, Fredoka-VF, PermanentMarker. (Uwaga: stare Fredoka.ttf/Nunito.ttf miały 378 B – były uszkodzone, usunięte.)
 - Poprawka §12 („gruby, okrągły, ozdobny krój typu Luckiest Guy”) → **Montserrat Black** dla większości szyldów.
+
+## 39. Trzeci przegląd środkowych klatek (mid/sheet_1) – scenografia wnętrz
+- Wnętrza mają **duże okna na ulicę** (widać domki, auta, niebo) – to one rozjaśniają kadr i dają błękit w tle wnętrz (ujęcia 5, 6, 8, 10, 32, 35, 36).
+- **Sufit często w kadrze**: biały z prostokątnymi panelami świetlnymi (emisja + bloom) – ujęcia 29–30, 33, 35; kamera wtedy na wysokości pasa postaci, lekko w górę.
+- Lady/blaty: kolorowe (zielona, żółta, czerwona w cegiełki), blat jasny marmur; regały z kolorowymi kostkami-pudełkami (gry) = tanie wypełnienie kolorem.
+- Plan „od tyłu” (29, 30): trzy postacie tyłem przed tablicą menu – czytelny układ do szyldów.
+- CU (7, 18): kamera na wysokości oczu, głowa ~55% szerokości, tło = jasna ściana z kolorowymi prostokątami (rozmyte lekko przez niską rozdzielczość, nie DOF).
