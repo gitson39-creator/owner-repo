@@ -594,3 +594,8 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
   → u nas: planeta Ziemia z tabliczką „YEAR 3000” wbijaną z góry (67); kosmici machają transparentami (71).
 - z_12 (82,5–90 s): spinner **obraca się** (fioletowy łuk); czerwona kreska **rośnie przez zielony $** w 0,1 s; Rose **podnosi kartę do oczu** (0,3 s, 857–863) twarz O; **drobny druk trzymany 2,6 s – najdłuższe ujęcie filmu** (873–898), kadr nieruchomy, żółte podświetlenie, napisy lektora lecą po tekście → u nas ujęcie 82 (cała kwestia „Max, every second you skip…” w JEDNYM długim, nieruchomym kadrze ~2,3 s).
 **Koniec trzeciego przeglądu (wszystkie 15 arkuszy 10 kl./s).**
+
+## 27. Obsada i czas ekranowy (z opisów 107 ujęć; dolna granica)
+- Bohater (Peter) ≥32 ujęć / ≥26% czasu (realnie ~40% z ujęciami, gdzie jest w tle), przyjaciel Leo 7 ujęć / 7%, sympatia Rose 8 / 9%, nauczycielka 4 / 3%, dyrektor 3 / 2% (finał), rodzice 2, kasjer 1, NASA 1, tłum dzieci 1.
+- Pozostałe ~50% czasu: szyldy, rekwizyty, ekrany UI, plany ogólne miejsc – **połowa filmu to nie postacie**.
+- U nas (storyboard): Max ~31 ujęć, Noah 5, Lily 8, mama 5, nauczycielka 3, Mikołaj 2, kosmici 2, dzieci 2 → zgodne proporcje.
