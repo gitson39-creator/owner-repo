@@ -709,3 +709,14 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 | Postacie | R6, tekstury ubrań 2D, włosy z płatków/pasm, decale klasyczne duże; bez idle | oko |
 | Gagi | podmiana szyldu (obrót/zjazd/opad), stempel, liczniki co klatkę, stosy rosną, UI telefonu, rysowanie po rekwizycie, mina na słowie | storyboard |
 | Pętla | ostatnie ujęcie = pierwsze ujęcie przedmiotu, najazd + flara | oko |
+
+## 42. Porównanie obrazowe: DANCE TOWN (nasz) vs wzorzec – konkretne błędy do uniknięcia
+1. **Ośnieżone góry i pagórki w tle** – we wzorcu tło to domki, kuliste drzewa, latarnie i blade niebo; gór brak. → usunąć pierścień gór/wzgórz z b_base.
+2. **Noc i ciemne granaty** (ok. 40% kadrów DT) – wzorzec 85% jasnych ujęć. → noc tylko w ujęciach 60–61 (Noah), kosmos 67.
+3. **Bryły zbyt zaokrąglone (bevel 0,12–0,26)** – wzorzec: ostrzejsze R6 (bevel ~0,04–0,06 tułów/kończyny, głowa walec). → rbox bev ≤0,06.
+4. **Twarze małe, „kawaii”, brązowe brwi, uśmiech z zębami w kącie** – wzorzec: duże czarne decale (oczy 0,14 szer. głowy, miny 70–90% twarzy). → nowe decale.
+5. **Pływające tabliczki-etykiety („PLAN 1”, „MAYOR”, „STATUE”)** – we wzorcu brak etykiet UI nad głowami; tekst jest W ŚWIECIE (szyld, plakietka na biurku, tablica). → zero fit_tag.
+6. **Szerokokątna perspektywa i kamera z dołu tuż przy postaci** (zniekształcenia) – wzorzec: ogniskowa umiarkowana (pion. FOV ~40–50°), kamera na wysokości oczu. → fov 40–45°, dystans większy.
+7. **Ubrania jednolite + doklejone bryły (kieszeń, sznurki 3D)** – wzorzec: tekstury 2D na prostych bryłach (sznurki, krawat, koszula NARYSOWANE). → tekstury PIL na tułów/ręce/nogi.
+8. **Nuty/efekty latające, disco, światła kolorowe** – wzorzec: brak efektów, poza celowymi gagami. → bez dekoracyjnych FX.
+9. **Napis niżej i bez grubego obrysu/cienia** → §32.
