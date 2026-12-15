@@ -683,3 +683,10 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
   → u nas: Noah „ASSISTANT NOAH” plakietka z dołu (59), Max przy mównicy „MAX · CLASS OF SKIP” (42–43), tablica „MATH CLASS” z kredą (16).
 - mid/sheet_3 (73–107): ekrany UI stanowią zwarty blok w zwrocie (89–94: 4 z 6 ujęć to ekrany) → zwrot opowiadany „interfejsem”; kosmos = czarne tło z kropkami gwiazd, planety-kule z łatkami; finał w plenerze: kamera nisko przy ziemi, auta z reflektorami, białe kartki-cząsteczki; ostatnie ujęcie: przedmiot na asfalcie z białymi pasami po bokach (kadr z góry, ~60°).
   → u nas zwrot (73–84) też blokiem UI: ekran pilota TIME LOAN DUE, drobny druk, licznik YEARS SKIPPED.
+
+## 40. Mina „shocked” i ręka R6 z bliska (2,6 s)
+- Oczy: czarne owale (h:w ≈ 1,25) z **białą kropką-odblaskiem w lewym górnym rogu** (~30% średnicy oka); rozstaw ≈ 0,35 szer. głowy, nieco bliżej siebie niż w neutralnej.
+- Usta: czarne „O” (pionowy owal, ~0,22 szer. głowy) z **białym błyskiem/zębami w środku** (biały półksiężyc u góry).
+- Ręka R6 = koniec ramienia bez dłoni: prostopadłościan w kolorze skóry od mankietu w dół (~35% długości ramienia); mankiet = pikselowy biały pasek z czarną kreską.
+- Asfalt: ciemnoszary #4E5566 z gęstym jasnym ziarnem (granulat, skala ziarna ~1/200 szer. kadru), pasy białe matowe #F2F2F2, krawężnik jasny.
+- Fasady tła: kremowe ściany #E8E2D0, niebieskie drzwi/okna #2D63C8, bordowe daszki #8E3A4A.
