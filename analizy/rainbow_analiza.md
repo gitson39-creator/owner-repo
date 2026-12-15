@@ -649,3 +649,8 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 | ujęć | 11 | 9 | 14 | 11 | 13 | 13 | 9 | 7 | 11 | 9 |
 - **Hak najszybszy (324 sł./min)**, środek równy 250–300, zwrot (80–90 s) przyspiesza do 306, kara/CTA wolniej (246). Gęstość cięć 7–14 / 10 s; najwolniej montowane 70–80 s (kosmos, długie plany).
 - Dla nas: w głosie nie zmieniamy tempa sztucznie (jedno atempo), ale hak (L1–L2) pisany krótkimi słowami → wyjdzie szybszy; w zwrocie więcej cięć.
+
+## 36. Czwarty przegląd 10 kl./s – arkusze parzyste
+- z_02 (7,5–15 s): bohater **wchodzi tyłem do kamery przez drzwi** sklepu (WS, 1 s); konsola **unoszona nad głowę** (0,3 s) z oczami-gwiazdkami; **światła RGB komputera zmieniają kolor** co ~0,3 s (jedyny „ambient” ruch); **wózek zapełnia się** – pudełka gier pojawiają się po jednym co ~2 klatki i piętrzą (cała sekunda, 118–131); **paragon wydłuża się** do podłogi (13–15 s) z napisem TOTAL na końcu; szyld sklepu z dołu, przycięty u góry.
+- z_04 (22,5–30 s): wstawka ołówka zupełnie statyczna 0,8 s; błysk przechodzi po karcie (242–243, 2 klatki); okrągła tabliczka SOLD **wlatuje z lewej** przy głowie (255–256); **tablica menu i żółty szyld opadają z sufitu, wahając się na zawiasie** (263–268, 0,5 s); głowy inżynierów **wynurzają się zza lady** (290–297, 0,7 s); trójka postaci od przodu stoi idealnie nieruchomo 0,6 s.
+  → u nas: stos testów rośnie po jednym (ujęcie 17), góra brokułów rośnie (93), szyld „NO MORE MONDAYS” opada z zawiasem (52), ekran „SKIP AD” (TV) jak RGB – miganie dozwolone.
