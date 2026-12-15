@@ -302,7 +302,7 @@ U nas obraz rusza się 2–4× za dużo. Wzorzec jest spokojny, a ruch jest celo
 | Rozrzut RMS p10–p90 | 4,4 dB | 5,3 dB |
 | Crest | 13,5 dB | 15,3 dB |
 
-Wniosek dla naszego głosu: górnoprzepustowy ~150 Hz, +3–4 dB w 2–4 kHz, mocniejsza kompresja.
+Wniosek dla naszego głosu (wstępny, pomiar na miksie DANCE TOWN przed atempo): górnoprzepustowy ~150 Hz, +3–4 dB w 2–4 kHz, mocniejsza kompresja. **Zastąpione przez §21** (pomiar po atempo 1,585 – różnica pasm prawie znika).
 
 **Harmonia muzyki** (chroma, akordy):
 - Utwór 1 (0–27,7 s): D-dur / h-moll, akordy D, F#m, Bm, A(#). Górna linia melodii w oktawie 5 (D5–A5, staccato ósemkami).
@@ -348,7 +348,7 @@ Uwagi:
 - Scruffy Duck v3 (jak zawsze dla Roblox);
 - pauzy skrócone do ≤0,14 s;
 - atempo ~1,58 (dobrane tak, by tempo wyszło ~282 sł./min);
-- EQ: HPF 150 Hz, +3 dB 2–4 kHz, kompresja;
+- EQ: ~~HPF 150 Hz, +3 dB 2–4 kHz, kompresja~~ → **wg §21: HPF 70 Hz, +1,5 dB @3 kHz, +1,5 dB @200 Hz, bez kompresji** (pomiar po atempo; stara rada przesadzała);
 - start 0,0 s.
 
 ## 14. Pełna lista ujęć (107) z tekstem lektora
