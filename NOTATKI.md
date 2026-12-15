@@ -921,3 +921,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - v6 passes all round-4 gates (edge 0.124, faces 0.79, gold 0.204). turtle_house.mp4 is in the repo (86 MB) and was sent to the user.
 - Remaining gaps vs reference: gold 0.204 vs 0.305, sat 0.664 vs 0.712 → round 7 continues ("do skutku").
 - The container restarts sometimes: qk.sh can resume from the existing frames (don't delete frames/).
+- 03:20 UTC k12 v7 (grade only, finish params SAT=1.6 HSH=0.85 PSH=0.8 GEXP=0.9): colour matches the reference (gold 0.313 vs 0.305, red 0.263 vs 0.278, faces 0.93). Sent to the user. Remaining: edge 0.126 vs 0.144, highlights 0.107 vs 0.140.
+- Disk is nearly full (2 GB free): deleted old proj*/out and map*/out (the films are in the repo).

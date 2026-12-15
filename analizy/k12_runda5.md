@@ -51,3 +51,19 @@ Test stills: face hue 39–45°, sat 0.67–0.74, skinfrac 0.040–0.045 per fra
 | lum | 0.301 | 0.317 | 0.28–0.36 ✓ |
 | hi | 0.106 | 0.140 | ≥0.10 ✓ |
 All round-4 gates passed. Remaining gaps vs reference: gold −0.10, sat −0.05, edge −0.02, purple −0.04, highlights −0.03 → round 7.
+
+## Round 7 — grade only (no re-render): SAT 1.3→1.6, HSH 0.4→0.85, PSH 0.7→0.8, GEXP 0.95→0.9
+Search on 49 sample frames: HSH raises gold and lowers red; PSH holds purple; GEXP<1 brightens.
+| metric | v6 | v7 | ref |
+|---|---|---|---|
+| sat | 0.664 | 0.694 | 0.712 |
+| lum | 0.301 | 0.321 | 0.317 |
+| red | 0.304 | 0.263 | 0.278 |
+| gold | 0.204 | **0.313** | 0.305 |
+| purple | 0.158 | 0.177 | 0.199 |
+| skin med / >3% / >8% | .079/.79/.50 | .107/.93/.61 | .100/.84/.60 |
+| edge | 0.124 | 0.126 | 0.144 |
+| dark | 0.118 | 0.100 | 0.128 |
+| hi | 0.106 | 0.107 | 0.140 |
+| locstd | 0.064 | 0.065 | 0.079 |
+Colour now matches the reference. Remaining: edge/local contrast (−0.02/−0.014), highlights −0.03, low edge band 0.051 vs 0.090 (smooth areas: sky, tent).
