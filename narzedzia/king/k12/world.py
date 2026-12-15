@@ -147,7 +147,7 @@ for k in range(10):      # gold chains of beads hanging from the roof
     for j in range(7): ball('bead', 0.045, (r0 * math.cos(a), r0 * math.sin(a), 3.1 - 0.12 * j), cmat('bead%d' % (k % 3), ['#E8A61C', '#D81030', '#20A060'][k % 3], 0.4, 0.4), seg=8)
 pouf_m = cmat('poufm', '#E2A01A', 0.7, 0.1)
 for (x, y) in ((0, 1.3), (0, -0.62)): o = ball('pouf', 0.36, (x, y, 0.1), pouf_m, (1, 1, 0.42)); add_ink(o, 0.015)
-FT = KChar('ft', FC + 'ft_atlas.png', (0, 1.25, 0), H=1.45, skin='#F2C463', cloth_tex=FC + 'ft_cloth.png', sleeve='#1E3A1E', girth=1.15, skirt=0.2, hair='hood', hairc='#1E3A1E', expr='mystic')
+FT = KChar('ft', FC + 'ft_atlas.png', (0, 1.25, 0), H=1.45, skin='#F0A85A', cloth_tex=FC + 'ft_cloth.png', sleeve='#1E3A1E', girth=1.15, skirt=0.2, hair='hood', hairc='#1E3A1E', expr='mystic')
 for sx in (-1, 1):   # big gold hoop earrings
     bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.12, major_segments=24, minor_segments=6); e = bpy.context.object
     e.parent = FT.headr; e.location = (sx * FT.R * 1.0, 0, -FT.R * 0.45); e.scale = (FT.R * 0.22,) * 3; e.rotation_euler = (0, math.radians(90), 0); e.data.materials.append(GOLD); add_ink(e, FT.R * 0.05)

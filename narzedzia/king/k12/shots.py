@@ -108,7 +108,7 @@ FILLK = float(os.environ.get('FILLK', '1.0')); KEYK = float(os.environ.get('KEYK
 def charlight(fill, key):
     for m, b0 in CHAR_MATS.values(): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = b0 / 0.35 * fill * FILLK
     _kd.energy = key * KEYK
-def L_tent(): sky('#5A1A60', '#2A0A40', 1.0, 0.9, 0.0, '#B98CFF', 60, -30); lights(tent=True); charlight(0.55, 22)
+def L_tent(): sky('#5A1A60', '#2A0A40', 1.0, 0.9, 0.0, '#B98CFF', 60, -30); lights(tent=True); charlight(0.4, 14)
 def L_night(clouds=0.35): sky('#5A1FA8', '#1A0848', 1.0, 0.34, 2.0, '#8A6CFF', 38, 60, cloud=('#7A4AC8', clouds)); lights(torches=True); charlight(0.5, 18)
 def L_gold(elev=14, az=-20, e=4.2): sky('#FF8A3A', '#5A2A9A', 1.0, 0.32, e, '#FFA050', elev, az, cloud=('#FFB0B8', 0.85)); lights(); charlight(0.4, 10)
 def L_day(): sky('#BFE8FF', '#1FB7F2', 1.0, 0.36, 5.0, '#FFE6C0', 52, 30, cloud=('#FFFFFF', 0.9)); lights(); charlight(0.35, 6)
@@ -153,7 +153,7 @@ def s01(lt, d):
     fh, ah = HD(FT, -0.05), HD(AESY, -0.04)
     camseq(lt, [(0.0, LINE((1.7, -1.1, 1.4), (-0.55, -0.95, 1.3), (0, 0.35, 1.04), (0, 0.7, 1.2), 0.0, 1.2, 72, 66)),     # orb + fortune teller behind it (round 4: orb no longer fills the frame)
                 (1.2, ORBIT(fh, 1.5, FTY + 30, -40, 0.35, 66, 0.15, 1.2)),                                                     # arc onto the fortune teller
-                (th - 0.45 - S0('s01'), ORBIT(ORB.location, 0.9, -10, 30, 0.12, 60, 0.2, th - 0.45 - S0('s01'), rmin=0.75)),              # the vision in the orb
+                (th - 0.45 - S0('s01'), ORBIT(fh, 1.05, FTY + 85, -15, 0.05, 60, 0.25, th - 0.45 - S0('s01'))),              # round 6: her face lit by the vision (orb stays low in frame, never blown out)
                 (TP('his head') - 0.2 - S0('s01'), ORBIT(ah, 0.8, AYY - 30, 45, 0.25, 68, 0.2, TP('his head') - 0.2 - S0('s01')))])  # whip to his scream
 
 # ===================================================================== S02 STREET NIGHT: never walks into a house again
@@ -199,7 +199,7 @@ def s04(lt, d):
     FT.pose(FTP, FTY, t, sit=1.0, lean=12 * g, armL=(55 + 30 * g, 10, 40 - 30 * g), armR=(55 + 30 * g, 10, 40 - 30 * g))
     AESY.pose(AYP, AYY - 4, t, sit=1.0, lean=8 * g, armL=(20, 15, 50), armR=(20 + 55 * g, 5, 50 - 40 * g))
     pale = smooth((t - TP('turned pale')) / 0.5)
-    set_skin(FT.headm, mix_hex(FT.skin, '#D8F0E0', 0.45 * pale))
+    set_skin(FT.headm, mix_hex(FT.skin, '#F2D8A0', 0.5 * pale))
     exseq(FT, t, [(0, 'mystic'), (TP('grabbed'), 'think'), (TP('turned pale'), 'shock'), (TP('he believed') - 0.1, 'scared')])
     exseq(AESY, t, [(0, 'think'), (TP('turned pale'), 'worried'), (TP('he believed'), 'scared')])
     hands = lambda: (FT.handw('R') + AESY.handw('R')) * 0.5
@@ -462,7 +462,7 @@ def s20(lt, d):
     exseq(FT, t, [(0, 'smug'), (TP('house did'), 'mystic'), (TP('fall on his head', 2), 'grin')])
     _orb_b.inputs['Emission Color'].default_value = lin('#3CFF6A'); _orb_b.inputs['Emission Strength'].default_value = 0.7
     fh = HD(FT, -0.05)
-    camseq(lt, [(0.0, ORBIT(fh, 1.8, FTY + 75, -20, 0.45, 68, 0.2)), (1.4, ORBIT(fh, 1.15, FTY + 40, 20, 0.4, 62, 0.2, 1.4))])   # round 5: always her face, never the back of the hood
+    camseq(lt, [(0.0, ORBIT(fh, 1.8, FTY + 75, -20, 0.45, 68, 0.2)), (1.4, ORBIT(fh, 1.15, FTY + 85, -20, 0.4, 62, 0.2, 1.4))])   # round 5: always her face, never the back of the hood
 
 # ===================================================================== S21 TENT: it was just the turtle's house (turtle on the table by the orb)
 def s21(lt, d):

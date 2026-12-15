@@ -27,3 +27,13 @@ Per shot (qa/pershot.py): skin fails in s01 (1/9), s04 (2/7), s20 (0/6), s16 (6/
 - s04 pale effect at 45 % strength.
 - s20 camera: orbits FTY+75 → and FTY+40, always in front of her face.
 - Test stills (st5g) confirm yellow faces in the tent and front framing in s20.
+
+## v5 result → round 6
+v5 (72.479 s): edge 0.124, gold **0.201** (gate passed), faces in only 0.72 of frames (no change). Per-shot: s01 1/9, s04 2/7, s20 0/6.
+Cause (qa/face.py measurement of face pixels): in the tent the face rendered at hue ~58° (yellow-white, highlight blown by charlight 22), outside the 22–48° band; sat 0.4.
+The s01 vision close-up = a fully white orb (unreadable).
+Fixes v6:
+- L_tent charlight(0.55,22) → (0.4,14); FT skin #F0A85A (orange-yellow); pale = 50% mix towards #F2D8A0 (cream instead of grey-green).
+- s01 vision: camera on her face (FTY+85), orb out of frame.
+- s20 second segment FTY+85.
+Test stills: face hue 39–45°, sat 0.67–0.74, skinfrac 0.040–0.045 per frame (>0.03) in s01/s20.
