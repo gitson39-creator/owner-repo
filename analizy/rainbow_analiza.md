@@ -491,7 +491,7 @@ Ciągłość:
 - Po wyjściu na wstawkę albo ekran wraca się do postaci w tym samym planie.
 
 ## 16. Jak takie filmy są robione (research)
-- Kanały „In this town…” nagrywają sceny w **Roblox Studio** (własne mapy z darmowych modeli Toolbox), postacie = awatary R6 graczy/UGC.
+- (hipoteza z researchu, nie z pomiaru) Kanały „In this town…” nagrywają sceny w **Roblox Studio** (własne mapy z darmowych modeli Toolbox), postacie = awatary R6 graczy/UGC.
 - Animacja: **Moon Animator 2** albo wbudowany Animation Editor; kamera ustawiana skryptem / Moon (keyframe'y kamery), stąd 68% statycznych ujęć i krótkie, liniowe pushe.
 - Montaż w CapCut/Premiere: cięcia co ~0,9 s na onsetach słów, napisy jedno słowo (Montserrat ExtraBold, biały + cienki czarny kontur), muzyka biblioteczna pod głosem bez duckingu, głos TTS przyspieszony.
 - Oświetlenie: domyślne Roblox „Future/ShadowMap”, jasne, białe wnętrza, miękkie cienie, lekki bloom lamp sufitowych, połyskliwa marmurowa podłoga (odbicia).
@@ -617,3 +617,9 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - §6 odblaski w oczach → tylko w niektórych minach; neutralna bez odblasku.
 - §2 „pauzy ≤0,26 s” → cel produkcyjny wg testu §13: pauzy przycinane do ≤0,14 s + atempo ~1,58 (maks. 0,26 s to górna granica wzorca).
 - §12 rada EQ (HPF 150, +3 dB, kompresja) → zastąpiona §21 (HPF 70, +1,5 dB @3k i @200 Hz, bez kompresji).
+
+## 31. Ujęcia a zdania (pomiar words.json × shots.json)
+- 48 zdań; **ujęć na zdanie: mediana 3** (rozkład: 1×5, 2×13, 3×15, 4×9, 5×4, 6×1, 7×1); zdanie mediana 9 słów / 1,9 s.
+- **4,36 słowa na ujęcie**.
+- **45 z 47 zdań zaczyna się cięciem** (±0,12 s) → nowe zdanie = nowe ujęcie, prawie zawsze.
+- Nasz storyboard: 425 słów / 96 ujęć = 4,4 sł./ujęcie ✓; zdania 1-ujęciowe (L6, L13, L23–25, L32, L36) ≈ 7 ✓.
