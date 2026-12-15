@@ -165,9 +165,9 @@ Ruch daje **montaż i animacja postaci/rekwizytów**, nie kamera.
   - zła (brwi V);
   - krzyżyki w oczach.
 
-  Linie czarne, grube, z białymi odblaskami w oczach.
+  Linie czarne, grube. Biały odblask w oczach tylko w minach „shocked”/„worried”; neutralna = pełne czarne owale (patrz §17, §25).
 - **Animacja:**
-  - idle z lekkim kołysaniem, gesty ramion (wskazanie, uniesione ręce, trzymanie przedmiotu w dłoni);
+  - **bez idle** (postać zamrożona między akcjami – patrz §26), gesty ramion (wskazanie, uniesione ręce, trzymanie przedmiotu w dłoni);
   - schylanie się po kartę, obrót głowy do kamery;
   - postacie wychylają się zza szyldu;
   - brak lip-syncu (usta to naklejka).
@@ -611,3 +611,9 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Głos (stem demucs, okna 3 s): −13,0…−14,6 dB RMS – stały; muzyka −28,3…−31,4 dB → **muzyka 15–17 dB pod głosem przez cały film**, bez duckingu, bez narastania na końcu.
 - Przejście U1→U2 (~27,7 s): **twarde cięcie bez przejścia** (U1 ma rytmiczne pulsowanie pluck −26/−42 dB, od 27,8 s U2 równy poziom −31…−33 dB z basem). Brak efektu, brak ciszy.
 - Do miksu: voice −14 dB RMS, music −30 dB RMS; master limiter do ~−9 LUFS.
+
+## 30. Errata po przeczytaniu całości
+- §6 „idle z lekkim kołysaniem” → poprawione: brak idle (pomiar 10 kl./s, §26).
+- §6 odblaski w oczach → tylko w niektórych minach; neutralna bez odblasku.
+- §2 „pauzy ≤0,26 s” → cel produkcyjny wg testu §13: pauzy przycinane do ≤0,14 s + atempo ~1,58 (maks. 0,26 s to górna granica wzorca).
+- §12 rada EQ (HPF 150, +3 dB, kompresja) → zastąpiona §21 (HPF 70, +1,5 dB @3k i @200 Hz, bez kompresji).
