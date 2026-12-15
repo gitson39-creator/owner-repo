@@ -739,3 +739,7 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Kadr wyższej jakości niż plik 480p: **drewno biurka = realistyczna tekstura słojów** (Roblox Wood), plakietka czarna z **złotym Montserrat ExtraBold** („VICE PRESIDENT LEO”), balony błyszczące (gładki plastik z odblaskiem), ściana kremowa #F1E9C2, drzwi białe.
 - Wniosek: oryginał był ostry (wgrany co najmniej 720p) – miękkość pliku wzorca to kompresja pobrania. **Nie rozmywamy celowo**; render 720p → 1080 lanczos wystarczy.
 - Ta sama miniatura pokazuje, że YouTube wybrał kadr z mega-uśmiechem + plakietką → warto mieć w środku filmu wyrazisty kadr „postać + tabliczka z tytułem” (u nas ujęcie 59 „ASSISTANT NOAH”).
+
+## 47. Weryfikacja synchronizacji słów (ASR na stemie głosu vs na miksie)
+- Whisper large-v3-turbo na czystym głosie (demucs) vs na miksie: **467 = 467 słów, różnica onsetów mediana 0,000 s, p90 |Δ| 0,020 s** → words.json jest dokładny do 1 klatki; wszystkie pomiary cięć/napisów (§4, §14, §31, §43) są wiarygodne.
+- Dla nas: timing napisów i cięć liczyć whisperem na czystym głosie przed dodaniem muzyki (ten sam model).
