@@ -734,3 +734,8 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Mediana ujęcia: **62% klatek z ruchem** (p25 37%, p75 89%); całkowicie nieruchomych ujęć tylko **13/107**; ujęć ruchomych >80% klatek: 35.
 - Łącznie 61% klatek ma ruch >1% (pushe, gesty, liczniki, wjazdy), ale ruch jest MAŁY (mediana zmienionych pikseli 2,5%).
 - Korekta planu technicznego: render „tylko klatek dynamicznych” zaoszczędzi ~35–40% (nie 50%). Nie zamrażać całych ujęć na siłę – każde ujęcie ma mieć 1 małą akcję lub wolny push.
+
+## 46. Okładka (cover.png 1280×720, auto-miniatura YouTube z ~61 s)
+- Kadr wyższej jakości niż plik 480p: **drewno biurka = realistyczna tekstura słojów** (Roblox Wood), plakietka czarna z **złotym Montserrat ExtraBold** („VICE PRESIDENT LEO”), balony błyszczące (gładki plastik z odblaskiem), ściana kremowa #F1E9C2, drzwi białe.
+- Wniosek: oryginał był ostry (wgrany co najmniej 720p) – miękkość pliku wzorca to kompresja pobrania. **Nie rozmywamy celowo**; render 720p → 1080 lanczos wystarczy.
+- Ta sama miniatura pokazuje, że YouTube wybrał kadr z mega-uśmiechem + plakietką → warto mieć w środku filmu wyrazisty kadr „postać + tabliczka z tytułem” (u nas ujęcie 59 „ASSISTANT NOAH”).
