@@ -661,3 +661,8 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - z_14 (97,5–99,5 s): wywrotki sypią kartki – **cząsteczki papieru lecą w powietrzu** z bloomem słońca; **ostatnie ujęcie: ciągły najazd ~1,5 s od daleka do bliska (≈ +60% skali)** na przedmiot na asfalcie, w ostatnich klatkach **gwiazdka-flara** (krzyżowy błysk) na przedmiocie → ostatnie ujęcie ma najmocniejszy najazd w filmie.
   → u nas: ujęcia 95–96 (pilot na asfalcie) – długi najazd + flara krzyżowa; mina „:3” dla Noaha/Lily przy psotach (np. 63, 59).
 **Koniec czwartego przeglądu – wszystkie 15 arkuszy 10 kl./s obejrzane dwukrotnie.**
+
+## 37. Prozodia lektora (pYIN na stemie głosu × words.json)
+- Mediana F0 224 Hz. Refren „the entire X”: „entire” 237–262 Hz, X 241–270 Hz (**+10–20% nad medianą**), a na szczycie eskalacji „entire planet!” **329 → 380 Hz (+70%)** – krzyk radości.
+- Słowa z „!” (4): mediana **376 Hz** (+68%). Słowa kończące zdanie: F0 jak reszta (222 Hz), ale **dłuższe: 0,26 s vs 0,18 s** (wydłużenie frazy zamiast spadku tonu).
+- Wniosek do skryptu v3: wykrzykniki TYLKO na szczytach (u nas: „my room was already clean!”, „That worked too!”, „straight to Christmas!”, „free Wi-Fi forever!”), refren „So I skipped…” zwykłą kropką; Scruffy v3 sam podnosi ton na „!” (sprawdzić w nagraniu: F0 słów z „!” ≥ +40%).
