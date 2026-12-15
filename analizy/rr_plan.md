@@ -84,100 +84,102 @@ Skróty: MS plan średni, MCU półzbliżenie, CU zbliżenie, WS plan ogólny/sz
 |---|---|---|---|---|
 | 1 | In | MS | P | Max na pasach, ulica przedmieścia, pilot na asfalcie w kadrze; twarz neutral→O na „found” |
 | 2 | golden | INS | P | złoty pilot na asfalcie z góry, jeden czerwony przycisk SKIP, błysk |
-| 3 | lying | MCU | S | Max pochylony, O-face |
-| 4 | only | INS | S | pilot w dłoni |
+| 3 | on | MCU | S | Max pochylony, O-face |
+| 4 | It | INS | S | pilot w dłoni |
 | 5 | Skip | INS | P | ECU przycisku „SKIP” |
-| 6 | thought | MS | S | Max z pilotem przy ulicy, skeptic |
-| 7 | mom | MS | S | mama w drzwiach, angry |
+| 6 | I | MS | S | Max z pilotem przy ulicy, skeptic |
+| 7 | but | MS | S | mama w drzwiach, angry |
 | 8 | clean | WS | S | bałagan w pokoju (ubrania, pudła pizzy) |
-| 9 | pressed | INS | S | kciuk wciska przycisk |
-| 10 | somehow | WS | S | ten sam kadr co 8 – pokój czysty (podmiana) |
+| 9 | I | INS | S | kciuk wciska przycisk |
+| 10 | And | WS | S | ten sam kadr co 8 – pokój czysty (podmiana) |
 | 11 | clean | MCU | S | Max star eyes |
-| 12 | straight | WS | S | furgonetka lodziarska + długa kolejka dzieci |
+| 12 | So | WS | S | furgonetka lodziarska + długa kolejka dzieci |
 | 13 | skipped | MS | S | Max przy okienku, kolejka za nim, grin |
 | 14 | line | WS | S | dzieci w kolejce angry |
-| 15 | worked | CU | P | Max z lodem, star eyes |
-| 16 | math | WS | S | klasa, tablica „MATH CLASS” → stempel SKIPPED |
-| 17 | test | INS | S | stos testów, stemple SKIPPED sypią się |
-| 18 | broccoli | INS | S | talerz brokułów |
+| 15 | That | CU | P | Max z lodem, star eyes |
+| 16 | Then | WS | S | klasa, tablica „MATH CLASS” → stempel SKIPPED |
+| 17 | every | INS | S | stos testów, stemple SKIPPED sypią się |
+| 18 | and | INS | S | talerz brokułów |
 | 19 | hundred | UI | S | licznik „BROCCOLI SKIPPED” 0→100 YEARS (co klatkę) |
-| 20 | Noah | MS | S | Noah na kanapie z padem, angry |
+| 20 | When | MS | S | Noah na kanapie z padem, angry |
 | 21 | level | UI | S | TV „LEVEL 1 · DAY 1,095” |
-| 22 | skipped | UI | S | TV „GAME COMPLETE!” |
+| 22 | I | UI | S | TV „GAME COMPLETE!” |
 | 23 | game | CU | S | Noah star eyes |
-| 24 | crush | CU | P | Max heart eyes |
+| 24 | My | CU | P | Max heart eyes |
 | 25 | Lily | MS | S | Lily w śniegu, kurtka, sad |
-| 26 | summer | WS | S | plaża, Lily w letnim stroju, smile |
-| 27 | noticed | MS | S | Lily ogląda pilota, worried |
+| 26 | so | WS | S | plaża, Lily w letnim stroju, smile |
+| 27 | Lily | MS | S | Lily ogląda pilota, worried |
 | 28 | hourglass | INS | P | tył pilota: mała klepsydra + drobny druk |
-| 29 | battery | CU | S | Max smile |
-| 30 | watched | MS | S | Max i Lily na kanapie przed TV (od tyłu/3/4) |
-| 31 | ad | UI | S | TV „Ad 1 of 1 · 1:59:59” |
-| 32 | pressed | INS | S | kciuk na przycisku |
-| 33 | said | UI | S | „This ad cannot be skipped” |
-| 34 | magic | CU | P | Max O-face |
-| 35 | morning | WS | S | fasada szkoły „OAKVILLE SCHOOL” |
+| 29 | but | CU | S | Max smile |
+| 30 | Then | MS | S | Max i Lily na kanapie przed TV (od tyłu/3/4) |
+| 31 | and | UI | S | TV „Ad 1 of 1 · 1:59:59” |
+| 32 | I | INS | S | kciuk na przycisku |
+| 33 | It | UI | S | „This ad cannot be skipped” |
+| 34 | Even | CU | P | Max O-face |
+| 35 | The | WS | S | fasada szkoły „OAKVILLE SCHOOL” |
 | 36 | teacher | MS | S | nauczycielka angry z kartką |
 | 37 | detention | INS | S | różowa kartka „DETENTION” |
-| 38 | skipped | MCU | S | Max wciska, smug |
+| 38 | So | MCU | S | Max wciska, smug |
 | 39 | year | WS | S | baner „SCHOOL YEAR” → „SKIPPED!” |
-| 40 | graduated | MS | S | Max w birecie z dyplomem |
+| 40 | I | MS | S | Max w birecie z dyplomem |
 | 41 | five | INS | S | dyplom „DIPLOMA · MAX · 5 MINUTES” |
-| 42 | speech | WS | S | scena, mównica, publiczność |
+| 42 | and | WS | S | scena, mównica, publiczność |
 | 43 | Skip | CU | P | Max przy mikrofonie, grin |
-| 44 | teacher | MS | S | nauczycielka angry |
+| 44 | Then | MS | S | nauczycielka angry |
 | 45 | retirement | MS | S | nauczycielka na leżaku, okulary, „RETIRED” |
-| 46 | kids | WS | S | tłum dzieci z transparentami „SKIP MONDAY” |
+| 46 | Soon | WS | S | tłum dzieci z transparentami „SKIP MONDAY” |
 | 47 | begging | MCU | S | dziecko worried |
 | 48 | Mondays | INS | S | kalendarz MONDAY |
-| 49 | skipped | CU | P | Max wciska |
+| 49 | So | CU | P | Max wciska |
 | 50 | Monday | INS | S | kalendarz: kolumna MON przekreślona, stempel |
-| 51 | calendar | UI | S | „SUN → TUE” |
+| 51 | The | UI | S | „SUN → TUE” |
 | 52 | Tuesday | WS | S | ulica, baner „NO MORE MONDAYS” |
-| 53 | states | UI | S | telefon „Messages (9,999+)” |
+| 53 | Then | UI | S | telefon „Messages (9,999+)” |
 | 54 | messaging | MCU | S | Max z telefonem O-face |
-| 55 | America | INS | S | mapa USA na ścianie → stempel „CHRISTMAS” |
+| 55 | So | INS | S | mapa USA na ścianie → stempel „CHRISTMAS” |
 | 56 | Christmas | WS | S | ośnieżone miasto, lampki, choinka |
 | 57 | Santa | MS | S | Mikołaj w piżamie, shock |
-| 58 | pajamas | WS | P | Mikołaj cały, szlafmyca, miś |
-| 59 | Noah | MS | S | Noah z plakietką „ASSISTANT”, grin |
-| 60 | bedtime | MS | S | Noah nocą gra, star eyes |
+| 58 | He | WS | P | Mikołaj cały, szlafmyca, miś |
+| 59 | Then | MS | S | Noah z plakietką „ASSISTANT”, grin |
+| 60 | He | MS | S | Noah nocą gra, star eyes |
 | 61 | night | INS | S | zegar 3:00 AM |
-| 62 | brother's | WS | S | scena, braciszek przy pianinie, „PIANO RECITAL 3 HOURS” |
+| 62 | Lily | WS | S | scena, braciszek przy pianinie, „PIANO RECITAL 3 HOURS” |
 | 63 | recital | MS | S | Lily w widowni wciska; tablica → „THE END” |
-| 64 | boring | UI | S | TV „BORING PART” + pasek postępu skacze |
+| 64 | She | UI | S | TV „BORING PART” + pasek postępu skacze |
 | 65 | movie | CU | S | Lily smile |
-| 66 | celebrate | MS | S | Max na ulicy ręce w górze, star eyes |
+| 66 | To | MS | S | Max na ulicy ręce w górze, star eyes |
 | 67 | planet | WS | P | Ziemia z kosmosu |
 | 68 | three | WS | S | szyld „WELCOME TO YEAR 3000” |
-| 69 | flying | WS | L | latające auta nad miastem |
+| 69 | with | WS | L | latające auta nad miastem |
 | 70 | Wi-Fi | INS | S | szyld „FREE WI-FI FOREVER” |
-| 71 | aliens | WS | S | UFO na ulicy, kosmici |
+| 71 | But | WS | S | UFO na ulicy, kosmici |
 | 72 | homework | MCU | S | kosmita z kartką „HOMEWORK” |
-| 73 | license | INS | S | prawo jazdy „MAX · DRIVER LICENSE” |
-| 74 | remote | INS | S | pilot z migającą czerwoną diodą |
+| 73 | I | INS | S | prawo jazdy „MAX · DRIVER LICENSE” |
+| 74 | when | INS | S | pilot z migającą czerwoną diodą |
 | 75 | beeping | CU | S | Max worried |
 | 76 | Time | UI | S | ekran pilota „TIME LOAN DUE” |
-| 77 | pressed | INS | S | kciuk |
-| 78 | instead | INS | P | ekran pilota z lustrzanym odbiciem |
+| 77 | I | INS | S | kciuk |
+| 78 | But | INS | P | ekran pilota z lustrzanym odbiciem |
 | 79 | mirror | MS | S | Max przed lustrem |
 | 80 | Lily | MS | S | Lily czyta tył pilota, worried |
 | 81 | tiny | INS | P | ECU drobnego druku |
-| 82 | every | UI | S | pełnoekranowy napis drobnego druku (jak „LAW #1”) |
+| 82 | Max | UI | S | pełnoekranowy napis drobnego druku (jak „LAW #1”) |
 | 83 | life | CU | S | Max shock |
-| 84 | eighty | UI | S | licznik „YEARS SKIPPED: 87” (co klatkę) |
-| 85 | long | MS | S | odbicie: stary Max z siwą brodą |
+| 84 | I | UI | S | licznik „YEARS SKIPPED: 87” (co klatkę) |
+| 85 | I | MS | S | odbicie: stary Max z siwą brodą |
 | 86 | beard | CU | P | stary Max shock |
-| 87 | mom | MS | S | mama w drzwiach, ta sama, evil grin |
-| 88 | age | CU | S | mama grin |
-| 89 | twenty | WS | S | rząd ciężarówek z brokułami na ulicy |
+| 87 | Suddenly | MS | S | mama w drzwiach, ta sama, evil grin |
+| 88 | still | CU | S | mama grin |
+| 89 | with | WS | S | rząd ciężarówek z brokułami na ulicy |
 | 90 | broccoli | INS | S | paka pełna brokułów |
 | 91 | Good | MS | S | mama z talerzem brokułów, smug |
 | 92 | grandpa | CU | S | stary Max worried |
-| 93 | hundred | WS | S | góra brokułów na stole |
+| 93 | You | WS | S | góra brokułów na stole |
 | 94 | vegetables | CU | S | stary Max crying |
 | 95 | What | MS | S | pilot leży znów na ulicy, Max (młody) wchodzi w kadr – pętla |
 | 96 | found | INS | P | pilot na asfalcie (= ujęcie 2) |
+
+Cięcia (po §43): 49/96 = 51% na słowie funkcyjnym rozpoczynającym frazę (wzorzec 58%).
 
 Proporcje: postacie (MS/MCU/CU) 49/96 = 51%, INS 21%, WS 19%, UI 12% (wzorzec: 51/21/16/7–10). Statyczne 79/96 = 82% → przy montażu zamienić ~10 S na P, by dojść do ~70%.
 
