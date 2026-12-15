@@ -141,3 +141,8 @@ Wniosek: statystyki obrazu v12 ≈ wzorzec; pozostała różnica hi wynika z tre
 Opcje (domyślnie wyłączone): GLOSS_R/GLOSS_S, TORCHK/MOONK/GOLDK, WALLK (world/shots), HDS/HDT/HWT/LMIX/LCON/RMUL/BP/CPIV/VIG (finish).
 - Światło postaci: FILLK .45/KEYK 1.6 oraz klucz z boku (KEYX 1.8, KEYROT) — twarze wizualnie bez zmian (płaskie przez emisję materiałów postaci), skin spada .092→.056 → odrzucone.
 Stan: v12 = najlepsza wersja. Dalsze zbliżenie wymaga przebudowy treści (duże jasne kremowe/białe powierzchnie, ogień, cieniowanie bryły twarzy bez emisji).
+
+## Runda 11 — przyczyna płaskich twarzy: MATTE=1 (od rundy 2)
+kgc.soft_mat/head_mat przy MATTE=1: roughness 1, specular 0, emisja 0.35 → brak cieniowania bryły. Wzorzec: miękkie cieniowanie + połysk.
+Stills A/B (6 ujęć, grade v12): MATTE=1 skin .093 hi .090 | MATTE=0 skin .065 hi .049 (twarze za ciemne) | MATTE=0 FILLK 2 KEYK 1.3 skin .081 hi .082, edge bez zmian — twarze jasne z cieniowaniem.
+v13 = pełny render: MATTE=0 FILLK=2.0 KEYK=1.3 + grade v12 (start 14:44 UTC).

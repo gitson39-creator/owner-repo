@@ -925,3 +925,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Disk is nearly full (2 GB free): deleted old proj*/out and map*/out (the films are in the repo).
 - 2026-12-15 k12 v8: edge .151 (wzorzec .144), pasma krawędzi zgodne. Braki: dark .076/.128, hi .106/.140, purple .163/.199. Runda 9: wzorzec ma ciemniejsze krawędzie/górę kadru → finish_king dostał CPIV/BP/VIG (domyślnie wyłączone, inne filmy bez zmian). v9 = sam finish na klatkach v8.
 - 2026-12-15 k12 v12 wysłany (tylko nowy grade na klatkach v8): dark/purple/sat/edge/skóra/rozkład kadru = wzorzec. Parametry finish w analizy/k12_runda5.md. Następna runda: jasne elementy (hi .092 vs .140) i czerwień (.239 vs .278) — wymaga renderu.
+- 2026-12-15 k12 runda 11: płaskie twarze = MATTE=1 w kgc (round 2). v13 render z MATTE=0 FILLK=2 KEYK=1.3 + grade v12. Użytkownik napisał "?" po długim raporcie — odpowiadać krótko po polsku i nie przerywać pętli.
