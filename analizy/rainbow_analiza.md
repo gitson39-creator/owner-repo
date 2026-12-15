@@ -679,3 +679,5 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Lady/blaty: kolorowe (zielona, żółta, czerwona w cegiełki), blat jasny marmur; regały z kolorowymi kostkami-pudełkami (gry) = tanie wypełnienie kolorem.
 - Plan „od tyłu” (29, 30): trzy postacie tyłem przed tablicą menu – czytelny układ do szyldów.
 - CU (7, 18): kamera na wysokości oczu, głowa ~55% szerokości, tło = jasna ściana z kolorowymi prostokątami (rozmyte lekko przez niską rozdzielczość, nie DOF).
+- mid/sheet_2 (37–72): ujęcia „władzy” (prezydent/dyrektor) **z dołu, z wysokości blatu** – plakietka z nazwiskiem na pierwszym planie zajmuje dolne 25–35% kadru (63, 65, 67, 72); szyldy plenerowe od frontu z trawą w dole kadru (57, 58); szkoła z cegły z flagą z lekko dolnej perspektywy (40, 55); tablica zielona z kredowymi napisami w tle klasy (46, 49) – zawsze tekst w tle związany z treścią.
+  → u nas: Noah „ASSISTANT NOAH” plakietka z dołu (59), Max przy mównicy „MAX · CLASS OF SKIP” (42–43), tablica „MATH CLASS” z kredą (16).
