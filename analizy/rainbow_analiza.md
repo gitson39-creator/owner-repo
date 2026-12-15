@@ -541,3 +541,14 @@ Głowa: klasyczny walec Roblox z zaokrągleniem, szer. ~1,2× tułowia/2.
 | HPF150 +3dB@3k + kompresja (stara rada §13) | 2138 | 0.062 | – | 0.255 | – |
 | **HPF70, +1,5 dB@3k, +1,5 dB@200** | **2033** | 0.074 | 0.517 | 0.235 | 0.173 |
 Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,equalizer=f=3000:t=q:w=1:g=1.5,equalizer=f=200:t=q:w=1:g=1.5`, bez kompresora (dynamika p95/p50 już 3,1 dB vs 3,2 dB wzorca).
+
+## 22. Ekrany UI 2D – specyfikacja (2. przegląd arkuszy s_02, s_06)
+- **Aplikacja telefonu** (81–84 s): pełny kadr, tło jasnoszare #E9E9E7, nagłówek marki w kolorze (różowy #E0287A), treść Montserrat Bold ciemnoczerwona/czarna wyśrodkowana, przycisk-pigułka zielony #2ECC71 z białym tekstem „PAY NOW”; potem spinner (fioletowy pierścień) „Processing payment…”, potem przekreślony czerwoną kreską zielony „$” + „Money not accepted”. Każdy stan = osobne ujęcie 0,5–0,8 s.
+- **Licznik długu** (90–91 s): czarne tło, „AMOUNT OWED” czerwono-pomarańczowy, liczba biała z przecinkami rosnąca co klatkę, „MATH QUESTIONS” pod spodem.
+- **Quiz** (84 s): kremowe tło, „PAYMENT METHOD: MATH” czerwony mały, „Question 1 of 100,000,000,000,000” szary, duże „48 ÷ 6 = ?” czarne, szary przycisk.
+- **Drobny druk** (87–89 s): kartka na biurku 3D, tekst czarny Montserrat Black wersalikami z **żółtym podświetleniem** linii (#F7EB6B), mała etykieta „Peter” w ramce nad tekstem → u nas „Max”.
+- **Wiadomości** (51 s): „Messages (9,999+)” nagłówek, dymki szare zaokrąglone, tekst czarny.
+- **Szyld wjeżdża/spada** (26–27 s): żółty szyld obraca się i opada w kadr (0,3 s), potem statyczny.
+- **Czek** (30 s): biały czek „PAY TO: …”, kwota zielona rosnąca.
+- **Kolumna ciężarówek** z lotu ptaka (94–95 s): rzędy kolorowych ciężarówek na alei → u nas 20 ciężarówek brokułów (ujęcie 89) z góry.
+- Tabliczki imienne „PRESIDENT PETER” = czarna plakietka z żółtym tekstem na pierwszym planie biurka → u nas „ASSISTANT NOAH”, „MAX” przy mównicy.
