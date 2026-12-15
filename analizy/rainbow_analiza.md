@@ -641,3 +641,11 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Bas: f0 mediana **67 Hz ≈ C2** → bas gra prymy akordów Cm/Eb/Ab/Fm w oktawie 2; ósemki.
 - Onsety ogółem co ~0,186 s (≈ szesnastki/ósemki z synkopą).
 - Synteza: kick (sinus 55→40 Hz, 120 ms) na 1 i 3 + lekki na „i” po 2; hi-hat (szum HP 7 kHz, 30 ms) ósemki −18 dB; bas piłokształtny przez LP 400 Hz, ósemki; pluck jak U1 w oktawie 4–5 grający arpeggia; pad cichy −10 dB.
+
+## 35. Krzywa tempa (okna 10 s)
+| okno | 0–10 | 10–20 | 20–30 | 30–40 | 40–50 | 50–60 | 60–70 | 70–80 | 80–90 | 90–100 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| sł./min | **324** | 270 | 294 | 306 | 288 | 246 | 252 | 270 | 306 | 246 |
+| ujęć | 11 | 9 | 14 | 11 | 13 | 13 | 9 | 7 | 11 | 9 |
+- **Hak najszybszy (324 sł./min)**, środek równy 250–300, zwrot (80–90 s) przyspiesza do 306, kara/CTA wolniej (246). Gęstość cięć 7–14 / 10 s; najwolniej montowane 70–80 s (kosmos, długie plany).
+- Dla nas: w głosie nie zmieniamy tempa sztucznie (jedno atempo), ale hak (L1–L2) pisany krótkimi słowami → wyjdzie szybszy; w zwrocie więcej cięć.
