@@ -72,3 +72,25 @@ Colour now matches the reference. Remaining: edge/local contrast (−0.02/−0.0
 v7 gaps: edge 0.126 vs 0.144; top band of the frame 0.051 vs 0.090. Per-shot top band: s13 0.010 (sunset sky), s04/s20/s21 ~0.044 (smooth tent wall), s15 0.045, s16 0.055.
 A contrast test in the grade (CON 1.18/1.25) gave edge only +0.003 and cost gold → edge is content-limited, not grade-limited.
 Fixes: tent.png v8 (mktex8.py: ink-outlined stars/moons in a half-drop grid, gold pinstripes, dots); s13 camera from above (ground and dressing fill the frame instead of sky). Grade = v7.
+
+## Runda 8 — wynik v8 (2026-12-15)
+Zmiany: gęstsza tkanina namiotu (mktex8), s13 kamera z góry. Grade jak v7.
+| | v8 | wzorzec |
+|---|---|---|
+| sat | .716 | .712 |
+| lum | .309 | .317 |
+| edge | **.151** | .144 |
+| dark | .076 | .128 |
+| red / gold / purple | .269 / .322 / .163 | .278 / .305 / .199 |
+| hi | .106 | .140 |
+| locstd | .072 | .079 |
+| edge bands | .092 .147 .181 | .090 .148 .177 |
+| skin med / >3% / >8% | .108 / .94 / .64 | .100 / .84 / .60 |
+Edge i pasma krawędzi = zgodne ze wzorcem. s13 top-band edge 0.010 → s13 edge 0.098.
+
+## Runda 9 — analiza rozkładu jasności (krawędzie kadru)
+Pomiar qa/vig.py (L, 135x240): wzorzec top .298 side .352 centre .450, dark side .174 dark centre .114;
+v8 top .366 side .367 centre .444, dark side .109 dark centre .121.
+Wniosek: wzorzec ma ciemniejszą górę i boki kadru (winieta/cienie przy krawędziach), środek identyczny.
+Kontrast z pivotem 0.5 obniża lum; dodano do finish_king/gradest: CPIV (pivot kontrastu), BP (punkt czerni), VIG (winieta, środek y=0.45).
+v9 = finish na klatkach v8: CON 1.25 CPIV 0.3 VIG 0.6 GEXP 0.82 (reszta jak v7).

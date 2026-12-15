@@ -12,7 +12,11 @@ def bloom(im):
 def grade(im):
     a = np.asarray(im).astype(np.float32) / 255.0
     g = a.mean(axis=2, keepdims=True); a = g + (a - g) * SAT
-    a = (a - 0.5) * CON + 0.5; a = np.clip(a, 0, 1) ** GEXP; a[..., 0] *= 1.02; a[..., 2] *= 0.985
+    P = float(os.environ.get('CPIV', '0.5')); a = (a - P) * CON + P; BP = float(os.environ.get('BP', '0')); a = (a - BP) / (1 - BP); a = np.clip(a, 0, 1) ** GEXP; a[..., 0] *= 1.02; a[..., 2] *= 0.985
+    VG = float(os.environ.get('VIG', '0'))
+    if VG:
+        hh, ww = a.shape[:2]; yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32); rr = ((xx / ww - 0.5) ** 2 + (yy / hh - 0.45) ** 2) / 0.5
+        a = a * (1 - VG * np.clip(rr, 0, 1) ** 1.5)[..., None]
     # round 3 (k12): split tone like the reference - purple shadows, gold highlights
     ps, hs = float(os.environ.get('PSH', '0')), float(os.environ.get('HSH', '0'))
     if ps or hs:

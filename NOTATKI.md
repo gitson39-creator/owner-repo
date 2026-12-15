@@ -923,3 +923,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - The container restarts sometimes: qk.sh can resume from the existing frames (don't delete frames/).
 - 03:20 UTC k12 v7 (grade only, finish params SAT=1.6 HSH=0.85 PSH=0.8 GEXP=0.9): colour matches the reference (gold 0.313 vs 0.305, red 0.263 vs 0.278, faces 0.93). Sent to the user. Remaining: edge 0.126 vs 0.144, highlights 0.107 vs 0.140.
 - Disk is nearly full (2 GB free): deleted old proj*/out and map*/out (the films are in the repo).
+- 2026-12-15 k12 v8: edge .151 (wzorzec .144), pasma krawędzi zgodne. Braki: dark .076/.128, hi .106/.140, purple .163/.199. Runda 9: wzorzec ma ciemniejsze krawędzie/górę kadru → finish_king dostał CPIV/BP/VIG (domyślnie wyłączone, inne filmy bez zmian). v9 = sam finish na klatkach v8.
