@@ -720,3 +720,7 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 7. **Ubrania jednolite + doklejone bryły (kieszeń, sznurki 3D)** – wzorzec: tekstury 2D na prostych bryłach (sznurki, krawat, koszula NARYSOWANE). → tekstury PIL na tułów/ręce/nogi.
 8. **Nuty/efekty latające, disco, światła kolorowe** – wzorzec: brak efektów, poza celowymi gagami. → bez dekoracyjnych FX.
 9. **Napis niżej i bez grubego obrysu/cienia** → §32.
+
+## 43. Na jakim słowie pada cięcie (106 cięć)
+- **58% cięć na słowie funkcyjnym** rozpoczynającym frazę („I” 10, „So” 8, „and” 6, „Then” 6, „But” 5, „the/a” 8) – czyli cięcie na początku frazy/zdania; **42% na słowie treściowym** (rzeczownik-pointa: „gamestop”, „nuggets”, „planet”…).
+- Reguła montażowa: cięcie (a) na początku każdego zdania i frazy po przecinku/spójniku, (b) dodatkowo tuż przed rzeczownikiem-pointą, który dostaje własną wstawkę/szyld. Storyboard 96 ujęć trzyma tę regułę (słowa-cięcia: „So”, „Then”, „Lily”, rzeczowniki).
