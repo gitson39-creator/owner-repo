@@ -39,9 +39,9 @@ def grade(im):
     g = a.mean(axis=2, keepdims=True); a = g + (a - g) * float(os.environ.get('SAT', '1.0'))
     if os.environ.get('LCON') == '1':
         P = float(os.environ.get('CPIV', '0.5')); BP = float(os.environ.get('BP', '0')); C = float(os.environ.get('CON', '1.05'))
-        L0 = np.clip(0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2], 1e-4, None)[..., None]
+        LM = float(os.environ.get('LMIX', '0')); L0 = np.clip((1 - LM) * (0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]) + LM * a.max(axis=2), 1e-4, None)[..., None]
         L1 = np.clip(((L0 - P) * C + P - BP) / (1 - BP), 0, None); a = np.clip(a, 0, None) * (L1 / L0)
-        m = a.max(axis=2, keepdims=True); a = np.where(m > 1, a / np.maximum(m, 1e-6), a)
+        m = a.max(axis=2, keepdims=True); k = np.clip((m - 1) * float(os.environ.get('HWT', '0')), 0, 0.7); a = np.where(m > 1, a / np.maximum(m, 1e-6), a); a = a * (1 - k) + k
         a = a ** float(os.environ.get('GEXP', '1.0'))
     else:
         P = float(os.environ.get('CPIV', '0.5')); a = (a - P) * float(os.environ.get('CON', '1.05')) + P; BP = float(os.environ.get('BP', '0')); a = (a - BP) / (1 - BP)

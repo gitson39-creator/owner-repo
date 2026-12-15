@@ -109,3 +109,20 @@ v9 = finish na klatkach v8: CON 1.25 CPIV 0.3 VIG 0.6 GEXP 0.82 (reszta jak v7).
 v10: skóra uciekła w żółć (hue≥48: .066 vs wzorzec .008) — kontrast per-kanał przycina R=1 a G rośnie.
 Poprawka: LCON=1 — kontrast na luminancji z zachowaniem odcienia + kompresja max-kanału (bez przycinania), RMUL = wzmocnienie R.
 v11: LCON=1 RMUL 1.04 SAT 1.9 CON 1.2 CPIV .3 VIG .6 GEXP .8 PSH .82 HSH .85.
+
+## v11 / v12 (finish na klatkach v8)
+| | v11 (LCON) | v12 (LCON+LMIX .3, BP .05, CON 1.3, RMUL 1.06, G .77) | wzorzec |
+|---|---|---|---|
+| sat | .702 | .724 | .712 |
+| lum | .331 | .339 | .317 |
+| edge | .149 | .150 | .144 |
+| dark | .128 | .129 | .128 |
+| red/gold/purple | .253/.308/.183 | .239/.322/.200 | .278/.305/.199 |
+| hi | .085 | .092 | .140 |
+| locstd | .069 | .069 | .079 |
+| top/side/centre | .287/.316/.452 | .306/.331/.459 | .298/.352/.450 |
+| dark side/centre | .190/.123 | .161/.115 | .174/.114 |
+| skin med (too yellow) | .118 (.015) | .124 (.014) | .100 (.008) |
+v11: ciemne nasycone kolory (fioletowe szaty, nocne niebo) zgniatane do czerni (niska luminancja) → LMIX miesza luminancję z max-kanałem.
+v12 = wysłana wersja. Zostaje: hi .092/.140 (brak jasnych świecących elementów: ogień, złoto, białe brody), red .239/.278, locstd.
+Finish v12: OUTNAME=… BP=0.05 LMIX=0.3 LCON=1 RMUL=1.06 SAT=1.9 CON=1.3 CPIV=0.3 VIG=0.6 GEXP=0.77 MB=0.25 BLOOM=0.5 UR=1.6 UP=200 PSH=0.82 HSH=0.85
