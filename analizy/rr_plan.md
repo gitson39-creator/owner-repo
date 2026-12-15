@@ -182,3 +182,10 @@ Skróty: MS plan średni, MCU półzbliżenie, CU zbliżenie, WS plan ogólny/sz
 Proporcje: postacie (MS/MCU/CU) 49/96 = 51%, INS 21%, WS 19%, UI 12% (wzorzec: 51/21/16/7–10). Statyczne 79/96 = 82% → przy montażu zamienić ~10 S na P, by dojść do ~70%.
 
 Plany do zbudowania (12): ulica dzień (+śnieg, +ciężarówki, +UFO), pokój Maxa (bałagan/czysty, lustro), kuchnia, klasa, salon z TV, plaża, fasada szkoły, scena/aula, warsztat Mikołaja, kosmos z Ziemią, miasto 3000, ekrany UI 2D (PIL).
+
+## Plan techniczny produkcji (z pomiarów)
+- **Czas renderu:** DANCE TOWN 2282 kl. @900 px, 6 próbek, 3 procesy = 5 h 13 min (~8 s/kl./proces). SKIP REMOTE ~2700 kl. → ~6 h tym samym sposobem.
+- **Optymalizacja zgodna ze stylem:** wzorzec ma 68% statycznej kamery i 33% klatek prawie nieruchomych → każde ujęcie dostaje flagę `dyn` (lista przedziałów, w których coś się rusza). Klatki statyczne renderowane RAZ i kopiowane (hardlink) – szacunkowo −50% czasu. Podmiany tekstur/twarzy na słowie = osobny „klucz” (też 1 render).
+- **Rozdzielczość:** render 720×1280 (wzorzec to 480×854 podbite – miękki obraz), finał skalowany lanczos do 1080×1920.
+- **EEVEE:** 8 próbek, cienie miękkie, bez AO, bloom (glare FOG_GLOW) tylko na lampach; ambient wysoki (World 0.9–1.1, biały ciepły), światło słoneczne 3–4 W/m² z przodu-góry-lewo, wypełnienie z kamery.
+- **Kolejność:** (1) głos + timing → (2) UI 2D i tekstury szyldów (PIL, Montserrat Black) → (3) twarze-decale (PIL, 512 px) → (4) postacie R6 + włosy → (5) 12 planów → (6) ujęcia 96 → (7) stills 50% → QA metryk (lum 0,66 / sat 0,18 / wnętrza 0,75) → poprawki → (8) pełny render → (9) muzyka (synteza wg §33–34), miks −14/−30 dB, master −9 LUFS → (10) napisy (§32) → (11) QA vs wzorzec (cammot, alive, cięcia, metryki) → pętla poprawek → wysyłka.
