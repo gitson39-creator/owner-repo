@@ -552,3 +552,14 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - **Czek** (30 s): biały czek „PAY TO: …”, kwota zielona rosnąca.
 - **Kolumna ciężarówek** z lotu ptaka (94–95 s): rzędy kolorowych ciężarówek na alei → u nas 20 ciężarówek brokułów (ujęcie 89) z góry.
 - Tabliczki imienne „PRESIDENT PETER” = czarna plakietka z żółtym tekstem na pierwszym planie biurka → u nas „ASSISTANT NOAH”, „MAX” przy mównicy.
+
+## 23. Drugi przegląd (s_03, s_05, s_07) – dodatkowe chwyty
+- **Ujęcie zza głowy (OTS)**: kamera tuż za czubkiem głowy bohatera, patrzymy na ekran/kalendarz (64–71 s) – włosy zajmują dolną 1/3 kadru; idealne pod nasze ujęcia TV (21, 22, 31, 33, 64) zamiast płaskiego UI.
+- **Pisanie po rekwizycie**: różowy marker dopisuje na kalendarzu (64–66 s) – kolejne stany tekstu co ujęcie.
+- **Licznik subskrypcji rośnie** między ujęciami (1,2 mln → 7,2 → 47,9 → 99,9 mln) – liczba zmienia się co cięcie, nie płynnie.
+- **Etykieta SOLD! na patyku** wbita w planetę (76–77 s) – zabawkowa skala; kosmos = czarne tło + gwiazdy, Ziemia kreskówkowa (niebieska, zielone łaty, białe chmury-kulki).
+- **Raport/test na biurku** z bliska, lekko pod kątem (37–42 s), duże czerwone „A+/F”, zielone ptaszki.
+- **Szyld zmienia treść** (DETENTION → VIP GAMING ROOM, 44 s) – ten sam kadr, podmiana tekstu = gag.
+- **Pętla końcowa**: ostatnie 3 ujęcia = przedmiot na asfalcie z błyskiem (glint przesuwa się po karcie), identyczne jak ujęcie 2 – plus pytanie CTA.
+- Plener: niebo bladoniebieskie, słońce z bloomem w kadrze (97,5 s), ciężarówki z reflektorami, papiery latające w powietrzu.
+- Twarz dorosłych mężczyzn: wąsy siwe + grube okulary (dyrektor) – u nas nauczycielka z okularami.
