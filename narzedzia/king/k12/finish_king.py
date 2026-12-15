@@ -57,6 +57,10 @@ def grade(im):
         a = np.clip(a, 0, 1); L = (0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2])[..., None]
         w = np.clip((0.45 - L) / 0.45, 0, 1) * ps; a = a * (1 - w) + L * np.array([1.05, 0.55, 1.45]) * w
         w = np.clip((L - 0.40) / 0.45, 0, 1) * hs; a = a * (1 - w) + np.clip(L * np.array([1.22, 0.98, 0.5]), 0, 1) * w
+    HD = float(os.environ.get('HDS', '0'))
+    if HD:
+        a = np.clip(a, 0, 1); Lh = (0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2])[..., None]
+        w = np.clip((Lh - float(os.environ.get('HDT', '0.55'))) / 0.35, 0, 1) ** 1.5 * HD; a = a * (1 - w) + w
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 _FC = {}
 def raw(f):

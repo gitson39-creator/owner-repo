@@ -126,3 +126,16 @@ v11: LCON=1 RMUL 1.04 SAT 1.9 CON 1.2 CPIV .3 VIG .6 GEXP .8 PSH .82 HSH .85.
 v11: ciemne nasycone kolory (fioletowe szaty, nocne niebo) zgniatane do czerni (niska luminancja) → LMIX miesza luminancję z max-kanałem.
 v12 = wysłana wersja. Zostaje: hi .092/.140 (brak jasnych świecących elementów: ogień, złoto, białe brody), red .239/.278, locstd.
 Finish v12: OUTNAME=… BP=0.05 LMIX=0.3 LCON=1 RMUL=1.06 SAT=1.9 CON=1.3 CPIV=0.3 VIG=0.6 GEXP=0.77 MB=0.25 BLOOM=0.5 UR=1.6 UP=200 PSH=0.82 HSH=0.85
+
+## Runda 10 — testy treści (stills A/B, grade v12)
+- Rozkład hi (L>0.7) na klatkę: wzorzec q10/25/50/75/90 = .018/.052/.144/.215/.311, v12 = .015/.031/.093/.167/.278; p95 L prawie równe (.793 vs .781).
+- Skład jasnych pikseli: wzorzec — połowa o niskim nasyceniu (biel/krem: brody, marmur, połysk), pomarańczowe światła (ogień) i różowo-fioletowe; v12 — prawie tylko mocno nasycony żółty.
+- Czerwień wzorca to ciemny karmin (L<.3), nasza jaśniejsza.
+- Ujęcia z najmniejszym hi: s11 .036 (7.8 s noc), s03 .028, s13 .027, s14 .025, s19 .034.
+- GLOSS (roughness×0.45, spec 0.8): satynowy połysk widoczny, hi +.003 → odrzucone jako źródło hi.
+- Mocniejsze pochodnie/księżyc/słońce (TORCHK 2.2 MOONK 2 GOLDK 1.6): hi +.014, ale dark .106→.036, edge .177→.138 → odrzucone.
+- Większe bloki ścian (WALLK 0.6): wizualnie prawie bez zmian, edge .156→.136 → odrzucone.
+- Bloom 1.0–1.6: hi rośnie, ale edge/dark spadają, złoto rośnie; z kompensacją gammy przewidywany błąd .62 vs .67 (v12) — za mało na nową wersję.
+- HDS (rozjaśnienie najjaśniejszych do bieli): hi +.007–.010, przy .5 traci złoto.
+Wniosek: statystyki obrazu v12 ≈ wzorzec; pozostała różnica hi wynika z treści scen (białe/kremowe duże jasne powierzchnie, ogień) i modelowania twarzy (cieniowanie bryły).
+Opcje (domyślnie wyłączone): GLOSS_R/GLOSS_S, TORCHK/MOONK/GOLDK, WALLK (world/shots), HDS/HDT/HWT/LMIX/LCON/RMUL/BP/CPIV/VIG (finish).

@@ -183,8 +183,8 @@ add_ink(OLIVE_BOWL, 0.01)
 # ===================================================================== SET 2: ATHENS STREET (x=100)
 A0 = Vector((100, 0, 0))
 st_m = tmat('street', TX + 'street.png', 0.85, 0.06, box=0.42)
-ww_m = tmat('whitewall', TX + 'whitewall.png', 0.85, 0.08, box=0.5)
-ss_m = tmat('sandstone', TX + 'sandstone.png', 0.85, 0.08, box=0.55)
+ww_m = tmat('whitewall', TX + 'whitewall.png', 0.85, 0.08, box=0.5 * float(os.environ.get('WALLK', '1.0')))
+ss_m = tmat('sandstone', TX + 'sandstone.png', 0.85, 0.08, box=0.55 * float(os.environ.get('WALLK', '1.0')))
 roof_m = tmat('roof', TX + 'roof.png', 0.75, 0.08, box=0.9)
 rbox('astreet', (14, 80, 0.2), A0 + Vector((0, 10, -0.1)), st_m, bev=0)
 HOUSES = []
@@ -303,7 +303,7 @@ HAIRS = ['#2A1A14', '#6A3A1E', '#1A1414', '#B8762A']
 
 # ===================================================================== SET 3: THEATRE (x=200)
 TH0 = Vector((200, 0, 0))
-th_m = tmat('theatre', TX + 'theatre.png', 0.85, 0.08, box=0.55)
+th_m = tmat('theatre', TX + 'theatre.png', 0.85, 0.08, box=0.55 * float(os.environ.get('WALLK', '1.0')))
 rbox('thground', (60, 60, 0.2), TH0 + Vector((0, 0, -0.1)), tmat('thdirt', TX + 'street.png', 0.9, 0.06, box=0.2), bev=0)
 cylr('orch', 6.0, 0.05, TH0, tmat('orchm', TX + 'tiles2.png', 0.6, 0.08, box=0.6), seg=48)
 def ring_step(name, r0, r1, z, h, a0, a1, m, seg=40):
@@ -691,3 +691,15 @@ def hide_all_chars():
     for o in SHARDS: o.location = PARK
     for o in STARHIT: o.location = PARK
     precip(None, 0, (0, 0, 0))
+
+# ---- round 10 (k12): glossy plastic look like the reference - white specular glints on characters/props
+_GR, _GS = float(os.environ.get('GLOSS_R', '1.0')), float(os.environ.get('GLOSS_S', '0'))
+if _GR != 1.0 or _GS > 0:
+    for _m in bpy.data.materials:
+        if not _m.use_nodes or 'ink' in _m.name.lower() or 'outline' in _m.name.lower(): continue
+        _b = _m.node_tree.nodes.get('Principled BSDF')
+        if _b is None: continue
+        if _b.inputs['Emission Strength'].default_value > 1.0: continue
+        _b.inputs['Roughness'].default_value = max(0.12, _b.inputs['Roughness'].default_value * _GR)
+        try: _b.inputs['Specular IOR Level'].default_value = max(_b.inputs['Specular IOR Level'].default_value, _GS)
+        except Exception: pass

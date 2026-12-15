@@ -85,7 +85,7 @@ ORB.data.materials[0].surface_render_method = 'BLENDED'; _orb_b.inputs['Alpha'].
 def lights(tent=False, torches=False):
     for o in TENT_LIGHTS: o.data.energy = (18 if o.name.startswith('orbL') else 40 if o.name.startswith('candL') else 45) if tent else 0
     TFILL.data.energy = 600 if tent else 0
-    for f, L in TORCHES: L.data.energy = 110 if torches else 0
+    for f, L in TORCHES: L.data.energy = 110 * float(os.environ.get('TORCHK', '1.0')) if torches else 0
     AHL.data.energy = 0
 # round 3: faces are the brightest thing in every reference frame -> per-preset character fill + a camera-mounted warm key
 def _desc(o):
@@ -109,8 +109,8 @@ def charlight(fill, key):
     for m, b0 in CHAR_MATS.values(): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = b0 / 0.35 * fill * FILLK
     _kd.energy = key * KEYK
 def L_tent(): sky('#5A1A60', '#2A0A40', 1.0, 0.9, 0.0, '#B98CFF', 60, -30); lights(tent=True); charlight(0.4, 14)
-def L_night(clouds=0.35): sky('#5A1FA8', '#1A0848', 1.0, 0.34, 2.0, '#8A6CFF', 38, 60, cloud=('#7A4AC8', clouds)); lights(torches=True); charlight(0.5, 18)
-def L_gold(elev=14, az=-20, e=4.2): sky('#FF8A3A', '#5A2A9A', 1.0, 0.32, e, '#FFA050', elev, az, cloud=('#FFB0B8', 0.85)); lights(); charlight(0.4, 10)
+def L_night(clouds=0.35): sky('#5A1FA8', '#1A0848', 1.0, 0.34, 2.0 * float(os.environ.get('MOONK', '1.0')), '#8A6CFF', 38, 60, cloud=('#7A4AC8', clouds)); lights(torches=True); charlight(0.5, 18)
+def L_gold(elev=14, az=-20, e=4.2): sky('#FF8A3A', '#5A2A9A', 1.0, 0.32, e * float(os.environ.get('GOLDK', '1.0')), '#FFA050', elev, az, cloud=('#FFB0B8', 0.85)); lights(); charlight(0.4, 10)
 def L_day(): sky('#BFE8FF', '#1FB7F2', 1.0, 0.36, 5.0, '#FFE6C0', 52, 30, cloud=('#FFFFFF', 0.9)); lights(); charlight(0.35, 6)
 def L_storm(t, flashes=()):
     fl = max([max(0.0, 1 - abs(t - tf) / 0.07) for tf in flashes] + [0.0])
