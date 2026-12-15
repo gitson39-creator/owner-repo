@@ -623,3 +623,8 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - **4,36 słowa na ujęcie**.
 - **45 z 47 zdań zaczyna się cięciem** (±0,12 s) → nowe zdanie = nowe ujęcie, prawie zawsze.
 - Nasz storyboard: 425 słów / 96 ujęć = 4,4 sł./ujęcie ✓; zdania 1-ujęciowe (L6, L13, L23–25, L32, L36) ≈ 7 ✓.
+
+## 32. Kalibracja napisu (dopasowanie renderu PIL do kadru „gamestop”, 8,6 s)
+- Siatka parametrów (stroke 1–3, cień dx 0–1, dy 0–5, pozycja): najlepsze dopasowanie **Montserrat ExtraBold 34 px, obrys 2 px, cień czarny przesunięty dx +1, dy +2 px** (przy 480 szer.).
+- Przy 1080×1920 (×2,25): **font 76 px, obrys 4–5 px, cień dx +2, dy +5 px**, cień twardy (bez rozmycia lub rozmycie ≤1 px), czarny 100%.
+- Szerokość „gamestop” z obrysem: wzorzec 184 px, nasz render 183 px ✓.
