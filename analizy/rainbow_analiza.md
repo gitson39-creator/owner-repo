@@ -635,3 +635,9 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Harmoniczne/perkusja: +20,8 dB → prawie bez perkusji; szczyt widma 721 Hz (~F#5), centroid 1328 Hz.
 - Dźwięki (chroma na onsetach): C#, F#, A, D, B, A# – arpeggia akordów **F#m / D / Bm / F#** w oktawie 5, szesnastkami.
 - Synteza: sinus + 2. i 3. harmoniczna (0,4/0,15), atak 3 ms, zanik wykładniczy τ≈0,06 s; drugi głos dzwonek (sinus ×4 częst., cichszy −12 dB) na ćwierćnutach; bez basu i bębnów.
+
+## 34. Utwór 2 – barwa i rytm do syntezy
+- Tempo **107,7 BPM**; harmoniczne/perkusja **+6,8 dB** (dużo więcej perkusji niż U1); centroid 990 Hz (ciemniej).
+- Bas: f0 mediana **67 Hz ≈ C2** → bas gra prymy akordów Cm/Eb/Ab/Fm w oktawie 2; ósemki.
+- Onsety ogółem co ~0,186 s (≈ szesnastki/ósemki z synkopą).
+- Synteza: kick (sinus 55→40 Hz, 120 ms) na 1 i 3 + lekki na „i” po 2; hi-hat (szum HP 7 kHz, 30 ms) ósemki −18 dB; bas piłokształtny przez LP 400 Hz, ósemki; pluck jak U1 w oktawie 4–5 grający arpeggia; pad cichy −10 dB.
