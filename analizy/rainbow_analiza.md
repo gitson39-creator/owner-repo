@@ -527,3 +527,8 @@ Głowa: klasyczny walec Roblox z zaokrągleniem, szer. ~1,2× tułowia/2.
 - pan (9×): 0,7 s, 4,2 %W/s – powolny, liniowy.
 - static (74×): pan < 0,5 %W/s → kamera absolutnie nieruchoma (zero szumu/handheld).
 - Brak roll, brak whipów, brak shake.
+
+## 20. Akordy muzyki (chroma CQT per takt)
+- Utwór 1 (0–27,7 s, takt 2,61 s @92 BPM): cykl 4 taktów ≈ **D – F#m – F# – Bm** (powtórzony). Jasny centroid 1320 Hz, pizzicato/pluck + dzwonki, bez basu.
+- Utwór 2 (27,7 s–koniec, takt 2,22 s @108 BPM): **Cm – Cm – Eb – Eb – Ab – Eb**…, potem **F – Ab – Fm – Dm(°) – Eb**. Ciemniejszy (centroid 992 Hz), stopa + bas.
+- Do syntezy: U1 = D, F#m, Bm, F# (pluck sinus+trójkąt z szybkim zanikiem, arpeggio 1/8), U2 = Cm, Eb, Ab, Fm (pad + bas 1/4 + kick na 1 i 3, hat 1/8).
