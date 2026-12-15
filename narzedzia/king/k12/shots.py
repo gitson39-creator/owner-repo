@@ -334,9 +334,9 @@ def s13(lt, d):
     exseq(AESO, t, [(0, 'calm'), (TP('quiet hill'), 'content'), (TP('far from'), 'calm'), (TP('world'), 'smug')])
     c = SEATH + Vector((0, 0, 0.75)); ah = HD(AESO)
     tf = TP('far from') - S0('s13')
-    camseq(lt, [(0.0, LINE(V3(c, -7, -16, -2), V3(c, -1.4, -2.6, 0.6), V3(c, 0, 0, 0.5), V3(c, 0, 0, 0.1), 0.0, 1.8, 74, 66)),     # rise from the sea up the hill
-                (1.8, ORBIT(ah, 1.3, -28 - 40, 35, 0.3, 64, 0.2, 1.8)), (3.0, ORBIT(ah, 0.75, -28 + 20, -30, 0.1, 58, 0.15, 3.0)),
-                (tf + 0.3, LINE(V3(c, 2.0, -3.5, 1.2), V3(c, 5.0, -10.0, 3.5), c, V3(c, 0, 8, -0.5), tf + 0.3, d, 70, 76))])      # pull back: far from every house
+    camseq(lt, [(0.0, LINE(V3(c, -7, -16, 3.5), V3(c, -1.4, -2.6, 1.4), V3(c, 0, 0, -0.4), V3(c, 0, 0, -0.1), 0.0, 1.8, 74, 66)),     # round 8: descend onto the hill (ground and dressing fill the frame, not the sky)
+                (1.8, ORBIT(ah, 1.3, -28 - 40, 35, 0.9, 64, 0.2, 1.8)), (3.0, ORBIT(ah, 0.75, -28 + 20, -30, 0.5, 58, 0.15, 3.0)),
+                (tf + 0.3, LINE(V3(c, 2.0, -3.5, 1.8), V3(c, 5.0, -10.0, 5.5), c, V3(c, 0, 6, -3.0), tf + 0.3, d, 70, 76))])      # pull back looking down: far from every house
 
 # ===================================================================== S14 SUNSET SKY: eagle with turtle
 SKY0 = H0 + Vector((0, 0, 13))

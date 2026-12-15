@@ -67,3 +67,8 @@ Search on 49 sample frames: HSH raises gold and lowers red; PSH holds purple; GE
 | hi | 0.106 | 0.107 | 0.140 |
 | locstd | 0.064 | 0.065 | 0.079 |
 Colour now matches the reference. Remaining: edge/local contrast (−0.02/−0.014), highlights −0.03, low edge band 0.051 vs 0.090 (smooth areas: sky, tent).
+
+## Round 8 (render v8, from 03:22 UTC)
+v7 gaps: edge 0.126 vs 0.144; top band of the frame 0.051 vs 0.090. Per-shot top band: s13 0.010 (sunset sky), s04/s20/s21 ~0.044 (smooth tent wall), s15 0.045, s16 0.055.
+A contrast test in the grade (CON 1.18/1.25) gave edge only +0.003 and cost gold → edge is content-limited, not grade-limited.
+Fixes: tent.png v8 (mktex8.py: ink-outlined stars/moons in a half-drop grid, gold pinstripes, dots); s13 camera from above (ground and dressing fill the frame instead of sky). Grade = v7.
