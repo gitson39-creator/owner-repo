@@ -563,3 +563,9 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - **Pętla końcowa**: ostatnie 3 ujęcia = przedmiot na asfalcie z błyskiem (glint przesuwa się po karcie), identyczne jak ujęcie 2 – plus pytanie CTA.
 - Plener: niebo bladoniebieskie, słońce z bloomem w kadrze (97,5 s), ciężarówki z reflektorami, papiery latające w powietrzu.
 - Twarz dorosłych mężczyzn: wąsy siwe + grube okulary (dyrektor) – u nas nauczycielka z okularami.
+
+## 24. Jasność i nasycenie per ujęcie (107 ujęć, środek ujęcia, pas 5–62% wys.)
+- lum: p10 0,22 / **mediana 0,66** / p90 0,89; sat: p10 0,02 / **mediana 0,20** / p90 0,52.
+- Ujęcia „plenerowe” (niebo/niebieskie, 39): lum 0,60, sat 0,31. Wnętrza (68): lum **0,75**, sat **0,14**.
+- Ciemne ujęcia (<0,30): 16 z 107 (15%) – czarne garnitury w CU, neonowy sklep gier, kosmos, ekran AMOUNT OWED, fotel gamingowy nocą.
+- Cel dla nas: wnętrza białe/kremowe lum 0,7–0,8; plener 0,6 z bladym niebem; ~15% ujęć ciemnych (kosmos, noc u Noaha, TV w ciemnym salonie, czarne ekrany UI) – nie więcej.
