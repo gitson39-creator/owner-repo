@@ -576,3 +576,10 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Powierzchnie mają **delikatny szum materiału Roblox** (Plastic/Fabric – drobne „włókno” na żółtej ścianie, aksamitna faktura czerwonego topu) → w Blenderze: Noise Texture skala ~300–600, siła bump 0,05–0,1, wariacja koloru ±3%. Nie gładki plastik.
 - Ubrania: spódnica z teksturą (plisy, nadruk serduszek), top z puszystą fakturą – tekstury 2D na prostych bryłach.
 - Napis: biały, czarny obrys ~2 px @480 (≈ 4,5 px @1080) **plus ciemny cień przesunięty w dół** ~2 px @480 (≈ 4–5 px @1080), lekkie rozmycie – efekt „wypukły”.
+
+## 26. Trzeci przegląd 10 kl./s (z_03: 15–22,5 s) – ruch wewnątrz ujęcia
+- Zasada: **najwyżej JEDNA akcja na ujęcie**, reszta zamrożona (brak idle-kołysania, brak oddychania, brak mrugania).
+- Akcje i czasy: obrót postaci o ~150° w 0,6 s (Leo, kl. 150–156); wyciągnięcie ręki z kartą 0,5 s (162–167); banner SOLD! zjeżdża z góry w 0,35 s i stoi (169–172); podniesienie kartki 0,4 s (212–217); ołówek – powolny dryf/obrót kamerą.
+- **Zmiana twarzy w trakcie ujęcia bez cięcia** dokładnie na słowie-kluczu (neutral → serduszka na „crush”, kl. 177→178) – podmiana tekstury w 1 klatce.
+- Postać stojąca w MS: zupełnie nieruchoma przez 1 s (Rose, 184–194).
+- Wniosek do animacji: pose() statyczne, jedna interpolacja ease-out 0,3–0,6 s na ujęcie (ręka/obrót/wjazd szyldu), set_face na onsecie słowa-klucza.
