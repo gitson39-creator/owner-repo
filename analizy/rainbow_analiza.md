@@ -724,3 +724,8 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 ## 43. Na jakim słowie pada cięcie (106 cięć)
 - **58% cięć na słowie funkcyjnym** rozpoczynającym frazę („I” 10, „So” 8, „and” 6, „Then” 6, „But” 5, „the/a” 8) – czyli cięcie na początku frazy/zdania; **42% na słowie treściowym** (rzeczownik-pointa: „gamestop”, „nuggets”, „planet”…).
 - Reguła montażowa: cięcie (a) na początku każdego zdania i frazy po przecinku/spójniku, (b) dodatkowo tuż przed rzeczownikiem-pointą, który dostaje własną wstawkę/szyld. Storyboard 96 ujęć trzyma tę regułę (słowa-cięcia: „So”, „Then”, „Lily”, rzeczowniki).
+
+## 44. Zakres tonalny i balans bieli (100 klatek)
+- Luminancja p1/p5/p50/p95/p99 = 0,00 / 0,00 / 0,61 / 0,93 / 0,97 → **pełna czerń obecna** (garnitury, ekrany, kosmos), **biele wysokie, ale prawie nieprzepalone** (>0,98 tylko 0,7% pikseli).
+- Jasne piksele (L>0,85): R 0,901, G 0,904, B 0,858 → **biel lekko ciepła** (B −5%). Ustawić światło #FFF6E8 i/lub grade: B ×0,96 w światłach.
+- Grade końcowy: bez podnoszenia czerni, bez kontrastu „filmowego”; ewentualny lekki S-curve tylko gdy lum < 0,6.
