@@ -606,3 +606,8 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Bluza: płaska tekstura 2D „classic shirt” – zielona #2BD12B, czarne sznurki **pikselowe ze schodkowymi krawędziami**, biała koszulka pod spodem z ciemnym konturem, zamek błyskawiczny jako pikselowy pasek. Ręce = ten sam materiał (rękawy) do nadgarstka.
 - Światło: kluczowe z przodu-góry, lekko z lewej; brak ostrych cieni na twarzy.
 - Peter (blond): włosy „spiky quiff” z cienkich ostrych pasm w górę-w prawo, kolor #E2C58A z ciemniejszymi korzeniami #A88A58.
+
+## 29. Poziomy w czasie i przejście muzyki
+- Głos (stem demucs, okna 3 s): −13,0…−14,6 dB RMS – stały; muzyka −28,3…−31,4 dB → **muzyka 15–17 dB pod głosem przez cały film**, bez duckingu, bez narastania na końcu.
+- Przejście U1→U2 (~27,7 s): **twarde cięcie bez przejścia** (U1 ma rytmiczne pulsowanie pluck −26/−42 dB, od 27,8 s U2 równy poziom −31…−33 dB z basem). Brak efektu, brak ciszy.
+- Do miksu: voice −14 dB RMS, music −30 dB RMS; master limiter do ~−9 LUFS.
