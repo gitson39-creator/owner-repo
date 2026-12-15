@@ -569,3 +569,10 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Ujęcia „plenerowe” (niebo/niebieskie, 39): lum 0,60, sat 0,31. Wnętrza (68): lum **0,75**, sat **0,14**.
 - Ciemne ujęcia (<0,30): 16 z 107 (15%) – czarne garnitury w CU, neonowy sklep gier, kosmos, ekran AMOUNT OWED, fotel gamingowy nocą.
 - Cel dla nas: wnętrza białe/kremowe lum 0,7–0,8; plener 0,6 z bladym niebem; ~15% ujęć ciemnych (kosmos, noc u Noaha, TV w ciemnym salonie, czarne ekrany UI) – nie więcej.
+
+## 25. Materiały i skóra (zbliżenia 8× pikseli)
+- Skóra: bardzo jasny krem **#F3E9D6** (dziewczyna), chłopak #EAD3B0; bez cieniowania twarzy poza łagodnym spadkiem światła.
+- Twarz neutral (z bliska): oczy = wysokie owale (h:w ≈ 1,6), kolor prawie czarny #1E1712, rozstaw ≈ 0,45 szer. głowy, na wysokości 40% od góry; usta = pozioma kreska z zaokrąglonymi końcami, szer. ≈ 0,32 szer. głowy, grub. ≈ 4%.
+- Powierzchnie mają **delikatny szum materiału Roblox** (Plastic/Fabric – drobne „włókno” na żółtej ścianie, aksamitna faktura czerwonego topu) → w Blenderze: Noise Texture skala ~300–600, siła bump 0,05–0,1, wariacja koloru ±3%. Nie gładki plastik.
+- Ubrania: spódnica z teksturą (plisy, nadruk serduszek), top z puszystą fakturą – tekstury 2D na prostych bryłach.
+- Napis: biały, czarny obrys ~2 px @480 (≈ 4,5 px @1080) **plus ciemny cień przesunięty w dół** ~2 px @480 (≈ 4–5 px @1080), lekkie rozmycie – efekt „wypukły”.
