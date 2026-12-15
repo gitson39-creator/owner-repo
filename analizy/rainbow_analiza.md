@@ -691,3 +691,21 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Asfalt: ciemnoszary #4E5566 z gęstym jasnym ziarnem (granulat, skala ziarna ~1/200 szer. kadru), pasy białe matowe #F2F2F2, krawężnik jasny.
 - Fasady tła: kremowe ściany #E8E2D0, niebieskie drzwi/okna #2D63C8, bordowe daszki #8E3A4A.
 - Miny specjalne (34,3 / 43,3 / 68,0 s): **gwiazdki** = żółte 4-ramienne gwiazdy z czarnym obrysem w miejscu oczu + ogromne czerwone usta-półksiężyc z czarnym grubym obrysem (zajmują dolne 45% twarzy); **zła** = brwi grube ukośne ku środkowi, oczy wąskie kreski, usta poziome z ząbkiem/wykrzywione; **mega-uśmiech „celebrate”** = biały szeroki półksiężyc z czarnym grubym obrysem od ucha do ucha, oczy łuki ^^ (ukryte za grzywką). Wszystkie płaskie, bez cieniowania, wypełniają 70–90% szerokości twarzy – **miny są duże, czytelne z daleka**.
+
+## 41. KARTA CELÓW (podsumowanie do produkcji i QA)
+| Obszar | Cel (wzorzec) | Jak mierzymy |
+|---|---|---|
+| Długość | ~90–100 s, start głosu 0,00 s | ffprobe |
+| Głos | Scruffy v3, pauzy ≤0,14 s, atempo ~1,58 → 270–290 sł./min; F0 ~225–240 Hz; EQ §21 | whisper + pYIN |
+| Głośność | −9 LUFS, LRA ≤3; muzyka 15–17 dB pod głosem | ebur128, demucs |
+| Muzyka | U1 pluck 92 BPM (F#m/D/Bm/F#), bez basu → twarde cięcie ~28% filmu → U2 108 BPM Cm/Eb/Ab/Fm z kickiem i basem | ucho + chroma |
+| SFX | brak | — |
+| Napisy | Montserrat ExtraBold 76 px, biały, obrys 4–5 px, cień dx2 dy5, środek y=62,3%, 1 słowo, małe litery, zmiana na onsecie | klatki |
+| Cięcia | ~100 ujęć, mediana 0,87 s, p10 0,4, p90 1,45; 90%+ na onsecie słowa; nowe zdanie = cięcie; tylko twarde | cuts.py |
+| Kamera | statyczna ≥65% czasu; pushe liniowe ~8%/s; finał długi najazd | cammot.py |
+| Ruch w kadrze | mediana 0,025, ≥30% klatek prawie nieruchomych; 1 akcja na ujęcie | alive.py |
+| Kadry | CU 12%, MCU 16%, MS 28%, WS/szyld 16%, wstawki 21%, UI 7–12% | ręcznie |
+| Obraz | lum 0,66 (wnętrza 0,75), sat 0,18–0,20, edge ~0,09, dark ~0,08, blue ~0,05 | king_metrics.py |
+| Postacie | R6, tekstury ubrań 2D, włosy z płatków/pasm, decale klasyczne duże; bez idle | oko |
+| Gagi | podmiana szyldu (obrót/zjazd/opad), stempel, liczniki co klatkę, stosy rosną, UI telefonu, rysowanie po rekwizycie, mina na słowie | storyboard |
+| Pętla | ostatnie ujęcie = pierwsze ujęcie przedmiotu, najazd + flara | oko |
