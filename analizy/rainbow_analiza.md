@@ -599,3 +599,10 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Bohater (Peter) ≥32 ujęć / ≥26% czasu (realnie ~40% z ujęciami, gdzie jest w tle), przyjaciel Leo 7 ujęć / 7%, sympatia Rose 8 / 9%, nauczycielka 4 / 3%, dyrektor 3 / 2% (finał), rodzice 2, kasjer 1, NASA 1, tłum dzieci 1.
 - Pozostałe ~50% czasu: szyldy, rekwizyty, ekrany UI, plany ogólne miejsc – **połowa filmu to nie postacie**.
 - U nas (storyboard): Max ~31 ujęć, Noah 5, Lily 8, mama 5, nauczycielka 3, Mikołaj 2, kosmici 2, dzieci 2 → zgodne proporcje.
+
+## 28. Włosy i ubrania z bliska (Leo, 6,8 s)
+- Włosy kręcone UGC: **dziesiątki zakrzywionych płatków** (spłaszczone, podwinięte „listki” 0,15–0,3 szer. głowy), kolor średni brąz #8A5A3A z ciemnym spodem #4A2E1E i jasnymi krawędziami #B07A50, silny self-shadow między płatkami; objętość +40% ponad głowę, grzywka zasłania górę czoła i brwi.
+- Twarz Leo: oczy = małe czarne pionowe kapsułki (h ≈ 0,14 szer. głowy), **brwi = grube czarne skośne kreski** (lekko zmarszczone), usta = krótka pozioma kapsułka. Skóra opalona #E8C49A.
+- Bluza: płaska tekstura 2D „classic shirt” – zielona #2BD12B, czarne sznurki **pikselowe ze schodkowymi krawędziami**, biała koszulka pod spodem z ciemnym konturem, zamek błyskawiczny jako pikselowy pasek. Ręce = ten sam materiał (rękawy) do nadgarstka.
+- Światło: kluczowe z przodu-góry, lekko z lewej; brak ostrych cieni na twarzy.
+- Peter (blond): włosy „spiky quiff” z cienkich ostrych pasm w górę-w prawo, kolor #E2C58A z ciemniejszymi korzeniami #A88A58.
