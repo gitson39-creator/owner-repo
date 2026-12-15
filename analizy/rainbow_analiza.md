@@ -729,3 +729,8 @@ Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,eq
 - Luminancja p1/p5/p50/p95/p99 = 0,00 / 0,00 / 0,61 / 0,93 / 0,97 → **pełna czerń obecna** (garnitury, ekrany, kosmos), **biele wysokie, ale prawie nieprzepalone** (>0,98 tylko 0,7% pikseli).
 - Jasne piksele (L>0,85): R 0,901, G 0,904, B 0,858 → **biel lekko ciepła** (B −5%). Ustawić światło #FFF6E8 i/lub grade: B ×0,96 w światłach.
 - Grade końcowy: bez podnoszenia czerni, bez kontrastu „filmowego”; ewentualny lekki S-curve tylko gdy lum < 0,6.
+
+## 45. Ile klatek w ujęciu „żyje” (próg >1% zmienionych pikseli)
+- Mediana ujęcia: **62% klatek z ruchem** (p25 37%, p75 89%); całkowicie nieruchomych ujęć tylko **13/107**; ujęć ruchomych >80% klatek: 35.
+- Łącznie 61% klatek ma ruch >1% (pushe, gesty, liczniki, wjazdy), ale ruch jest MAŁY (mediana zmienionych pikseli 2,5%).
+- Korekta planu technicznego: render „tylko klatek dynamicznych” zaoszczędzi ~35–40% (nie 50%). Nie zamrażać całych ujęć na siłę – każde ujęcie ma mieć 1 małą akcję lub wolny push.
