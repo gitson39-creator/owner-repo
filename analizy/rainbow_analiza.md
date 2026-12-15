@@ -532,3 +532,12 @@ Głowa: klasyczny walec Roblox z zaokrągleniem, szer. ~1,2× tułowia/2.
 - Utwór 1 (0–27,7 s, takt 2,61 s @92 BPM): cykl 4 taktów ≈ **D – F#m – F# – Bm** (powtórzony). Jasny centroid 1320 Hz, pizzicato/pluck + dzwonki, bez basu.
 - Utwór 2 (27,7 s–koniec, takt 2,22 s @108 BPM): **Cm – Cm – Eb – Eb – Ab – Eb**…, potem **F – Ab – Fm – Dm(°) – Eb**. Ciemniejszy (centroid 992 Hz), stopa + bas.
 - Do syntezy: U1 = D, F#m, Bm, F# (pluck sinus+trójkąt z szybkim zanikiem, arpeggio 1/8), U2 = Cm, Eb, Ab, Fm (pad + bas 1/4 + kick na 1 i 3, hat 1/8).
+
+## 21. Korekta EQ głosu (pomiar pasm, głos po atempo 1,585)
+| | centroid | <300 Hz | 300–2k | 2–4k | 4–8k |
+|---|---|---|---|---|---|
+| wzorzec | 2035 | 0.087 | 0.503 | 0.246 | 0.163 |
+| Scruffy bez EQ | 2007 | 0.072 | 0.533 | 0.219 | 0.175 |
+| HPF150 +3dB@3k + kompresja (stara rada §13) | 2138 | 0.062 | – | 0.255 | – |
+| **HPF70, +1,5 dB@3k, +1,5 dB@200** | **2033** | 0.074 | 0.517 | 0.235 | 0.173 |
+Wniosek: stara rada (HPF 150 + kompresja) przesadza. Finalnie: `highpass=f=70,equalizer=f=3000:t=q:w=1:g=1.5,equalizer=f=200:t=q:w=1:g=1.5`, bez kompresora (dynamika p95/p50 już 3,1 dB vs 3,2 dB wzorca).
