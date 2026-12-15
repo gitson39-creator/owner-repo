@@ -43,3 +43,14 @@ Wariant „In this town, [absurdalna zasada]… except me” → gagi → zdarze
 - Rekwizyty skalowane w park_all wracają do skali 1 — skalę (krople, żyłka) ustawiać jawnie w każdym ujęciu. Żyłka: line() ze skalą 0,045.
 - Zagadkowy obiekt w kadrze → skrypt-sonda (build.py + apply(t) + lista obiektów przy punkcie/kamerze) zamiast zgadywania.
 - Pion 9:16: poziome pole widzenia ~30°, więc dwie postacie stawiać w głębi (jedna za drugą), nie obok siebie.
+
+## 6. WARIANT „RAINBOW” (od 15.12.2026, wzorzec „The RAINBOW Credit Card”) — nadpisuje pkt 2–4, gdy zamówienie dotyczy tego stylu
+Pełna analiza: `analizy/rainbow_analiza.md` (karta celów §41). Plan pierwszego filmu: `analizy/rr_plan.md`.
+- **Głos:** ten sam Scruffy Duck v3 (stab 0,5, sim 0,8) — ZMIENIA SIĘ tylko obróbka: pauzy ≤0,14 s, **atempo ~1,58** (cel 270–290 sł./min), EQ HPF 70 + 1,5 dB @3 kHz i @200 Hz; nadal ZERO pitch/asetrate/rubberband.
+- **Historia:** „In this town, I found X…” → test przypadkiem → refren „So I [verb] the entire X” → podrzucony trop (drobny symbol na przedmiocie) → mem → władza → skala do planety → zwrot przez drobny druk → kara (dorosły z „20 ciężarówkami”) → CTA „What would you … if you found this …?” + pętla do 1. ujęcia.
+- **Obraz:** jasno i biało (lum 0,66, wnętrza 0,75, sat ~0,18), materiały Roblox z drobnym szumem, okna na ulicę we wnętrzach, panele świetlne na suficie; klasyczne duże decale twarzy (bez rumieńców, bez idle); szyldy Montserrat Black.
+- **Kamera: ≥65% statyczna** (to ODWROTNOŚĆ starej zasady „każde ujęcie ma ruch”), pushe liniowe ~8%/s, finał długi najazd + flara. Ujęcia mediana 0,87 s, cięcie na onsecie słowa, nowe zdanie = cięcie, tylko twarde cięcia, ZERO fx/glitchy/błysków.
+- **Gagi:** podmiana szyldu (obrót/zjazd/opad), stempel, liczniki co klatkę, stosy rosnące, UI telefonu na cały kadr, rysowanie po rekwizycie, mina zmieniana na słowie-kluczu; 1 akcja na ujęcie.
+- **Dźwięk:** muzyka ciągła 15–17 dB pod głosem (U1 pluck 92 BPM bez basu → twarde cięcie ~28% → U2 108 BPM z kickiem i basem), **bez SFX**, master −9 LUFS.
+- **Napisy:** Montserrat ExtraBold 76 px @1080, biały, obrys 4–5 px, twardy cień dx2 dy5, środek y=62,3%, 1 słowo, małe litery, bez animacji.
+- **QA vs wzorzec:** `king_metrics.py`, `kr/k12/qa/cammot.py`, `ref_rb/alive.py`, `ref_rb/cuts.py` — porównanie liczb z kartą celów; poprawki do skutku.
