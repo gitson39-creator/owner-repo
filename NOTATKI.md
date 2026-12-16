@@ -952,3 +952,15 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   1. Maraton olimpijski 1904 (St. Louis): Lorz jechał autem ~11 mil, zwycięzca Hicks dostawał strychninę z brandy, Kubańczyk Carvajal zjadł zgniłe jabłka, zdrzemnął się i był 4.
   2. Timothy Dexter: wysłał ogrzewacze do łóżek na Karaiby (sprzedane jako chochle do melasy), węgiel do Newcastle (strajk górników). Upozorował własny pogrzeb. W książce bez interpunkcji dodał stronę samych znaków.
   3. Niedźwiedź Byrona (Cambridge 1807): psów nie wolno było trzymać, więc Byron trzymał oswojonego niedźwiedzia, bo regulamin nie zakazywał niedźwiedzi.
+- Użytkownik: „straszna hujnia, filmy roblox nie musza byc zawsze o jakis kurwa pilotach. a ciekawostki z kreskowek sa nudne”.
+  - ZASADA: Roblox nie zawsze o gadżecie/pilocie; różne formaty (rodzina, szkoła, absurdalna sytuacja, emocjonalny zwrot).
+  - ZASADA: Kreskówki tylko mocne, szokujące, „nie do wiary” fakty z bohaterem i akcją, a nie ciekawostki-anegdoty.
+- Nowe propozycje (czekam na wybór):
+  - ROBLOX:
+    1. MY SISTER SOLD ME ONLINE: siostra wystawia mnie na aukcji i kupuje mnie milioner.
+    2. THE NEW KID IS A DOG: pies w płaszczu zapisuje się do szkoły i zostaje przewodniczącym; zwrot: nauczycielka to kot.
+    3. MY GRANDMA IS THE STRONGEST PERSON ALIVE: babcia podnosi autobus, idzie na wrestling, wstyd w szkole; zwrot: trenuje, bo chroni mnie.
+  - KRESKÓWKA:
+    1. Mad Jack Churchill: II wojna światowa z mieczem, łukiem i dudami; ostatnie udokumentowane zabicie z łuku.
+    2. Pawian Jack: przez 9 lat obsługiwał sygnały kolejowe w RPA bez błędu, pensja 20 centów tygodniowo i pół butelki piwa.
+    3. Kradzież Mony Lisy 1911: Peruggia schował się na noc w Luwrze i wyniósł obraz pod fartuchem; był 2 lata w kufrze; przesłuchano Picassa; tłumy przychodziły oglądać pustą ścianę.
