@@ -186,7 +186,7 @@ box('ITableBody', (30, 30, 3), (IX, 0, 1.5), mat('itb', '#8A5A30', 0.7))
 wall('IWall', (40, 0.5, 20), (IX, 12, 10), mat('iwall', '#E8E2D0', 0.85))
 
 # ======================== SISTER SOLD additions
-TOWN_SIGN = empty('TownSign', (-14, 11.8, 0)); box('TSPost', (0.3, 0.3, 4), (-3, 0, 2), mat('steel', '#5A606E', 0.4), TOWN_SIGN); box('TSPost', (0.3, 0.3, 4), (3, 0, 2), mat('steel', '#5A606E', 0.4), TOWN_SIGN)
+TOWN_SIGN = empty('TownSign', (-20, 11.8, 0)); box('TSPost', (0.3, 0.3, 4), (-3, 0, 2), mat('steel', '#5A606E', 0.4), TOWN_SIGN); box('TSPost', (0.3, 0.3, 4), (3, 0, 2), mat('steel', '#5A606E', 0.4), TOWN_SIGN)
 noshadow(tex_plane('TS', 7.4, 2.3, tex_mat('sign_town', 's_town.png', 0.6), (0, -0.2, 4.6), parent=TOWN_SIGN))
 SCHOOL_SM = MATS['sign_school']
 # ---- living room extras: coffee table + laptop (screen texture swapped per shot)

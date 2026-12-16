@@ -29,29 +29,29 @@ def ots_laptop(png, t, d, x=0.0, z=0.0, dist=1.0, fov=30):
     lk(p0, p1, c, c, fov, t, d)
 # ---- 1-3 living room: Mia on the couch with the laptop
 def s01(t, d):
-    couch(MIA, LX + 0.6, 'evil', armL=-62, armR=-62); laptop_on_lap(); lap('lap_list.png')
+    couch(MIA, LX + 0.6, 'evil', armL=-48, armR=-48); laptop_on_lap(); lap('lap_list.png')
     lk(V((LX + 7.6, 3.4, 6.6)), V((LX + 7.0, 2.6, 6.4)), V((LX + 0.8, COUCH_Y + 0.6, 4.3)), V((LX + 0.8, COUCH_Y + 0.6, 4.3)), 42, t, d)
 shot(1, s01, 'sis_laptop')
 def s02(t, d):
     couch(MIA, LX + 0.6, 'smug', armL=-62, armR=-62, look=-0.25); laptop_on_lap()
-    cam_on(MIA, 8.0, 34, yaw=24, dz=0.1, tdz=-0.3, t=t, d=d, amt=0.06)
+    cam_on(MIA, 8.4, 34, yaw=30, dz=0.7, tdz=-0.2, t=t, d=d, amt=0.06)
 shot(2, s02, 'mia_name')
 def s03(t, d):
     couch(MIA, LX + 0.6, 'angry', armL=-165, armR=-165, sideL=-28, sideR=-28); laptop_on_lap()
     blow = math.sin(t * 30) * 4
     stand(MAX, (LX + 4.4, -1.2, 0), hto((LX + 4.4, -1.2), (LX + 0.6, COUCH_Y)) - 0.5, 'grin', armL=-120 + blow, armR=-120 - blow, sideL=30, sideR=30, tilt=-12)
-    look(V((LX + 3.0, 7.5, 7.0)), V((LX + 2.4, -2.6, 4.4)), 46)
+    look(V((LX + 5.0, 9.0, 7.2)), V((LX + 2.8, -2.4, 4.4)), 46)
 shot(3, s03, 'max_annoying')
 # ---- 4 bedroom: Max asleep, Mia takes a photo
 BEDP = V((RX - 8.3, 4.2, 2.8))
 def s04(t, d):
-    lie(MAX, BEDP, H_N, 'sleep', armL=8, armR=8)
+    lie(MAX, BEDP, H_S, 'sleep', armL=8, armR=8)
     stand(MIA, (RX - 4.3, 2.6, 0), H_W - 0.35, 'evil', tilt=18); hold_phone(MIA, 'R', -112)
     flash_at(t, W(4, 3))
     lk(V((RX - 9.6, -4.2, 9.4)), V((RX - 9.4, -3.6, 9.0)), V((RX - 7.0, 4.6, 3.0)), V((RX - 7.0, 4.6, 3.0)), 46, t, d)
 shot(4, s04, 'max_sleep')
 def s05(t, d):
-    lie(MAX, BEDP, H_N, 'sleep', armL=8, armR=8)
+    lie(MAX, BEDP, H_S, 'sleep', armL=8, armR=8)
     stand(MIA, (RX - 4.3, 2.6, 0), H_W - 0.35, 'evil', tilt=18); hold_phone(MIA, 'R', -112, 1.0, screen_to_face=True)
     bpy.context.view_layer.update(); c = PHONE.matrix_world.translation.copy(); hd = headw(MIA)
     p0 = hd + (hd - c).normalized() * 0.4 + V((0, 0, 0.5)); lk(p0, p0.lerp(c, 0.12), c, c, 26, t, d)
@@ -143,13 +143,13 @@ def s23(t, d):
     look(V((TBX - 3.5, TBY - 11, 7.4)), V((TBX + 6.6, TBY - 0.8, 4.4)), 40)
 shot(23, s23, 'burp')
 def s24(t, d):
-    p = slide_pos(0.0) + V((0.8, 0.5, -0.4)); sit(MAX, p, hto(slide_pos(0), slide_pos(0.08)) + math.pi, 'stars', armL=-160, armR=-160, sideL=15, sideR=15)
+    p = slide_pos(0.0) + V((0.8, 0.5, -0.4)); sit(MAX, p, hto(slide_pos(0), slide_pos(0.08)), 'stars', armL=-160, armR=-160, sideL=15, sideR=15)
     c = slide_pos(0.0) + V((0.8, 0.5, 2.6)); e = slide_pos(0.2) + V((0, 0, 3.8))
     lk(e, e + (c - e) * 0.12, c, c, 46, t, d)
 shot(24, s24, 'slide_top')
 def s25(t, d):
     u = clamp(0.35 + 0.65 * t / max(d * 0.75, 0.01), 0, 1.0)
-    p = slide_pos(u); q = slide_pos(min(1.0, u + 0.03)); h = hto(p, q) + math.pi if u < 1 else H_N
+    p = slide_pos(u); q = slide_pos(min(1.0, u + 0.03)); h = hto(p, q) if u < 1 else H_W
     sit(MAX, p + V((0, 0, -0.9)), h, 'stars' if u < 1 else 'grin', armL=-160, armR=-160, sideL=15, sideR=15)
     if u >= 1.0: SPLASH.location = slide_pos(1.0) + V((0, 0, 0.2)); SPLASH.scale = (1.4, 1.4, 0.6)
     look(p + V((8, -14, 5.5)), p + V((0, 0, 2.0)), 44)
@@ -208,7 +208,7 @@ shot(38, s38, 'mia_cry')
 # ---- 39-40 town
 def s39(t, d):
     if t >= W(39, 2): tex_swap(MATS['sign_town'], 's_town_r.png')
-    lk(V((-21, 0.5, 4.8)), V((-20.4, 1.6, 4.8)), V((-14, 11.6, 4.6)), V((-14, 11.6, 4.6)), 34, t, d)
+    lk(V((-22, 1.0, 4.8)), V((-21.6, 2.0, 4.8)), V((-20, 11.6, 4.6)), V((-20, 11.6, 4.6)), 34, t, d)
 shot(39, s39, 'town_sign')
 TF_X = [-48, -32, -16, 0, 16, 32, 48, 64]
 def s40(t, d):
@@ -216,14 +216,14 @@ def s40(t, d):
         f[0].location = V((TF_X[k], 13.2, 0)); fountain_anim(f, CUR_T[0] + k * 0.13)
     for k, kd in enumerate(KIDS[:6]):
         stand(kd, (TF_X[k + 1] + 3.4, 10.4, 0.36), H_S - 0.3, 'stars', armL=-150, armR=-150, sideL=15, sideR=15)
-    lk(V((-30, -3, 7.5)), V((-24, -3, 7.5)), V((-10, 13, 3)), V((-4, 13, 3)), 46, t, d)
+    lk(V((-30, -1, 9.5)), V((-24, -1, 9.5)), V((-10, 13, 2.5)), V((-4, 13, 2.5)), 46, t, d)
 shot(40, s40, 'town_fount')
 # ---- 41-44 mansion: island wish, envelope
 TALK_R = V((MX0 + 16.5, 20.0, 0)); TALK_M = V((MX0 + 12.0, 17.6, 0))
 def s41(t, d):
     stand(MAX, TALK_M, hto(TALK_M, TALK_R) + 0.6, 'grin', armL=-10, armR=-150 + 10 * math.sin(t * 8), sideR=10)
     stand(RICHIE, TALK_R, hto(TALK_R, TALK_M) + 0.4, 'smile')
-    look(V((MX0 + 7.0, 6.0, 6.6)), V((MX0 + 14.0, 18.8, 4.6)), 42)
+    look(V((MX0 + 20.3, 7.0, 6.4)), V((MX0 + 14.2, 18.8, 4.6)), 40)
 shot(41, s41, 'max_island')
 def s42(t, d):
     stand(RICHIE, TALK_R, hto(TALK_R, TALK_M) + 0.4, 'smug', tilt=-6)
@@ -255,7 +255,7 @@ def s48(t, d):
     stand(RICHIE, TALK_R, hto(TALK_R, TALK_M), 'evil', armR=-20 - 60 * u)
     stand(MAX, TALK_M, hto(TALK_M, TALK_R), 'shock', armR=-75, armL=-30)
     in_hand(NETP, MAX, 'R', local=(0, -0.2, -2.0), rot=(math.radians(-15), 0, 0), s_mul=1.0)
-    cam_on(MAX, 10.5, 40, yaw=-28, dz=0.6, tdz=-0.6, t=t, d=d, amt=0.05)
+    cam_on(MAX, 10.5, 40, yaw=40, dz=0.6, tdz=-0.6, t=t, d=d, amt=0.05)
 shot(48, s48, 'net')
 POOL2 = V((MX0, -4, 0))
 def s49(t, d):
@@ -285,7 +285,6 @@ def s52(t, d):
 shot(52, s52, 'laundry')
 def s53(t, d):
     trucks_line(); stand(MOM, MOMG, H_N + 0.25, 'happy', armR=-150 + 8 * math.sin(t * 10), sideR=10)
-    stand(MAX, MAXG, H_S, 'shock'); in_hand(NETP, MAX, 'R', local=(0, -0.2, -2.0), rot=(math.radians(-10), 0, 0))
     cam_on(MOM, 8.6, 36, yaw=0, dz=0.6, tdz=-0.4, t=t, d=d, amt=0.06)
 shot(53, s53, 'mom_news')
 def s54(t, d):
@@ -294,9 +293,9 @@ def s54(t, d):
     cam_on(MIA, 9.0, 36, yaw=-10, dz=0.4, tdz=-0.8, t=t, d=d, amt=0.06)
 shot(54, s54, 'mia_back')
 def s55(t, d):
-    trucks_line(); stand(MIA, MIAG, H_N - 0.2, 'smug', armR=-120)
+    trucks_line(); stand(MIA, MIAG, H_N - 0.2, 'smug', armR=-95)
     c = handw(MIA, 'R') + V((0, 0.5, 0.3)); DOLLAR.location = c; DOLLAR.rotation_euler = (0, 0, math.pi + 0.15); DOLLAR.scale = (1.2, 1.2, 1.2)
-    lk(c + V((0.6, 5.5, 0.4)), c + V((0.5, 4.6, 0.35)), c + V((0, 0, -0.2)), c, 40, t, d)
+    lk(c + V((0.8, 8.0, 1.6)), c + V((0.7, 7.0, 1.5)), c + V((0, 0, 0.9)), c + V((0, 0, 0.9)), 40, t, d)
 shot(55, s55, 'dollar')
 def s56(t, d):
     p = POOL2 + V((-3, -6.0, 0.6)); stand(MAX, p, H_S + 0.15, 'worried', armR=-40, armL=-10)
