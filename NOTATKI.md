@@ -964,3 +964,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
     1. Mad Jack Churchill: II wojna światowa z mieczem, łukiem i dudami; ostatnie udokumentowane zabicie z łuku.
     2. Pawian Jack: przez 9 lat obsługiwał sygnały kolejowe w RPA bez błędu, pensja 20 centów tygodniowo i pół butelki piwa.
     3. Kradzież Mony Lisy 1911: Peruggia schował się na noc w Luwrze i wyniósł obraz pod fartuchem; był 2 lata w kufrze; przesłuchano Picassa; tłumy przychodziły oglądać pustą ścianę.
+- 2026-12-16, ZLECENIE: „rob najpierw 1 roblox potem 3 kreskowka takim sposobem jakim sie nauczyles. nie odpowiadam na pytania. pisz tylko jesli masz wazna informacje np. jakis problem lub jak juz skonczyles albo masz pytanie. nie rozpisuj sie”
+  - Kolejność:
+    1. Roblox MY SISTER SOLD ME ONLINE (styl RAINBOW, pipeline rr/ → katalog ss/).
+    2. Kreskówka MONA LISA 1911 (styl KING/k12 → kr/k13).
+  - Pisać krótko, tylko przy ważnych sprawach.
+- 16.12 09:20 UTC — SISTER SOLD (ss): pełny render od 08:50 (2294 kl., ~23 kl./min). k13 MONA LISA: skrypt 264 słów, głos Arthur (vo_a, atempo 1.12, 76.3 s), ASR OK, świat 9 planów (Luwr, schowek, klatka schodowa, Paryż noc, dworzec, areszt, poddasze z kufrem, Florencja, pokój z zabawkami), 27 ujęć, dry-run OK, kamery z CLAMPB. music.wav + sfx.json (18 zdarzeń, id z truemap; pukanie = 3× s2182). Pobrano nowe SFX: 1629 676 674 189 187 1059 2903 788 579 2345 1638 337. Stillsy k13 dopiero po końcu renderu ss.
