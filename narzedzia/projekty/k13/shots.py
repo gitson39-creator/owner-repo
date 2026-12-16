@@ -33,15 +33,15 @@ _E0 = {o.name: o.data.energy for o in SET_LIGHTS}
 def only_lights(prefixes):
     for o in SET_LIGHTS: o.data.energy = _E0[o.name] if o.name.startswith(tuple(prefixes)) else 0.0
 def L_museum(dark_corner=False):
-    setbox(LV, 8.5, 5.5, 0.35, 6.1); sky('#FFE2B0', '#FFC880', 1.0, 0.45, 0.0); only_lights(['lvsky', 'chL']); charlight(0.42, 12)
+    setbox(LV, 8.5, 5.5, 0.35, 6.1); sky('#FFE2B0', '#FFC880', 1.0, 0.32, 0.0); only_lights(['lvsky', 'chL']); charlight(0.42, 12)
     if dark_corner: CORNER_L.data.energy = 0.0
 def L_closet(): setbox(CL, 1.3, 1.1, 0.3, 2.7); sky('#3B20A1', '#1A0848', 1.0, 0.25, 0.0); only_lights(['clL', 'clM']); charlight(0.5, 9)
 def L_stairs(door=0.0): setbox(ST, 2.8, 4.3, 0.3, 7.6); sky('#FFD8A0', '#8A6CFF', 1.0, 0.35, 0.0); only_lights(['stsc']); ST_DAY.data.energy = 600 * door; charlight(0.45, 12)
 def L_paris(): setbox(PA, 4.6, 30, 0.4, 20); sky('#5A1FA8', '#1A0848', 1.0, 0.34, 1.5, '#8A6CFF', 38, 60, cloud=('#7A4AC8', 0.3)); only_lights(['lpL', 'trL']); charlight(0.5, 16)
 def L_police(sw=0.0): setbox(PO, 3.7, 3.2, 0.3, 3.9); sky('#3A1A30', '#1A0A20', 1.0, 0.22, 0.0); only_lights(['poL']); PO_L.location = PO_LAMP + Vector((0.3 * sw, 0, -0.3)); charlight(0.45, 12)
 def L_room(): setbox(RM, 3.3, 2.8, 0.3, 3.3); sky('#3B20A1', '#1A0848', 1.0, 0.3, 0.0); only_lights(['rmL', 'rmF']); charlight(0.48, 12)
-def L_hotel(): setbox(HO, 3.3, 2.8, 0.3, 3.3); sky('#FFE6C0', '#6CC0F0', 1.0, 0.45, 0.0); only_lights(['hoL', 'hoF']); charlight(0.4, 10)
-def L_toy(): setbox(TY, 3.3, 2.8, 0.3, 3.1); sky('#FFF4D8', '#8EC8F0', 1.0, 0.5, 0.0); only_lights(['tyL']); charlight(0.38, 8)
+def L_hotel(): setbox(HO, 3.3, 2.8, 0.3, 3.3); sky('#FFE6C0', '#6CC0F0', 1.0, 0.28, 0.0); only_lights(['hoL', 'hoF']); charlight(0.38, 9)
+def L_toy(): setbox(TY, 3.3, 2.8, 0.3, 3.1); sky('#FFF4D8', '#8EC8F0', 1.0, 0.3, 0.0); only_lights(['tyL']); charlight(0.36, 7)
 
 def pre_all(t):
     DUSTT[0] = t; hide_all()
@@ -81,7 +81,7 @@ def s01(lt, d):
     ts = TP('then a man'); tw = TP('suddenly')
     if t < ts:
         mona_face('sad' if t > TP('famous at all') - 0.1 else 'smile')
-        crowd_place([(MONA_WALL.x - 4.2 - 1.3 * k, MONA_WALL.y - 1.8 - 0.7 * (k % 2)) for k in range(7)], lt, lambda k, p: -90, walk=(Vector((1, 0, 0)), 1.0))
+        crowd_place([(MONA_WALL.x - 2.4 - 1.3 * k, MONA_WALL.y - 1.8 - 0.7 * (k % 2)) for k in range(7)], lt, lambda k, p: -90, walk=(Vector((1, 0, 0)), 1.0))
     elif t < tw:
         u = smooth((t - ts) / 0.5)
         MONA.location = MONA_WALL + Vector((0, -0.25 * u, 0.15 * u)); FRAME_E.location = MONA.location; GLASSBOX.location = PARK
@@ -310,7 +310,7 @@ def s12(lt, d):
             a_ = k * 0.39 + t * 1.5; r = 0.35 + 0.25 * ((t * 0.8 + k * 0.1) % 1.0); o.location = TRK_HO + Vector((r * math.cos(a_), r * math.sin(a_), 0.6 + 0.4 * ((t * 0.6 + k * 0.13) % 1.0)))
     a = R_('s12', 'vincenzo opens', off=-0.2); b = R_('s12', 'and there she', off=-0.2)
     camseq(lt, [(0.0, LINE(HO + Vector((1.0, -2.6, 2.1)), HO + Vector((0.5, -1.4, 1.6)), HO_WIN, TRK_HO + Vector((0.6, -0.2, 1.4)), 0.0, a, 72, 68)),
-                (a, ORBIT(lambda: TRK_HO + Vector((0, -0.2, 0.9)), 1.9, -10, 25, 0.5, 70, 0.12, a)),
+                (a, ORBIT(lambda: TRK_HO + Vector((0, -0.2, 0.9)), 2.6, -10, 18, 1.3, 70, 0.08, a, rmin=2.0)),
                 (b, ORBIT(lambda: TRK_HO + Vector((0, 0, 0.55)), 1.1, 5, 20, 0.9, 62, 0.2, b, rmin=0.8))])
 
 # ===================================================================== S13 Hotel: an hour later the police knock on his door
@@ -340,12 +340,12 @@ def s14(lt, d):
         TEDDY.location = TOYBOX + Vector((0.2, -0.1, 0.62)); TEDDY.rotation_euler = (math.radians(-20), 0, 0.3)
         for k, o in enumerate(DUSTP): o.location = TEDDY.location + Vector((0.4 * math.sin(k * 2.1), 0.3 * math.cos(k * 1.7), 0.3 + 0.5 * ((t * 0.2 + k * 0.07) % 1.0)))
         KID.pose(TY + Vector((-1.4, -0.4, 0)), 340, t, armL=(15, 20, 30), armR=(70, 20, 60), head=(0, 0, -30)); exseq(KID, t, [(0, 'happy'), (TP('nobody touches'), 'neutral')])
-        BRO.pose(PARK, 0, t)
+        BRO.pose(TY + Vector((2.7, -2.3, 0)), 300, t)
     else:
         g = smooth((t - tb - 0.2) / 0.4)
         BRO.pose(TOYBOX + Vector((-0.5, -0.9, 0)), 200 - 160 * g, t, armL=(70, 10, 20), armR=(80 + 40 * g, 10, 20), lean=8)
         exseq(BRO, t, [(tb, 'smug'), (tb + 0.5, 'laugh')])
-        bpy.context.view_layer.update(); TEDDY.location = TOYBOX + Vector((0.2, -0.1, 0.62)).lerp(BRO.handw('R') + Vector((0, 0, -0.35)), g); TEDDY.rotation_euler = (0, 0, t * 0.5)
+        bpy.context.view_layer.update(); TEDDY.location = (TOYBOX + Vector((0.2, -0.1, 0.62))).lerp(BRO.handw('R') + Vector((0, 0, -0.35)), g); TEDDY.rotation_euler = (0, 0, t * 0.5)
         KID.pose(TY + Vector((-1.0, -0.8, 0)), 30, t, armL=(110, 30, 30) if t > tf else (40, 20, 40), armR=(110, 30, 30) if t > tf else (40, 20, 40), jump=0.12 * abs(math.sin(t * 9)) if t > tf else 0)
         exseq(KID, t, [(tb, 'shock'), (tb + 0.4, 'angry'), (tf, 'cry'), (TP('favorite'), 'scream')])
         if t > tf:

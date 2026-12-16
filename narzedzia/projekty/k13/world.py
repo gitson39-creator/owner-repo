@@ -217,7 +217,7 @@ RM_WIN = bedroom(RM, 'wall_green.png', True)
 HO_WIN = bedroom(HO, 'wall_hotel.png', False, 'florence.png')
 cylr('candle', 0.05, 0.25, RM + Vector((2.6, 0.6, 0.81)), hexm('candm', '#F4EFE2', 0.6, 0.2)); ball('cflame', 0.05, RM + Vector((2.6, 0.6, 1.12)), FLM, (0.7, 0.7, 1.4))
 RM_L = plight('rmL', RM + Vector((2.4, 0.4, 1.4)), '#FFB050', 140, 0.2); RM_FILL = plight('rmF', RM + Vector((0, -1.5, 2.8)), '#8A6CFF', 120, 1.5)
-HO_L = plight('hoL', HO + Vector((1.2, 1.8, 2.2)), '#FFE6C0', 520, 1.2); HO_FILL = plight('hoF', HO + Vector((-1, -1.5, 2.8)), '#FFD8A0', 160, 1.5)
+HO_L = plight('hoL', HO + Vector((1.2, 1.8, 2.2)), '#FFE6C0', 300, 1.2); HO_FILL = plight('hoF', HO + Vector((-1, -1.5, 2.8)), '#FFD8A0', 90, 1.5)
 CAL = plane('cal', 0.5, 0.62, RM + Vector((-0.6, 2.88, 1.9)), tmat('calm', TX + 'cal_1911.png', 0.9, 0.4), None, (math.radians(90), 0, 0))
 CAL_M = CAL.data.materials[0]
 plane('hosign', 2.4, 0.6, HO + Vector((-1.2, 2.88, 2.9)), tmat('hosm', TX + 'sign_hotel.png', 0.8, 0.35), None, (math.radians(90), 0, 0))
@@ -244,7 +244,7 @@ SPARK = [ball('spk', 0.05, PARK, GLOW('spkm', '#FFE27A', 6.0), seg=8) for k in r
 TY = Vector((700, 0, 0))
 room('ty', TY, 7.0, 6.0, 3.4, wall_m('wtoy', 'wall_toy.png', 0.45, 0.1), tmat('tyfl', TX + 'planks_light.png', 0.6, 0.06, box=0.5), hexm('tyce', '#FFF4D8', 0.9, 0.2))
 plane('rug', 3.2, 2.6, TY + Vector((0, 0, 0.01)), tmat('rugm', TX + 'rug.png', 0.9, 0.12))
-TY_L = plight('tyL', TY + Vector((0, -0.5, 2.9)), '#FFF0D8', 600, 2.0)
+TY_L = plight('tyL', TY + Vector((0, -0.5, 2.9)), '#FFF0D8', 360, 2.0)
 TOYBOX = TY + Vector((1.8, 1.6, 0))
 rbox('toybox', (1.4, 0.9, 0.8), TOYBOX + Vector((0, 0, 0.4)), hexm('tbx', '#2F8FE0', 0.6, 0.12), bev=0.06)
 for k, c_ in enumerate(['#E8343A', '#FFC93A', '#3EB04A', '#C04AD0']):
