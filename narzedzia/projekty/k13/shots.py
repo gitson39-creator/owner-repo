@@ -70,6 +70,7 @@ def sweat(C, t, on=True):
         o.location = h + Vector((s * C.R * (0.9 + 0.1 * k % 2), -C.R * 0.3, C.R * (0.5 - 1.1 * ph)))
 def talkflap(C, t, base='talk', alt='neutral', rate=6.5):
     C.set_expr(base if int(t * rate) % 2 == 0 else alt)
+def mix(a, b, k): return a + (b - a) * clamp(k)
 def walkpos(p0, p1, t, t0, dur):
     u = clamp((t - t0) / dur); return Vector(p0).lerp(Vector(p1), u), (0.0 < u < 1.0)
 
@@ -98,19 +99,19 @@ def s01(lt, d):
     cv = MONA_WALL + Vector((0, 0, 0.05))
     camseq(lt, [(0.0, LINE(cv + Vector((0.9, -1.1, 0.15)), cv + Vector((0.25, -0.75, 0.05)), cv, cv, 0.0, a, 62, 54)),          # the little painting, nobody looks
                 (a, ORBIT(HD(VIN), 1.6, -70, -30, 0.4, 68, 0.15, a)),                                                                    # a man grabs it and runs
-                (b, LINE(cv + Vector((-1.0, -5.5, 2.4)), cv + Vector((0.4, -3.2, 1.2)), cv + Vector((0, -1.5, -0.2)), cv + Vector((0, -1.2, 0)), b, b + 1.6, 74, 66))])   # everyone rushes to the empty wall
+                (b, LINE(cv + Vector((-0.6, -4.4, 0.5)), cv + Vector((0.3, -3.1, 0.25)), cv + Vector((0, 0, -0.4)), cv + Vector((0, 0, -0.2)), b, b + 1.6, 72, 66))])   # everyone rushes to the empty wall
 
 # ===================================================================== S02 Louvre: small painting, dark corner, tourists walk right past
 def s02(lt, d):
     t = S0('s02') + lt; L_museum(True); CORNER_L.data.energy = 0.0
     mona_face('sad' if t > TP('tourists') else 'smile')
-    crowd_place([(MONA_WALL.x - 4.5 + 1.2 * k, MONA_WALL.y - 2.0 - 0.7 * (k % 2)) for k in range(6)] + [(-2.0 + 1.5 * k, -1.0) for k in range(5)],
+    crowd_place([(MONA_WALL.x - 3.0 - 1.15 * k, MONA_WALL.y - 1.7 - 0.6 * (k % 2)) for k in range(7)] + [(-2.0 + 1.5 * k, -1.0) for k in range(5)],
                 t, lambda k, p: -90, walk=(Vector((1.0, 0, 0)), 1.1))
-    for k in range(6): CROWD[k]['root'].rotation_euler = (0, 0, math.radians(-90 + (25 if k % 2 else 0)))
+    for k in range(7): CROWD[k]['root'].rotation_euler = (0, 0, math.radians(-90 + (25 if k % 2 else 0)))
     tt = R_('s02', 'tourists', off=-0.2)
     cv = MONA_WALL
-    camseq(lt, [(0.0, LINE(Vector((-4.0, -3.0, 4.6)), Vector((2.5, -0.5, 3.4)), Vector((-2.0, 4.0, 2.4)), cv, 0.0, tt, 74, 66)),     # fly over the bright gallery into the dark corner
-                (tt, ORBIT(cv + Vector((-0.8, -1.4, -0.5)), 2.2, 30, -35, 0.25, 70, 0.12, tt))])                                       # tourists stream past her
+    camseq(lt, [(0.0, LINE(Vector((-1.0, -3.0, 2.3)), Vector((3.2, -1.2, 2.0)), Vector((-2.4, 5.8, 2.7)), cv, 0.0, tt, 72, 64)),     # fly over the bright gallery into the dark corner
+                (tt, LINE(cv + Vector((0.8, -3.6, -0.35)), cv + Vector((0.4, -2.9, -0.4)), cv + Vector((-0.4, 0, -0.45)), cv + Vector((0, 0, -0.35)), tt, d, 70, 64))])                                       # tourists stream past her
 
 # ===================================================================== S03 Louvre: Vincenzo knew her, he worked there, he built her glass box
 def s03(lt, d):
@@ -141,14 +142,14 @@ def s04(lt, d):
 def s05(lt, d):
     t = S0('s05') + lt; L_museum(); CORNER_L.data.energy = 35; GLASSBOX.location = PARK
     tl = TP('lifted'); u = smooth((t - tl) / 0.5); back = smooth((t - tl - 0.5) / 0.5)
-    p = VP + Vector((0.0, 0.35 - 0.6 * back, 0))
-    VIN.pose(p, 180 - 25 * (1 - u), t, armL=(60 + 50 * u, 12, 30), armR=(60 + 50 * u, 12, 30), lean=-6 * u, head=(-10 * u, 0, 0))
+    p = VP + Vector((0.0, 0.35 - 0.6 * back, 0)); tu = smooth((t - tl + 0.35) / 0.35)
+    VIN.pose(p, mix(-20, 160, tu), t, armL=(60 + 50 * u, 12, 30), armR=(60 + 50 * u, 12, 30), lean=-6 * u, head=(-10 * u, 0, 0))
     exseq(VIN, t, [(0, 'smug'), (TP('white'), 'talk'), (TP('smock') + 0.1, 'grin'), (tl, 'squint'), (tl + 0.55, 'shock'), (tl + 0.9, 'grin')])
     MONA.location = MONA_WALL + Vector((0, -0.6 * back, 0.2 * u)); FRAME_E.location = MONA.location
     vh = HD(VIN); cv = MONA_WALL
     tl0 = R_('s05', 'lifted', off=-0.3)
-    camseq(lt, [(0.0, ORBIT(vh, 1.5, -20, 30, 0.4, 66, 0.15)),                                                   # the white smock
-                (tl0, ORBIT(lambda: (VIN.headw() + MONA.location) * 0.5, 1.7, -40, 25, 0.1, 68, 0.15, tl0))])  # over his shoulder: the painting comes off the wall
+    camseq(lt, [(0.0, ORBIT(vh, 1.3, -30, 20, 0.4, 66, 0.15)),                                                   # the white smock
+                (tl0, ORBIT(lambda: (VIN.headw() + MONA.location) * 0.5, 1.8, 105, -20, 0.1, 70, 0.1, tl0))])  # over his shoulder: the painting comes off the wall
 
 # ===================================================================== S06 Stairwell: throws the frame, smock bulge, the plumber opens the door
 TOPP = ST + Vector((-1.2, 3.9, 3.4)); BOTP = ST + Vector((-1.2, -2.6, 0)); DOORP = ST_DOOR_P + Vector((0, 0.9, 0))
@@ -158,7 +159,7 @@ def s06(lt, d):
     L_stairs(smooth((t - to) / 0.4))
     if t < th_:
         k = smooth((t - tth) / 0.35)
-        VIN.pose(TOPP, 200, t, armL=(60, 15, 30), armR=(60 + 80 * k, 15, 30 - 30 * k), lean=-8 * k)
+        VIN.pose(TOPP, 340, t, armL=(60, 15, 30), armR=(60 + 80 * k, 15, 30 - 30 * k), lean=-8 * k)
         exseq(VIN, t, [(0, 'smug'), (tth, 'grin'), (tth + 0.3, 'laugh')])
         if t < tth + 0.05:
             CARRY.location = PARK; FRAME_FALL.location = VIN.handw('R') + Vector((0, -0.25, 0.1)); FRAME_FALL.rotation_euler = (0, 0, 0.3)
@@ -180,11 +181,11 @@ def s06(lt, d):
         PLUMBER.pose(ST_DOOR_P + Vector((1.1, -0.7, 0)), 15, t, armR=(70, 40, 20) if t > to else (15, 15, 20), armL=(15, 15, 20), head=(0, -10, 10))
         exseq(PLUMBER, t, [(0, 'happy'), (to, 'laugh'), (to + 0.5, 'grin')])
     a = R_('s06', 'then he hid', off=-0.15); b = R_('s06', 'a plumber', off=-0.2)
-    camseq(lt, [(0.0, ORBIT(HD(VIN), 1.6, 170, -35, 0.6, 70, 0.12)),
+    camseq(lt, [(0.0, ORBIT(HD(VIN), 1.5, 320, 20, 0.6, 70, 0.12)),
                 (0.45, LINE(lambda: FRAME_FALL.location + Vector((1.6, -1.8, 1.4)) if FRAME_FALL.location.z > -100 else TOPP, lambda: FRAME_FALL.location + Vector((1.2, -1.4, 0.9)) if FRAME_FALL.location.z > -100 else TOPP,
                             lambda: FRAME_FALL.location if FRAME_FALL.location.z > -100 else TOPP, lambda: FRAME_FALL.location if FRAME_FALL.location.z > -100 else TOPP, 0.45, a, 72, 70)),
-                (a, ORBIT(lambda: VIN.headw() + Vector((0, 0, -0.35)), 1.7, 30, 35, 0.3, 70, 0.1, a)),
-                (b, ORBIT(lambda: (VIN.headw() + PLUMBER.headw()) * 0.5, 1.9, -30, 30, 0.2, 70, 0.1, b))])
+                (a, ORBIT(lambda: VIN.headw() + Vector((0, 0, -0.35)), 1.7, 15, 25, 0.3, 70, 0.1, a)),
+                (b, ORBIT(lambda: (VIN.headw() + PLUMBER.headw()) * 0.5, 1.9, 0, 20, 0.2, 70, 0.1, b))])
 
 # ===================================================================== S07 Louvre: nobody noticed for a day; guards: "being photographed"
 def s07(lt, d):
@@ -201,7 +202,7 @@ def s07(lt, d):
         if tf < t < tf + 0.15:
             FLASH.location = PHOTOCAM.location + Vector((0, -0.2, 1.95)); FLASHL.location = FLASH.location; FLASHL.data.energy = 2500
     a = R_('s07', 'the guards', off=-0.15)
-    camseq(lt, [(0.0, LINE(MONA_WALL + Vector((1.2, -1.2, 0.4)), MONA_WALL + Vector((0.3, -0.8, 0.1)), MONA_WALL + Vector((0, 0, -0.1)), MONA_WALL + Vector((-0.8, -0.6, -0.4)), 0.0, a, 66, 60)),
+    camseq(lt, [(0.0, LINE(MONA_WALL + Vector((0.6, -2.3, 0.1)), MONA_WALL + Vector((0.15, -1.5, 0.0)), MONA_WALL + Vector((0, 0, -0.1)), MONA_WALL + Vector((0, 0, -0.1)), 0.0, a, 66, 60)),
                 (a, ORBIT(lambda: (GUARD.headw() + GUARD2.headw()) * 0.5, 2.0, 0, -30, 0.25, 72, 0.12, a))])
 
 # ===================================================================== S08 Paris at night goes crazy; police search every train
@@ -240,9 +241,9 @@ def s09(lt, d):
         sweat(PICASSO, t)
         COP2.pose(PO + Vector((-1.1, -0.8, 0)), -35, t, armR=(100, 20, 10), armL=(100, 20, 10), lean=14 * smooth((t - TP('pablo')) / 0.3)); talkflap(COP2, t, 'angry', 'talk2', 8)
     a = R_('s09', 'they questioned', off=-0.15)
-    camseq(lt, [(0.0, ORBIT(HD(POET), 1.4, 20, 40, 0.3, 66, 0.2)), (0.9, ORBIT(HD(COP), 1.2, 40, -30, 0.2, 66, 0.2, 0.9)),
-                (a, LINE(PO_LAMP + Vector((0.4, -0.4, 0.3)), PO_LAMP + Vector((0.2, -1.2, -0.6)), CHAIRP + Vector((0, 0, 0.8)), CHAIRP + Vector((0, 0, 1.0)), a, a + 0.9, 74, 66)),
-                (a + 1.0, ORBIT(HD(PICASSO), 1.1, -25, 40, 0.15, 64, 0.25, a + 1.0))])
+    camseq(lt, [(0.0, ORBIT(HD(POET), 1.4, 200, 25, 0.3, 66, 0.2)), (0.9, ORBIT(HD(COP), 1.2, 20, -25, 0.2, 66, 0.2, 0.9)),
+                (a, LINE(CHAIRP + Vector((0.5, -2.3, 2.0)), CHAIRP + Vector((0.15, -1.4, 1.45)), CHAIRP + Vector((0, 0, 1.0)), CHAIRP + Vector((0, 0, 1.05)), a, a + 0.9, 72, 66)),
+                (a + 1.0, ORBIT(HD(PICASSO), 1.1, 160, 30, 0.15, 64, 0.25, a + 1.0))])
 
 # ===================================================================== S10 Louvre: thousands lined up to stare at the empty wall
 def s10(lt, d):
@@ -276,11 +277,11 @@ def s11(lt, d):
         COP.pose(p, yaw_to(p, TRK_RM), t, walk=1.6 if mv else 0.0, armL=(20, 20, 20), armR=(30, 30, 90), head=(0, 0, 25 * math.sin(t * 2.5)))
         exseq(COP, t, [(tp, 'squint'), (th, 'think')])
     if t >= th - 0.2:
-        TR_LID.rotation_euler = (math.radians(-28 * smooth((t - th + 0.2) / 0.4)), 0, 0); mona_face('wink' if t > th + 0.5 else 'smile')
+        TR_LID.rotation_euler = (math.radians(-75 * smooth((t - th + 0.2) / 0.4)), 0, 0); mona_face('wink' if t > th + 0.5 else 'smile')
     a = R_('s11', 'police even', off=-0.2); b = R_('s11', 'she was right', off=-0.25)
-    camseq(lt, [(0.0, LINE(RM + Vector((-1.0, 1.0, 2.2)), RM + Vector((-0.7, 0.4, 1.7)), CAL.location, CAL.location, 0.0, a, 62, 56)),
+    camseq(lt, [(0.0, LINE(RM + Vector((0.6, -1.4, 1.9)), RM + Vector((0.0, -0.6, 1.7)), CAL.location.lerp(RM + Vector((-2.4, 1.6, 0.8)), 0.5), CAL.location, 0.0, a, 70, 60)),
                 (a, ORBIT(lambda: (COP.headw() + VINS.headw()) * 0.5, 2.0, 30, -30, 0.25, 72, 0.12, a)),
-                (b, LINE(TRK_RM + Vector((0.6, -1.1, 1.3)), TRK_RM + Vector((0.2, -0.6, 1.05)), TRK_RM + Vector((0, 0, 0.55)), TRK_RM + Vector((0, 0.05, 0.5)), b, d, 66, 58))])
+                (b, LINE(TRK_RM + Vector((0.5, -1.0, 1.7)), TRK_RM + Vector((0.2, -0.55, 1.45)), TRK_RM + Vector((0, 0, 0.5)), TRK_RM + Vector((0, 0.02, 0.52)), b, d, 64, 56))])
 
 # ===================================================================== S12 Florence hotel: calls a dealer, opens the trunk, shoes + shirts, there she is
 TRK_HO = HO + Vector((0.4, 0.6, 0))
@@ -288,10 +289,10 @@ def s12(lt, d):
     t = S0('s12') + lt; L_hotel(); stolen()
     TRUNK.location = TRK_HO; TRUNK.rotation_euler = (0, 0, 0)
     to = TP('vincenzo opens'); tsh = TP('pulls out'); tt = TP('and there she')
-    VINS.pose(TRK_HO + Vector((0.0, -0.95, 0)), 0 if t > to else 200, t, armL=(80, 10, 40) if t > to else (20, 20, 30), armR=(80 + 40 * math.sin(t * 10) * (tsh < t < tt), 10, 40) if t > to else (60, 30, 80), lean=(20 if t > to else 0))
+    VINS.pose(TRK_HO + Vector((-0.95, -0.1, 0)), 70 if t > to else 20, t, armL=(80, 10, 40) if t > to else (20, 20, 30), armR=(80 + 40 * math.sin(t * 10) * (tsh < t < tt), 10, 40) if t > to else (60, 30, 80), lean=(20 if t > to else 0))
     if t < to: talkflap(VINS, t, 'talk', 'smug')
     else: exseq(VINS, t, [(to, 'smug'), (tsh, 'grin'), (tt, 'laugh')])
-    DEALER.pose(TRK_HO + Vector((1.25, -0.4, 0)), 250, t, armL=(20, 15, 30), armR=(20, 15, 30) if t < tt else (120, 30, 20), lean=(12 if t > tt else 0))
+    DEALER.pose(TRK_HO + Vector((1.15, -0.2, 0)), 300, t, armL=(20, 15, 30), armR=(20, 15, 30) if t < tt else (120, 30, 20), lean=(12 if t > tt else 0))
     exseq(DEALER, t, [(0, 'neutral'), (to, 'think'), (tsh + 0.2, 'squint'), (tt, 'shock'), (tt + 0.6, 'laugh')])
     TR_LID.rotation_euler = (math.radians(-100 * smooth((t - to) / 0.5)), 0, 0)
     TR_CANV.hide_render = t < tt - 0.1
@@ -307,8 +308,8 @@ def s12(lt, d):
             a_ = k * 0.39 + t * 1.5; r = 0.35 + 0.25 * ((t * 0.8 + k * 0.1) % 1.0); o.location = TRK_HO + Vector((r * math.cos(a_), r * math.sin(a_), 0.6 + 0.4 * ((t * 0.6 + k * 0.13) % 1.0)))
     a = R_('s12', 'vincenzo opens', off=-0.2); b = R_('s12', 'and there she', off=-0.2)
     camseq(lt, [(0.0, LINE(HO + Vector((1.0, -2.6, 2.1)), HO + Vector((0.5, -1.4, 1.6)), HO_WIN, TRK_HO + Vector((0.6, -0.2, 1.4)), 0.0, a, 72, 68)),
-                (a, ORBIT(lambda: TRK_HO + Vector((0, -0.2, 0.9)), 1.7, 20, -40, 0.5, 70, 0.12, a)),
-                (b, ORBIT(lambda: TRK_HO + Vector((0, 0, 0.55)), 1.0, 0, 25, 0.85, 62, 0.2, b, rmin=0.75))])
+                (a, ORBIT(lambda: TRK_HO + Vector((0, -0.2, 0.9)), 1.9, -10, 25, 0.5, 70, 0.12, a)),
+                (b, ORBIT(lambda: TRK_HO + Vector((0, 0, 0.55)), 1.1, 5, 20, 0.9, 62, 0.2, b, rmin=0.8))])
 
 # ===================================================================== S13 Hotel: an hour later the police knock on his door
 def s13(lt, d):
@@ -317,16 +318,16 @@ def s13(lt, d):
     tk = TP('knock'); kn = sum(max(0.0, 1 - abs(t - (tk + dt)) / 0.08) for dt in (0.0, 0.3, 0.6))
     HO_DOOR.location = HO_DOOR_P + Vector((0.04 * kn, 0, 0))
     burst = smooth((t - tk - 0.9) / 0.25); HO_DOOR.rotation_euler = (0, 0, math.radians(95 * burst))
-    VINS.pose(TRK_HO + Vector((0.2, -1.1, 0)), 250, t, armL=(110, 30, 20) if t > tk else (20, 15, 30), armR=(110, 30, 20) if t > tk else (60, 15, 40), jump=0.08 * kn)
+    VINS.pose(TRK_HO + Vector((-0.9, -0.7, 0)), 60, t, armL=(110, 30, 20) if t > tk else (20, 15, 30), armR=(110, 30, 20) if t > tk else (60, 15, 40), jump=0.08 * kn)
     exseq(VINS, t, [(0, 'laugh'), (tk, 'shock'), (tk + 0.4, 'scared'), (tk + 0.9, 'scream')])
-    DEALER.pose(TRK_HO + Vector((1.25, -0.4, 0)), 250, t, armL=(20, 15, 30), armR=(20, 15, 30)); exseq(DEALER, t, [(0, 'smug'), (tk + 0.2, 'shock')])
+    DEALER.pose(TRK_HO + Vector((1.15, -0.2, 0)), 300, t, armL=(20, 15, 30), armR=(20, 15, 30)); exseq(DEALER, t, [(0, 'smug'), (tk + 0.2, 'shock')])
     if burst > 0:
-        COP.pose(HO_DOOR_P + Vector((-0.6 - 0.8 * burst, -0.4, 0)), 90, t, armR=(95, 10, 10), armL=(30, 20, 40), walk=1.5); COP.set_expr('angry')
-        COP2.pose(HO_DOOR_P + Vector((0.4 - 0.6 * burst, -1.3, 0)), 80, t, armL=(110, 25, 20), armR=(110, 25, 20)); COP2.set_expr('squint')
+        COP.pose(HO_DOOR_P + Vector((-0.6 - 0.8 * burst, -0.4, 0)), 290, t, armR=(95, 10, 10), armL=(30, 20, 40), walk=1.5); COP.set_expr('angry')
+        COP2.pose(HO_DOOR_P + Vector((0.4 - 0.6 * burst, -1.3, 0)), 280, t, armL=(110, 25, 20), armR=(110, 25, 20)); COP2.set_expr('squint')
     a = R_('s13', 'knock', off=-0.2)
-    camseq(lt, [(0.0, ORBIT(HD(VINS), 1.4, 250, 35, 0.3, 66, 0.15)),
+    camseq(lt, [(0.0, ORBIT(HD(VINS), 1.4, 40, 25, 0.3, 66, 0.15)),
                 (a, LINE(HO_DOOR_P + Vector((-2.2, 0.6, 1.6)), HO_DOOR_P + Vector((-1.6, 0.3, 1.5)), HO_DOOR_P + Vector((0, -0.6, 1.3)), HO_DOOR_P + Vector((0, -0.7, 1.4)), a, a + 0.9, 70, 64)),
-                (a + 1.0, ORBIT(lambda: (COP.headw() + VINS.headw()) * 0.5, 2.0, 200, -30, 0.3, 72, 0.1, a + 1.0))])
+                (a + 1.0, ORBIT(lambda: (COP.headw() + VINS.headw()) * 0.5, 2.0, 10, -20, 0.3, 72, 0.1, a + 1.0))])
     shake(0.04 * kn, t, 22)
 
 # ===================================================================== S14 Toy room: an old toy nobody touches... until your brother takes it
@@ -336,22 +337,22 @@ def s14(lt, d):
     if t < tb:
         TEDDY.location = TOYBOX + Vector((0.2, -0.1, 0.62)); TEDDY.rotation_euler = (math.radians(-20), 0, 0.3)
         for k, o in enumerate(DUSTP): o.location = TEDDY.location + Vector((0.4 * math.sin(k * 2.1), 0.3 * math.cos(k * 1.7), 0.3 + 0.5 * ((t * 0.2 + k * 0.07) % 1.0)))
-        KID.pose(TY + Vector((-1.4, -0.4, 0)), 220, t, armL=(15, 20, 30), armR=(70, 20, 60), head=(0, 0, -30)); exseq(KID, t, [(0, 'happy'), (TP('nobody touches'), 'neutral')])
+        KID.pose(TY + Vector((-1.4, -0.4, 0)), 340, t, armL=(15, 20, 30), armR=(70, 20, 60), head=(0, 0, -30)); exseq(KID, t, [(0, 'happy'), (TP('nobody touches'), 'neutral')])
         BRO.pose(PARK, 0, t)
     else:
         g = smooth((t - tb - 0.2) / 0.4)
         BRO.pose(TOYBOX + Vector((-0.5, -0.9, 0)), 200 - 160 * g, t, armL=(70, 10, 20), armR=(80 + 40 * g, 10, 20), lean=8)
         exseq(BRO, t, [(tb, 'smug'), (tb + 0.5, 'laugh')])
         bpy.context.view_layer.update(); TEDDY.location = TOYBOX + Vector((0.2, -0.1, 0.62)).lerp(BRO.handw('R') + Vector((0, 0, -0.35)), g); TEDDY.rotation_euler = (0, 0, t * 0.5)
-        KID.pose(TY + Vector((-1.0, -0.8, 0)), yaw_to(TY + Vector((-1.0, -0.8, 0)), TOYBOX), t, armL=(110, 30, 30) if t > tf else (40, 20, 40), armR=(110, 30, 30) if t > tf else (40, 20, 40), jump=0.12 * abs(math.sin(t * 9)) if t > tf else 0)
+        KID.pose(TY + Vector((-1.0, -0.8, 0)), 30, t, armL=(110, 30, 30) if t > tf else (40, 20, 40), armR=(110, 30, 30) if t > tf else (40, 20, 40), jump=0.12 * abs(math.sin(t * 9)) if t > tf else 0)
         exseq(KID, t, [(tb, 'shock'), (tb + 0.4, 'angry'), (tf, 'cry'), (TP('favorite'), 'scream')])
         if t > tf:
             for k, o in enumerate(HEARTS): f = (t * 0.8 + k * 0.17) % 1.0; o.location = TEDDY.location + Vector((0.4 * math.sin(k * 1.9), -0.2, 0.3 + 0.8 * f)); o.scale = ((0.6 + 0.6 * math.sin(f * 3.14)) * 0.08,) * 3
     a = R_('s14', 'nobody touches', off=-0.2); b = R_('s14', 'until your', off=-0.15); c_ = R_('s14', 'then suddenly', off=-0.15)
-    camseq(lt, [(0.0, LINE(TOYBOX + Vector((0.6, -1.1, 1.4)), TOYBOX + Vector((0.3, -0.7, 1.1)), TOYBOX + Vector((0.2, -0.1, 0.8)), TOYBOX + Vector((0.2, -0.1, 0.75)), 0.0, a, 66, 58)),
-                (a, ORBIT(HD(KID), 1.3, 220, 40, 0.3, 68, 0.15, a)),
-                (b, ORBIT(lambda: (BRO.headw() + TEDDY.location) * 0.5, 1.6, 30, -40, 0.25, 70, 0.12, b)),
-                (c_, ORBIT(HD(KID), 1.1, 0, 35, 0.2, 66, 0.2, c_))])
+    camseq(lt, [(0.0, LINE(TOYBOX + Vector((0.4, -2.0, 1.6)), TOYBOX + Vector((0.25, -1.45, 1.3)), TOYBOX + Vector((0.2, -0.1, 0.8)), TOYBOX + Vector((0.2, -0.1, 0.75)), 0.0, a, 64, 58)),
+                (a, ORBIT(HD(KID), 1.3, 330, 25, 0.3, 68, 0.15, a)),
+                (b, ORBIT(lambda: (BRO.headw() + TEDDY.location) * 0.5, 1.6, 10, -25, 0.25, 70, 0.12, b)),
+                (c_, ORBIT(HD(KID), 1.1, 20, 25, 0.2, 66, 0.2, c_))])
 
 # ===================================================================== S15 Louvre today: the most famous painting on Earth (phones) -> wink
 def s15(lt, d):

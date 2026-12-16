@@ -44,7 +44,7 @@ def yaw_to(p, q, off=0.0):
     d = Vector(q) - Vector(p); return math.degrees(math.atan2(d.x, -d.y)) + off
 
 # ---------------------------------------------------------------- round 2 camera: continuous orbits / dollies, a whip every ~1.2 s
-RK = float(os.environ.get('RK', '0.85')); RATEK = float(os.environ.get('RATEK', '1.9')); WHIPA = float(os.environ.get('WHIPA', '62'))
+RK = float(os.environ.get('RK', '0.85')); RATEK = float(os.environ.get('RATEK', '1.0')); WHIPA = float(os.environ.get('WHIPA', '62'))
 RMIN = float(os.environ.get('RMIN', '1.35')); PUSHK = float(os.environ.get('PUSHK', '1.0')); ZOOMK = float(os.environ.get('ZOOMK', '0.0'))
 WHIPS = (1.0, 2.2, 3.4, 4.6, 5.8, 7.0)
 def ORBIT(c, r, a0, rate, h=0.25, fov=66, push=0.12, t0=0.0, dz=0.0, rmin=None):
@@ -52,7 +52,7 @@ def ORBIT(c, r, a0, rate, h=0.25, fov=66, push=0.12, t0=0.0, dz=0.0, rmin=None):
     def f(lt):
         cc = c() if callable(c) else Vector(c); u = lt - t0
         R_ = r * RK; H_ = max(h * RK, 0.30 * R_) if h >= 0 else h * RK      # round 3: close (face 25-45% of width), slightly from above
-        sg = 1 if rate >= 0 else -1; wk = sum(smooth((u - tw) / 0.3) for tw in WHIPS if tw < u + 0.01)   # whip arcs every ~1.2 s
+        sg = 1 if rate >= 0 else -1; wk = sum((1 if i % 2 == 0 else -1) * smooth((u - tw) / 0.3) for i, tw in enumerate(WHIPS) if tw < u + 0.01)   # k13: whips alternate (camera never drifts behind)   # whip arcs every ~1.2 s
         a = math.radians(a0 + rate * RATEK * u + sg * WHIPA * wk); rr = max(R_ * max(0.35, 1 - push * PUSHK * u), RMIN if rmin is None else rmin)      # round 3: push-in never closer than RMIN
         return cc + Vector((rr * math.sin(a), -rr * math.cos(a), H_ * rr / R_)), cc + Vector((0, 0, dz)), math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) / (1 + ZOOMK * max(0.0, u))))
     return f
