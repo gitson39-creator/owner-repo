@@ -22,11 +22,16 @@ def show_tv(png, glow=40.0): tex_swap(TV_M, png); TVGLOW.data.energy = glow
 
 def lap_center():
     bpy.context.view_layer.update(); return LAPLID.matrix_world @ V((0, -0.07, 1.0))
-def ots_laptop(png, t, d, x=0.0, z=0.0, dist=1.0, fov=30):
-    couch(MIA, LX + 0.6, 'neutral', armL=-62, armR=-62); laptop_on_lap(); lap(png)
-    c = lap_center() + V((x, 0, z)); hd = headw(MIA)
-    p0 = hd + V((1.0, -1.9, 0.75)); p1 = p0.lerp(c, 0.12)
-    lk(p0, p1, c, c, fov * 1.15, t, d)
+def mix(a, b, k): return a + (b - a) * k
+def scr_pt(u, v):
+    """world point on the laptop screen for texture coords u,v (0..1, v down)"""
+    bpy.context.view_layer.update(); return LAPLID.matrix_world @ V(((u - 0.5) * 2.95, -0.07, 1.0 + (0.5 - v) * 1.84))
+def ots_laptop(png, t, d, u0, v0, u1, v1, D0, D1, fov=30, roll=-5.0):
+    """screen insert: camera on the screen normal (Mia parked so her hair can't block), slow pan/push"""
+    laptop_on_lap(); lap(png); bpy.context.view_layer.update()
+    n = (LAPLID.matrix_world.to_3x3() @ V((0, -1, 0))).normalized()
+    k = clamp(t / max(d, 1e-3)); c = scr_pt(mix(u0, u1, k), mix(v0, v1, k)); D = mix(D0, D1, k)
+    look(c + n * D + V((0, 0, 0.25)), c, fov, roll)
 # ---- 1-3 living room: Mia on the couch with the laptop
 def s01(t, d):
     couch(MIA, LX + 0.6, 'evil', armL=-48, armR=-48); laptop_on_lap(); lap('lap_list.png')
@@ -51,18 +56,20 @@ def s04(t, d):
     lk(V((RX - 9.4, -1.0, 11.0)), V((RX - 9.2, -0.5, 10.6)), V((RX - 7.0, 5.4, 3.4)), V((RX - 7.0, 5.4, 3.4)), 46, t, d)
 shot(4, s04, 'max_sleep')
 def s05(t, d):
-    lie(MAX, BEDP, H_S, 'sleep', armL=8, armR=8)
-    stand(MIA, (RX - 4.3, 2.6, 0), H_W - 0.35, 'evil', tilt=18); hold_phone(MIA, 'R', -112, 1.0, screen_to_face=True)
-    bpy.context.view_layer.update(); c = PHONE.matrix_world.translation.copy(); hd = headw(MIA)
-    dv = (hd - c); dv.z = 0; dv.normalize(); n = dv.cross(V((0, 0, 1))).normalized()
-    p0 = hd + dv * 1.7 + n * 0.75 + V((0, 0, 0.55)); lk(p0, p0.lerp(c, 0.12), c, c, 34, t, d)
+    """phone in the foreground showing the listing, real Max asleep behind it"""
+    lie(MAX, BEDP, H_S, 'sleep', armL=8, armR=8); phone_scr('w_phone.png')
+    bpy.context.view_layer.update(); hd = headw(MAX)
+    cp = hd + V((4.2, -7.5, 3.4)); dv = (hd - cp).normalized(); k = clamp(t / max(d, 1e-3))
+    pp = cp + dv * (4.4 - 0.4 * k) + V((1.0, 0, -0.55))
+    PHONE.matrix_world = Matrix.Translation(pp) @ (dv.to_track_quat('Y', 'Z').to_matrix().to_4x4() @ Euler((0, math.radians(-6), 0)).to_matrix().to_4x4())
+    look(cp, cp + dv * 6.0 + V((0.15, 0, -0.35)), 38)
 shot(5, s05, 'phone_post')
 shot(6, None, 'ui_listing', True)
 def s07(t, d):
     stand(MAX, (LX + 6.5, 2.0, 0), H_S - 0.25, 'skeptic', armL=-40, armR=-40, sideL=-25, sideR=-25, tilt=-4 + 5 * smooth(t / 0.5), roll=0.12)
     cam_on(MAX, 9.6, 34, yaw=-6, dz=0.2, tdz=-0.6, t=t, d=d, amt=0.06)
 shot(7, s07, 'max_doubt')
-def s08(t, d): ots_laptop('lap_bids.png', t, d)
+def s08(t, d): ots_laptop('lap_bids.png', t, d, 0.66, 0.36, 0.68, 0.38, 5.4, 4.6)
 shot(8, s08, 'lap_bids')
 shot(9, None, 'ui_bids', True)
 def s10(t, d):
@@ -172,7 +179,7 @@ def s28(t, d):
     couch(MIA, LX + 0.6, 'skeptic', armL=-62, armR=-95, look=0.1); laptop_on_lap(); lap('lap_line.png')
     cam_on(MIA, 7.4, 34, yaw=38, dz=0.9, tdz=-0.4, t=t, d=d, amt=0.06)
 shot(28, s28, 'mia_notice')
-def s29(t, d): ots_laptop('lap_line.png', t, d, x=0.3, z=-0.6, dist=2.5, fov=20)
+def s29(t, d): ots_laptop('lap_line.png', t, d, 0.62, 0.80, 0.72, 0.88, 5.0, 3.6, roll=4.0)
 shot(29, s29, 'lap_tiny')
 def s30(t, d):
     u = smooth(clamp(t / 0.35))
@@ -247,7 +254,7 @@ def s45(t, d):
     MIA['root'].rotation_euler = (math.radians(10 * smooth(t / 0.4)), 0, H_N)
     cam_on(MIA, 7.0, 34, yaw=36, dz=0.6, tdz=-0.4, t=t, d=d, amt=0.07)
 shot(45, s45, 'mia_reads')
-def s46(t, d): ots_laptop('lap_line.png', t, d, x=0.3, z=-0.6, dist=4.0, fov=16)
+def s46(t, d): ots_laptop('lap_line.png', t, d, 0.56, 0.905, 0.82, 0.905, 1.35, 1.2, roll=-3.0)
 shot(46, s46, 'lap_line')
 shot(47, None, 'ui_fine', True)
 # ---- 48-49 net + pools

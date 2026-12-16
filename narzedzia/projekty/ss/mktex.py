@@ -189,7 +189,7 @@ lap('lap_list.png', 'Little brother', [('Slightly used', '#5A5A64'), ('Free burp
 lap('lap_bids.png', 'Little brother', [('BIDS: 27', '#FF5A36'), ('$500', '#2E9A44')])
 lap('lap_million.png', 'Little brother', [('Richie bid:', '#5A5A64'), ('$1,000,000', '#2E9A44')])
 lap('lap_line.png', 'Little brother', [('Slightly used', '#5A5A64'), ('$1,000,000  SOLD', '#2E9A44')])
-im = Image.open(os.path.join(R, 'tex', 'lap_line.png')); d = ImageDraw.Draw(im); d.text((620, 720), 'buyer gets one year of fun, then fifty years of pool cleaning', font=F(18, 'Bold'), fill='#8A8A94'); im.save(os.path.join(R, 'tex', 'lap_line.png'))
+im = Image.open(os.path.join(R, 'tex', 'lap_line.png')).resize((2560, 1600), Image.LANCZOS); d = ImageDraw.Draw(im); d.text((1240, 1440), 'buyer gets one year of fun, then fifty years of pool cleaning', font=F(36, 'Bold'), fill='#8A8A94'); im.save(os.path.join(R, 'tex', 'lap_line.png'))
 lap('lap_mia.png', 'Big sister', [('Bids: 0', '#B0123E'), ('$0.00', '#B0123E')], '#9A5AB8')
 # phone screen (Mia posting)
 def phone(name, title, sub, accent='#FF5A36'):
