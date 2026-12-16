@@ -27,11 +27,11 @@ rbox('TCab', (3.6, 4.4, 4.2), (5.4, 0, 2.8), mat('tcab', '#2D63C8', 0.4), TRK, 0
 rbox('TBed', (9, 4.6, 1.0), (-1.2, 0, 1.6), mat('tbed', '#5A606E', 0.4), TRK, 0.06)
 for s in (-1, 1): rbox('TSide', (9, 0.3, 1.8), (-1.2, s * 2.2, 2.9), mat('tbed', '#5A606E', 0.4), TRK, 0.04)
 LAUN = tex_mat('laundry', 'w_laundry.png', 0.9)
-obj_from(SPH, 'Laundry', (-1.2, 0, 3.4), TRK, LAUN, (4.6, 2.3, 2.4))
+rbox('LaunBase', (8.6, 4.2, 1.4), (-1.2, 0, 2.6), LAUN, TRK, 0.3)
 rr = random.Random(8)
-for k in range(10):
+for k in range(46):
     c = rr.choice(['#E2382E', '#2D63C8', '#F2F2F2', '#F2C12E', '#4FB862', '#FF8FC0'])
-    rbox('Sock', (rr.uniform(0.6, 1.4), 0.5, 0.4), (-5 + rr.uniform(0, 7.6), rr.uniform(-1.6, 1.6), 4.6 + rr.uniform(0, 1.2)), mat('cl' + c, c, 0.8), TRK, 0.12, rot=(rr.uniform(0, 1), rr.uniform(0, 1), rr.uniform(0, 3)))
+    rbox('Sock', (rr.uniform(0.8, 1.8), rr.uniform(0.6, 1.2), rr.uniform(0.3, 0.6)), (-5 + rr.uniform(0, 7.6), rr.uniform(-1.7, 1.7), 3.3 + rr.uniform(0, 1.6)), mat('cl' + c, c, 0.8), TRK, 0.12, rot=(rr.uniform(0, 1), rr.uniform(0, 1), rr.uniform(0, 3)))
 for wx in (-4, 0, 5):
     for wy in (-2.2, 2.2): obj_from(CYL, 'Wheel', (wx, wy, 0.9), TRK, mat('tire', '#16161A', 0.8), (0.9, 0.9, 0.45), (math.radians(90), 0, 0))
 for o in set(bpy.data.objects) - _before:

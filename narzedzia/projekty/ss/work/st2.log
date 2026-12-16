@@ -1,0 +1,141 @@
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Fra:1 Mem:243.88M (Peak 247.41M) | Time:00:06.27 | Rendering 1 / 8 samples
+Fra:1 Mem:243.88M (Peak 247.41M) | Time:00:08.84 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0001.jpg'
+Time: 00:08.87 (Saving: 00:00.02)
+
+Fra:2 Mem:244.88M (Peak 247.41M) | Time:00:01.33 | Rendering 1 / 8 samples
+Fra:2 Mem:244.88M (Peak 247.41M) | Time:00:03.74 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0002.jpg'
+Time: 00:03.75 (Saving: 00:00.00)
+
+Fra:3 Mem:246.96M (Peak 247.41M) | Time:00:01.18 | Rendering 1 / 8 samples
+Fra:3 Mem:246.96M (Peak 247.41M) | Time:00:03.74 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0003.jpg'
+Time: 00:03.75 (Saving: 00:00.00)
+
+Fra:4 Mem:248.03M (Peak 248.03M) | Time:00:03.32 | Rendering 1 / 8 samples
+Fra:4 Mem:248.03M (Peak 248.03M) | Time:00:06.13 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0004.jpg'
+Time: 00:06.14 (Saving: 00:00.00)
+
+Fra:5 Mem:248.92M (Peak 248.92M) | Time:00:01.56 | Rendering 1 / 8 samples
+Fra:5 Mem:248.92M (Peak 248.92M) | Time:00:04.08 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0005.jpg'
+Time: 00:04.09 (Saving: 00:00.00)
+
+Fra:6 Mem:254.92M (Peak 254.92M) | Time:00:01.53 | Rendering 1 / 8 samples
+Fra:6 Mem:254.92M (Peak 254.92M) | Time:00:04.04 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0006.jpg'
+Time: 00:04.06 (Saving: 00:00.00)
+
+Fra:7 Mem:254.86M (Peak 254.92M) | Time:00:01.65 | Rendering 1 / 8 samples
+Fra:7 Mem:254.86M (Peak 254.92M) | Time:00:04.91 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0007.jpg'
+Time: 00:04.92 (Saving: 00:00.00)
+
+Fra:8 Mem:255.87M (Peak 255.87M) | Time:00:01.47 | Rendering 1 / 8 samples
+Fra:8 Mem:255.87M (Peak 255.87M) | Time:00:04.39 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0008.jpg'
+Time: 00:04.40 (Saving: 00:00.00)
+
+Fra:9 Mem:256.88M (Peak 256.88M) | Time:00:02.89 | Rendering 1 / 8 samples
+Fra:9 Mem:256.88M (Peak 256.88M) | Time:00:05.89 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0009.jpg'
+Time: 00:05.90 (Saving: 00:00.00)
+
+Fra:10 Mem:256.88M (Peak 256.88M) | Time:00:01.49 | Rendering 1 / 8 samples
+Fra:10 Mem:256.88M (Peak 256.88M) | Time:00:03.70 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0010.jpg'
+Time: 00:03.72 (Saving: 00:00.00)
+
+Fra:11 Mem:258.97M (Peak 258.97M) | Time:00:01.49 | Rendering 1 / 8 samples
+Fra:11 Mem:258.97M (Peak 258.97M) | Time:00:04.65 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0011.jpg'
+Time: 00:04.66 (Saving: 00:00.00)
+
+Fra:12 Mem:258.90M (Peak 258.97M) | Time:00:01.64 | Rendering 1 / 8 samples
+Fra:12 Mem:258.90M (Peak 258.97M) | Time:00:04.18 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0012.jpg'
+Time: 00:04.19 (Saving: 00:00.00)
+
+Fra:13 Mem:258.90M (Peak 258.97M) | Time:00:01.61 | Rendering 1 / 8 samples
+Fra:13 Mem:258.90M (Peak 258.97M) | Time:00:04.21 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0013.jpg'
+Time: 00:04.22 (Saving: 00:00.00)
+
+Fra:14 Mem:259.85M (Peak 259.85M) | Time:00:01.43 | Rendering 1 / 8 samples
+Fra:14 Mem:259.85M (Peak 259.85M) | Time:00:03.26 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0014.jpg'
+Time: 00:03.28 (Saving: 00:00.00)
+
+Fra:15 Mem:261.57M (Peak 261.57M) | Time:00:01.69 | Rendering 1 / 8 samples
+Fra:15 Mem:261.57M (Peak 261.57M) | Time:00:05.47 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0015.jpg'
+Time: 00:05.48 (Saving: 00:00.00)
+
+Fra:16 Mem:262.16M (Peak 262.16M) | Time:00:01.92 | Rendering 1 / 8 samples
+Fra:16 Mem:262.16M (Peak 262.16M) | Time:00:04.00 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0016.jpg'
+Time: 00:04.02 (Saving: 00:00.00)
+
+Fra:17 Mem:262.23M (Peak 262.23M) | Time:00:01.78 | Rendering 1 / 8 samples
+Fra:17 Mem:262.23M (Peak 262.23M) | Time:00:06.00 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0017.jpg'
+Time: 00:06.01 (Saving: 00:00.00)
+
+Fra:18 Mem:262.29M (Peak 262.29M) | Time:00:01.46 | Rendering 1 / 8 samples
+Fra:18 Mem:262.29M (Peak 262.29M) | Time:00:04.31 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0018.jpg'
+Time: 00:04.32 (Saving: 00:00.00)
+
+Fra:19 Mem:262.34M (Peak 262.34M) | Time:00:01.65 | Rendering 1 / 8 samples
+Fra:19 Mem:262.34M (Peak 262.34M) | Time:00:04.82 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0019.jpg'
+Time: 00:04.83 (Saving: 00:00.00)
+
+Fra:20 Mem:262.23M (Peak 262.34M) | Time:00:01.61 | Rendering 1 / 8 samples
+Fra:20 Mem:262.23M (Peak 262.34M) | Time:00:04.42 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0020.jpg'
+Time: 00:04.44 (Saving: 00:00.00)
+
+Fra:21 Mem:262.34M (Peak 262.34M) | Time:00:02.89 | Rendering 1 / 8 samples
+Fra:21 Mem:262.34M (Peak 262.34M) | Time:00:08.15 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0021.jpg'
+Time: 00:08.17 (Saving: 00:00.00)
+
+Fra:22 Mem:262.28M (Peak 262.34M) | Time:00:01.76 | Rendering 1 / 8 samples
+Fra:22 Mem:262.28M (Peak 262.34M) | Time:00:04.38 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0022.jpg'
+Time: 00:04.39 (Saving: 00:00.00)
+
+Fra:23 Mem:262.28M (Peak 262.34M) | Time:00:02.53 | Rendering 1 / 8 samples
+Fra:23 Mem:262.28M (Peak 262.34M) | Time:00:09.46 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0023.jpg'
+Time: 00:09.47 (Saving: 00:00.00)
+
+Fra:24 Mem:262.22M (Peak 262.34M) | Time:00:01.80 | Rendering 1 / 8 samples
+Fra:24 Mem:262.22M (Peak 262.34M) | Time:00:03.87 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0024.jpg'
+Time: 00:03.88 (Saving: 00:00.00)
+
+Fra:25 Mem:262.34M (Peak 262.34M) | Time:00:01.76 | Rendering 1 / 8 samples
+Fra:25 Mem:262.34M (Peak 262.34M) | Time:00:04.25 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0025.jpg'
+Time: 00:04.26 (Saving: 00:00.00)
+
+Fra:26 Mem:264.31M (Peak 264.31M) | Time:00:01.84 | Rendering 1 / 8 samples
+Fra:26 Mem:264.31M (Peak 264.31M) | Time:00:04.36 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0026.jpg'
+Time: 00:04.37 (Saving: 00:00.00)
+
+Fra:27 Mem:264.19M (Peak 264.31M) | Time:00:01.86 | Rendering 1 / 8 samples
+Fra:27 Mem:264.19M (Peak 264.31M) | Time:00:04.31 | Rendering 8 / 8 samples
+Saved: '/home/user/owner-repo/narzedzia/projekty/ss/st/v2/_tmp/r0027.jpg'
+Time: 00:04.32 (Saving: 00:00.00)
+
+DONE stills 56 shots 2015 frames
+
+Blender quit
+STDONE

@@ -20,20 +20,27 @@ def flash_at(t, t0):
     return False
 def show_tv(png, glow=40.0): tex_swap(TV_M, png); TVGLOW.data.energy = glow
 
+def lap_center():
+    bpy.context.view_layer.update(); return LAPLID.matrix_world @ V((0, -0.07, 1.0))
+def ots_laptop(png, t, d, x=0.0, z=0.0, dist=1.0, fov=30):
+    couch(MIA, LX + 0.6, 'neutral', armL=-62, armR=-62); laptop_on_lap(); lap(png)
+    c = lap_center() + V((x, 0, z)); hd = headw(MIA)
+    p0 = hd + V((0.9, -1.0, 0.6)); p1 = p0.lerp(c, 0.10 * dist)
+    lk(p0, p1, c, c, fov, t, d)
 # ---- 1-3 living room: Mia on the couch with the laptop
 def s01(t, d):
     couch(MIA, LX + 0.6, 'evil', armL=-62, armR=-62); laptop_on_lap(); lap('lap_list.png')
-    lk(V((LX + 5.6, -0.2, 6.0)), V((LX + 5.2, -0.6, 5.9)), V((LX + 0.5, COUCH_Y, 4.6)), V((LX + 0.5, COUCH_Y, 4.6)), 40, t, d)
+    lk(V((LX + 7.6, 3.4, 6.6)), V((LX + 7.0, 2.6, 6.4)), V((LX + 0.8, COUCH_Y + 0.6, 4.3)), V((LX + 0.8, COUCH_Y + 0.6, 4.3)), 42, t, d)
 shot(1, s01, 'sis_laptop')
 def s02(t, d):
     couch(MIA, LX + 0.6, 'smug', armL=-62, armR=-62, look=-0.25); laptop_on_lap()
-    cam_on(MIA, 7.0, 34, yaw=40, dz=0.9, tdz=-0.3, t=t, d=d, amt=0.06)
+    cam_on(MIA, 8.0, 34, yaw=24, dz=0.1, tdz=-0.3, t=t, d=d, amt=0.06)
 shot(2, s02, 'mia_name')
 def s03(t, d):
     couch(MIA, LX + 0.6, 'angry', armL=-165, armR=-165, sideL=-28, sideR=-28); laptop_on_lap()
     blow = math.sin(t * 30) * 4
-    stand(MAX, (LX + 3.4, COUCH_Y - 2.2, 0), H_N + 0.5, 'grin', armL=-120 + blow, armR=-120 - blow, sideL=30, sideR=30, tilt=-12)
-    look(V((LX + 2.0, 4.0, 7.4)), V((LX + 2.0, COUCH_Y - 1.0, 4.9)), 44)
+    stand(MAX, (LX + 4.4, -1.2, 0), hto((LX + 4.4, -1.2), (LX + 0.6, COUCH_Y)) - 0.5, 'grin', armL=-120 + blow, armR=-120 - blow, sideL=30, sideR=30, tilt=-12)
+    look(V((LX + 3.0, 7.5, 7.0)), V((LX + 2.4, -2.6, 4.4)), 46)
 shot(3, s03, 'max_annoying')
 # ---- 4 bedroom: Max asleep, Mia takes a photo
 BEDP = V((RX - 8.3, 4.2, 2.8))
@@ -41,21 +48,26 @@ def s04(t, d):
     lie(MAX, BEDP, H_N, 'sleep', armL=8, armR=8)
     stand(MIA, (RX - 4.3, 2.6, 0), H_W - 0.35, 'evil', tilt=18); hold_phone(MIA, 'R', -112)
     flash_at(t, W(4, 3))
-    lk(V((RX - 1.0, -4.5, 9.0)), V((RX - 1.4, -4.0, 8.6)), V((RX - 6.6, 4.0, 3.2)), V((RX - 6.6, 4.0, 3.2)), 44, t, d)
+    lk(V((RX - 9.6, -4.2, 9.4)), V((RX - 9.4, -3.6, 9.0)), V((RX - 7.0, 4.6, 3.0)), V((RX - 7.0, 4.6, 3.0)), 46, t, d)
 shot(4, s04, 'max_sleep')
-shot(5, None, 'phone_post', True)
+def s05(t, d):
+    lie(MAX, BEDP, H_N, 'sleep', armL=8, armR=8)
+    stand(MIA, (RX - 4.3, 2.6, 0), H_W - 0.35, 'evil', tilt=18); hold_phone(MIA, 'R', -112, 1.0, screen_to_face=True)
+    bpy.context.view_layer.update(); c = PHONE.matrix_world.translation.copy(); hd = headw(MIA)
+    p0 = hd + (hd - c).normalized() * 0.4 + V((0, 0, 0.5)); lk(p0, p0.lerp(c, 0.12), c, c, 26, t, d)
+shot(5, s05, 'phone_post')
 shot(6, None, 'ui_listing', True)
 def s07(t, d):
     stand(MAX, (LX + 6.5, 2.0, 0), H_S - 0.25, 'skeptic', armL=-40, armR=-40, sideL=-25, sideR=-25, tilt=-4 + 5 * smooth(t / 0.5), roll=0.12)
-    cam_on(MAX, 8.0, 34, yaw=-6, dz=0.2, tdz=-0.4, t=t, d=d, amt=0.06)
+    cam_on(MAX, 9.6, 34, yaw=-6, dz=0.2, tdz=-0.6, t=t, d=d, amt=0.06)
 shot(7, s07, 'max_doubt')
-shot(8, None, 'ui_bidstart', True)
+def s08(t, d): ots_laptop('lap_bids.png', t, d)
+shot(8, s08, 'lap_bids')
 shot(9, None, 'ui_bids', True)
 def s10(t, d):
     couch(MIA, LX + 0.6, 'shock', armL=-62, armR=-62); laptop_on_lap(); lap('lap_bids.png')
-    lean = 22 * smooth(t / 0.4)
-    couch(MOM, LX + 3.6, 'money', armL=-40, armR=-40, roll=-0.1); MOM['root'].rotation_euler = (math.radians(lean * 0.4), math.radians(-lean), H_N + 0.35)
-    look(V((LX + 4.0, 3.8, 7.2)), V((LX + 2.0, COUCH_Y, 4.8)), 42)
+    couch(MOM, LX + 3.4, 'money', armL=-40, armR=-40, look=-0.55 * smooth(t / 0.35), tilt=14)
+    lk(V((LX + 3.0, 5.8, 6.8)), V((LX + 2.9, 5.0, 6.7)), V((LX + 2.0, COUCH_Y, 4.6)), V((LX + 2.0, COUCH_Y, 4.6)), 40, t, d)
 shot(10, s10, 'mom_screen')
 def s11(t, d):
     couch(MOM, LX + 3.6, 'smug', armL=-40, armR=-150 + 8 * math.sin(t * 9), sideR=12, look=-0.2)
@@ -65,7 +77,7 @@ shot(11, s11, 'mom_wait')
 def s12(t, d):
     p = V(RCHAIR.location) + V((0, 0, 0.55)); sit(RICHIE, p, RCHAIR.rotation_euler.z, 'evil', armL=-70, armR=-95)
     hold_phone(RICHIE, 'R', -95, 1.0, screen_to_face=True)
-    cam_on(RICHIE, 9.5, 36, yaw=12, dz=0.2, tdz=-0.9, t=t, d=d, amt=0.07)
+    cam_on(RICHIE, 11.5, 36, yaw=12, dz=0.2, tdz=-1.1, t=t, d=d, amt=0.07)
 shot(12, s12, 'richie_bid')
 shot(13, None, 'ui_million', True)
 # ---- 14-15 street: golden limo
@@ -78,7 +90,7 @@ shot(14, s14, 'limo_street')
 def s15(t, d):
     LIMO.location = V((2, 4.2, 0)); LIMO.rotation_euler = (0, 0, math.pi)
     stand(MAX, HOUSE_DOOR, H_S + 0.2, 'stars', armL=-150, armR=-150, sideL=18, sideR=18)
-    lk(V((9.0, -1.5, 3.2)), V((8.4, -0.6, 3.3)), V((-2.6, 12.4, 4.2)), V((-2.6, 12.4, 4.4)), 42, t, d)
+    lk(V((8.0, -4.5, 6.6)), V((7.4, -3.6, 6.4)), V((-2.8, 12.4, 3.8)), V((-2.8, 12.4, 3.9)), 32, t, d)
 shot(15, s15, 'max_limo')
 # ---- 16-18 mansion
 def s16(t, d):
@@ -103,11 +115,11 @@ def s20(t, d):
     stand(MAX, (FX0 - 2, 2, 0), H_S, 'stars', armL=-90, armR=-90, sideL=60, sideR=60)
     lk(V((FX0 - 4, -24, 22)), V((FX0 - 3.4, -23, 23)), V((FX0 + 2, 6, 4)), V((FX0 + 2, 6, 4)), 56, t, d)
 shot(20, s20, 'floor_wide')
-STEVEP = V((TBX + 2.0, TBY + 3.6, 0))
+STEVEP = V((TBX + 6.4, TBY - 1.2, 0))
 def s21(t, d):
     b = 28 * smooth(clamp((t - 0.2) / 0.35))
     stand(STEVE, STEVEP, H_S, 'smile', lean=b, armL=-10, armR=-70, sideR=10)
-    cam_on(STEVE, 9.5, 38, yaw=14, dz=-0.4, tdz=-1.4, t=t, d=d, amt=0.06)
+    cam_on(STEVE, 11.0, 38, yaw=-16, dz=0.4, tdz=-1.4, t=t, d=d, amt=0.06)
 shot(21, s21, 'steve_bow')
 PZP = V((TBX + 1.5, TBY + 0.6, 3.6))
 def s22(t, d):
@@ -122,49 +134,54 @@ def s22(t, d):
     stand(STEVE, STEVEP, H_S, 'smile', lean=12, armR=-60, armL=-20)
     lk(PZP + V((0.4, -4.4, 5.4)), PZP + V((0.3, -3.6, 4.6)), PZP, PZP, 40, t, d)
 shot(22, s22, 'steve_pizza')
-MAXSEAT = V((FX0 - 6.0, TBY - 3.2, 1.2))
+MAXSEAT = V((TBX + 6.8, TBY + 1.4, 1.2))
 def s23(t, d):
-    tb = W(23, 3); sit(MAX, MAXSEAT, H_N, 'neutral' if t < tb else 'burp', armL=-70, armR=-70, tilt=(-14 if t >= tb else 0))
+    tb = W(23, 3); sit(MAX, MAXSEAT, H_W, 'neutral' if t < tb else 'burp', armL=-70, armR=-70, tilt=(-14 if t >= tb else 0))
     clap = abs(math.sin(max(0.0, t - tb - 0.1) * 14)) if t > tb + 0.1 else 1.0
-    stand(STEVE, STEVEP, H_S - 0.4, 'happy', armL=-85, armR=-85, sideL=-20 * clap, sideR=-20 * clap)
+    stand(STEVE, V((TBX + 7.2, TBY - 3.4, 0)), H_S - 0.5, 'happy', armL=-85, armR=-85, sideL=-20 * clap, sideR=-20 * clap)
     PZB.location = PZP
-    look(V((FX0 - 1, TBY - 15, 6.6)), V((FX0 - 4, TBY + 0.5, 4.5)), 44)
+    look(V((TBX - 3.5, TBY - 11, 7.4)), V((TBX + 6.6, TBY - 0.8, 4.4)), 40)
 shot(23, s23, 'burp')
 def s24(t, d):
     p = slide_pos(0.0) + V((0.8, 0.5, -0.4)); sit(MAX, p, hto(slide_pos(0), slide_pos(0.08)) + math.pi, 'stars', armL=-160, armR=-160, sideL=15, sideR=15)
-    lk(V((BX_ - 16, BY_ - 18, 16)), V((BX_ - 15, BY_ - 17, 15.6)), V((BX_ - 4, BY_ - 2, 12)), V((BX_ - 4, BY_ - 2, 12)), 44, t, d)
+    c = slide_pos(0.0) + V((0.8, 0.5, 2.6)); e = slide_pos(0.2) + V((0, 0, 3.8))
+    lk(e, e + (c - e) * 0.12, c, c, 46, t, d)
 shot(24, s24, 'slide_top')
 def s25(t, d):
-    u = clamp(0.45 + 0.6 * t / max(d * 0.8, 0.01), 0, 1.0)
+    u = clamp(0.35 + 0.65 * t / max(d * 0.75, 0.01), 0, 1.0)
     p = slide_pos(u); q = slide_pos(min(1.0, u + 0.03)); h = hto(p, q) + math.pi if u < 1 else H_N
     sit(MAX, p + V((0, 0, -0.9)), h, 'stars' if u < 1 else 'grin', armL=-160, armR=-160, sideL=15, sideR=15)
     if u >= 1.0: SPLASH.location = slide_pos(1.0) + V((0, 0, 0.2)); SPLASH.scale = (1.4, 1.4, 0.6)
-    look(V((FX0 + 6, -24, 9)), V((FX0 - 2, -6, 4.0)), 44)
+    look(p + V((8, -14, 5.5)), p + V((0, 0, 2.0)), 44)
 shot(25, s25, 'slide_down')
 # ---- 26-27 school
 def s26(t, d):
     tb = W(26, 2)
     if t >= tb: tex_swap(SCHOOL_SM, 's_school_r.png')
-    lk(V((SCX + 4, -14, 4)), V((SCX + 3, -11, 4.6)), V((SCX, 25, 13)), V((SCX, 25, 13.4)), 40, t, d)
+    lk(V((SCX + 2, -24, 5)), V((SCX + 2, -21, 5.4)), V((SCX, 25, 12)), V((SCX, 25, 12.2)), 36, t, d)
 shot(26, s26, 'school_sign')
 def s27(t, d):
     tex_swap(BOARD_M, 's_hw.png')
     for k, kd in enumerate(KIDS[:8]):
         x, y = DESKS[k + 4]; sit(kd, (x, y - 2.2, 0.15), H_N, 'stars' if t > W(27, 2) else 'shock', armL=-160 if t > W(27, 2) else -60, armR=-160 if t > W(27, 2) else -60)
-    look(V((CX + 3, -12.5, 7.5)), V((CX - 1, 8, 6.0)), 46)
+    look(V((CX + 2, -14.5, 10.8)), V((CX, 11, 6.2)), 44)
 shot(27, s27, 'homework')
 # ---- 28-31 Mia notices the tiny line
 def s28(t, d):
     couch(MIA, LX + 0.6, 'skeptic', armL=-62, armR=-95, look=0.1); laptop_on_lap(); lap('lap_line.png')
     cam_on(MIA, 7.4, 34, yaw=38, dz=0.9, tdz=-0.4, t=t, d=d, amt=0.06)
 shot(28, s28, 'mia_notice')
-shot(29, None, 'ui_tinyline', True)
+def s29(t, d): ots_laptop('lap_line.png', t, d, x=0.3, z=-0.6, dist=2.5, fov=20)
+shot(29, s29, 'lap_tiny')
 def s30(t, d):
     u = smooth(clamp(t / 0.35))
     stand(MAX, (LX + 6.5, 2.0, 0), H_S - 0.25, 'smug', armL=-30 * u, armR=-30 * u, sideL=50 * u, sideR=50 * u, tilt=-6, roll=0.15 * u)
     cam_on(MAX, 8.4, 36, yaw=-6, dz=0.3, tdz=-0.6, t=t, d=d, amt=0.05)
 shot(30, s30, 'max_shrug')
-shot(31, None, 'lap_ship', True)
+def s31(t, d):
+    couch(MIA, LX + 0.6, 'skeptic', armL=-62, armR=-62, look=0.35, tilt=-6); laptop_on_lap(); lap('lap_line.png')
+    cam_on(MIA, 7.6, 34, yaw=30, dz=0.3, tdz=-0.3, t=t, d=d, amt=0.06)
+shot(31, s31, 'mia_skeptic')
 # ---- 32-33 TV
 def s32(t, d):
     stand(RICHIE, (STX - 2.6, -1.5, 0), H_S + 0.2, 'grin', armL=-150, armR=-30, sideR=-60, sideL=10)
@@ -191,7 +208,7 @@ shot(38, s38, 'mia_cry')
 # ---- 39-40 town
 def s39(t, d):
     if t >= W(39, 2): tex_swap(MATS['sign_town'], 's_town_r.png')
-    lk(V((-10, -6, 4.4)), V((-10.6, -4.6, 4.6)), V((-14, 11.6, 4.6)), V((-14, 11.6, 4.6)), 40, t, d)
+    lk(V((-21, 0.5, 4.8)), V((-20.4, 1.6, 4.8)), V((-14, 11.6, 4.6)), V((-14, 11.6, 4.6)), 34, t, d)
 shot(39, s39, 'town_sign')
 TF_X = [-48, -32, -16, 0, 16, 32, 48, 64]
 def s40(t, d):
@@ -199,14 +216,14 @@ def s40(t, d):
         f[0].location = V((TF_X[k], 13.2, 0)); fountain_anim(f, CUR_T[0] + k * 0.13)
     for k, kd in enumerate(KIDS[:6]):
         stand(kd, (TF_X[k + 1] + 3.4, 10.4, 0.36), H_S - 0.3, 'stars', armL=-150, armR=-150, sideL=15, sideR=15)
-    lk(V((-30, -12, 8)), V((-22, -12, 8)), V((-6, 12, 3)), V((2, 12, 3)), 46, t, d)
+    lk(V((-30, -3, 7.5)), V((-24, -3, 7.5)), V((-10, 13, 3)), V((-4, 13, 3)), 46, t, d)
 shot(40, s40, 'town_fount')
 # ---- 41-44 mansion: island wish, envelope
-TALK_R = V((MX0 + 6, 18.8, 0)); TALK_M = V((MX0 + 1.5, 16.2, 0))
+TALK_R = V((MX0 + 16.5, 20.0, 0)); TALK_M = V((MX0 + 12.0, 17.6, 0))
 def s41(t, d):
     stand(MAX, TALK_M, hto(TALK_M, TALK_R) + 0.6, 'grin', armL=-10, armR=-150 + 10 * math.sin(t * 8), sideR=10)
     stand(RICHIE, TALK_R, hto(TALK_R, TALK_M) + 0.4, 'smile')
-    look(V((MX0 - 2, 3, 6.4)), V((MX0 + 3.6, 17.5, 4.8)), 42)
+    look(V((MX0 + 7.0, 6.0, 6.6)), V((MX0 + 14.0, 18.8, 4.6)), 42)
 shot(41, s41, 'max_island')
 def s42(t, d):
     stand(RICHIE, TALK_R, hto(TALK_R, TALK_M) + 0.4, 'smug', tilt=-6)
@@ -229,7 +246,8 @@ def s45(t, d):
     MIA['root'].rotation_euler = (math.radians(10 * smooth(t / 0.4)), 0, H_N)
     cam_on(MIA, 7.0, 34, yaw=36, dz=0.6, tdz=-0.4, t=t, d=d, amt=0.07)
 shot(45, s45, 'mia_reads')
-shot(46, None, 'lap_line', True)
+def s46(t, d): ots_laptop('lap_line.png', t, d, x=0.3, z=-0.6, dist=4.0, fov=16)
+shot(46, s46, 'lap_line')
 shot(47, None, 'ui_fine', True)
 # ---- 48-49 net + pools
 def s48(t, d):
@@ -268,17 +286,16 @@ shot(52, s52, 'laundry')
 def s53(t, d):
     trucks_line(); stand(MOM, MOMG, H_N + 0.25, 'happy', armR=-150 + 8 * math.sin(t * 10), sideR=10)
     stand(MAX, MAXG, H_S, 'shock'); in_hand(NETP, MAX, 'R', local=(0, -0.2, -2.0), rot=(math.radians(-10), 0, 0))
-    cam_on(MOM, 8.0, 36, yaw=180, dz=0.8, tdz=-0.4, t=t, d=d, amt=0.06)
+    cam_on(MOM, 8.6, 36, yaw=0, dz=0.6, tdz=-0.4, t=t, d=d, amt=0.06)
 shot(53, s53, 'mom_news')
 def s54(t, d):
     trucks_line(); stand(MOM, MOMG, H_N + 0.25, 'smile'); stand(MIA, MIAG, H_N - 0.2, 'smug', armL=-10)
     hold_phone(MIA, 'R', -100, 1.0); phone_scr('w_phone_sold1.png')
-    cam_on(MIA, 8.0, 36, yaw=175, dz=0.6, tdz=-0.6, t=t, d=d, amt=0.06)
+    cam_on(MIA, 9.0, 36, yaw=-10, dz=0.4, tdz=-0.8, t=t, d=d, amt=0.06)
 shot(54, s54, 'mia_back')
 def s55(t, d):
     trucks_line(); stand(MIA, MIAG, H_N - 0.2, 'smug', armR=-120)
-    in_hand(DOLLAR, MIA, 'R', local=(0, -0.1, -2.35), rot=(math.radians(-90 + 120), 0, math.pi), s_mul=1.2)
-    bpy.context.view_layer.update(); c = V(DOLLAR.matrix_world.translation)
+    c = handw(MIA, 'R') + V((0, 0.5, 0.3)); DOLLAR.location = c; DOLLAR.rotation_euler = (0, 0, math.pi + 0.15); DOLLAR.scale = (1.2, 1.2, 1.2)
     lk(c + V((0.6, 5.5, 0.4)), c + V((0.5, 4.6, 0.35)), c + V((0, 0, -0.2)), c, 40, t, d)
 shot(55, s55, 'dollar')
 def s56(t, d):

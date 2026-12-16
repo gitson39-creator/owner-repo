@@ -276,8 +276,7 @@ for k in range(30):
 GATE_Y = -36.0
 for sx in (-1, 1):
     rbox('GPost', (2.4, 2.4, 9), (MX0 + sx * 9, GATE_Y, 4.5), MW, None, 0.1); obj_from(SPH, 'GBall', (MX0 + sx * 9, GATE_Y, 9.6), None, MGOLD, (1.2, 1.2, 1.2))
-    for k in range(9): box('GBar', (0.3, 0.3, 7), (MX0 + sx * (1 + k * 0.85), GATE_Y, 3.5), MGOLD)
-    box('GRail', (8, 0.3, 0.3), (MX0 + sx * 4.6, GATE_Y, 6.8), MGOLD)
+    for k in range(3): box('GBar', (0.3, 0.3, 7), (MX0 + sx * (6.2 + k * 0.85), GATE_Y, 3.5), MGOLD)
     box('Wall', (60, 1.2, 4), (MX0 + sx * 40, GATE_Y, 2), MW)
 box('MRoad', (600, 14, 0.06), (MX0, -48, 0.03), ASPH)
 NETP = empty('Net', HIDE); box('NetPole', (0.15, 0.15, 7), (0, 0, 3.5), mat('chrome', '#E8E8F0', 0.15, metal=1.0), NETP)
