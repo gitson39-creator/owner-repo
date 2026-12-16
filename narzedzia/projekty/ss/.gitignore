@@ -4,3 +4,4 @@ out
 work/q*.log
 build.py
 __pycache__
+work/st*.log

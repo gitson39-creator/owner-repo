@@ -1,0 +1,20 @@
+[
+{"id": 2345, "word": "stole", "dt": 0.08, "db": -14, "len": 1.2, "fade": 0.4},
+{"id": 189, "word": "closet", "dt": 0.1, "db": -14, "len": 1.6, "fade": 0.5},
+{"id": 3141, "word": "threw", "dt": 0.1, "db": -12, "len": 1.2, "fade": 0.4},
+{"id": 195, "word": "plumber", "dt": 0.04, "db": -14, "len": 1.5, "fade": 0.5},
+{"id": 432, "word": "photographed.", "dt": 0.0, "db": -18, "len": 1.6, "fade": 0.5},
+{"id": 2903, "word": "Paris", "dt": 0.06, "db": -12, "len": 1.5, "fade": 0.5},
+{"id": 615, "word": "searched", "dt": 0.0, "db": -15, "len": 0.8, "fade": 0.2},
+{"id": 187, "word": "arrested", "dt": 0.1, "db": -13, "len": 1.0, "fade": 0.3},
+{"id": 967, "word": "Picasso.", "dt": 0.0, "db": -14, "len": 1.0, "fade": 0.3},
+{"id": 1059, "word": "two", "dt": 0.0, "db": -15, "len": 1.8, "fade": 0.5},
+{"id": 498, "word": "hiding", "dt": 0.06, "db": -12, "len": 1.2, "fade": 0.4},
+{"id": 3157, "word": "opens", "dt": 0.0, "db": -14, "len": 1.2, "fade": 0.4},
+{"id": 871, "word": "there", "n": 3, "dt": 0.0, "db": -13, "len": 1.4, "fade": 0.5},
+{"id": 2182, "word": "knock", "dt": 0.0, "db": -11, "len": 0.22, "fade": 0.05},
+{"id": 2182, "word": "knock", "dt": 0.3, "db": -11, "len": 0.22, "fade": 0.05},
+{"id": 2182, "word": "knock", "dt": 0.6, "db": -11, "len": 0.22, "fade": 0.05},
+{"id": 2814, "word": "takes", "dt": 0.0, "db": -14, "len": 0.8, "fade": 0.2},
+{"id": 462, "word": "Earth.", "dt": 0.0, "db": -19, "len": 2.0, "fade": 0.8}
+]

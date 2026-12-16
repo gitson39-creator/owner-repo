@@ -25,8 +25,8 @@ def lap_center():
 def ots_laptop(png, t, d, x=0.0, z=0.0, dist=1.0, fov=30):
     couch(MIA, LX + 0.6, 'neutral', armL=-62, armR=-62); laptop_on_lap(); lap(png)
     c = lap_center() + V((x, 0, z)); hd = headw(MIA)
-    p0 = hd + V((0.9, -1.0, 0.6)); p1 = p0.lerp(c, 0.10 * dist)
-    lk(p0, p1, c, c, fov, t, d)
+    p0 = hd + V((1.0, -1.9, 0.75)); p1 = p0.lerp(c, 0.12)
+    lk(p0, p1, c, c, fov * 1.15, t, d)
 # ---- 1-3 living room: Mia on the couch with the laptop
 def s01(t, d):
     couch(MIA, LX + 0.6, 'evil', armL=-48, armR=-48); laptop_on_lap(); lap('lap_list.png')
@@ -48,13 +48,14 @@ def s04(t, d):
     lie(MAX, BEDP, H_S, 'sleep', armL=8, armR=8)
     stand(MIA, (RX - 4.3, 2.6, 0), H_W - 0.35, 'evil', tilt=18); hold_phone(MIA, 'R', -112)
     flash_at(t, W(4, 3))
-    lk(V((RX - 9.6, -4.2, 9.4)), V((RX - 9.4, -3.6, 9.0)), V((RX - 7.0, 4.6, 3.0)), V((RX - 7.0, 4.6, 3.0)), 46, t, d)
+    lk(V((RX - 9.4, -1.0, 11.0)), V((RX - 9.2, -0.5, 10.6)), V((RX - 7.0, 5.4, 3.4)), V((RX - 7.0, 5.4, 3.4)), 46, t, d)
 shot(4, s04, 'max_sleep')
 def s05(t, d):
     lie(MAX, BEDP, H_S, 'sleep', armL=8, armR=8)
     stand(MIA, (RX - 4.3, 2.6, 0), H_W - 0.35, 'evil', tilt=18); hold_phone(MIA, 'R', -112, 1.0, screen_to_face=True)
     bpy.context.view_layer.update(); c = PHONE.matrix_world.translation.copy(); hd = headw(MIA)
-    p0 = hd + (hd - c).normalized() * 0.4 + V((0, 0, 0.5)); lk(p0, p0.lerp(c, 0.12), c, c, 26, t, d)
+    dv = (hd - c); dv.z = 0; dv.normalize(); n = dv.cross(V((0, 0, 1))).normalized()
+    p0 = hd + dv * 1.7 + n * 0.75 + V((0, 0, 0.55)); lk(p0, p0.lerp(c, 0.12), c, c, 34, t, d)
 shot(5, s05, 'phone_post')
 shot(6, None, 'ui_listing', True)
 def s07(t, d):
@@ -152,7 +153,7 @@ def s25(t, d):
     p = slide_pos(u); q = slide_pos(min(1.0, u + 0.03)); h = hto(p, q) if u < 1 else H_W
     sit(MAX, p + V((0, 0, -0.9)), h, 'stars' if u < 1 else 'grin', armL=-160, armR=-160, sideL=15, sideR=15)
     if u >= 1.0: SPLASH.location = slide_pos(1.0) + V((0, 0, 0.2)); SPLASH.scale = (1.4, 1.4, 0.6)
-    look(p + V((8, -14, 5.5)), p + V((0, 0, 2.0)), 44)
+    look(p + V((-10, -9, 5.5)), p + V((0, 0, 2.0)), 44)
 shot(25, s25, 'slide_down')
 # ---- 26-27 school
 def s26(t, d):
@@ -208,7 +209,7 @@ shot(38, s38, 'mia_cry')
 # ---- 39-40 town
 def s39(t, d):
     if t >= W(39, 2): tex_swap(MATS['sign_town'], 's_town_r.png')
-    lk(V((-22, 1.0, 4.8)), V((-21.6, 2.0, 4.8)), V((-20, 11.6, 4.6)), V((-20, 11.6, 4.6)), 34, t, d)
+    lk(V((-23, -11.5, 5.4)), V((-22.6, -10.3, 5.4)), V((-20, 11.6, 4.6)), V((-20, 11.6, 4.6)), 32, t, d)
 shot(39, s39, 'town_sign')
 TF_X = [-48, -32, -16, 0, 16, 32, 48, 64]
 def s40(t, d):
@@ -221,7 +222,7 @@ shot(40, s40, 'town_fount')
 # ---- 41-44 mansion: island wish, envelope
 TALK_R = V((MX0 + 16.5, 20.0, 0)); TALK_M = V((MX0 + 12.0, 17.6, 0))
 def s41(t, d):
-    stand(MAX, TALK_M, hto(TALK_M, TALK_R) + 0.6, 'grin', armL=-10, armR=-150 + 10 * math.sin(t * 8), sideR=10)
+    stand(MAX, TALK_M, hto(TALK_M, TALK_R) - 0.7, 'grin', armL=-10, armR=-150 + 10 * math.sin(t * 8), sideR=10)
     stand(RICHIE, TALK_R, hto(TALK_R, TALK_M) + 0.4, 'smile')
     look(V((MX0 + 20.3, 7.0, 6.4)), V((MX0 + 14.2, 18.8, 4.6)), 40)
 shot(41, s41, 'max_island')

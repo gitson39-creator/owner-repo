@@ -84,6 +84,7 @@ for k in range(60):
     tree(tx_, ty_, rr.uniform(1.2, 1.8))
 for xx in range(-96, 97, 24):
     for s in (-1, 1):
+        if xx == -24 and s == 1: continue
         box('LampPole', (0.3, 0.3, 8), (xx + 4, s * 7.8, 4), mat('steel', '#5A606E', 0.4))
         rbox('LampHead', (1.4, 0.7, 0.4), (xx + 4, s * 7.8 - s * 0.5, 8), mat('lamph', '#3A3F4A', 0.5), None, 0.05)
 def car(x, y, col, rot=0.0):
