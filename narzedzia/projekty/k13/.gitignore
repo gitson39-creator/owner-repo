@@ -1,0 +1,6 @@
+build.py
+st
+tex/
+faces/
+__pycache__/
+*.log
