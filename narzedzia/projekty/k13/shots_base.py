@@ -44,7 +44,7 @@ def yaw_to(p, q, off=0.0):
     d = Vector(q) - Vector(p); return math.degrees(math.atan2(d.x, -d.y)) + off
 
 # ---------------------------------------------------------------- round 2 camera: continuous orbits / dollies, a whip every ~1.2 s
-RK = float(os.environ.get('RK', '0.85')); RATEK = float(os.environ.get('RATEK', '1.0')); WHIPA = float(os.environ.get('WHIPA', '62'))
+RK = float(os.environ.get('RK', '0.85')); RATEK = float(os.environ.get('RATEK', '1.0')); WHIPA = float(os.environ.get('WHIPA', '40'))
 RMIN = float(os.environ.get('RMIN', '1.35')); PUSHK = float(os.environ.get('PUSHK', '1.0')); ZOOMK = float(os.environ.get('ZOOMK', '0.0'))
 WHIPS = (1.0, 2.2, 3.4, 4.6, 5.8, 7.0)
 def ORBIT(c, r, a0, rate, h=0.25, fov=66, push=0.12, t0=0.0, dz=0.0, rmin=None):
