@@ -32,7 +32,14 @@ SET_LIGHTS = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.name != 'Su
 _E0 = {o.name: o.data.energy for o in SET_LIGHTS}
 def only_lights(prefixes):
     for o in SET_LIGHTS: o.data.energy = _E0[o.name] if o.name.startswith(tuple(prefixes)) else 0.0
+def mona_close(emit=0.55):
+    # camera close to the painting: emissive canvas + corner light blow out -> fade both with distance
+    k = min(1.0, max(0.0, ((CAM.location - MONA_WALL).length - 1.0) / 2.5))
+    MONA_M.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = emit * (0.18 + 0.82 * k)
+    CORNER_L.data.energy *= 0.12 + 0.88 * k; FLASHL.data.energy *= 0.2 + 0.8 * k
+    if (CAM.location - MONA_WALL).length < 2.4: GLASSBOX.location = PARK        # glass pane in front = milky haze in close-ups
 def L_museum(dark_corner=False):
+    MONA_M.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.55
     setbox(LV, 8.5, 5.5, 0.35, 6.1); sky('#FFE2B0', '#FFC880', 1.0, 0.32, 0.0); only_lights(['lvsky', 'chL']); charlight(0.42, 12)
     if dark_corner: CORNER_L.data.energy = 0.0
 def L_closet(): setbox(CL, 1.3, 1.1, 0.3, 2.7); sky('#3B20A1', '#1A0848', 1.0, 0.25, 0.0); only_lights(['clL', 'clM']); charlight(0.5, 9)
@@ -102,6 +109,7 @@ def s01(lt, d):
                 (3.1, LINE(cv + Vector((-0.5, -1.0, 0.1)), cv + Vector((-0.15, -0.7, 0.05)), cv, cv, 3.1, a, 58, 52)),                       # she is sad
                 (a, ORBIT(HD(VIN), 1.6, -70, -30, 0.4, 68, 0.15, a)),                                                                    # a man grabs it and runs
                 (b, LINE(cv + Vector((-0.6, -4.4, 0.5)), cv + Vector((0.3, -3.1, 0.25)), cv + Vector((0, 0, -0.4)), cv + Vector((0, 0, -0.2)), b, b + 1.6, 72, 66))])   # everyone rushes to the empty wall
+    mona_close()
 
 # ===================================================================== S02 Louvre: small painting, dark corner, tourists walk right past
 def s02(lt, d):
@@ -362,11 +370,12 @@ def s15(lt, d):
     GLASSBOX.location = MONA_WALL + Vector((0, -0.12, 0))
     pts = [(MONA_WALL.x - 3.2 + 0.8 * (k % 8) + 0.25 * (k // 8), MONA_WALL.y - 1.7 - 0.75 * (k // 8)) for k in range(30)]
     crowd_place(pts, t, lambda k, p: 180 + 8 * math.sin(k), phones=True); set_face(_crowd_head, 'happy' if int(t * 2) % 2 else 'grin')
-    fl = (int(t * 12) % 5 == 0); FLASHL.data.energy = 900 if fl else 0; FLASHL.location = MONA_WALL + Vector((-0.5 + math.sin(t * 7), -2.4, 0.2))
+    fl = (int(t * 12) % 5 == 0); FLASHL.data.energy = 380 if fl else 0; FLASHL.location = MONA_WALL + Vector((-0.5 + math.sin(t * 7), -2.4, 0.2))
     mona_face('wink' if t > TP('all because') + 0.25 else 'smile')
     a = R_('s15', 'all because', off=-0.2)
     camseq(lt, [(0.0, LINE(MONA_WALL + Vector((-1.5, -6.0, 1.2)), MONA_WALL + Vector((-0.5, -3.6, 0.6)), MONA_WALL, MONA_WALL, 0.0, a, 72, 64)),
                 (a, LINE(MONA_WALL + Vector((0.15, -1.6, 0.1)), MONA_WALL + Vector((0.05, -0.95, 0.12)), MONA_WALL + Vector((0, 0, 0.1)), MONA_WALL + Vector((0, 0, 0.14)), a, d, 60, 52))])
+    mona_close()
 
 PLAN = [('s01', s01, 0.0), ('s02', s02, TP('you see') - 0.1), ('s03', s03, TP('but vincenzo') - 0.12), ('s04', s04, TP('so one sunday') - 0.12),
         ('s05', s05, TP('in the morning') - 0.12), ('s06', s06, TP('and threw') - 0.1), ('s07', s07, TP('nobody noticed') - 0.12), ('s08', s08, TP('then paris') - 0.12),
