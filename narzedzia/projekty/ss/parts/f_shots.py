@@ -1,407 +1,289 @@
 
-# ---------------------------------------------------------------- SHOTS (96, cut on word onsets from work/cues.json)
+# ---------------------------------------------------------------- SHOTS (cut on word onsets from work/cues.json; plan.txt)
 def W(k, n): return at(n, k - 1)
 V = Vector
 H_N = math.pi; H_S = 0.0; H_E = math.pi / 2; H_W = -math.pi / 2
-REM_ROAD = V((1.6, -3.4, 0.26))
-NIGHT.update({'noah_night', 'clock'}); SPACE.add('earth'); SNOW.update({'lily_snow', 'xmas_town', 'santa_pj', 'santa_full'}); FUT.update({'y3000', 'flycars', 'wifi'})
-def rem_flat(p, rz=0.3): REM.location = V(p); REM.rotation_euler = (math.radians(-90), 0, rz)
-def hold_remote(k, side='R', arm=-80):
-    k['sh'][side].rotation_euler = (math.radians(arm), 0, 0); in_hand(REM, k, side, local=(0, -1.15, -1.75), rot=(math.radians(-arm), 0, 0), s_mul=0.85)
-# 1 MS Max on the crosswalk, remote on the road; O-face on "found"
+# extra props created here
+RCHAIR = empty('RChair', (MX0 + 9, 13.5, 0), rot=(0, 0, math.radians(200)))
+rbox('RCSeat', (3.2, 3.0, 2.2), (0, 0, 1.1), MGOLD, RCHAIR, 0.1); rbox('RCBack', (3.2, 0.6, 5.2), (0, 1.5, 2.6), MGOLD, RCHAIR, 0.1)
+rbox('RCCush', (2.8, 2.6, 0.4), (0, -0.1, 2.4), mat('rccush', '#C0181E', 0.7), RCHAIR, 0.15)
+COUCH_Y = -4.2; COUCH_Z = 0.8
+LAPP = V((LX + 0.6, -3.15, 3.12))
+def laptop_on_lap(p=LAPP, rz=0.0): LAPTOP.location = p; LAPTOP.rotation_euler = (0, 0, rz)
+def couch(k, x, face, **kw): sit(k, (x, COUCH_Y, COUCH_Z), H_N, face, **kw)
+def hold_phone(k, side='R', arm=-100, s_mul=0.9, screen_to_face=False):
+    k['sh'][side].rotation_euler = (math.radians(arm), 0, 0)
+    rx = math.radians(-arm - 90) if screen_to_face else math.radians(-arm + 90)
+    in_hand(PHONE, k, side, local=(0, -0.65, -2.05), rot=(rx, 0, math.pi if screen_to_face else 0), s_mul=s_mul)
+def flash_at(t, t0):
+    if t0 <= t < t0 + 0.12: bpy.context.view_layer.update(); FLASH.location = PHONE.matrix_world @ V((0, 0.12, 0.6)); return True
+    return False
+def show_tv(png, glow=40.0): tex_swap(TV_M, png); TVGLOW.data.energy = glow
+
+# ---- 1-3 living room: Mia on the couch with the laptop
 def s01(t, d):
-    stand(MAX, (0, -1.0, 0.07), H_S, 'neutral' if t < W(1, 4) else 'shock'); rem_flat(REM_ROAD)
-    if t >= W(1, 4): MAX['neck'].rotation_euler = (math.radians(14), 0, 0.2)
-    lk(V((-1.5, -17, 5.2)), V((-1.3, -15.6, 5.0)), V((0, 0, 3.6)), V((0, 0, 3.6)), 42, t, d)
-shot(1, s01, 'street_open')
+    couch(MIA, LX + 0.6, 'evil', armL=-62, armR=-62); laptop_on_lap(); lap('lap_list.png')
+    lk(V((LX + 5.6, -0.2, 6.0)), V((LX + 5.2, -0.6, 5.9)), V((LX + 0.5, COUCH_Y, 4.6)), V((LX + 0.5, COUCH_Y, 4.6)), 40, t, d)
+shot(1, s01, 'sis_laptop')
 def s02(t, d):
-    rem_flat(REM_ROAD); lk(REM_ROAD + V((0, -1.6, 3.6)), REM_ROAD + V((0, -1.3, 3.0)), REM_ROAD, REM_ROAD, 36, t, d)
-shot(2, s02, 'remote_road')
+    couch(MIA, LX + 0.6, 'smug', armL=-62, armR=-62, look=-0.25); laptop_on_lap()
+    cam_on(MIA, 7.0, 34, yaw=40, dz=0.9, tdz=-0.3, t=t, d=d, amt=0.06)
+shot(2, s02, 'mia_name')
 def s03(t, d):
-    stand(MAX, (0, -1.0, 0.07), 0.25, 'shock', lean=18, tilt=20); rem_flat(REM_ROAD)
-    look(V((3.5, -9.5, 3.4)), V((0.6, -1.6, 3.6)), 42)
-shot(3, s03, 'max_bend')
+    couch(MIA, LX + 0.6, 'angry', armL=-165, armR=-165, sideL=-28, sideR=-28); laptop_on_lap()
+    blow = math.sin(t * 30) * 4
+    stand(MAX, (LX + 3.4, COUCH_Y - 2.2, 0), H_N + 0.5, 'grin', armL=-120 + blow, armR=-120 - blow, sideL=30, sideR=30, tilt=-12)
+    look(V((LX + 2.0, 4.0, 7.4)), V((LX + 2.0, COUCH_Y - 1.0, 4.9)), 44)
+shot(3, s03, 'max_annoying')
+# ---- 4 bedroom: Max asleep, Mia takes a photo
+BEDP = V((RX - 8.3, 4.2, 2.8))
 def s04(t, d):
-    stand(MAX, (0, -1.0, 0.07), H_S, 'shock'); hold_remote(MAX, 'R', -85 + 6 * smooth(t / 0.3))
-    p = V(REM.matrix_world.translation); look(p + V((-0.6, -4.6, 0.6)), p + V((0, 0, 0.1)), 34)
-shot(4, s04, 'remote_hand')
-def s05(t, d):
-    rem_flat(REM_ROAD, 0.0); bpy.context.view_layer.update()
-    b = V(BTN.matrix_world.translation); lk(b + V((0.0, -0.9, 2.6)), b + V((0.0, -0.7, 2.0)), b, b, 34, t, d)
-shot(5, s05, 'button')
-def s06(t, d):
-    stand(MAX, (0, -1.0, 0.07), 0.3, 'skeptic', tilt=-4 + 6 * smooth(t / 0.5)); hold_remote(MAX, 'R', -60)
-    look(V((5, -15, 5.0)), V((0, 0, 3.8)), 42)
-shot(6, s06, 'max_skeptic')
-# 7 Mom yelling in the kitchen hall door
+    lie(MAX, BEDP, H_N, 'sleep', armL=8, armR=8)
+    stand(MIA, (RX - 4.3, 2.6, 0), H_W - 0.35, 'evil', tilt=18); hold_phone(MIA, 'R', -112)
+    flash_at(t, W(4, 3))
+    lk(V((RX - 1.0, -4.5, 9.0)), V((RX - 1.4, -4.0, 8.6)), V((RX - 6.6, 4.0, 3.2)), V((RX - 6.6, 4.0, 3.2)), 44, t, d)
+shot(4, s04, 'max_sleep')
+shot(5, None, 'phone_post', True)
+shot(6, None, 'ui_listing', True)
 def s07(t, d):
-    stand(MOM, (KX - 7.5, 8.2, 0), H_S, 'angry', armR=-95 if t > W(7, 5) else -3, sideL=-30, armL=-20)
-    look(V((KX - 5.5, -6.5, 5.2)), V((KX - 7.5, 8.2, 4.4)), 42)
-shot(7, s07, 'mom_yell')
-def s08(t, d):
-    stand(MAX, (RX + 1, -2, 0), H_S + 0.3, 'worried')
-    look(V((RX + 7, -13, 9)), V((RX - 1, 2, 1.8)), 46)
-shot(8, s08, 'room_messy')
-def thumb_press(t, t0, base):
-    """thumb comes down onto the button around t0"""
-    bpy.context.view_layer.update(); b = BTN.matrix_world.translation
-    u = clamp((t - (t0 - 0.25)) / 0.25); dz = 1.6 - 1.45 * smooth(u)
-    if t > t0 + 0.12: dz = 0.15 + 0.25 * smooth((t - t0 - 0.12) / 0.2)
-    THUMB.location = b + V((0.35, 0.15, dz)); THUMB.rotation_euler = (0, math.radians(-25), 0)
-def s09(t, d):
-    p = V((RX + 1, -6, 3.2)); rem_flat(p, 0.0); thumb_press(t, W(9, 1) + 0.1, p)
-    look(p + V((1.2, -2.4, 2.6)), p + V((0, 0, 0.1)), 36)
-    for o in MESS: seth(o, False)
-shot(9, s09, 'thumb1')
+    stand(MAX, (LX + 6.5, 2.0, 0), H_S - 0.25, 'skeptic', armL=-40, armR=-40, sideL=-25, sideR=-25, tilt=-4 + 5 * smooth(t / 0.5), roll=0.12)
+    cam_on(MAX, 8.0, 34, yaw=-6, dz=0.2, tdz=-0.4, t=t, d=d, amt=0.06)
+shot(7, s07, 'max_doubt')
+shot(8, None, 'ui_bidstart', True)
+shot(9, None, 'ui_bids', True)
 def s10(t, d):
-    for o in MESS: seth(o, True)
-    stand(MAX, (RX + 1, -2, 0), H_S + 0.3, 'neutral' if t < W(10, 1) else 'shock')
-    look(V((RX + 7, -13, 9)), V((RX - 1, 2, 1.8)), 46)
-shot(10, s10, 'room_clean')
+    couch(MIA, LX + 0.6, 'shock', armL=-62, armR=-62); laptop_on_lap(); lap('lap_bids.png')
+    lean = 22 * smooth(t / 0.4)
+    couch(MOM, LX + 3.6, 'money', armL=-40, armR=-40, roll=-0.1); MOM['root'].rotation_euler = (math.radians(lean * 0.4), math.radians(-lean), H_N + 0.35)
+    look(V((LX + 4.0, 3.8, 7.2)), V((LX + 2.0, COUCH_Y, 4.8)), 42)
+shot(10, s10, 'mom_screen')
 def s11(t, d):
-    for o in MESS: seth(o, True)
-    stand(MAX, (RX + 1, -2, 0), H_S + 0.3, 'stars', armL=-150, armR=-150, sideL=20, sideR=20)
-    cam_on(MAX, 10, 42, yaw=10, dz=-0.4, tdz=-0.8)
-shot(11, s11, 'max_stars1')
-# ice cream truck + queue
-QUEUE = [V((23.4 + 2.8 * k, -9.0, 0.37)) for k in range(9)]
-def queue(face='neutral', skip=False):
-    for k, kd in enumerate(KIDS):
-        p = QUEUE[k + (0 if not skip else 1)]; stand(kd, p, H_W if k else H_N, face)
-    stand(ICEMAN, (23.4, -2.0, 1.0), H_S, 'smile')
+    couch(MOM, LX + 3.6, 'smug', armL=-40, armR=-150 + 8 * math.sin(t * 9), sideR=12, look=-0.2)
+    cam_on(MOM, 7.5, 34, yaw=-30, dz=0.7, tdz=-0.4, t=t, d=d, amt=0.07)
+shot(11, s11, 'mom_wait')
+# ---- 12 Richie at his mansion pool, typing the bid
 def s12(t, d):
-    queue('neutral'); stand(MAX, (52, -9.0, 0.37), H_W, 'neutral')
-    look(V((6, -32, 8)), V((26, -5, 4)), 44)
-shot(12, s12, 'icetruck')
-def s13(t, d):
-    queue('neutral', skip=True); stand(MAX, QUEUE[0], H_N, 'grin', armR=-60 if t > 0.2 else -3)
-    look(V((16, -16, 6.2)), V((24, -7, 4.6)), 42)
-shot(13, s13, 'max_cut')
+    p = V(RCHAIR.location) + V((0, 0, 0.55)); sit(RICHIE, p, RCHAIR.rotation_euler.z, 'evil', armL=-70, armR=-95)
+    hold_phone(RICHIE, 'R', -95, 1.0, screen_to_face=True)
+    cam_on(RICHIE, 9.5, 36, yaw=12, dz=0.2, tdz=-0.9, t=t, d=d, amt=0.07)
+shot(12, s12, 'richie_bid')
+shot(13, None, 'ui_million', True)
+# ---- 14-15 street: golden limo
+HOUSE_DOOR = V((-3.0, 12.4, 0))
 def s14(t, d):
-    queue('angry', skip=True); stand(MAX, QUEUE[0], H_N, 'grin')
-    for k, kd in enumerate(KIDS[:4]): kd['sh']['R'].rotation_euler = (math.radians(-100), 0, 0)
-    look(V((44, -22, 6.5)), V((32, -9, 4)), 42)
-shot(14, s14, 'kids_angry')
+    u = smooth(clamp(t / (d * 0.85))); LIMO.location = V((26 - 24 * u, 4.2, 0)); LIMO.rotation_euler = (0, 0, math.pi)
+    stand(MAX, HOUSE_DOOR, H_S, 'neutral' if t < W(14, 4) else 'shock')
+    look(V((10, -22, 7.5)), V((2, 10, 3.6)), 46)
+shot(14, s14, 'limo_street')
 def s15(t, d):
-    stand(MAX, (30, -14, 0.37), H_S, 'stars', armR=-110); in_hand(CONE, MAX, 'R', local=(0, -0.1, -2.1), rot=(math.radians(110), 0, 0))
-    cam_on(MAX, 7, 42, yaw=-12, dz=-0.3, tdz=-0.3, t=t, d=d, amt=0.08)
-shot(15, s15, 'max_icecream')
-# classroom
-def class_kids(face='neutral'):
-    for k, kd in enumerate(KIDS[:6]):
-        x, y = DESKS[k + 4]; sit(kd, (x, y - 2.2, 0.0), H_S if False else H_N, face, armL=-80, armR=-80)
+    LIMO.location = V((2, 4.2, 0)); LIMO.rotation_euler = (0, 0, math.pi)
+    stand(MAX, HOUSE_DOOR, H_S + 0.2, 'stars', armL=-150, armR=-150, sideL=18, sideR=18)
+    lk(V((9.0, -1.5, 3.2)), V((8.4, -0.6, 3.3)), V((-2.6, 12.4, 4.2)), V((-2.6, 12.4, 4.4)), 42, t, d)
+shot(15, s15, 'max_limo')
+# ---- 16-18 mansion
 def s16(t, d):
-    class_kids(); stand(TEA, (CX + 3, 8.6, 0), H_S, 'neutral' if t < W(16, 2) else 'shock')
-    x, y = DESKS[1]; sit(MAX, (x, y - 2.2, 0), H_N, 'smug')
-    if t >= W(16, 2):
-        u = back(clamp((t - W(16, 2)) / 0.18)); STAMP_B.location = (CX + 1, 11.1, 7.2); STAMP_B.scale = (u, 1, u); STAMP_B.rotation_euler = (0, math.radians(-10), 0)
-    look(V((CX + 4, -16, 9)), V((CX, 6, 5)), 46)
-shot(16, s16, 'classroom')
+    for f in MFOUNT: fountain_anim(f, CUR_T[0])
+    lk(V((MX0, -70, 26)), V((MX0, -62, 24)), V((MX0, 20, 10)), V((MX0, 20, 10)), 46, t, d)
+shot(16, s16, 'mansion_wide')
 def s17(t, d):
-    base = V((IX, 0, 3.02))
-    for k, o in enumerate(TESTS[:6]): o.location = base + V((0.1 * math.sin(k * 3), 0.1 * math.cos(k * 2), 0.01 * k)); o.rotation_euler = (math.radians(-90), 0, 0.2 * math.sin(k))
-    n = int((t / max(d, 0.1)) * 9) + 1
-    for k, o in enumerate(TESTS_SK[:n]):
-        z = 0.07 + 0.01 * k; o.location = base + V((0.6 * math.sin(k * 2.3), 0.5 * math.cos(k * 1.7), z)); o.rotation_euler = (math.radians(-90), 0, 0.5 * math.sin(k * 1.3))
-    look(base + V((0, -3.6, 6.4)), base + V((0, 0.2, 0)), 40)
-shot(17, s17, 'tests')
+    for f in MFOUNT: fountain_anim(f, CUR_T[0])
+    lk(V((MX0 - 36, -16, 9)), V((MX0 - 20, -18, 9)), V((MX0 - 6, 4, 0.5)), V((MX0 + 8, 4, 0.5)), 44, t, d)
+shot(17, s17, 'pools')
 def s18(t, d):
-    PLATE.location = (KX, 0, 3.6); p = V((KX, 0, 4.0)); lk(p + V((0, -6.4, 4.6)), p + V((0, -5.6, 4.0)), p, p, 40, t, d)
-shot(18, s18, 'broccoli_plate')
-shot(19, None, 'ui_broccoli', ui=True)
-# Noah gaming
+    for f in MFOUNT: fountain_anim(f, CUR_T[0])
+    lk(V((MX0 + 4, -2, 6.2)), V((MX0 + 3.4, -1.0, 6.4)), V((MX0, 12, 5.6)), V((MX0, 12, 5.8)), 42, t, d)
+shot(18, s18, 'fountain')
+# ---- 19-25 Max's floor
+BEDTOP = V((BX_ - 2.2, BY_ - 6.0, BED_Z))
+def s19(t, d):
+    stand(MAX, BEDTOP, H_S - 0.3, 'stars', armL=-150, armR=-150, sideL=20, sideR=20)
+    cam_on(MAX, 13, 40, yaw=-18, dz=1.2, tdz=-1.2, t=t, d=d, amt=0.05)
+shot(19, s19, 'max_room')
 def s20(t, d):
-    sit(NOAH, (LX + 2, -4.4, 0), H_N, 'angry', armL=-70, armR=-70); in_hand(CONTROLLER, NOAH, 'R', local=(-0.75, -0.3, -1.9), rot=(math.radians(70), 0, 0))
-    NOAH['neck'].rotation_euler = (math.radians(-4 + 5 * math.sin(t * 9)), 0, 0)
-    look(V((LX - 6, 4, 6.5)), V((LX + 2, -4.4, 4.4)), 42)
-shot(20, s20, 'noah_angry')
-def tv_shot(t, d, png, who=NOAH):
-    tex_swap(TV_M, png); sit(who, (LX + 2, -4.4, 0), H_N, 'neutral', armL=-70, armR=-70)
-    look(V((LX + 2, -10, 6.2)), V((LX + 2, 9.4, 5.0)), 40)
-def s21(t, d): tv_shot(t, d, 'tv_level.png')
-shot(21, s21, 'tv_level')
-def s22(t, d): tv_shot(t, d, 'tv_win.png')
-shot(22, s22, 'tv_win')
+    stand(MAX, (FX0 - 2, 2, 0), H_S, 'stars', armL=-90, armR=-90, sideL=60, sideR=60)
+    lk(V((FX0 - 4, -24, 22)), V((FX0 - 3.4, -23, 23)), V((FX0 + 2, 6, 4)), V((FX0 + 2, 6, 4)), 56, t, d)
+shot(20, s20, 'floor_wide')
+STEVEP = V((TBX + 2.0, TBY + 3.6, 0))
+def s21(t, d):
+    b = 28 * smooth(clamp((t - 0.2) / 0.35))
+    stand(STEVE, STEVEP, H_S, 'smile', lean=b, armL=-10, armR=-70, sideR=10)
+    cam_on(STEVE, 9.5, 38, yaw=14, dz=-0.4, tdz=-1.4, t=t, d=d, amt=0.06)
+shot(21, s21, 'steve_bow')
+PZP = V((TBX + 1.5, TBY + 0.6, 3.6))
+def s22(t, d):
+    PZB.location = PZP; PZB.rotation_euler = (0, 0, 0)
+    n_cut = int(clamp(t / (d * 0.85)) * 6.99)
+    for k, (o, (x, y)) in enumerate(PZSQ):
+        gx = 0.12 * (1 if x > 0 else -1) * (1 if n_cut >= 2 else 0) + 0.1 * (1 if abs(x) > 1 else 0) * (1 if n_cut >= 4 else 0)
+        gy = 0.12 * (1 if y > 0 else -1) * (1 if n_cut >= 3 else 0) + 0.1 * (1 if abs(y) > 1 else 0) * (1 if n_cut >= 5 else 0)
+        o.location = (x + gx, y + gy, 0.4)
+    ph = (t * 3.2) % 1.0; ky = -2.6 + 5.2 * ph
+    KNIFE.location = PZP + V((-0.55 + 1.1 * (int(t * 3.2) % 3 - 1), ky, 0.85 - 0.25 * math.sin(ph * math.pi))); KNIFE.rotation_euler = (0, 0, 0)
+    stand(STEVE, STEVEP, H_S, 'smile', lean=12, armR=-60, armL=-20)
+    lk(PZP + V((0.4, -4.4, 5.4)), PZP + V((0.3, -3.6, 4.6)), PZP, PZP, 40, t, d)
+shot(22, s22, 'steve_pizza')
+MAXSEAT = V((FX0 - 6.0, TBY - 3.2, 1.2))
 def s23(t, d):
-    sit(NOAH, (LX + 2, -4.4, 0), H_N, 'stars', armL=-150, armR=-150, sideL=15, sideR=15); cam_on(NOAH, 7, 42, dz=-0.2, tdz=-0.5)
-shot(23, s23, 'noah_stars')
+    tb = W(23, 3); sit(MAX, MAXSEAT, H_N, 'neutral' if t < tb else 'burp', armL=-70, armR=-70, tilt=(-14 if t >= tb else 0))
+    clap = abs(math.sin(max(0.0, t - tb - 0.1) * 14)) if t > tb + 0.1 else 1.0
+    stand(STEVE, STEVEP, H_S - 0.4, 'happy', armL=-85, armR=-85, sideL=-20 * clap, sideR=-20 * clap)
+    PZB.location = PZP
+    look(V((FX0 - 1, TBY - 15, 6.6)), V((FX0 - 4, TBY + 0.5, 4.5)), 44)
+shot(23, s23, 'burp')
 def s24(t, d):
-    stand(MAX, (-10, -9.0, 0.37), H_E + 0.3, 'hearts', tilt=-6 * smooth(t / 0.4)); cam_on(MAX, 7, 42, yaw=-15, dz=-0.2, tdz=-0.3, t=t, d=d, amt=0.08)
-shot(24, s24, 'max_hearts')
-def snowfall(t, c, spread=14):
-    for k, o in enumerate(SNOWF):
-        rr = random.Random(k); x = c.x + rr.uniform(-spread, spread); y = c.y + rr.uniform(-spread * 0.6, spread * 0.6); z0 = rr.uniform(0, 14)
-        o.location = (x + 0.3 * math.sin(t * 2 + k), y, (z0 - 2.2 * t) % 14)
+    p = slide_pos(0.0) + V((0.8, 0.5, -0.4)); sit(MAX, p, hto(slide_pos(0), slide_pos(0.08)) + math.pi, 'stars', armL=-160, armR=-160, sideL=15, sideR=15)
+    lk(V((BX_ - 16, BY_ - 18, 16)), V((BX_ - 15, BY_ - 17, 15.6)), V((BX_ - 4, BY_ - 2, 12)), V((BX_ - 4, BY_ - 2, 12)), 44, t, d)
+shot(24, s24, 'slide_top')
 def s25(t, d):
-    SNOW.add('lily_snow'); stand(LILYW, (NX - 8, 1.0, 0), H_S + 0.2, 'cry' if t > 0.4 else 'worried', armL=-10, armR=-10, sideL=-14, sideR=-14)
-    snowfall(t, V((NX - 8, -4, 0)), 9); look(V((NX - 5, -13, 5.6)), V((NX - 8, 1, 4.0)), 42)
-shot(25, s25, 'lily_snow')
+    u = clamp(0.45 + 0.6 * t / max(d * 0.8, 0.01), 0, 1.0)
+    p = slide_pos(u); q = slide_pos(min(1.0, u + 0.03)); h = hto(p, q) + math.pi if u < 1 else H_N
+    sit(MAX, p + V((0, 0, -0.9)), h, 'stars' if u < 1 else 'grin', armL=-160, armR=-160, sideL=15, sideR=15)
+    if u >= 1.0: SPLASH.location = slide_pos(1.0) + V((0, 0, 0.2)); SPLASH.scale = (1.4, 1.4, 0.6)
+    look(V((FX0 + 6, -24, 9)), V((FX0 - 2, -6, 4.0)), 44)
+shot(25, s25, 'slide_down')
+# ---- 26-27 school
 def s26(t, d):
-    stand(LILY, (BX - 3, 4, 0), H_S + 0.2, 'happy', armL=-160, armR=-160, sideL=20, sideR=20)
-    LILY['root'].location.z += 0.6 * abs(math.sin(t * 5))
-    look(V((BX + 6, -18, 7.0)), V((BX - 1, 6, 4.5)), 44)
-shot(26, s26, 'beach')
+    tb = W(26, 2)
+    if t >= tb: tex_swap(SCHOOL_SM, 's_school_r.png')
+    lk(V((SCX + 4, -14, 4)), V((SCX + 3, -11, 4.6)), V((SCX, 25, 13)), V((SCX, 25, 13.4)), 40, t, d)
+shot(26, s26, 'school_sign')
 def s27(t, d):
-    stand(LILY, (-6, -9.0, 0.37), H_S + 0.2, 'worried', tilt=16); hold_remote(LILY, 'R', -75)
-    REM.rotation_euler.z += math.pi * smooth(clamp(t / 0.5))
-    cam_on(LILY, 10, 42, yaw=20, dz=-0.3, tdz=-0.9)
-shot(27, s27, 'lily_remote')
+    tex_swap(BOARD_M, 's_hw.png')
+    for k, kd in enumerate(KIDS[:8]):
+        x, y = DESKS[k + 4]; sit(kd, (x, y - 2.2, 0.15), H_N, 'stars' if t > W(27, 2) else 'shock', armL=-160 if t > W(27, 2) else -60, armR=-160 if t > W(27, 2) else -60)
+    look(V((CX + 3, -12.5, 7.5)), V((CX - 1, 8, 6.0)), 46)
+shot(27, s27, 'homework')
+# ---- 28-31 Mia notices the tiny line
 def s28(t, d):
-    p = V((IX + 2, 0, 3.2)); REM.location = p; REM.rotation_euler = (math.radians(90), 0, 0)
-    bpy.context.view_layer.update(); hg = REM.matrix_world @ V((0, 0.19, 0.55))
-    lk(hg + V((0, 0, 2.6)), hg + V((0, 0, 1.8)), hg, hg, 34, t, d, roll=180)
-shot(28, s28, 'hourglass')
-def s29(t, d):
-    stand(MAX, (-1, -9.0, 0.37), H_W + 0.4, 'smile', armR=-20); cam_on(MAX, 7.5, 42, yaw=12, dz=-0.2, tdz=-0.3)
-shot(29, s29, 'max_smile')
-def couch2(fm='neutral', fl='neutral'):
-    sit(MAX, (LX + 0.2, -4.4, 0), H_N, fm, armL=-40, armR=-40); sit(LILY, (LX + 3.8, -4.4, 0), H_N, fl, armL=-30, armR=-30)
+    couch(MIA, LX + 0.6, 'skeptic', armL=-62, armR=-95, look=0.1); laptop_on_lap(); lap('lap_line.png')
+    cam_on(MIA, 7.4, 34, yaw=38, dz=0.9, tdz=-0.4, t=t, d=d, amt=0.06)
+shot(28, s28, 'mia_notice')
+shot(29, None, 'ui_tinyline', True)
 def s30(t, d):
-    couch2(); tex_swap(TV_M, 'tv_movie.png'); look(V((LX + 9, -15, 8.5)), V((LX + 2, 3, 3.5)), 44)
-shot(30, s30, 'couch')
-def s31(t, d):
-    couch2(); tex_swap(TV_M, 'tv_ad.png'); look(V((LX + 2, -9, 6.2)), V((LX + 2, 9.4, 5.3)), 40)
-shot(31, s31, 'tv_ad')
+    u = smooth(clamp(t / 0.35))
+    stand(MAX, (LX + 6.5, 2.0, 0), H_S - 0.25, 'smug', armL=-30 * u, armR=-30 * u, sideL=50 * u, sideR=50 * u, tilt=-6, roll=0.15 * u)
+    cam_on(MAX, 8.4, 36, yaw=-6, dz=0.3, tdz=-0.6, t=t, d=d, amt=0.05)
+shot(30, s30, 'max_shrug')
+shot(31, None, 'lap_ship', True)
+# ---- 32-33 TV
 def s32(t, d):
-    couch2(); hold_remote(MAX, 'R', -70); tex_swap(TV_M, 'tv_ad.png'); thumb_press(t, W(32, 1), None)
-    bpy.context.view_layer.update(); b = BTN.matrix_world.translation; look(b + V((-2.6, 4.2, 2.4)), b + V((0, 0, -0.3)), 38)
-shot(32, s32, 'thumb2')
-shot(33, None, 'ui_noskip', ui=True)
-def s34(t, d):
-    couch2('shock', 'shock'); hold_remote(MAX, 'R', -60); tex_swap(TV_M, 'tv_ad.png')
-    cam_on(MAX, 7, 42, yaw=12, dz=-0.2, tdz=-0.3, t=t, d=d, amt=0.08)
-shot(34, s34, 'max_shock_ad')
-def s35(t, d):
-    look(V((SCX - 8, -22, 5)), V((SCX, 26, 11)), 46)
-    for k, kd in enumerate(KIDS[:3]): stand(kd, (SCX - 6 + 4 * k, 6 + 2 * k, 0), H_N, 'neutral')
-    walk(KIDS[3], (SCX + 12, 2, 0), (SCX + 2, 18, 0), 5, t)
-shot(35, s35, 'school')
+    stand(RICHIE, (STX - 2.6, -1.5, 0), H_S + 0.2, 'grin', armL=-150, armR=-30, sideR=-60, sideL=10)
+    stand(MAX, (STX + 1.6, -1.5, 0), H_S - 0.1, 'stars', armL=-150, armR=-150, sideL=15, sideR=15)
+    stand(HOST, (STX + 5.0, 6.5, 0), H_S - 0.4, 'smile', armL=-80, armR=-20)
+    lk(V((STX + 1, -24, 7)), V((STX + 1, -21, 6.8)), V((STX, 2, 6.4)), V((STX, 2, 6.4)), 44, t, d)
+shot(32, s32, 'studio')
+def s33(t, d):
+    show_tv('tv_lucky.png'); couch(MOM, LX + 3.6, 'shock', armL=-40, armR=-40); couch(MIA, LX + 0.6, 'angry', armL=-40, armR=-40)
+    lk(V((LX - 1.8, -9.5, 8.2)), V((LX - 1.4, -8.0, 8.0)), V((LX + 2, 9.3, 5.6)), V((LX + 2, 9.3, 5.6)), 40, t, d)
+shot(33, s33, 'tv_lucky')
+shot(34, None, 'ui_kids', True)
+shot(35, None, 'ui_family', True)
 def s36(t, d):
-    stand(TEA, (CX + 2, 9.0, 0), H_S - 0.2, 'angry', armR=-80); in_hand(PAPER, TEA, 'R', local=(0, -0.6, -2.2), rot=(math.radians(-10), 0, 0)); PAPER.scale = (0.32, 0.32, 0.32)
-    cam_on(TEA, 10, 42, yaw=10, dz=0.6, tdz=-1.2)
-shot(36, s36, 'teacher_angry')
-def s37(t, d):
-    tex_swap(PAPER_M, 'p_detention.png'); PAPER.location = (IX, 0, 3.04); PAPER.rotation_euler = (math.radians(-90), 0, 0.08); PAPER.scale = (0.5, 0.5, 0.5)
-    look(V((IX, -2.4, 10.2)), V((IX, 0.1, 3.0)), 40)
-shot(37, s37, 'detention')
+    stand(MIA, (LX + 6.0, 3.0, 0), H_S - 0.2, 'smile' if t < W(36, 3) else 'grin', armL=-20, armR=-135, sideR=10, roll=0.18, tilt=-6)
+    hold_phone(MIA, 'R', -135, 0.9, screen_to_face=True); flash_at(t, W(36, 4))
+    cam_on(MIA, 8.6, 36, yaw=-14, dz=0.5, tdz=-0.4, t=t, d=d, amt=0.05)
+shot(36, s36, 'mia_selfie')
+shot(37, None, 'ui_miazero', True)
 def s38(t, d):
-    x, y = DESKS[1]; sit(MAX, (x, y - 2.2, 0), H_S, 'smug', armL=-60); hold_remote(MAX, 'R', press(MAX, t, W(38, 2)))
-    cam_on(MAX, 9, 42, yaw=-15, dz=-0.2, tdz=-0.8)
-shot(38, s38, 'max_smug')
+    stand(MIA, (LX + 6.0, 3.0, 0), H_S - 0.2, 'cry', armL=-8, armR=-8, tilt=14)
+    cam_on(MIA, 6.6, 34, yaw=-8, dz=1.0, tdz=-0.3, t=t, d=d, amt=0.08)
+shot(38, s38, 'mia_cry')
+# ---- 39-40 town
 def s39(t, d):
-    u = smooth(clamp((t - 0.06) / 0.22)); BANNER.rotation_euler = (math.pi * u, 0, 0)
-    look(V((SCX + 2, -6, 5)), V((SCX, 25, 9.5)), 40)
-    for k, kd in enumerate(KIDS[:4]): stand(kd, (SCX - 6 + 4 * k, 10, 0), H_N, 'neutral')
-shot(39, s39, 'banner_flip')
-def stage_pos(): return V((STX + 2, 9, 3))
+    if t >= W(39, 2): tex_swap(MATS['sign_town'], 's_town_r.png')
+    lk(V((-10, -6, 4.4)), V((-10.6, -4.6, 4.6)), V((-14, 11.6, 4.6)), V((-14, 11.6, 4.6)), 40, t, d)
+shot(39, s39, 'town_sign')
+TF_X = [-48, -32, -16, 0, 16, 32, 48, 64]
 def s40(t, d):
-    set_gown(True); stand(MAX, stage_pos(), H_S, 'grin', armR=-90 + 8 * math.sin(t * 6)); in_hand(DIPLOMA, MAX, 'R', local=(0, -0.7, -2.0), rot=(math.radians(-10), 0, 0)); DIPLOMA.scale = (0.5, 0.5, 0.5)
-    cam_on(MAX, 13, 42, yaw=-12, dz=-0.6, tdz=-1.4)
-shot(40, s40, 'max_grad')
-def s41(t, d):
-    DIPLOMA.location = (IX, 0, 3.05); DIPLOMA.rotation_euler = (math.radians(-90), 0, -0.05); look(V((IX, -1.4, 8.0)), V((IX, 0.05, 3.0)), 36)
-shot(41, s41, 'diploma')
-def audience(face='neutral'):
-    for k, kd in enumerate(KIDS):
-        sit(kd, (STX - 14 + (k % 8) * 4, -2 - (k // 8) * 4.2 - 0.6, 0), H_N, face)
-def s42(t, d):
-    set_gown(True); audience(); stand(MAX, V((STX + 6, 6.6, 3)), H_S, 'neutral'); stand(TEA, V((STX - 6, 9, 3)), H_S, 'neutral')
-    look(V((STX - 4, -24, 10)), V((STX + 1, 10, 5.5)), 44)
-shot(42, s42, 'stage')
-def s43(t, d):
-    set_gown(True); stand(MAX, V((STX + 6, 6.6, 3)), H_S, 'grin', armL=-150, sideL=10)
-    cam_on(MAX, 7.5, 42, yaw=-8, dz=-0.3, tdz=-0.4, t=t, d=d, amt=0.08)
-shot(43, s43, 'max_speech')
-def s44(t, d):
-    stand(TEA, (CX + 2, 9.0, 0), H_S - 0.2, 'angry', armL=-20, sideL=-30, armR=-20, sideR=-30); cam_on(TEA, 8, 42, yaw=-14, dz=0.3, tdz=-0.6)
-shot(44, s44, 'teacher_angry2')
-def s45(t, d):
-    sit(TEAB, (BX + 4, 3.4, 0.5), H_S, 'happy', armL=-170, armR=-170, lean=-25); TEAB['root'].rotation_euler.x = math.radians(-30)
-    RETSIGN.location = (BX + 0.4, 2.6, 0); look(V((BX + 6, -10, 5.5)), V((BX + 3, 3, 3.0)), 42)
-shot(45, s45, 'teacher_retired')
-def kids_signs(t, face='angry'):
+    for k, f in enumerate(TOWNF):
+        f[0].location = V((TF_X[k], 13.2, 0)); fountain_anim(f, CUR_T[0] + k * 0.13)
     for k, kd in enumerate(KIDS[:6]):
-        p = V((SCX - 10 + k * 4, 2 - 2 * (k % 2), 0)); stand(kd, p, H_S, face, armR=-170, armL=-170, sideL=10)
-        bpy.context.view_layer.update(); hp = kd['sh']['R'].matrix_world @ V((0, 0, -1.4)); SIGNS[k].location = hp + V((-1.4, -0.3, 2.6 + 0.3 * math.sin(t * 6 + k)))
-        SIGNS[k].rotation_euler = (0, 0.1 * math.sin(t * 5 + k), 0)
-def s46(t, d):
-    kids_signs(t); look(V((SCX - 1, -20, 7)), V((SCX - 1, 4, 5.5)), 44)
-shot(46, s46, 'kids_signs')
-def s47(t, d):
-    kids_signs(t, 'worried'); SIGNS[2].location = HIDE; stand(KIDS[2], (SCX - 2, 2, 0), H_S, 'worried', armL=-100, armR=-100, sideL=-20, sideR=-20); cam_on(KIDS[2], 7, 42, dz=-0.2, tdz=-0.3)
-shot(47, s47, 'kid_beg')
+        stand(kd, (TF_X[k + 1] + 3.4, 10.4, 0.36), H_S - 0.3, 'stars', armL=-150, armR=-150, sideL=15, sideR=15)
+    lk(V((-30, -12, 8)), V((-22, -12, 8)), V((-6, 12, 3)), V((2, 12, 3)), 46, t, d)
+shot(40, s40, 'town_fount')
+# ---- 41-44 mansion: island wish, envelope
+TALK_R = V((MX0 + 6, 18.8, 0)); TALK_M = V((MX0 + 1.5, 16.2, 0))
+def s41(t, d):
+    stand(MAX, TALK_M, hto(TALK_M, TALK_R) + 0.6, 'grin', armL=-10, armR=-150 + 10 * math.sin(t * 8), sideR=10)
+    stand(RICHIE, TALK_R, hto(TALK_R, TALK_M) + 0.4, 'smile')
+    look(V((MX0 - 2, 3, 6.4)), V((MX0 + 3.6, 17.5, 4.8)), 42)
+shot(41, s41, 'max_island')
+def s42(t, d):
+    stand(RICHIE, TALK_R, hto(TALK_R, TALK_M) + 0.4, 'smug', tilt=-6)
+    cam_on(RICHIE, 7.6, 34, yaw=10, dz=0.3, tdz=-0.4, t=t, d=d, amt=0.08)
+shot(42, s42, 'richie_smile')
+def s43(t, d):
+    u = smooth(clamp(t / 0.45))
+    stand(RICHIE, TALK_R, hto(TALK_R, TALK_M), 'smile', armR=-20 - 70 * u)
+    stand(MAX, TALK_M, hto(TALK_M, TALK_R), 'stars', armL=-20 - 60 * smooth(clamp((t - 0.4) / 0.4)))
+    in_hand(ENVEL, RICHIE, 'R', local=(0, -0.2, -2.3), rot=(0, 0, 0), s_mul=1.0)
+    mid = (TALK_R + TALK_M) / 2; side = rvec(hto(TALK_M, TALK_R))
+    look(mid + side * 10.5 + V((0, 0, 5.6)), mid + V((0, 0, 4.2)), 40)
+shot(43, s43, 'envelope')
+def s44(t, d):
+    stand(RICHIE, TALK_R, hto(TALK_R, TALK_M), 'evil', lean=8 * smooth(t / 0.5), tilt=10)
+    cam_on(RICHIE, 7.0, 34, yaw=-4, dz=-0.2, tdz=-0.2, t=t, d=d, amt=0.08)
+shot(44, s44, 'richie_work')
+def s45(t, d):
+    couch(MIA, LX + 0.6, 'shock', armL=-62, armR=-62, tilt=16); laptop_on_lap(); lap('lap_line.png')
+    MIA['root'].rotation_euler = (math.radians(10 * smooth(t / 0.4)), 0, H_N)
+    cam_on(MIA, 7.0, 34, yaw=36, dz=0.6, tdz=-0.4, t=t, d=d, amt=0.07)
+shot(45, s45, 'mia_reads')
+shot(46, None, 'lap_line', True)
+shot(47, None, 'ui_fine', True)
+# ---- 48-49 net + pools
 def s48(t, d):
-    c = V((KX - 11.0, 9.6, 7.0)); lk(c + V((0, -8.4, 0)), c + V((0, -7.6, 0)), c, c, 40, t, d)
-shot(48, s48, 'calendar')
+    u = smooth(clamp(t / 0.4))
+    stand(RICHIE, TALK_R, hto(TALK_R, TALK_M), 'evil', armR=-20 - 60 * u)
+    stand(MAX, TALK_M, hto(TALK_M, TALK_R), 'shock', armR=-75, armL=-30)
+    in_hand(NETP, MAX, 'R', local=(0, -0.2, -2.0), rot=(math.radians(-15), 0, 0), s_mul=1.0)
+    cam_on(MAX, 10.5, 40, yaw=-28, dz=0.6, tdz=-0.6, t=t, d=d, amt=0.05)
+shot(48, s48, 'net')
+POOL2 = V((MX0, -4, 0))
 def s49(t, d):
-    stand(MAX, (-1, -9.0, 0.37), H_S + 0.3, 'smug'); hold_remote(MAX, 'R', press(MAX, t, W(49, 2)))
-    cam_on(MAX, 8, 42, yaw=-14, dz=-0.3, tdz=-0.5, t=t, d=d, amt=0.08)
-shot(49, s49, 'max_press_mon')
+    sw = math.sin(t * 5)
+    p = POOL2 + V((-3, -6.0, 0.6)); stand(MAX, p, H_N + 0.2 * sw, 'cry', armR=-110, armL=-100)
+    in_hand(NETP, MAX, 'R', local=(0, -0.2, -2.0), rot=(math.radians(-70 - 10 * sw), 0, 0), s_mul=1.0)
+    rr_ = random.Random(4)
+    for o in LEAVES: o.location = POOL2 + V((rr_.uniform(-7, 7), rr_.uniform(-4, 4), 0.66)); o.rotation_euler = (0, 0, rr_.uniform(0, 3))
+    for f in MFOUNT: fountain_anim(f, CUR_T[0])
+    lk(V((MX0 + 8, -26, 22)), V((MX0 + 7, -24, 20)), V((MX0, -2, 1)), V((MX0, -2, 1)), 46, t, d)
+shot(49, s49, 'pools_clean')
+# ---- 50-55 mom at the gate with the laundry trucks
+MOMG = V((MX0 + 3.5, GATE_Y - 3.6, 0)); MIAG = V((MX0 - 1.5, GATE_Y - 3.2, 0)); MAXG = V((MX0 + 1.0, GATE_Y + 3.6, 0))
+def trucks_line():
+    for k, e in enumerate(TRUCKS): e.location = V((MX0 + 16 + k * 13.5, -48 + (2.5 if k % 2 else -2.5) * 0, 0)); e.rotation_euler = (0, 0, math.pi)
 def s50(t, d):
-    tex_swap(MATS['kcal'], 'p_cal_x.png'); c = V((KX - 11.0, 9.6, 7.0)); look(c + V((0, -8.0, 0)), c, 40)
-shot(50, s50, 'calendar_x')
-shot(51, None, 'ui_suntue', ui=True)
+    trucks_line(); stand(MOM, MOMG, H_N + 0.25, 'smug', armL=-75, armR=-75, sideL=-40, sideR=-40)
+    look(V((MX0 + 2, GATE_Y + 9, 6.4)), V((MX0 + 3.5, GATE_Y - 3.6, 4.6)), 40)
+shot(50, s50, 'mom_arrive')
+def s51(t, d):
+    trucks_line(); stand(MOM, MOMG, H_N + 0.25, 'smug')
+    lk(V((MX0 + 4, GATE_Y - 26, 18)), V((MX0 + 10, GATE_Y - 26, 18)), V((MX0 + 60, -48, 2)), V((MX0 + 80, -48, 2)), 48, t, d)
+shot(51, s51, 'trucks')
 def s52(t, d):
-    for k, kd in enumerate(KIDS):
-        p = V((-46 + (k % 4) * 3.4, -9 + 18 * (k // 4) - (3 if k // 4 else -0.4), 0.37 if k // 4 == 0 else 0.37)); stand(kd, p, H_S if k // 4 == 0 else H_N, 'happy', armL=-160, armR=-160, sideL=15, sideR=15)
-        kd['root'].location.z += 0.5 * abs(math.sin(t * 6 + k))
-    look(V((-28, -26, 6)), V((-40, 0, 7)), 44)
-shot(52, s52, 'nomondays')
-shot(53, None, 'ui_messages', ui=True)
+    trucks_line(); e = TRUCKS[0]; c = e.location + V((1.2, 0, 4.6))
+    lk(c + V((-3, -9.5, 5.0)), c + V((-2.6, -8.2, 4.4)), c, c, 40, t, d)
+shot(52, s52, 'laundry')
+def s53(t, d):
+    trucks_line(); stand(MOM, MOMG, H_N + 0.25, 'happy', armR=-150 + 8 * math.sin(t * 10), sideR=10)
+    stand(MAX, MAXG, H_S, 'shock'); in_hand(NETP, MAX, 'R', local=(0, -0.2, -2.0), rot=(math.radians(-10), 0, 0))
+    cam_on(MOM, 8.0, 36, yaw=180, dz=0.8, tdz=-0.4, t=t, d=d, amt=0.06)
+shot(53, s53, 'mom_news')
 def s54(t, d):
-    stand(MAX, (-1, -9.0, 0.37), H_S + 0.3, 'shock', armR=-95); in_hand(PHONE, MAX, 'R', local=(0, -0.5, -2.1), rot=(math.radians(-10), 0, 0))
-    cam_on(MAX, 9, 42, yaw=-18, dz=-0.4, tdz=-0.9)
-shot(54, s54, 'max_phone')
+    trucks_line(); stand(MOM, MOMG, H_N + 0.25, 'smile'); stand(MIA, MIAG, H_N - 0.2, 'smug', armL=-10)
+    hold_phone(MIA, 'R', -100, 1.0); phone_scr('w_phone_sold1.png')
+    cam_on(MIA, 8.0, 36, yaw=175, dz=0.6, tdz=-0.6, t=t, d=d, amt=0.06)
+shot(54, s54, 'mia_back')
 def s55(t, d):
-    if t >= W(55, 5): tex_swap(MAP_M, 'p_usmap_x.png')
-    c = V((CX + 14.6, 2, 7.0)); look(c + V((-7.8, 0, 0)), c, 40)
-shot(55, s55, 'usmap')
+    trucks_line(); stand(MIA, MIAG, H_N - 0.2, 'smug', armR=-120)
+    in_hand(DOLLAR, MIA, 'R', local=(0, -0.1, -2.35), rot=(math.radians(-90 + 120), 0, math.pi), s_mul=1.2)
+    bpy.context.view_layer.update(); c = V(DOLLAR.matrix_world.translation)
+    lk(c + V((0.6, 5.5, 0.4)), c + V((0.5, 4.6, 0.35)), c + V((0, 0, -0.2)), c, 40, t, d)
+shot(55, s55, 'dollar')
 def s56(t, d):
-    SNOW.add('xmas_town'); snowfall(t, V((NX, -2, 0)), 18); look(V((NX - 4, -26, 7)), V((NX, 14, 6)), 46)
-    for k, kd in enumerate(KIDS[:3]): stand(kd, (NX - 8 + k * 7, -2 + k, 0), H_N if k != 1 else H_S, 'happy', armL=-120)
-shot(56, s56, 'xmas_town')
-def s57(t, d):
-    SNOW.add('santa_pj'); stand(SANTA, (NX + 57, 15.6, 0), H_S, 'shock', armL=-20 - 60 * smooth(t / 0.4), armR=-20 - 60 * smooth(t / 0.4)); snowfall(t, V((NX + 57, 10, 0)), 8)
-    cam_on(SANTA, 13, 42, yaw=8, dz=-0.6, tdz=-1.3)
-shot(57, s57, 'santa_pj')
-def s58(t, d):
-    SNOW.add('santa_full'); stand(SANTA, (NX + 57, 15.6, 0), H_S, 'worried', armL=-30, armR=-30); snowfall(t, V((NX + 57, 10, 0)), 10)
-    h = headw(SANTA); lk(h + V((-4, -24, -1)), h + V((-3.4, -21, -1)), h + V((0, 0, -2.2)), h + V((0, 0, -2.0)), 42, t, d)
-shot(58, s58, 'santa_full')
-def s59(t, d):
-    sit(NOAH, (RX + 7.0, 3.6, 0), H_S, 'grin', armL=-80, armR=-80 + 40 * smooth(clamp((t - W(59, 5)) / 0.2))); NAMEPLATE.location = V((RX + 7.0, 1.0, 2.6))
-    look(V((RX + 6, -7.5, 6.4)), V((RX + 7, 3, 4.2)), 42)
-shot(59, s59, 'noah_assist')
-def s60(t, d):
-    NIGHT.add('noah_night'); tex_swap(TV_M, 'tv_level.png'); sit(NOAH, (LX + 2, -4.4, 0), H_N, 'stars', armL=-70, armR=-70)
-    in_hand(CONTROLLER, NOAH, 'R', local=(-0.75, -0.3, -1.9), rot=(math.radians(70), 0, 0)); FILLK[0] = 1.6; TVGLOW.data.energy = 2500.0
-    look(V((LX + 6.5, 4.5, 6.0)), V((LX + 2, -4.4, 4.5)), 42)
-shot(60, s60, 'noah_night')
-def s61(t, d):
-    NIGHT.add('clock'); FILLK[0] = 0.6; c = V((LX - 6.6, -4.96, 3.05)); look(c + V((0.3, -3.0, 0.5)), c, 34)
-shot(61, s61, 'clock')
-def s62(t, d):
-    audience(); sit(BRO, V((STX - 7, 7.6, 3)), H_N, 'neutral', armL=-80, armR=-80)
-    BRO['sh']['L'].rotation_euler.x = math.radians(-80 + 8 * math.sin(t * 14)); BRO['sh']['R'].rotation_euler.x = math.radians(-80 + 8 * math.sin(t * 14 + 2))
-    look(V((STX - 1, 1, 7.5)), V((STX - 7, 9, 5.5)), 44)
-shot(62, s62, 'recital')
-def s63(t, d):
-    audience('neutral'); sit(LILY, (STX - 2, -2.6, 0), H_N, 'smug', armL=-40); hold_remote(LILY, 'R', press(LILY, t, 0.12))
-    if t > 0.2: tex_swap(REC_M, 's_theend.png')
-    look(V((STX - 6, -12, 6.0)), V((STX + 4, 13, 6)), 42)
-shot(63, s63, 'recital_end')
-shot(64, None, 'ui_boring', ui=True)
-def s65(t, d):
-    couch2('smile', 'happy'); cam_on(LILY, 7, 42, yaw=-12, dz=-0.2, tdz=-0.3)
-shot(65, s65, 'lily_smile')
-def s66(t, d):
-    stand(MAX, (0, -1.0, 0.07), H_S, 'stars', armL=-165, armR=-165, sideL=15, sideR=15); MAX['root'].location.z += 0.8 * abs(math.sin(t * 5))
-    look(V((3, -16, 4.8)), V((0, 0, 4.2)), 42)
-shot(66, s66, 'max_celebrate')
-def s67(t, d):
-    SPACE.add('earth'); EARTH.rotation_euler = (0.2, 0, 1.2 + 0.25 * t); c = V((SPX, 60, 0))
-    lk(c + V((0, -78, 0)), c + V((0, -70, 0)), c, c, 42, t, d)
-shot(67, s67, 'earth')
-def s68(t, d):
-    FUT.add('y3000'); look(V((FX + 2, 14, 8)), V((FX, 40, 12)), 44)
-    for k, fc in enumerate(FCARS[:3]): fc.location = (FX - 30 + ((t * 18 + k * 22) % 60), 60 + k * 6, 22 + k * 4)
-shot(68, s68, 'y3000')
-def s69(t, d):
-    FUT.add('flycars')
-    for k, fc in enumerate(FCARS): fc.location = (FX - 40 + ((t * 14 + k * 13) % 80), 30 + k * 9, 14 + (k % 3) * 6); fc.rotation_euler = (0, 0, 0)
-    lk(V((FX - 6, -10, 6)), V((FX + 2, -10, 6)), V((FX - 4, 40, 14)), V((FX + 4, 40, 14)), 46, t, d)
-shot(69, s69, 'flycars')
-def s70(t, d):
-    FUT.add('wifi'); c = V((FX + 14, 19.7, 9.8)); look(c + V((-4, -22, -3)), c, 40)
-shot(70, s70, 'wifi')
-def s71(t, d):
-    UFO.location = (8, 6, 14 - 1.2 * smooth(t / 1.5)); UFO.rotation_euler = (0, 0, t * 0.8)
-    for k, a in enumerate(ALIENS): walk(a, (2 + 4 * k, 6 + k, 0.07), (2 + 4 * k, -1 + k, 0.07), 3.5, t, 'smile', ph=k)
-    look(V((-4, -26, 6)), V((6, 4, 7)), 46)
-shot(71, s71, 'ufo')
-def s72(t, d):
-    stand(ALIENS[0], (4, 0, 0.07), H_S, 'worried', armR=-95); in_hand(HWPAPER, ALIENS[0], 'R', local=(0, -0.6, -2.2), rot=(math.radians(-10), 0, 0)); HWPAPER.scale = (1.2, 1.2, 1.2)
-    cam_on(ALIENS[0], 9.5, 42, yaw=10, dz=-0.6, tdz=-1.2)
-shot(72, s72, 'alien_hw')
-def s73(t, d):
-    tex_swap(PAPER_M, 'p_license.png'); PAPER.location = (IX, 0, 3.04); PAPER.rotation_euler = (math.radians(-90), 0, -0.06); PAPER.scale = (0.5, 0.5, 0.5)
-    look(V((IX, -2.4, 10.2)), V((IX, 0.1, 3.0)), 40)
-shot(73, s73, 'license')
-def s74(t, d):
-    p = V((IX + 2, 0, 3.2)); rem_flat(p, 0.0); led(int(t * 6) % 2 == 0); bpy.context.view_layer.update()
-    l = LED.matrix_world.translation; look(l + V((-0.6, -1.8, 2.8)), l + V((-0.25, 0, 0)), 34)
-shot(74, s74, 'led')
-def s75(t, d):
-    stand(MAX, (-1, -9.0, 0.37), H_S + 0.3, 'worried'); hold_remote(MAX, 'R', -70); led(int(t * 6) % 2 == 0)
-    cam_on(MAX, 7, 42, yaw=-12, dz=-0.2, tdz=-0.3)
-shot(75, s75, 'max_worried')
-def s76(t, d):
-    p = V((IX + 2, 0, 3.2)); rem_flat(p, 0.0); scr('r_scr_loan.png'); led(int(t * 6) % 2 == 0); bpy.context.view_layer.update()
-    c = REM.matrix_world @ V((0, -0.2, 0.72)); look(c + V((0, -0.5, 2.4)), c, 34)
-shot(76, s76, 'loan_due')
-def s77(t, d):
-    p = V((IX + 2, 0, 3.2)); rem_flat(p, 0.0); scr('r_scr_loan.png'); led(True); thumb_press(t, W(77, 1) + 0.05, p)
-    look(p + V((1.2, -2.4, 2.6)), p + V((0, 0, 0.1)), 36)
-shot(77, s77, 'thumb3')
-def mirror_pair(real, refl, face_real='neutral', face_refl='neutral'):
-    stand(real, (MX + 0.4, -2.0, 0), H_N, face_real); stand(refl, (MX + 0.4, 7.8, 0), H_S, face_refl)
-def s78(t, d):
-    mirror_pair(MAX, MAX2, 'shock', 'shock'); lk(V((MX - 0.6, -1.2, 5.4)), V((MX - 0.3, 0.6, 5.2)), V((MX + 0.4, 7.8, 4.2)), V((MX + 0.4, 7.8, 4.4)), 34, t, d)
-shot(78, s78, 'mirror_push')
-def s79(t, d):
-    mirror_pair(MAX, MAX2, 'worried', 'worried'); look(V((MX + 2.2, -5.4, 6.4)), V((MX + 0.2, 7.8, 4.0)), 32)
-shot(79, s79, 'mirror')
-def s80(t, d):
-    stand(LILY, (-6, -9.0, 0.37), H_S + 0.2, 'worried', tilt=18); hold_remote(LILY, 'R', -75); REM.rotation_euler.z += math.pi
-    cam_on(LILY, 11, 42, yaw=-20, dz=-0.3, tdz=-1.0)
-shot(80, s80, 'lily_reads')
-def s81(t, d):
-    p = V((IX + 2, 0, 3.2)); REM.location = p; REM.rotation_euler = (math.radians(90), 0, 0)
-    bpy.context.view_layer.update(); fp = REM.matrix_world @ V((0, 0.19, -0.7))
-    lk(fp + V((0, 0, 3.0)), fp + V((0, 0, 2.5)), fp, fp, 34, t, d, roll=180)
-shot(81, s81, 'fineprint')
-shot(82, None, 'ui_fineprint', ui=True)
-def s83(t, d):
-    stand(MAX2, (MX + 0.4, 7.8, 0), H_S, 'shock'); cam_on(MAX2, 9.0, 34, dz=0.2, tdz=-0.3)
-shot(83, s83, 'max_shock_life')
-shot(84, None, 'ui_years', ui=True)
-def s85(t, d):
-    stand(OLD, (MX + 0.4, 7.8, 0), H_S, 'shock', armL=-30, armR=-30); look(V((MX + 0.8, -3.5, 5.6)), headw(OLD) + V((0, 0, -0.9)), 34)
-shot(85, s85, 'old_mirror')
-def s86(t, d):
-    stand(OLD, (MX + 0.4, 7.8, 0), H_S, 'shock'); cam_on(OLD, 9.0, 34, dz=0.2, tdz=-0.5, t=t, d=d, amt=0.1)
-shot(86, s86, 'old_cu')
-def s87(t, d):
-    walk(MOM, (KX - 7.5, 9.4, 0), (KX - 6.5, 5.5, 0), 4.0, t, 'evil'); stand(OLD, (KX + 1, -6, 0), H_N, 'worried')
-    look(V((KX - 2, -10, 6.0)), V((KX - 6.5, 6, 4.4)), 42)
-shot(87, s87, 'mom_enter')
-def s88(t, d):
-    stand(MOM, (KX - 6.5, 5.5, 0), H_S + 0.3, 'evil', armL=-20, sideL=-25, armR=-20, sideR=-25); cam_on(MOM, 7, 42, yaw=-10, dz=-0.2, tdz=-0.3)
-shot(88, s88, 'mom_grin')
-def s89(t, d):
-    for k, tr in enumerate(TRUCKS): tr.location = (-60 + k * 13 - 3 * t, 4.2 if k % 2 else -3.4, 0); tr.rotation_euler = (0, 0, math.pi)
-    lk(V((-10, -46, 34)), V((-10, -44, 33)), V((10, 0, 0)), V((10, 0, 0)), 46, t, d)
-shot(89, s89, 'trucks')
-def s90(t, d):
-    BIGTRUCK.location = (0, -3.4, 0); BIGTRUCK.rotation_euler = (0, 0, 0); look(V((-3.0, -14, 12.5)), V((-1.6, -3.4, 2.4)), 40)
-shot(90, s90, 'truckbed')
-def s91(t, d):
-    stand(MOM, (KX - 7, -4, 0), H_S + 0.3, 'smug', armR=-90); in_hand(PLATE, MOM, 'R', local=(0, -0.6, -2.0), rot=(math.radians(90), 0, 0)); PLATE.scale = (0.9, 0.9, 0.9)
-    cam_on(MOM, 12, 42, yaw=12, dz=-0.6, tdz=-1.2)
-shot(91, s91, 'mom_plate')
-def s92(t, d):
-    stand(OLD, (KX + 1, -6, 0), H_N, 'worried'); cam_on(OLD, 7, 42, dz=-0.2, tdz=-0.3)
-shot(92, s92, 'old_worried')
-def s93(t, d):
-    BMOUNT.location = (KX, 0, 3.6); stand(OLD, (KX + 1, -6, 0), H_N, 'shock'); look(V((KX + 7, -12, 11)), V((KX, 0, 5.4)), 44)
-shot(93, s93, 'broc_mountain')
-def s94(t, d):
-    stand(OLD, (KX + 1, -6, 0), H_N, 'cry', tilt=-6 * math.sin(t * 10)); cam_on(OLD, 7, 42, dz=-0.2, tdz=-0.3)
-shot(94, s94, 'old_cry')
-def s95(t, d):
-    rem_flat(REM_ROAD); walk(MAX, (-6, -2.0, 0.07), (-0.5, -2.0, 0.07), 6.0, t, 'neutral')
-    look(V((-1.5, -17, 5.2)), V((0, 0, 3.0)), 42)
-shot(95, s95, 'loop_walk')
-def s96(t, d):
-    rem_flat(REM_ROAD); lk(REM_ROAD + V((0, -2.2, 5.0)), REM_ROAD + V((0, -1.0, 2.2)), REM_ROAD, REM_ROAD, 36, t, d)
-shot(96, s96, 'loop_remote')
+    p = POOL2 + V((-3, -6.0, 0.6)); stand(MAX, p, H_S + 0.15, 'worried', armR=-40, armL=-10)
+    in_hand(NETP, MAX, 'R', local=(0, -0.2, -2.0), rot=(math.radians(-10), 0, 0))
+    for f in MFOUNT: fountain_anim(f, CUR_T[0])
+    cam_on(MAX, 12.0, 38, yaw=8, dz=0.4, tdz=-0.6, t=t, d=d, amt=0.07)
+shot(56, s56, 'cta')

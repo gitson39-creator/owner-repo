@@ -18,14 +18,14 @@ def apply(t):
 json.dump([{'i': s['i'], 'name': s['name'], 't': round(s['t'], 3), 'end': round(s['end'], 3), 'dur': round(s['end'] - s['t'], 3), 'ui': s['ui']} for s in SH], open(os.path.join(OUT, '_shots.json'), 'w'), indent=0)
 DYN = [CAM]
 for k in ALLKIDS: DYN += [k['root'], k['hip'], k['neck'], k['sh']['L'], k['sh']['R'], k['hp']['L'], k['hp']['R']]
-DYN += PROPS + [EARTH, BANNER, STAMP_B]
-TEXMATS = [TV_M, BOARD_M, MAP_M, REC_M, SCR_M, PAPER_M, MATS['kcal']]
+DYN += PROPS + [o for f in MFOUNT + TOWNF for o in f[1]] + [o for (o, _) in PZSQ]
+TEXMATS = [TV_M, BOARD_M, LAP_M, PH_M, SCHOOL_SM, MATS['sign_town']]
 def signature():
-    v = [SKY_MODE[0], round(FILLK[0], 3), round(emission_of(LED_M).default_value, 2)]
+    v = [SKY_MODE[0], round(FILLK[0], 3), round(TVGLOW.data.energy, 2)]
     for o in DYN: v += [round(x, 4) for x in o.location] + [round(x, 4) for x in o.rotation_euler] + [round(x, 4) for x in o.scale]
     for k in ALLKIDS: v.append(k['face'].material_slots[0].material.name)
     for m in TEXMATS: v.append(m.node_tree.nodes[m['tex']].image.name)
-    v += [o.hide_render for o in MESS] + [GOWN[0].hide_render, CAM.data.angle]
+    v += [CAM.data.angle]
     return hash(tuple(v))
 def frames_list():
     if not FRAMES: return list(range(NFR))

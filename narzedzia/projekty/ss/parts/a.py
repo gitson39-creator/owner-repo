@@ -190,7 +190,7 @@ def face_mat(name, glow=False):
     nt.links.new(mix.outputs[0], out.inputs['Surface'])
     m.surface_render_method = 'DITHERED'
     FACE_MATS[key] = m; return m
-FACES = ['neutral', 'blink', 'smile', 'shock', 'grin', 'stars', 'hearts', 'angry', 'worried', 'smug', 'happy', 'skeptic', 'cry', 'evil', 'money']
+FACES = ['neutral', 'blink', 'smile', 'shock', 'grin', 'stars', 'hearts', 'angry', 'worried', 'smug', 'happy', 'skeptic', 'cry', 'evil', 'money', 'sleep', 'burp']
 for fn in FACES: face_mat(fn)
 def darker(h, f):
     c = [int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)]; return '#%02X%02X%02X' % tuple(int(x * f) for x in c)

@@ -197,7 +197,7 @@ def phone(name, title, sub, accent='#FF5A36'):
     d.rounded_rectangle([40, 170, 472, 600], 26, fill='#DCE4EC'); d.ellipse([170, 260, 340, 430], fill='#F3E3C6'); d.rectangle([150, 430, 360, 600], fill='#D92B2F')
     ct(d, 256, 680, title, fit(d, title, 440, 56), '#1E1E24'); ct(d, 256, 760, sub, fit(d, sub, 440, 40, 'Bold'), '#2E9A44')
     d.rounded_rectangle([90, 840, 422, 940], 40, fill=accent); ct(d, 256, 890, 'POST', F(48), '#FFFFFF'); save(im, name)
-phone('w_phone.png', 'Little brother', '$1.00'); phone('w_phone_mia.png', 'Big sister', '$0.00', '#9A5AB8')
+phone('w_phone.png', 'Little brother', '$1.00'); phone('w_phone_sold1.png', 'SOLD to Mia', '$1.00', '#9A5AB8'); phone('w_phone_mia.png', 'Big sister', '$0.00', '#9A5AB8')
 # golden envelope + contract + dollar bill
 im = Image.new('RGBA', (800, 520), '#E8B830'); d = ImageDraw.Draw(im); d.polygon([(0, 0), (400, 300), (800, 0)], fill='#D4A21E'); d.line([(0, 0), (400, 300), (800, 0)], fill='#A87C10', width=8)
 d.ellipse([350, 250, 450, 350], fill='#C0181E'); ct(d, 400, 300, 'R', F(60), '#FFD23A'); ct(d, 400, 440, 'MAX', F(70), '#7A5A08'); save(im, 'p_envelope.png')

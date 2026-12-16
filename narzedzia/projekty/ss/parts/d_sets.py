@@ -95,20 +95,6 @@ def car(x, y, col, rot=0.0):
     return r_
 car(-30, -4.2, '#C0392B'); car(36, 4.2, '#F2F2F2'); car(-60, 4.2, '#2471A3'); car(62, -4.2, '#F1C40F')
 # ice cream truck (parked at x=24, y=-3.8, serving window toward -Y)
-ICE = empty('IceTruck', (24, -3.6, 0))
-rbox('ITBody', (10, 4.4, 5.2), (0, 0, 3.4), mat('itpink', '#FFD3E6', 0.5), ICE, 0.1); rbox('ITCab', (3.2, 4.2, 3.6), (6.4, 0, 2.6), mat('itwhite', '#F6F6F6', 0.5), ICE, 0.1)
-rbox('ITWin', (5, 0.3, 2.2), (-0.6, -2.25, 3.8), mat('itdark', '#3A2A3A', 0.4), ICE, 0.04)
-rbox('ITCounter', (5.4, 1.0, 0.3), (-0.6, -2.6, 2.6), mat('itwhite', '#F6F6F6', 0.5), ICE, 0.04)
-noshadow(tex_plane('ITSign', 6, 1.5, tex_mat('sign_ice', 's_icecream.png', 0.6, emit=0.2), (-0.6, -2.28, 5.6), parent=ICE))
-obj_from(SPH, 'ITCone', (-0.6, 0, 6.9), ICE, mat('scoop', '#FF8FC0', 0.5), (1.0, 1.0, 1.0)); obj_from(SPIKE, 'ITConeB', (-0.6, 0, 6.2), ICE, mat('cone', '#E0A050', 0.6), (1.2, 1.2, -1.6))
-for wx in (-3.2, 3.2, 6.4):
-    for wy in (-2.1, 2.1): obj_from(CYL, 'Wheel', (wx, wy, 0.8), ICE, mat('tire', '#16161A', 0.8), (0.8, 0.8, 0.4), (math.radians(90), 0, 0))
-TOWN_SIGN = empty('TownSign', (-14, 11.8, 0)); box('TSPost', (0.3, 0.3, 4), (-3, 0, 2), mat('steel', '#5A606E', 0.4), TOWN_SIGN); box('TSPost', (0.3, 0.3, 4), (3, 0, 2), mat('steel', '#5A606E', 0.4), TOWN_SIGN)
-noshadow(tex_plane('TS', 7.4, 2.3, tex_mat('sign_town', 's_town.png', 0.6), (0, -0.2, 4.6), parent=TOWN_SIGN))
-# banner across the street (NO MORE MONDAYS), poles on both sidewalks
-BANNER_ST = empty('BannerSt', (-40, 0, 0))
-for s in (-1, 1): box('BPole', (0.4, 0.4, 13), (0, s * 10.5, 6.5), mat('steel', '#5A606E', 0.4), BANNER_ST)
-noshadow(tex_plane('BNomon', 18, 4.5, tex_mat('sign_nomon', 's_nomon.png', 0.6, emit=0.1), (0, 0, 10.5), rot=(0, 0, math.radians(90)), parent=BANNER_ST))
 
 # ======================== MAX ROOM (x=500): 24 x 18, walls pale blue, wood floor
 RX = 500.0
@@ -122,56 +108,14 @@ rbox('Mattress', (6.2, 8.6, 0.8), (RX - 8.3, 3.6, 1.9), mat('blanket', '#3E78D8'
 rbox('Pillow', (4.4, 1.8, 0.7), (RX - 8.3, 7.0, 2.6), WHITE, None, 0.2); rbox('HeadB', (6.6, 0.5, 3.6), (RX - 8.3, 8.4, 1.8), mat('bedwood', '#E8E0D4', 0.6), None, 0.05)
 rbox('Desk', (6.5, 3.2, 0.35), (RX + 7.5, 6.8, 3.4), mat('deskw', '#F2F0EA', 0.5), None, 0.04)
 for dx in (-3, 3): box('DeskLeg', (0.3, 3.0, 3.3), (RX + 7.5 + dx, 6.8, 1.65), mat('deskw', '#F2F0EA', 0.5))
-rbox('Monitor', (3.4, 0.3, 2.2), (RX + 7.5, 7.8, 5.0), mat('monblk', '#1E1E24', 0.3), None, 0.05); noshadow(tex_plane('MonScr', 3.1, 1.9, tex_mat('scr_level', 'tv_level.png', 0.3, emit=0.8), (RX + 7.5, 7.62, 5.0)))
+rbox('Monitor', (3.4, 0.3, 2.2), (RX + 7.5, 7.8, 5.0), mat('monblk', '#1E1E24', 0.3), None, 0.05); noshadow(tex_plane('MonScr', 3.1, 1.9, tex_mat('scr_level', 'tv_off.png', 0.3, emit=0.8), (RX + 7.5, 7.62, 5.0)))
 rbox('Chair', (2.2, 2.2, 0.4), (RX + 7.0, 3.6, 2.2), mat('chair', '#E2382E', 0.5), None, 0.08); rbox('ChairB', (2.2, 0.4, 2.6), (RX + 7.0, 4.7, 3.6), mat('chair', '#E2382E', 0.5), None, 0.08)
 for i, (px, png) in enumerate([(RX + 4.5, 'w_poster1.png'), (RX + 9.5, 'w_poster2.png')]): noshadow(tex_plane('Poster', 2.4, 3.2, tex_mat('poster%d' % i, png, 0.6), (px, 8.7, 8.4)))
 noshadow(tex_plane('Rug', 8, 6, mat('rug', '#F2C12E', 0.9), (RX + 0.5, -0.5, 0.03), rot=(math.radians(-90), 0, 0)))
 rbox('Shelf', (4, 1.2, 0.25), (RX - 9, 8.4, 7.8), mat('deskw', '#F2F0EA', 0.5), None, 0.03)
 for i, c in enumerate(['#E2382E', '#2D63C8', '#4FB862', '#F2C12E']): rbox('Book', (0.4, 0.9, 1.2), (RX - 10.4 + i * 0.5, 8.4, 8.55), mat('book' + c, c, 0.6), None, 0.03)
 MESS = []
-rr = random.Random(21)
-for k in range(26):
-    c = rr.choice(['#E2382E', '#2D63C8', '#F2C12E', '#4FB862', '#FFFFFF', '#1E1E24', '#FF8FC0'])
-    kind = rr.random(); x = RX + rr.uniform(-6, 9); y = rr.uniform(-6, 5)
-    if kind < 0.45: o = rbox('Cloth', (rr.uniform(1.4, 2.6), rr.uniform(1.0, 2.0), 0.2), (x, y, 0.12), mat('cl' + c, c, 0.8), None, 0.08, rot=(0, 0, rr.uniform(0, 3)))
-    elif kind < 0.7: o = rbox('Pizza', (2.2, 2.2, 0.3), (x, y, 0.16 + 0.3 * rr.randint(0, 2)), mat('pizzabox', '#D8B07A', 0.8), None, 0.03, rot=(0, 0, rr.uniform(0, 3)))
-    else: o = rbox('Block', (0.8, 0.8, 0.8), (x, y, 0.4), mat('cl' + c, c, 0.5), None, 0.05, rot=(0, 0, rr.uniform(0, 3)))
-    MESS.append(o)
-for k in range(6): MESS.append(rbox('BedCloth', (1.8, 1.4, 0.2), (RX - 8.3 + rr.uniform(-2, 2), 3.6 + rr.uniform(-3, 3), 2.4), mat('cl#FF8FC0', '#FF8FC0', 0.8), None, 0.08, rot=(0, 0, rr.uniform(0, 3))))
 ceiling_light(RX, 0, 11.9)
-
-# ======================== KITCHEN (x=1000): white walls, wood floor, table with broccoli, door on back-left
-KX = 1000.0
-floor_tex('KFloor', 26, 20, tex_mat('ktiles', 'w_tiles.png', 0.4), (KX, 0, 0.01), 3)
-KWALL = mat('kwall', '#F2EEE4', 0.85)
-room_walls(KX, 26, 20, 12, KWALL, back_open=(3.5, 6.4, 7, 5))
-window(KX + 3.5, 10.0, 6.4, 7, 5)
-# hallway door (left part of the back wall, a recess with a darker hall behind)
-rbox('KDoorF', (4.6, 0.6, 7.6), (KX - 7.5, 9.9, 3.8), WHITEP, None, 0.03); noshadow(box('KHall', (4.0, 0.62, 7.0), (KX - 7.5, 9.95, 3.5), mat('hall', '#BFA88A', 0.9)))
-CAB = mat('cab', '#C8E0E8', 0.5); CTOP = mat('ctop', '#F6F6F6', 0.3)
-rbox('Counter', (8, 3, 3.6), (KX + 3.5, 8.2, 1.8), CAB, None, 0.04); rbox('CTop', (8.4, 3.4, 0.3), (KX + 3.5, 8.2, 3.75), CTOP, None, 0.03)
-rbox('Fridge', (4, 3.4, 9), (KX + 10.5, 7.8, 4.5), mat('fridge', '#F4F4F6', 0.3), None, 0.15); box('FHandle', (0.3, 0.3, 3), (KX + 9.2, 6.0, 5.5), mat('steel', '#5A606E', 0.4))
-rbox('KTable', (8, 5, 0.4), (KX, 0, 3.4), mat('ktable', '#C8925A', 0.5), None, 0.05)
-for dx in (-3.4, 3.4):
-    for dy in (-2, 2): box('KTLeg', (0.4, 0.4, 3.2), (KX + dx, dy, 1.6), mat('ktable', '#C8925A', 0.5))
-for dx in (-2.4, 2.4): rbox('KChair', (2.2, 2.2, 0.35), (KX + dx, -3.6, 2.0), mat('kchair', '#F2F2F2', 0.5), None, 0.05); rbox('KChairB', (2.2, 0.35, 2.6), (KX + dx, -4.6, 3.3), mat('kchair', '#F2F2F2', 0.5), None, 0.05)
-noshadow(tex_plane('KCal', 3.2, 3.2, tex_mat('kcal', 'p_cal.png', 0.6), (KX - 11.0, 9.7, 7.0)))
-ceiling_light(KX, 0, 11.9)
-# broccoli
-BROC_G = mat('broc', '#3E9A3A', 0.8); BROC_S = mat('brocs', '#8CC870', 0.8)
-def broccoli(name, loc, s=1.0, parent=None):
-    r_ = empty(name, loc, parent); rbox('BStem', (0.35, 0.35, 0.7), (0, 0, 0.35), BROC_S, r_, 0.05)
-    for (dx, dy, dz, rs) in ((0, 0, 0.95, 0.45), (0.33, 0.1, 0.8, 0.34), (-0.32, 0.05, 0.82, 0.34), (0.05, 0.32, 0.8, 0.32), (0.02, -0.3, 0.82, 0.32)):
-        obj_from(SPH, 'BHead', (dx, dy, dz), r_, BROC_G, (rs, rs, rs * 0.9))
-    r_.scale = (s, s, s); return r_
-PLATE = empty('Plate', HIDE); obj_from(CYL, 'PlateD', (0, 0, 0.08), PLATE, mat('plate', '#FAFAFA', 0.3), (1.5, 1.5, 0.16))
-for k, (dx, dy) in enumerate(((0, 0), (0.6, 0.3), (-0.6, 0.2), (0.1, -0.6))): broccoli('PB', (dx, dy, 0.16), 0.55, PLATE)
-BMOUNT = empty('BroccoliMountain', HIDE)
-rr = random.Random(5)
-for k in range(70):
-    a = rr.uniform(0, 2 * math.pi); rad = rr.uniform(0, 4.0) ** 0.9; h = max(0.0, 4.5 - rad * 1.05)
-    broccoli('MB', (rad * math.cos(a) * 0.9, rad * math.sin(a) * 0.6, h * rr.uniform(0.7, 1.0)), rr.uniform(0.8, 1.2), BMOUNT)
-BOWL = None
 
 # ======================== CLASSROOM (x=1500)
 CX = 1500.0
@@ -180,14 +124,11 @@ CWALL = mat('cwall', '#EDE6D2', 0.85)
 room_walls(CX, 30, 24, 13, CWALL)
 rbox('Board', (14, 0.4, 6), (CX, 11.6, 7.0), mat('boardfr', '#B48A5A', 0.6), None, 0.05)
 BOARD_M = tex_mat('board', 's_math.png', 0.8, emit=0.05); noshadow(tex_plane('BoardTex', 13.2, 5.4, BOARD_M, (CX, 11.35, 7.0)))
-STAMP_M = tex_mat('stamp', 'p_stamp.png', 0.6, alpha=True)
-STAMP_B = noshadow(tex_plane('StampBoard', 9, 4, STAMP_M, HIDE));
 window(CX - 14.9, 2, 7, 7, 5, view=False); noshadow(tex_plane('CView', 30, 16, VIEW, (CX - 22, 2, 7), rot=(0, 0, math.radians(-90))))
 for i, (px, png) in enumerate([(CX + 10.5, 'w_poster3.png'), (CX - 10.5, 'w_poster4.png')]): noshadow(tex_plane('CPoster', 2.4, 3.2, tex_mat('cposter%d' % i, png, 0.6), (px, 11.7, 7.4)))
-noshadow(tex_plane('CMap', 6, 4, tex_mat('cmap', 'p_usmap.png', 0.6), (CX + 14.7, 2, 7.0), rot=(0, 0, math.radians(-90))))
+noshadow(tex_plane('CMap', 6, 4, tex_mat('cmap', 'w_poster2.png', 0.6), (CX + 14.7, 2, 7.0), rot=(0, 0, math.radians(-90))))
 MAP_M = MATS['cmap']
 TDESK = rbox('TDesk', (7, 3.4, 3.6), (CX + 6, 7.0, 1.8), mat('tdesk', '#A86A3A', 0.5), None, 0.05)
-noshadow(tex_plane('TName', 3.0, 0.75, tex_mat('tname', 's_teacher.png', 0.5), (CX + 6, 5.2, 3.95)))
 DESKS = []
 for row in range(3):
     for col in range(4):
@@ -196,12 +137,6 @@ for row in range(3):
         for dx in (-1.5, 1.5): box('SLeg', (0.25, 0.25, 2.9), (x + dx, y, 1.45), mat('steel', '#5A606E', 0.4))
         rbox('SChair', (2.2, 2.0, 0.3), (x, y - 2.2, 1.9), mat('schair', '#2D63C8', 0.5), None, 0.04); rbox('SChairB', (2.2, 0.3, 2.0), (x, y - 3.1, 3.0), mat('schair', '#2D63C8', 0.5), None, 0.04)
         DESKS.append((x, y))
-TESTS = []
-for k in range(14):
-    o = noshadow(tex_plane('Test', 2.0, 2.5, tex_mat('test', 'p_test.png', 0.7), HIDE, rot=(math.radians(-90), 0, 0))); TESTS.append(o)
-TESTS_SK = []
-for k in range(14):
-    o = noshadow(tex_plane('TestSk', 2.0, 2.5, tex_mat('testsk', 'p_test_sk.png', 0.7), HIDE, rot=(math.radians(-90), 0, 0))); TESTS_SK.append(o)
 for x in (CX - 6, CX + 6): ceiling_light(x, 0, 12.9)
 
 # ======================== LIVING ROOM (x=2000): couch facing TV at back wall
@@ -212,7 +147,7 @@ room_walls(LX, 28, 22, 12, LWALL, back_open=(-9, 6.4, 5, 5))
 window(LX - 9, 11.0, 6.4, 5, 5)
 rbox('TVStand', (9, 2.4, 2.2), (LX + 2, 9.4, 1.1), mat('tvstand', '#3A3A44', 0.5), None, 0.04)
 rbox('TV', (10, 0.5, 5.8), (LX + 2, 9.6, 5.6), mat('tvblk', '#121216', 0.3), None, 0.06)
-TV_M = tex_mat('tvscr', 'tv_level.png', 0.3, emit=1.0); TVS = noshadow(tex_plane('TVScr', 9.4, 5.3, TV_M, (LX + 2, 9.33, 5.6)))
+TV_M = tex_mat('tvscr', 'tv_off.png', 0.3, emit=1.0); TVS = noshadow(tex_plane('TVScr', 9.4, 5.3, TV_M, (LX + 2, 9.33, 5.6)))
 bpy.ops.object.light_add(type='AREA', location=(LX + 2, 8.6, 5.6), rotation=(math.radians(-90), 0, 0)); TVGLOW = bpy.context.object
 TVGLOW.data.size = 9.0; TVGLOW.data.energy = 0.0; TVGLOW.data.color = (0.55, 0.75, 1.0)
 COUCH = mat('couch', '#5A7FB8', 0.8)
@@ -222,67 +157,7 @@ noshadow(tex_plane('LRug', 12, 8, mat('lrug', '#E8C8A0', 0.9), (LX + 2, 2.5, 0.0
 rbox('Lamp', (0.4, 0.4, 7), (LX + 10.5, 7.5, 3.5), mat('steel', '#5A606E', 0.4), None, 0.05); obj_from(CYL, 'LampShade', (LX + 10.5, 7.5, 7.4), None, mat('shade', '#FFF4D8', 0.6, '#FFE8B0', 1.5), (1.0, 1.0, 1.4))
 rbox('Pot', (1.6, 1.6, 1.6), (LX - 11, 8.5, 0.8), mat('pot', '#C8673A', 0.6), None, 0.1); obj_from(SPH, 'Plant', (LX - 11, 8.5, 3.0), None, LEAF, (1.6, 1.6, 2.2))
 rbox('Nightstand', (2.6, 2.4, 2.6), (LX - 6.6, -4.5, 1.3), mat('deskw', '#F2F0EA', 0.5), None, 0.04)
-rbox('Clock', (1.8, 0.9, 0.9), (LX - 6.6, -4.5, 3.05), mat('clockb', '#1E1E24', 0.4), None, 0.08)
-noshadow(tex_plane('ClockScr', 1.5, 0.75, tex_mat('clockscr', 'p_clock.png', 0.3, emit=2.0), (LX - 6.6, -4.96, 3.05)))
 ceiling_light(LX, 0, 11.9)
-NAMEPLATE = empty('Nameplate', HIDE); rbox('NPBase', (3.0, 0.8, 0.8), (0, 0, 0.4), mat('npb', '#3A2A1E', 0.5), NAMEPLATE, 0.04); rbox('NPDesk', (6.0, 2.6, 2.6), (0, 0.4, -1.3), mat('deskw', '#F2F0EA', 0.5), NAMEPLATE, 0.04)
-noshadow(tex_plane('NPTex', 2.8, 0.7, tex_mat('npassist', 's_assist.png', 0.4, emit=0.2), (0, -0.42, 0.45), parent=NAMEPLATE))
-
-# ======================== BEACH (x=2500)
-BX = 2500.0
-box('Sand', (300, 120, 1), (BX, -30, -0.49), noise_mat('sand', '#EED9A4', '#F5E4B6', 2.0, 0.95))
-SEA = mat('sea', '#3FA6D8', 0.15); box('Sea', (400, 200, 1), (BX, 130, -0.7), SEA)
-box('Foam', (300, 1.2, 0.05), (BX, 30.3, 0.02), mat('foam', '#FFFFFF', 0.6))
-def umbrella(x, y, c1, c2):
-    box('UPole', (0.25, 0.25, 7), (x, y, 3.5), WHITEP)
-    for k in range(8):
-        obj_from(SPIKE, 'UCan', (x, y, 7.6), None, mat('um' + (c1 if k % 2 else c2), c1 if k % 2 else c2, 0.6), (3.4, 0.9, -1.4), (0, 0, math.radians(22.5 * 2 * k)))
-umbrella(BX - 6, 8, '#E2382E', '#FFFFFF'); umbrella(BX + 12, 14, '#2D63C8', '#F2C12E')
-noshadow(tex_plane('Towel', 3, 6, mat('towel', '#FF8FC0', 0.9), (BX - 3, 6, 0.04), rot=(math.radians(-90), 0, 0)))
-def palm(x, y):
-    for k in range(6): rbox('PTrunk', (0.9, 0.9, 2.2), (x + 0.15 * k, y, 1.1 + 2.1 * k), mat('ptrunk', '#9A6A3A', 0.9), None, 0.08, rot=(0, math.radians(4), 0))
-    for k in range(6): obj_from(SPIKE, 'PLeaf', (x + 0.9, y, 12.6), None, LEAF2, (1.4, 0.3, 5), (math.radians(105), 0, math.radians(60 * k)))
-palm(BX - 16, 16); palm(BX + 20, 20)
-CHAIRB = empty('DeckChair', (BX + 4, 4, 0))
-for k in range(5): rbox('DCSlat', (3.2, 0.9, 0.2), (0, -2.2 + k * 0.85, 1.4 + (0.55 * (k - 2) if k > 2 else 0)), mat('dc', '#F2F2F2', 0.6), CHAIRB, 0.03, rot=(math.radians(-35 if k > 2 else 0), 0, 0))
-for dx in (-1.5, 1.5): box('DCLeg', (0.2, 4.2, 0.2), (dx, 0, 1.2), mat('dcleg', '#2D63C8', 0.5), CHAIRB)
-RETSIGN = empty('RetSign', HIDE); box('RSPost', (0.25, 0.25, 4), (0, 0, 2), mat('trunk', '#7A5232', 0.9), RETSIGN); noshadow(tex_plane('RS', 3.4, 1.7, tex_mat('sign_ret', 's_retired.png', 0.6), (0, -0.15, 4.4), parent=RETSIGN))
-
-# ======================== SNOW TOWN (x=3000): snow ground, snowy houses, pines, Christmas tree, Santa's door
-NX = 3000.0
-SNOWM = noise_mat('snow', '#EEF2F8', '#FFFFFF', 1.5, 0.85)
-box('SnowGround', (400, 300, 1), (NX, 0, -0.48), SNOWM)
-def snow_house(x, y, idx):
-    root = empty('SHouse', (x, y, 0))
-    rbox('SHBody', (14, 10, 9), (0, 0, 4.5), mat('shw%d' % (idx % 3), ['#B5583F', '#E8E2D0', '#7A9A8A'][idx % 3], 0.8), root, 0.06)
-    obj_from(PRISM, 'SHRoof', (0, 0, 9), root, SNOWM, (15.4, 11.4, 3.8))
-    rbox('SHDoor', (2.4, 0.3, 4.2), (-3.0, -5.05, 2.1), mat('sdoor', '#2E7D4F', 0.45), root, 0.04)
-    gl = mat('swglass', '#FFE9A8', 0.2, '#FFD878', 2.0)
-    for wx in (1.6, 4.6): rbox('SWinF', (2.4, 0.3, 2.6), (wx, -5.05, 3.4), WHITEP, root, 0.03); rbox('SWin', (2.0, 0.34, 2.2), (wx, -5.07, 3.4), gl, root, 0.02)
-    for k in range(14):   # fairy lights along the roof edge
-        obj_from(SPH, 'Bulb', (-6.8 + k * 1.05, -5.4, 8.9), root, mat('bulb%d' % (k % 4), ['#FF4040', '#40D060', '#FFD040', '#4080FF'][k % 4], 0.3, ['#FF4040', '#40D060', '#FFD040', '#4080FF'][k % 4], 6.0), (0.18, 0.18, 0.18))
-    return root
-for i, xx in enumerate(range(-48, 49, 18)): snow_house(NX + xx, 22, i)
-def pine(x, y, s=1.0, lights=False):
-    rbox('PineT', (0.8 * s, 0.8 * s, 2 * s), (x, y, 1 * s), TRUNK, None, 0.05)
-    for k in range(3):
-        obj_from(SPIKE, 'PineL', (x, y, (1.6 + 1.9 * k) * s), None, mat('pine', '#2E6E3E', 0.9), ((4.4 - 1.1 * k) * s, (4.4 - 1.1 * k) * s, 3.2 * s))
-        obj_from(SPIKE, 'PineS', (x, y, (2.6 + 1.9 * k) * s), None, SNOWM, ((2.6 - 0.7 * k) * s, (2.6 - 0.7 * k) * s, 2.2 * s))
-    if lights:
-        rr_ = random.Random(int(x))
-        for k in range(26):
-            h = rr_.uniform(1.8, 7.4); rad = (4.4 - (h - 1.6) / 1.9 * 1.1) * s * 0.42; a = rr_.uniform(0, 2 * math.pi)
-            c = ['#FF4040', '#40D060', '#FFD040', '#4080FF'][k % 4]; obj_from(SPH, 'TBulb', (x + rad * math.cos(a), y + rad * math.sin(a), h * s), None, mat('bulb' + c, c, 0.3, c, 6.0), (0.22 * s, 0.22 * s, 0.22 * s))
-        obj_from(SPIKE, 'TStar', (x, y, 8.4 * s), None, mat('tstar', '#FFD040', 0.3, '#FFD040', 4.0), (0.9 * s, 0.3 * s, 1.0 * s))
-for k in range(30):
-    rr = random.Random(100 + k); pine(NX + rr.uniform(-70, 70), rr.uniform(32, 80), rr.uniform(1.4, 2.2))
-pine(NX + 6, 8, 1.6, lights=True)
-for k in range(8): pine(NX - 30 + k * 9, -44, 1.2)
-rbox('Bench', (6, 1.6, 0.4), (NX - 8, 4, 1.6), mat('bench', '#8A5A30', 0.7), None, 0.04); rbox('BenchSnow', (6, 1.6, 0.3), (NX - 8, 4, 1.95), SNOWM, None, 0.1)
-for dx in (-2.6, 2.6): box('BenchLeg', (0.3, 1.4, 1.6), (NX - 8 + dx, 4, 0.8), mat('steel', '#5A606E', 0.4))
-SNOWF = [obj_from(SPH, 'Flake', HIDE, None, mat('flake', '#FFFFFF', 0.5, '#FFFFFF', 0.6), (0.09, 0.09, 0.09)) for _ in range(90)]
-# Santa's red house door (close set)
-SANTA_H = snow_house(NX + 60, 22, 0)
 
 # ======================== SCHOOL EXTERIOR (x=3500)
 SCX = 3500.0
@@ -302,103 +177,176 @@ rbox('SDoors', (8, 0.5, 6), (0, -0.25, 3), mat('sdoors', '#2D63C8', 0.4), SCH, 0
 box('SSteps', (14, 3, 0.6), (0, -1.5, 0.3), SIDEW, SCH)
 box('SPath', (8, 30, 0.06), (SCX, 10, 0.03), SIDEW)
 box('FlagPole', (0.4, 0.4, 22), (SCX + 18, 14, 11), mat('steel', '#C8CCD4', 0.3))
-FLAG = noshadow(tex_plane('Flag', 6, 4, tex_mat('flag', 'w_flag.png', 0.7), (SCX + 21.2, 14, 19.6)))
-BANNER = empty('Banner', (SCX, 25.0, 8.6))
-BAN_M = tex_mat('banner', 's_year.png', 0.6, emit=0.1)
-noshadow(tex_plane('BanFront', 18, 4.5, BAN_M, (0, 0, 0), parent=BANNER))
-BAN_M2 = tex_mat('banner2', 's_skipped.png', 0.6, emit=0.1)
-noshadow(tex_plane('BanBack', 18, 4.5, BAN_M2, (0, 0.02, 0), rot=(0, math.pi, math.pi), parent=BANNER))
 for k in range(10): tree(SCX - 40 + k * 9 if abs(k - 4.5) > 1.5 else SCX + 60, 4 if k % 2 else -12, 1.3)
-SIGNS = []
-for k in range(6):
-    sg = empty('KidSign', HIDE); box('KSStick', (0.25, 0.25, 4), (0, 0, -2), mat('trunk', '#7A5232', 0.9), sg)
-    noshadow(tex_plane('KSBoard', 3.2, 2.0, tex_mat('ksign%d' % (k % 2), 's_skipmon.png' if k % 2 == 0 else 's_skipmon2.png', 0.6), (0, -0.15, 0.6), parent=sg)); SIGNS.append(sg)
-
-# ======================== STAGE / AUDITORIUM (x=4000)
-STX = 4000.0
-floor_tex('StFloor', 50, 40, WOODF, (STX, -6, 0.01), 4)
-SWALL = mat('swall', '#E8E0CC', 0.85)
-room_walls(STX, 50, 40, 20, SWALL)
-rbox('Stage', (34, 12, 3), (STX, 12, 1.5), mat('stagewood', '#A86A3A', 0.5), None, 0.04)
-floor_tex('StageTop', 34, 12, WOODF, (STX, 12, 3.02), 3)
-CURT = mat('curtain', '#B01E2E', 0.8)
-for k in range(9):
-    for s in (-1, 1): rbox('Curtain', (1.4, 1.2, 17), (STX + s * (16.5 - k * 1.2), 17.2, 11.5), CURT, None, 0.3)
-rbox('Valance', (36, 1.4, 3), (STX, 17.0, 18.5), CURT, None, 0.2)
-noshadow(tex_plane('GradBanner', 16, 4, tex_mat('sign_grad', 's_grad.png', 0.6, emit=0.15), (STX, 17.4, 14.5)))
-PODIUM = empty('Podium', (STX + 6, 9, 3)); rbox('PodBox', (3.2, 2.4, 4.4), (0, 0, 2.2), mat('podium', '#6A3A20', 0.5), PODIUM, 0.04)
-box('MicStand', (0.12, 0.12, 2.0), (0, -0.6, 5.2), mat('steel', '#5A606E', 0.4), PODIUM); obj_from(SPH, 'Mic', (0, -0.9, 6.2), PODIUM, mat('mic', '#1E1E24', 0.3), (0.3, 0.3, 0.42))
-PIANO = empty('Piano', (STX - 7, 11, 3)); rbox('PBody', (6, 3, 4), (0, 0, 2.6), mat('piano', '#141418', 0.2), PIANO, 0.06)
-rbox('PKeys', (5.6, 1.2, 0.3), (0, -1.9, 2.5), WHITE, PIANO, 0.02)
-for k in range(13): box('PBlack', (0.18, 0.7, 0.16), (-2.6 + k * 0.43, -1.7, 2.7), mat('piano', '#141418', 0.2), PIANO)
-for dx in (-2.6, 2.6): box('PLeg', (0.4, 0.4, 1.0), (dx, -1, 0.5), mat('piano', '#141418', 0.2), PIANO)
-EASEL = empty('Easel', (STX + 9, 13, 3)); box('ELeg', (0.3, 0.3, 8), (-2, 0.3, 4), mat('trunk', '#7A5232', 0.9), EASEL); box('ELeg', (0.3, 0.3, 8), (2, 0.3, 4), mat('trunk', '#7A5232', 0.9), EASEL)
-REC_M = tex_mat('recital', 's_recital.png', 0.6, emit=0.1); noshadow(tex_plane('RecBoard', 6.4, 3.2, REC_M, (0, 0, 5.6), parent=EASEL))
-for row in range(4):
-    for col in range(8):
-        x = STX - 14 + col * 4; y = -2 - row * 4.2
-        rbox('AChair', (3, 2.6, 0.4), (x, y, 1.8), mat('achair', '#7A1E2E', 0.7), None, 0.06); rbox('AChairB', (3, 0.4, 3), (x, y - 1.3, 3.2), mat('achair', '#7A1E2E', 0.7), None, 0.06)
-for x in (STX - 10, STX + 10): ceiling_light(x, 0, 19.9, 6, 2)
-
-# ======================== SPACE (x=5000): Earth, stars
-SPX = 5000.0
-bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=20, location=(SPX, 60, 0)); EARTH = bpy.context.object; EARTH.name = 'Earth'
-EARTH.data.materials.append(tex_mat('earth', 'w_earth.png', 0.6, emit=0.25)); bpy.ops.object.shade_smooth()
-ATMO = obj_from(SPH, 'Atmo', (SPX, 60, 0), None, mat('atmo', '#8FD0FF', 0.5, '#8FD0FF', 0.6), (20.6, 20.6, 20.6))
-ATMO.data = ATMO.data   # shared sphere mesh
-try:
-    am = MATS['atmo']; am.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.25; am.surface_render_method = 'BLENDED'
-except Exception as e: print('ATMOERR', e)
-STARM = mat('star', '#FFFFFF', 0.5, '#FFFFFF', 8.0, grain=0)
-rr = random.Random(77)
-for k in range(400):
-    a = rr.uniform(0, 2 * math.pi); e_ = rr.uniform(-1, 1); R = 400
-    obj_from(SPH, 'Star', (SPX + R * math.cos(a) * math.sqrt(1 - e_ * e_), 60 + R * math.sin(a) * math.sqrt(1 - e_ * e_), R * e_), None, STARM, (0.6, 0.6, 0.6))
-SKIPFX = obj_from(SPH, 'SkipRing', HIDE, None, mat('skipring', '#FFFFFF', 0.3, '#BFE8FF', 3.0, grain=0), (1, 1, 0.02))
-
-# ======================== YEAR 3000 CITY (x=5500)
-FX = 5500.0
-box('FGround', (400, 400, 1), (FX, 0, -0.5), mat('fground', '#8E96A8', 0.4))
-box('FRoad', (14, 400, 0.06), (FX, 0, 0.03), mat('froad', '#3A4050', 0.4))
-for s in (-1, 1): box('FGlow', (0.4, 400, 0.05), (FX + s * 6.8, 0, 0.08), mat('fglow', '#8FE3FF', 0.3, '#8FE3FF', 6.0))
-rr = random.Random(30)
-for k in range(40):
-    x = FX + rr.choice((-1, 1)) * rr.uniform(16, 70); y = rr.uniform(-20, 200); h = rr.uniform(25, 90); w = rr.uniform(8, 14)
-    c = rr.choice(['#F4F6FA', '#8FB8E8', '#B8A0E8', '#7FD0D8', '#F2B8D8', '#DCE6F2'])
-    rbox('Tower', (w, w, h), (x, y, h / 2), mat('tower' + c, c, 0.25), None, 0.6)
-    for z in range(6, int(h), 6): box('TStrip', (w + 0.1, w + 0.1, 0.6), (x, y, z), mat('tstrip', '#7FD8FF', 0.2, '#7FD8FF', 3.0))
-    if rr.random() < 0.4: obj_from(SPH, 'TDome', (x, y, h), None, mat('tdome', '#8FE3FF', 0.1, '#8FE3FF', 0.8), (w * 0.4, w * 0.4, w * 0.3))
-FCARS = []
-for k in range(8):
-    fc = empty('FlyCar', HIDE); c = ['#E2382E', '#F2F2F2', '#2D63C8', '#F2C12E', '#FF8FC0'][k % 5]
-    rbox('FCBody', (5, 2.6, 1.2), (0, 0, 0), mat('fcar' + c, c, 0.2), fc, 0.4); obj_from(SPH, 'FCDome', (0.3, 0, 0.6), fc, mat('fcglass', '#8FE3FF', 0.05, '#8FE3FF', 0.4), (1.6, 1.1, 0.8))
-    obj_from(CYL, 'FCGlow', (0, 0, -0.7), fc, mat('fcglow', '#8FE3FF', 0.3, '#8FE3FF', 8.0), (1.6, 1.0, 0.1)); FCARS.append(fc)
-Y3K = empty('Y3KSign', (FX, 40, 0)); box('YPost', (0.5, 0.5, 10), (-6, 0, 5), mat('steel', '#C8CCD4', 0.3), Y3K); box('YPost', (0.5, 0.5, 10), (6, 0, 5), mat('steel', '#C8CCD4', 0.3), Y3K)
-noshadow(tex_plane('Y3K', 16, 6, tex_mat('sign_y3k', 's_y3000.png', 0.5, emit=0.5), (0, -0.3, 12), parent=Y3K))
-WIFI = empty('WifiSign', (FX + 14, 20, 0)); box('WPost', (0.5, 0.5, 8), (0, 0, 4), mat('steel', '#C8CCD4', 0.3), WIFI)
-noshadow(tex_plane('Wifi', 10, 3.75, tex_mat('sign_wifi', 's_wifi.png', 0.5, emit=0.5), (0, -0.3, 9.8), parent=WIFI))
-
-# ======================== BATHROOM MIRROR (x=6000): mirror = window into a duplicated room where the "reflection" stands
-MX = 6000.0
-floor_tex('MFloor', 20, 30, tex_mat('mtiles', 'w_tiles.png', 0.3), (MX, 4, 0.01), 3)
-MT = tex_mat('mwall', 'w_tiles.png', 0.4)
-for ((w_, h_), loc) in (((7.0, 13), (MX - 6.5, 3.0, 6.5)), ((7.0, 13), (MX + 6.5, 3.0, 6.5)), ((6.0, 2.4), (MX, 3.0, 1.2)), ((6.0, 1.5), (MX, 3.0, 12.25))):
-    wall_tex('MirWall', w_, h_, MT, loc, 3.0)
-for (sz, lc) in (((0.4, 0.5, 9.5), (MX - 3.1, 2.9, 6.9)), ((0.4, 0.5, 9.5), (MX + 3.1, 2.9, 6.9)), ((6.6, 0.5, 0.4), (MX, 2.9, 2.2)), ((6.6, 0.5, 0.4), (MX, 2.9, 11.25))):
-    rbox('MirFrame', sz, lc, mat('mframe', '#D8B04A', 0.3), None, 0.05)
-wall_tex('MirBack', 20, 13, MT, (MX, 16, 6.5), 3.0)
-for s in (-1, 1): wall_tex('MirSide', 14, 13, MT, (MX + s * 6, 9.5, 6.5), 3.0, rot=(0, 0, math.radians(90 * s)))
-rbox('Sink', (5, 2.4, 0.8), (MX, 1.6, 2.9), WHITE, None, 0.1); box('SinkLeg', (1.2, 1.2, 2.5), (MX, 1.8, 1.25), WHITE)
-ceiling_light(MX, 9, 12.9, 4, 1.2)
-GLASS_TINT = noshadow(tex_plane('MirTint', 6.0, 9.0, mat('mirtint', '#DDEEFF', 0.05), (MX, 2.85, 6.9)))
-try:
-    mtm = MATS['mirtint']; mtm.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.12; mtm.surface_render_method = 'BLENDED'
-except Exception as e: print('MIRERR', e)
 
 # ======================== INSERT TABLE (x=6500): neutral wood desk top for paper / prop inserts
 IX = 6500.0
 floor_tex('ITable', 30, 30, WOODF, (IX, 0, 3.0), 4)
 box('ITableBody', (30, 30, 3), (IX, 0, 1.5), mat('itb', '#8A5A30', 0.7))
 wall('IWall', (40, 0.5, 20), (IX, 12, 10), mat('iwall', '#E8E2D0', 0.85))
-PAPER = noshadow(tex_plane('Paper', 6, 4, tex_mat('paper', 'p_detention.png', 0.7), HIDE, rot=(math.radians(-90), 0, 0)))
-PAPER_M = MATS['paper']
+
+# ======================== SISTER SOLD additions
+TOWN_SIGN = empty('TownSign', (-14, 11.8, 0)); box('TSPost', (0.3, 0.3, 4), (-3, 0, 2), mat('steel', '#5A606E', 0.4), TOWN_SIGN); box('TSPost', (0.3, 0.3, 4), (3, 0, 2), mat('steel', '#5A606E', 0.4), TOWN_SIGN)
+noshadow(tex_plane('TS', 7.4, 2.3, tex_mat('sign_town', 's_town.png', 0.6), (0, -0.2, 4.6), parent=TOWN_SIGN))
+SCHOOL_SM = MATS['sign_school']
+# ---- living room extras: coffee table + laptop (screen texture swapped per shot)
+rbox('CTable', (6, 3.2, 0.35), (LX + 2, -0.2, 2.2), mat('ctable', '#C8925A', 0.5), None, 0.05)
+for dx in (-2.6, 2.6):
+    for dy in (-1.3, 1.3): box('CTLeg', (0.3, 0.3, 2.1), (LX + 2 + dx, -0.2 + dy, 1.05), mat('ctable', '#C8925A', 0.5))
+LAPTOP = empty('Laptop', HIDE)
+rbox('LapBase', (3.2, 2.2, 0.16), (0, 0, 0.08), mat('lapgrey', '#B8BCC6', 0.3, metal=0.5), LAPTOP, 0.05)
+LAPLID = empty('LapLid', (0, 1.08, 0.16), LAPTOP, rot=(math.radians(-14), 0, 0))
+rbox('LapLidB', (3.2, 0.12, 2.0), (0, 0, 1.0), mat('lapgrey', '#B8BCC6', 0.3, metal=0.5), LAPLID, 0.05)
+LAP_M = tex_mat('lapscr', 'lap_list.png', 0.3, emit=1.0)
+noshadow(tex_plane('LapScr', 2.95, 1.84, LAP_M, (0, -0.07, 1.0), parent=LAPLID))
+noshadow(tex_plane('LapKeys', 2.8, 1.2, mat('lapkeys', '#3A3E48', 0.6), (0, -0.2, 0.17), rot=(math.radians(-90), 0, 0), parent=LAPTOP))
+def lap(png): tex_swap(LAP_M, png)
+
+# ---- golden limo (street)
+LIMO = empty('Limo', HIDE); LG = mat('limogold', '#E8B830', 0.22, metal=0.85)
+rbox('LBody', (16, 3.4, 1.8), (0, 0, 1.3), LG, LIMO, 0.25); rbox('LCabin', (11, 3.1, 1.3), (-0.6, 0, 2.7), LG, LIMO, 0.25)
+rbox('LGlass', (11.1, 3.15, 0.95), (-0.6, 0, 2.7), mat('cglass', '#2A3A4C', 0.1), LIMO, 0.12)
+for dx in (-3, 0.5): box('LPillar', (0.3, 3.2, 1.0), (dx, 0, 2.7), LG, LIMO)
+for wx in (-5.6, -2.0, 5.6):
+    for wy in (-1.6, 1.6): obj_from(CYL, 'Wheel', (wx, wy, 0.75), LIMO, mat('tire', '#16161A', 0.8), (0.75, 0.75, 0.35), (math.radians(90), 0, 0))
+for wy in (-1.1, 1.1): obj_from(SPH, 'LHead', (8.0, wy, 1.4), LIMO, mat('lhead', '#FFF8D8', 0.2, '#FFF8D8', 3.0), (0.2, 0.45, 0.3))
+rbox('LGrill', (0.2, 2.0, 0.6), (8.05, 0, 1.2), mat('chrome', '#E8E8F0', 0.15, metal=1.0), LIMO, 0.05)
+
+# ---- pizza: slice mesh (triangular wedge, top textured), whole pizza, cut squares
+def slice_mesh():
+    me = bpy.data.meshes.new('Slice'); v = [(0, 0, 0), (1.0, -0.5, 0), (1.0, 0.5, 0), (0, 0, 0.12), (1.0, -0.5, 0.12), (1.0, 0.5, 0.12)]
+    me.from_pydata(v, [], [(3, 4, 5), (0, 2, 1), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)]); uv = me.uv_layers.new()
+    for p in me.polygons:
+        for li in p.loop_indices:
+            x, y, z = v[me.loops[li].vertex_index]; uv.data[li].uv = (0.5 + 0.45 * x, 0.5 + 0.45 * y)
+    me.update(); me.materials.append(None); return me
+SLICE = slice_mesh(); PIZZA_M = tex_mat('pizza', 'p_pizza.png', 0.6)
+FOUNT_SL = []
+def fountain(x, y, s=1.0, n=10, keep=None):
+    root = empty('Fountain', (x, y, 0)); stone = mat('fstone', '#E8E4DA', 0.6)
+    obj_from(CYL, 'FBasin', (0, 0, 0.6), root, stone, (6 * s, 6 * s, 1.2)); obj_from(CYL, 'FSauce', (0, 0, 1.15), root, mat('sauce', '#D8442E', 0.3), (5.5 * s, 5.5 * s, 0.1))
+    obj_from(CYL, 'FCol', (0, 0, 2.6), root, stone, (0.8 * s, 0.8 * s, 3.0 * s)); obj_from(CYL, 'FTop', (0, 0, 4.2 * s), root, stone, (2.6 * s, 2.6 * s, 0.5 * s))
+    obj_from(CYL, 'FPizza', (0, 0, 4.5 * s), root, PIZZA_M, (2.3 * s, 2.3 * s, 0.12))
+    sl = []
+    for k in range(n):
+        o = obj_from(SLICE, 'FSlice', (0, 0, 0), root, PIZZA_M, (1.3 * s, 1.3 * s, 1.3 * s)); sl.append(o)
+    for k in range(5):
+        a = k * 1.3; obj_from(SLICE, 'FSl', (3.6 * s * math.cos(a), 3.6 * s * math.sin(a), 1.25), root, PIZZA_M, (1.2 * s, 1.2 * s, 1.2 * s), (0, 0, a + 2))
+    if keep is not None: keep.append((root, sl, s))
+    return root
+def fountain_anim(f, t):
+    root, sl, s = f; n = len(sl)
+    for k, o in enumerate(sl):
+        ph = (t * 0.9 + k / n) % 1.0; a = 2 * math.pi * k / n
+        r_ = 4.8 * s * ph; z = 4.6 * s + 6.0 * s * ph - 9.0 * s * ph * ph
+        o.location = (r_ * math.cos(a), r_ * math.sin(a), max(1.2, z)); o.rotation_euler = (ph * 6 + k, ph * 4, a)
+
+# ======================== MANSION (x=2600): white palace, 3 pools in front, pizza fountain, gold gate. faces -Y
+MX0 = 2600.0
+box('MGround', (400, 400, 1), (MX0, 0, -0.52), GRASS)
+MW = mat('mwhite', '#F6F4EE', 0.6); MGOLD = mat('mgold', '#E8B830', 0.25, metal=0.8)
+rbox('MBody', (70, 22, 24), (MX0, 40, 12), MW, None, 0.1); rbox('MWingL', (24, 18, 16), (MX0 - 46, 36, 8), MW, None, 0.1); rbox('MWingR', (24, 18, 16), (MX0 + 46, 36, 8), MW, None, 0.1)
+obj_from(PRISM, 'MRoof', (MX0, 40, 24), None, mat('mroof', '#3A4456', 0.7), (72, 24, 6))
+for wx in (-46, 46): obj_from(PRISM, 'MRoofW', (MX0 + wx, 36, 16), None, mat('mroof', '#3A4456', 0.7), (25, 19, 4))
+obj_from(SPH, 'MDome', (MX0, 40, 30), None, MGOLD, (7, 7, 6))
+for k in range(8): obj_from(CYL, 'MCol', (MX0 - 17.5 + k * 5, 27, 9), None, MW, (0.9, 0.9, 18))
+rbox('MPortico', (42, 6, 2), (MX0, 27, 19), MW, None, 0.1); obj_from(PRISM, 'MPed', (MX0, 27, 20), None, MW, (42, 6, 5))
+rbox('MDoor', (6, 0.6, 10), (MX0, 28.8, 5), MGOLD, None, 0.06)
+noshadow(tex_plane('MSign', 16, 3.1, tex_mat('sign_mansion', 's_mansion.png', 0.4, emit=0.2), (MX0, 23.8, 16.5)))
+mgl = mat('mglass', '#A8D0F0', 0.12, '#CFE8FF', 0.5)
+for wx in list(range(-30, -19, 5)) + list(range(20, 31, 5)):
+    for wz in (6, 15): rbox('MWin', (3, 0.5, 5), (MX0 + wx, 28.8, wz), mgl, None, 0.04); rbox('MWinF', (3.6, 0.4, 5.6), (MX0 + wx, 28.9, wz), MGOLD, None, 0.04)
+for wx in (-52, -46, -40, 40, 46, 52): rbox('MWin', (3, 0.5, 5), (MX0 + wx, 26.8, 8), mgl, None, 0.04)
+box('MSteps', (24, 6, 1.2), (MX0, 22, 0.6), MW)
+POOLM = tex_mat('pool', 'w_pool.png', 0.05, emit=0.25); PTILE = mat('ptile', '#F2F2F2', 0.4)
+POOLS = [(-26, 6), (0, -4), (26, 6)]
+for (px, py) in POOLS:
+    rbox('PoolRim', (18, 11, 0.6), (MX0 + px, py, 0.3), PTILE, None, 0.1)
+    floor_plane('PoolW', 16, 9, POOLM, (MX0 + px, py, 0.62), (2, 1))
+    for sx in (-1, 1): box('Ladder', (0.15, 0.15, 1.6), (MX0 + px + 7.2, py + sx * 0.6 - 3.6, 1.2), mat('chrome', '#E8E8F0', 0.15, metal=1.0))
+POOLS_W = [V_ for V_ in [(MX0 + px, py) for (px, py) in POOLS]]
+box('MDrive', (14, 120, 0.06), (MX0, -60, 0.03), SIDEW)
+MFOUNT = []; fountain(MX0, 12.0, 0.9, 12, MFOUNT)
+def palm2(x, y, s=1.0):
+    for k in range(6): rbox('PTrunk', (0.9 * s, 0.9 * s, 2.2 * s), (x + 0.15 * k * s, y, (1.1 + 2.1 * k) * s), mat('ptrunk', '#9A6A3A', 0.9), None, 0.08)
+    for k in range(6): obj_from(SPIKE, 'PLeaf', (x + 0.9 * s, y, 12.6 * s), None, LEAF2, (1.4 * s, 0.3 * s, 5 * s), (math.radians(105), 0, math.radians(60 * k)))
+for (x, y) in ((-40, -10), (40, -10), (-38, 18), (38, 18), (-14, -16), (14, -16)): palm2(MX0 + x, y)
+for k in range(30):
+    rr = random.Random(300 + k); tree(MX0 + rr.choice((-1, 1)) * rr.uniform(70, 140), rr.uniform(-60, 90), rr.uniform(1.4, 2.0))
+GATE_Y = -36.0
+for sx in (-1, 1):
+    rbox('GPost', (2.4, 2.4, 9), (MX0 + sx * 9, GATE_Y, 4.5), MW, None, 0.1); obj_from(SPH, 'GBall', (MX0 + sx * 9, GATE_Y, 9.6), None, MGOLD, (1.2, 1.2, 1.2))
+    for k in range(9): box('GBar', (0.3, 0.3, 7), (MX0 + sx * (1 + k * 0.85), GATE_Y, 3.5), MGOLD)
+    box('GRail', (8, 0.3, 0.3), (MX0 + sx * 4.6, GATE_Y, 6.8), MGOLD)
+    box('Wall', (60, 1.2, 4), (MX0 + sx * 40, GATE_Y, 2), MW)
+box('MRoad', (600, 14, 0.06), (MX0, -48, 0.03), ASPH)
+NETP = empty('Net', HIDE); box('NetPole', (0.15, 0.15, 7), (0, 0, 3.5), mat('chrome', '#E8E8F0', 0.15, metal=1.0), NETP)
+obj_from(CYL, 'NetRing', (0, 0, 7.2), NETP, mat('netring', '#2D63C8', 0.4), (0.9, 0.9, 0.12), (math.radians(90), 0, 0))
+obj_from(SPH, 'NetBag', (0, 0.25, 7.0), NETP, mat('netbag', '#DCE8F2', 0.8), (0.8, 0.5, 0.8))
+LEAVES = [obj_from(SPH, 'PLeafF', HIDE, None, mat('leafy', '#8AB848', 0.8), (0.35, 0.25, 0.05)) for _ in range(14)]
+
+# ======================== MAX FLOOR (x=3100): huge golden bedroom floor, bed on a platform, waterslide down to breakfast
+FX0 = 3100.0
+floor_tex('FFloor', 80, 50, tex_mat('marble', 'w_tiles.png', 0.25), (FX0, 0, 0.01), 6)
+FWALL = mat('fwall', '#F4EEDF', 0.8)
+room_walls(FX0, 80, 50, 26, FWALL, back_open=(-22, 13, 14, 14))
+window(FX0 - 22, 25.0, 13, 14, 14, frame='#E8B830')
+for wx in (6, 26): window(FX0 + wx, 25.0, 13, 10, 14, frame='#E8B830', view=False); noshadow(tex_plane('FView', 26, 26, VIEW, (FX0 + wx, 31, 14)))
+box('FTrim', (80, 0.4, 0.6), (FX0, 24.7, 24.5), MGOLD)
+for (cx, cy) in ((FX0 - 14, 2), (FX0 + 14, 2)):
+    obj_from(SPH, 'Chand', (cx, cy, 22.5), None, mat('chand', '#FFF4D0', 0.2, '#FFE8A0', 3.5), (1.8, 1.8, 1.2)); box('ChandC', (0.1, 0.1, 3), (cx, cy, 24.5), MGOLD)
+# platform with the bed (top z = 9)
+rbox('Plat', (20, 16, 9), (FX0 + 26, 14, 4.5), mat('plat', '#E9DFC8', 0.6), None, 0.1)
+BED_Z = 9.0; BX_, BY_ = FX0 + 26, 15.0
+rbox('BBed', (8, 10, 1.6), (BX_, BY_, BED_Z + 0.8), MGOLD, None, 0.1); rbox('BMat', (7.6, 9.6, 1.0), (BX_, BY_, BED_Z + 2.0), mat('bblanket', '#C0181E', 0.6), None, 0.2)
+rbox('BHead', (8.4, 0.8, 6), (BX_, BY_ + 5.2, BED_Z + 3), MGOLD, None, 0.1); rbox('BPill', (5, 2, 0.8), (BX_, BY_ + 3.5, BED_Z + 2.8), WHITE, None, 0.3)
+# waterslide: chain of tilted open chutes from the bed edge (x = BX_-4) down to the breakfast table (x = FX0-6)
+SLIDE_PTS = []
+SL0 = Vector((BX_ - 4.5, BY_ - 2, BED_Z + 2.2)); SL1 = Vector((FX0 - 4, -6, 3.4))
+SLM = mat('slide', '#2DA8E8', 0.25); SLW = mat('slidew', '#BFF0FF', 0.1, '#BFF0FF', 0.6)
+for k in range(24):
+    u0 = k / 24; u1 = (k + 1) / 24
+    def sp(u): return SL0.lerp(SL1, u) + Vector((0, -7 * math.sin(math.pi * u), 1.2 * math.sin(math.pi * u)))
+    a, b = sp(u0), sp(u1); c = (a + b) / 2; dv = b - a; L_ = dv.length
+    seg = empty('SlSeg', c, rot=(0, 0, 0)); seg.rotation_euler = dv.to_track_quat('X', 'Z').to_euler()
+    rbox('SlBot', (L_ + 0.1, 2.6, 0.25), (0, 0, -0.6), SLM, seg, 0.08)
+    for sy in (-1, 1): rbox('SlSide', (L_ + 0.1, 0.25, 1.2), (0, sy * 1.3, 0), SLM, seg, 0.08)
+    noshadow(floor_plane('SlWater', L_, 2.2, SLW, (0, 0, -0.46), parent=seg))
+    SLIDE_PTS.append(c)
+    if k % 4 == 0: box('SlLeg', (0.4, 0.4, c.z), (c.x, c.y, c.z / 2), mat('chrome', '#E8E8F0', 0.15, metal=1.0))
+def slide_pos(u):
+    return SL0.lerp(SL1, u) + Vector((0, -7 * math.sin(math.pi * u), 1.2 * math.sin(math.pi * u)))
+# breakfast table at the slide end
+TBX, TBY = FX0 - 10, -8.0
+rbox('BTable', (10, 5, 0.4), (TBX, TBY, 3.4), mat('btable', '#FAFAFA', 0.3), None, 0.05)
+for dx in (-4.4, 4.4):
+    for dy in (-2, 2): box('BTLeg', (0.4, 0.4, 3.2), (TBX + dx, TBY + dy, 1.6), MGOLD)
+for k, dx in enumerate((-3, 0, 3)):
+    obj_from(CYL, 'BPlate', (TBX + dx, TBY - 0.8, 3.68), None, mat('plate', '#FAFAFA', 0.3), (1.0, 1.0, 0.1))
+    for j in range(4): obj_from(CYL, 'Pancake', (TBX + dx, TBY - 0.8, 3.82 + j * 0.2), None, mat('pancake', '#E0A860', 0.6), (0.8, 0.8, 0.1))
+    obj_from(CYL, 'Butter', (TBX + dx, TBY - 0.8, 4.65), None, mat('butter', '#FFE680', 0.4), (0.25, 0.25, 0.12))
+SPLASH = obj_from(SPH, 'Splash', HIDE, None, mat('splash', '#BFF0FF', 0.1, '#BFF0FF', 1.0), (1, 1, 1))
+# whole pizza on a board (Steve cuts squares): squares are separate tiles that separate when cut
+PZB = empty('PizzaBoard', HIDE); rbox('PZBoard', (5, 5, 0.3), (0, 0, 0.15), mat('pzboard', '#C8925A', 0.6), PZB, 0.05)
+PZSQ = []
+for i in range(4):
+    for j in range(4):
+        o = rbox('PZSq', (1.0, 1.0, 0.18), (-1.65 + i * 1.1, -1.65 + j * 1.1, 0.4), PIZZA_M, PZB, 0.03); PZSQ.append((o, (-1.65 + i * 1.1, -1.65 + j * 1.1)))
+KNIFE = empty('Knife', HIDE); rbox('KBlade', (0.08, 2.2, 0.5), (0, 0, 0), mat('chrome', '#E8E8F0', 0.15, metal=1.0), KNIFE, 0.03); rbox('KHandle', (0.2, 1.0, 0.3), (0, 1.5, 0), mat('khandle', '#1E1E24', 0.5), KNIFE, 0.05)
+
+# ======================== TV STUDIO (x=4000): dark floor, LED wall, desk, studio cameras
+STX = 4000.0
+floor_tex('StFloor', 60, 40, tex_mat('stfloor', 'w_tiles.png', 0.2), (STX, 0, 0.01), 5)
+STF = MATS['stfloor']
+box('StBack', (60, 1, 26), (STX, 16, 13), mat('stback', '#141428', 0.7))
+noshadow(tex_plane('StLED', 30, 16.9, tex_mat('stled', 'tv_lucky.png', 0.3, emit=1.6), (STX, 15.4, 11)))
+noshadow(tex_plane('StSign', 14, 3.5, tex_mat('ststg', 's_studio.png', 0.4, emit=1.0), (STX - 22, 15.4, 18)))
+for sx in (-1, 1):
+    for k in range(5): rbox('StLight', (0.8, 0.8, 0.8), (STX + sx * (8 + k * 4), 12, 24), mat('stlamp', '#FFF6E0', 0.3, '#FFF6E0', 6.0), None, 0.1)
+rbox('StDesk', (14, 4, 3.6), (STX, 4, 1.8), mat('stdesk', '#E2382E', 0.4), None, 0.1); rbox('StDeskT', (14.4, 4.4, 0.3), (STX, 4, 3.75), mat('stdeskt', '#FAFAFA', 0.2), None, 0.05)
+for sx in (-1, 1):
+    cam_ = empty('StCam', (STX + sx * 12, -14, 0), rot=(0, 0, sx * 0.4))
+    for k in range(3): box('Tri', (0.2, 0.2, 5.6), (0.6 * math.cos(k * 2.1), 0.6 * math.sin(k * 2.1), 2.8), mat('steel', '#5A606E', 0.4), cam_)
+    rbox('CamBody', (1.6, 3, 1.6), (0, 0, 6.2), mat('cambody', '#2B2B33', 0.4), cam_, 0.1); obj_from(CYL, 'CamLens', (0, -1.8, 6.2), cam_, mat('lens', '#14141A', 0.1), (0.6, 0.6, 1.0), (math.radians(90), 0, 0))
+    rbox('CamRed', (0.3, 0.1, 0.3), (0.5, -1.55, 6.9), mat('camred', '#FF2A2A', 0.3, '#FF2A2A', 8.0), cam_, 0.05)
+for k in range(3): box('StAud', (40, 3, 1.2 + k * 1.2), (STX, -22 - k * 3, 0.6 + k * 0.6), mat('staud', '#3A2A4A', 0.7))

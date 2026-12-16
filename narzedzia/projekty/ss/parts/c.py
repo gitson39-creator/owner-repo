@@ -102,6 +102,13 @@ def kid(name, shirt, pants, s=1.0, hair='swoop', hairc='#5A3A22', front=None, sl
     elif hair == 'bob': hair_bob(neck, hm)
     if 'glasses' in extra: glasses(neck)
     if 'beard' in extra: beard_long(neck, hm)
+    if 'shades' in extra:
+        sm2 = mat('shades', '#141418', 0.15)
+        for gx in (-0.27, 0.27): rbox('Shade', (0.44, 0.06, 0.26), (gx, -0.66, HZ + 0.1), sm2, neck, 0.06)
+        rbox('ShBr', (0.2, 0.06, 0.06), (0, -0.66, HZ + 0.17), sm2, neck, 0.02)
+    if 'stache' in extra:
+        sm3 = mat('stache', '#8A8A90', 0.7)
+        for sx in (-1, 1): rbox('Stache', (0.34, 0.1, 0.12), (sx * 0.17, -0.665, HZ - 0.1), sm3, neck, 0.05, rot=(0, math.radians(sx * -14), 0))
     if 'phones' in extra:
         pmh = mat('phones', '#1E1E24', 0.4)
         rbox('PhBand', (1.5, 0.22, 0.16), (0, 0.15, 0.08), pmh, neck, 0.06)
@@ -120,6 +127,10 @@ def kid(name, shirt, pants, s=1.0, hair='swoop', hairc='#5A3A22', front=None, sl
         rbox('NCBand', (1.32, 1.32, 0.28), (0, 0, 0.0), mat('fur', '#FAFAFA', 0.9), cap, 0.1)
         strand('NCCone', cap, rm, (0, 0.05, 0.1), 1.2, 1.2, 1.3, -40, 0, 0)
         obj_from(SPH, 'Pom', (0, 0.88, 0.95), cap, mat('fur', '#FAFAFA', 0.9), (0.22, 0.22, 0.22))
+    elif hat == 'top':
+        cap = empty(name + '_cap', (0, 0, HZ + 0.5), neck); bk = mat('tophat', '#141418', 0.4)
+        obj_from(CYL, 'TBrim', (0, 0, 0.05), cap, bk, (0.95, 0.95, 0.08)); obj_from(CYL, 'TCrown', (0, 0, 0.75), cap, bk, (0.62, 0.62, 1.35))
+        obj_from(CYL, 'TBand', (0, 0, 0.25), cap, mat('mgoldb', '#E8B830', 0.3, metal=0.8), (0.64, 0.64, 0.22))
     elif hat == 'grad':
         cap = empty(name + '_cap', (0, 0, HZ + 0.52), neck); bk = mat('gradblk', '#1C1C22', 0.5)
         obj_from(HEAD, 'GCrown', (0, 0, 0.0), cap, bk, (1.06, 1.06, 0.3)); rbox('GBoard', (1.7, 1.7, 0.08), (0, 0, 0.2), bk, cap, 0.02, rot=(0, 0, math.radians(8)))
