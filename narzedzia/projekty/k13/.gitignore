@@ -5,3 +5,6 @@ faces/
 __pycache__/
 *.log
 music.wav
+frames
+work/
+*.mp4
