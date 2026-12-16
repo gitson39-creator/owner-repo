@@ -942,3 +942,13 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - finish.sh: sam loudnorm dawał −11,2 LUFS, więc doszedł pomiar ebur128, gain i alimiter (×2), cel −8,6 → wychodzi −9,2 (wzorzec −8,9).
 - Metryki vs wzorzec: sat 0,225/0,199; lum 0,687/0,643; edge 0,053/0,085; dark 0/0,091. Nasz film jest jaśniejszy i ma mniej detalu, bo brak czarnych strojów i gęstego tła. Następna runda: ciemniejsze stroje/tła, więcej detali w scenach.
 - Uwaga: waiter na „RENDER DONE” musi liczyć wystąpienia (q.out jest dopisywany, stara linia daje fałszywy sygnał).
+
+## 2026-12-16: SKIP REMOTE oceniony „jest okej”. Zlecenie: „daj teraz po 3 pomysly na filmy roblox i kreskowka”. Podane, czekam na wybór, nie zaczynam:
+- ROBLOX (styl RAINBOW: magiczny gadżet → eskalacja → koszt/zwrot):
+  1. THE VOLUME KNOB: pokrętło głośności do wszystkiego (wycisza nauczycielkę, mamę, budzik; podkręca szept zakochanej). Ścisza cały świat i nie słyszy lodziarza. Zwrot: mama skręca jego głośność do zera, napisy znikają.
+  2. THE COPY-PASTE GLOVES: lewa rękawica kopiuje, prawa wkleja (pizza ×100, kieszonkowe, kopia do szkoły). Kopie robią kolejne kopie, miasto pełne Maxów. Zwrot: oryginał musi udowodnić, że nie jest kopią.
+  3. THE PRICE TAG GUN: metka nadaje cenę i wszystko da się sprzedać (prace domowe, szkoła, poniedziałki, Księżyc). Zwrot: mama nakleja na niego „FREE”.
+- KRESKÓWKA (prawdziwe fakty):
+  1. Maraton olimpijski 1904 (St. Louis): Lorz jechał autem ~11 mil, zwycięzca Hicks dostawał strychninę z brandy, Kubańczyk Carvajal zjadł zgniłe jabłka, zdrzemnął się i był 4.
+  2. Timothy Dexter: wysłał ogrzewacze do łóżek na Karaiby (sprzedane jako chochle do melasy), węgiel do Newcastle (strajk górników). Upozorował własny pogrzeb. W książce bez interpunkcji dodał stronę samych znaków.
+  3. Niedźwiedź Byrona (Cambridge 1807): psów nie wolno było trzymać, więc Byron trzymał oswojonego niedźwiedzia, bo regulamin nie zakazywał niedźwiedzi.
