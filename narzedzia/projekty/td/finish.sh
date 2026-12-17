@@ -15,6 +15,6 @@ ffmpeg -v error -y -i work/mix.wav -af "volume=${G}dB,alimiter=limit=0.89:attack
 done
 ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -i work/mix.wav -frames:v $N \
   -vf "scale=1080:1920:flags=lanczos,subtitles=work/subs.ass:fontsdir=/root/.fonts" \
-  -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -t $END -movflags +faststart out/sister_sold.mp4
-ffmpeg -hide_banner -nostats -i out/sister_sold.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:|LRA:" | tail -2
-ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/sister_sold.mp4
+  -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -t $END -movflags +faststart out/twin_dog.mp4
+ffmpeg -hide_banner -nostats -i out/twin_dog.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:|LRA:" | tail -2
+ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/twin_dog.mp4
