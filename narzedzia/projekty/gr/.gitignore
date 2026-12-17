@@ -8,3 +8,5 @@ work/st*.log
 work/*.log
 work/*.out
 t_build.py
+work/mix.wav
+work/subs.ass
