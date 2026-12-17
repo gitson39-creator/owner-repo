@@ -992,3 +992,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 17.12 ~18:00 UTC — ZLECENIE: „jak skonczysz to zrob jeszcze 3 roblox” → po td i k14 zrobić Roblox nr 3 GROUNDED FOR 100 YEARS (projekt narzedzia/projekty/gr, ten sam pipeline co td/ss, głos Scruffy).
 
 - 17.12 18:28 UTC — UŻYTKOWNIK: „nie odpowiadam na pytania” = MASZ ZGODĘ NA WSZYSTKO. Nigdy nie pytać, nie czekać na akceptację — decydować samemu i działać dalej (wyjątki stałe: nie drukować/commitować klucza EL, nie używać Kokoro, nic na Macu użytkownika).
+- 17.12 19:50 UTC — td MY TWIN IS A DOG GOTOWY: twin_dog.mp4 (60,5 s, -9,4 LUFS, 34 MB), wysłany. Następny: k14 stille+render, potem gr.
