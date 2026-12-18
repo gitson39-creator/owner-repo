@@ -993,3 +993,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 
 - 17.12 18:28 UTC — UŻYTKOWNIK: „nie odpowiadam na pytania” = MASZ ZGODĘ NA WSZYSTKO. Nigdy nie pytać, nie czekać na akceptację — decydować samemu i działać dalej (wyjątki stałe: nie drukować/commitować klucza EL, nie używać Kokoro, nic na Macu użytkownika).
 - 17.12 19:50 UTC — td MY TWIN IS A DOG GOTOWY: twin_dog.mp4 (60,5 s, -9,4 LUFS, 34 MB), wysłany. Następny: k14 stille+render, potem gr.
+- 18.12 03:08 UTC — k14: stille OK po poprawkach s12/s15; pełny render qk.sh (NOSTILLS=1) wystartował 03:08, N=2081 klatek. Potem gr.
