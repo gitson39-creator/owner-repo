@@ -346,7 +346,7 @@ def s12(lt, d):
         exseq(HARO, t, [(td, 'laugh'), (TP('to meet'), 'happy')])
     a = R_('s12', 'trunk', off=-0.15); b = R_('s12', 'drove', off=-0.1); c_ = R_('s12', 'to meet', off=-0.15)
     cp = lambda: CAR.location + Vector((0, 0, 1.2))
-    camseq(lt, [(0.0, ORBIT(lambda: car_at(0) + Vector((0.2, -2.3, 1.3)), 2.6, 100, 15, 0.6, 68, 0.06, 0.0, rmin=2.0)),
+    camseq(lt, [(0.0, ORBIT(lambda: car_at(0) + Vector((0.0, -2.6, 1.3)), 3.6, -75, 12, 1.0, 66, 0.05, 0.0, rmin=3.0)),
                 (a, ORBIT(lambda: car_at(0) + Vector((0, -2.0, 0.9)), 1.6, 60, -20, 0.6, 64, 0.1, a, rmin=1.3)),
                 (b, lambda lt_: (CAR.location + Vector((-4.5, -3.5 + 1.2 * (lt_ - b), 1.4)), CAR.location + Vector((0, 0.5, 1.0)), 64)),
                 (c_, lambda lt_: (CAR.location + Vector((-2.2, 4.5 - 0.5 * (lt_ - c_), 1.8)), CAR.location + Vector((-0.4, 0.2, 1.3)), 62))])
@@ -395,7 +395,7 @@ def s15(lt, d):
     crowd_place(pts, t, lambda k, p: 180 + 10 * math.sin(k), phones=t > tw - 0.1); set_face(_crowd_head, 'happy' if int(t * 2) % 2 else 'grin')
     a = R_('s15', 'museum', 2, off=-0.2); b = R_('s15', 'where anyone', off=-0.15)
     cc = CASE + Vector((0, 0, 1.0))
-    camseq(lt, [(0.0, LINE(cc + Vector((0.4, -0.9, 0.5)), cc + Vector((0.1, -0.55, 0.3)), cc + Vector((0, 0, -0.08)), cc + Vector((0, 0, -0.08)), 0.0, a, 60, 52)),
+    camseq(lt, [(0.0, LINE(cc + Vector((0.5, -4.2, 1.2)), cc + Vector((0.2, -3.3, 1.0)), cc + Vector((0, 0.8, 1.1)), cc + Vector((0, 0.8, 1.0)), 0.0, a, 66, 60)),
                 (a, LINE(SJ + Vector((-3.5, -3.2, 2.6)), SJ + Vector((-2.2, -2.2, 2.2)), SJ + Vector((0, 3.0, 2.4)), SJ + Vector((0, 3.0, 2.6)), a, b, 70, 64)),
                 (b, ORBIT(lambda: cc + Vector((0, -1.0, 0.4)), 3.0, -20, 18, 0.6, 72, 0.06, b, rmin=2.4))])
 
