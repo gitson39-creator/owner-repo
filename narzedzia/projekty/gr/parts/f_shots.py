@@ -65,12 +65,12 @@ def s08(t, d):
         j = abs(math.sin(t * 6 + k)) * 0.8
         stand(kd, pts[k] + V((0, 0, j)), hto(pts[k], V((GF - 6.5, -15, 0))), 'grin', armL=-150 if k == 1 else -40, armR=-150 if k != 1 else -40)
     u = (t * 0.9) % 1.0; a_, b_ = pts[int(t * 0.9) % 3], pts[(int(t * 0.9) + 1) % 3]; BALL.location = a_.lerp(b_, u) + V((0, 0, 4.5 + 4 * math.sin(math.pi * u)))
-    lk(V((GF - 3.6, 8.5, Z2 + 6.2)), V((GF - 4.2, 7.2, Z2 + 5.9)), V((GF - 6.6, -15, 3.0)), V((GF - 6.6, -15, 3.2)), 44, t, d)
+    lk(V((GF - 2.6, 7.6, Z2 + 5.4)), V((GF - 3.0, 6.4, Z2 + 5.2)), V((GF - 7.2, -15, 3.0)), V((GF - 7.2, -15, 3.2)), 44, t, d)
 shot(8, s08, 'friends')
 def s09(t, d):
     at_win(LEOPJ, 'cry', s=1.05)
     for k, kd in enumerate(KIDS[:4]):
-        p = walk(kd, (GF - 26 + 3.2 * k, -27.4 + 0.8 * (k % 2), 0.36), (GF + 20, -27.4 + 0.8 * (k % 2), 0.36), 6.0, t, 'happy', ph=k)
+        p = walk(kd, (GF - 16 + 3.2 * k, -27.4 + 0.8 * (k % 2), 0.36), (GF + 20, -27.4 + 0.8 * (k % 2), 0.36), 3.0, t, 'happy', ph=k)
         kd['root'].scale = (1.15,) * 3
         h = kd['root'].rotation_euler.z; PACKS[k].location = V(kd['root'].location) - fvec(h) * 0.95 * 1.15 + V((0, 0, 3.0 * 1.15)); PACKS[k].rotation_euler = (0, 0, h)
     lk(V((GF + 10, -42, 4.4)), V((GF + 8, -40, 4.8)), V((GF - 6, -24, 5.5)), V((GF - 6, -20, 6.5)), 42, t, d)
@@ -82,18 +82,18 @@ shot(10, s10, 'pj')
 def s11(t, d):
     inside(); u = smooth(clamp((t - 0.2) / 0.8))
     PIZZA.location = V((GF - 16.2 + 3.0 * u, 5.0, Z2 + 0.06)); PIZZA.rotation_euler = (math.radians(-90), 0, t * 0.5)
-    stand(LEOPJ, (GF - 10.5, 3.6, Z2), H_W + 0.4, 'shock' if u > 0.6 else 'skeptic'); LEOPJ['root'].scale = (1.1,) * 3
-    lk(V((GF - 11.5, 3.0, Z2 + 1.2)), V((GF - 12.0, 3.4, Z2 + 1.0)), V((GF - 15.2, 5.0, Z2 + 0.3)), V((GF - 14.4, 5.0, Z2 + 0.2)), 44, t, d)
+    stand(LEOPJ, (GF - 12.0, 2.2, Z2), H_W + 0.5, 'shock' if u > 0.6 else 'skeptic'); LEOPJ['root'].scale = (1.1,) * 3
+    lk(V((GF - 7.0, 5.8, Z2 + 4.2)), V((GF - 7.6, 5.6, Z2 + 3.8)), V((GF - 14.0, 4.0, Z2 + 1.4)), V((GF - 13.6, 4.2, Z2 + 1.0)), 46, t, d)
 shot(11, s11, 'pizza')
 def s12(t, d):
-    inside(); stand(LEOPJ, (GF - 9, 4.0, Z2), H_S + 0.3, 'skeptic', armR=-120, armL=-20); LEOPJ['root'].scale = (1.1,) * 3
+    inside(); stand(LEOPJ, (GF - 7.5, 4.0, Z2), H_N - 0.3, 'skeptic', armR=-120, armL=-20); LEOPJ['root'].scale = (1.1,) * 3
     in_hand(PIZZA, LEOPJ, 'R', local=(0, -0.9, -2.6), rot=(0, math.radians(8 * math.sin(t * 10)), math.radians(90)))
-    cam_on(LEOPJ, 7.5, 40, yaw=-30, dz=0.0, tdz=-0.8, t=t, d=d, amt=0.05)
+    cam_on(LEOPJ, 7.4, 46, yaw=-20, dz=0.0, tdz=-1.6, t=t, d=d, amt=0.05)
 shot(12, s12, 'flat')
 # ---- 13-15 job: lemonade stand
 def s13(t, d):
-    inside(); stand(LEOPJ, (GF - 6, 6.0, Z2), H_S, 'worried', armR=-150, armL=-30, tilt=8, roll=-6); LEOPJ['root'].scale = (1.15,) * 3
-    cam_on(LEOPJ, 7.0, 40, yaw=20, dz=0.3, tdz=-0.4, t=t, d=d, amt=0.06)
+    inside(); stand(LEOPJ, (GF - 7, 3.6, Z2), H_N, 'worried', armR=-150, armL=-30, tilt=8, roll=-6); LEOPJ['root'].scale = (1.15,) * 3
+    cam_on(LEOPJ, 6.6, 42, yaw=15, dz=0.3, tdz=-0.4, t=t, d=d, amt=0.06)
 shot(13, s13, 'job')
 def lemon_on():
     LEMSIGN.location = V((WA[0], -0.85, Z2 + 0.25)); LEMSIGN.rotation_euler = (0, 0, 0)
@@ -143,14 +143,14 @@ def s19(t, d):
 shot(19, s19, 'priest')
 def s20(t, d):
     at_win(LEOTUX, 'worried'); stand(MOM, (WA[0] + 1, -9.0, 0), H_N + 0.15, 'angry', armL=-150 + 10 * math.sin(t * 14), armR=-150 - 10 * math.sin(t * 14), tilt=-18)
-    cam_on(MOM, 8.5, 46, yaw=28, dz=-2.2, tdz=2.2, t=t, d=d, amt=0.04)
+    lk(V((WA[0] + 4.0, -18.5, 4.2)), V((WA[0] + 3.4, -16.5, 4.4)), V((WA[0] + 0.5, 0, 8.6)), V((WA[0] + 0.5, 0, 8.8)), 42, t, d)
 shot(20, s20, 'still_gr')
 # ---- 21-23 the baby
 CRIBP = V((GF - 4.0, 7.0, Z2))
 def s21(t, d):
     inside(); CRIB.location = CRIBP; lie(BABY, CRIBP + V((0, 0, 2.0)), H_S + math.pi / 2, 'smile', armL=-120 + 20 * math.sin(t * 9), armR=-60)
     stand(LEOTUX, CRIBP + V((-3.2, 0.6, 0)), H_E + 0.4, 'hearts'); stand(BRIDE, CRIBP + V((3.2, 0.8, 0)), H_W - 0.4, 'hearts')
-    lk(V((GF - 4.0, -1.0, Z2 + 6.5)), V((GF - 4.0, 0.0, Z2 + 6.0)), CRIBP + V((0, 0, 2.6)), CRIBP + V((0, 0, 2.6)), 46, t, d)
+    lk(V((GF - 4.0, 1.0, Z2 + 6.4)), V((GF - 4.0, 1.6, Z2 + 6.0)), CRIBP + V((0, 0, 2.4)), CRIBP + V((0, 0, 2.4)), 64, t, d)
 shot(21, s21, 'baby')
 def s22(t, d):
     inside(); SCRIB.location = PROP_HOME['Scribble'][0]; k = clamp(t / 0.8); SCRIB.scale = (max(0.05, k), 1, max(0.05, k))
@@ -160,9 +160,9 @@ def s22(t, d):
 shot(22, s22, 'drew')
 def s23(t, d):
     inside(); SCRIB.location = PROP_HOME['Scribble'][0]
-    sit(BABY, (GF - 14.2, 12.0, Z2 + 0.1), H_S + 0.6, 'cry', armL=-30, armR=-30)
-    stand(LEOTUX, (GF - 10.5, 7.5, Z2), hto((GF - 10.5, 7.5), (GF - 14.2, 12.0)), 'angry', armR=-150 + 15 * math.sin(t * 16), armL=-20)
-    lk(V((GF - 9.2, 4.0, Z2 + 3.4)), V((GF - 9.8, 5.2, Z2 + 3.0)), V((GF - 13.2, 11.0, Z2 + 1.6)), V((GF - 13.6, 11.4, Z2 + 1.4)), 44, t, d)
+    sit(BABY, (GF - 7.5, 12.0, Z2 + 0.1), H_S - 0.5, 'cry', armL=-30, armR=-30)
+    stand(LEOTUX, (GF - 9.8, 8.6, Z2), hto((GF - 9.8, 8.6), (GF - 7.5, 12.0)), 'angry', armR=-150 + 15 * math.sin(t * 16), armL=-20)
+    lk(V((GF - 3.8, 3.2, Z2 + 5.0)), V((GF - 4.2, 4.0, Z2 + 4.8)), V((GF - 8.4, 10.6, Z2 + 2.4)), V((GF - 8.4, 10.6, Z2 + 2.2)), 50, t, d)
 shot(23, s23, 'baby_gr')
 # ---- 24-28 year fifty: beard, dogs, president, letter
 def s24(t, d):
@@ -183,11 +183,11 @@ def s26(t, d):
 shot(26, s26, 'pres')
 shot(27, None, 'ui_letter', ui=True)
 def s28(t, d):
-    stand(MOMOLD, MAILBOX + V((0.2, -2.6, 0)), H_N - 0.25, 'angry', armR=-100, armL=-10)
+    stand(MOMOLD, MAILBOX + V((-2.6, -0.8, 0)), H_E + 0.3, 'angry', armR=-100, armL=-10)
     LETTER.location = MAILBOX + V((0.0, -1.1, 4.0)); LETTER.rotation_euler = (0, 0, 0); LETTER.scale = (0.7, 0.7, 0.7)
     if t > 0.25:
         STAMP.location = MAILBOX + V((0.0, -1.25, 4.0)); sc = max(0.7, 1.4 - (t - 0.25) / 0.09 * 0.7) * 0.75; STAMP.scale = (sc, sc, sc); STAMP.rotation_euler = (0, math.radians(-12), 0)
-    look(MAILBOX + V((-1.5, -7.0, 4.6)), MAILBOX + V((0, -1, 4.0)), 40)
+    look(MAILBOX + V((1.2, -8.5, 4.6)), MAILBOX + V((-0.9, -0.8, 3.8)), 44)
 shot(28, s28, 'sent_back')
 # ---- 29-32 year ninety/hundred: town, cake, alarm, news
 CAKEP = V((WA[0], -9.0, 0))
@@ -243,17 +243,17 @@ def s35(t, d):
     p = walk(LEO110, (DA[0], 1.0, 0), (DA[0] + 0.5, -9.0, 0), 3.2, t, 'happy', armR=-60)
     in_hand(CANE, LEO110, 'R', local=(0, -0.6, -1.9), rot=(0, 0, 0))
     for k, kd in enumerate(KIDS):
-        q = V((DA[0] - 9 + 3.0 * (k % 7), -14 - 3 * (k // 7), 0)); j = abs(math.sin(t * 7 + k)) * 0.6
+        q = V((DA[0] + [-9, -6.5, -4, 4.5, 7, 9.5][k % 6], -12 - 3 * (k // 6), 0)); j = abs(math.sin(t * 7 + k)) * 0.6
         stand(kd, q + V((0, 0, j)), hto(q, p), 'stars', armL=-160, armR=-160)
     for k, o in enumerate(CONF):
         f = (t * 0.5 + k / 30) % 1.0; o.location = V((DA[0] - 8 + 16 * ((k * 0.37) % 1.0), -12 + 8 * ((k * 0.61) % 1.0), 14 - 13 * f)); o.rotation_euler = (t * 5 + k, t * 3, k)
-    lk(V((DA[0] + 4, -24, 5.2)), V((DA[0] + 3, -20, 5.0)), V((DA[0], -4, 4.0)), V((DA[0], -6, 4.0)), 44, t, d)
+    lk(V((DA[0] + 1.5, -27, 7.0)), V((DA[0] + 1.2, -24, 6.6)), V((DA[0], -4, 3.6)), V((DA[0], -6, 3.6)), 46, t, d)
 shot(35, s35, 'walkout')
 SUNP = V((DA[0] + 30, -110, 70))
 def s36(t, d):
     p = V((DA[0] + 0.5, -9.0, 0)); stand(LEO110, p, hto(p, SUNP) * 0 + 0.25, 'stars', armL=-20, armR=-60, tilt=-28)
     in_hand(CANE, LEO110, 'R', local=(0, -0.6, -1.9), rot=(0, 0, 0)); SUNB.location = SUNP
-    if t < d * 0.5: look(p + V((-2.2, 4.5, 2.0)), p + V((6, -26, 18)), 52)
+    if t < d * 0.5: look(p + V((-3.0, 6.0, 3.0)), p + V((4, -30, 14)), 60)
     else: cam_on(LEO110, 6.0, 40, yaw=-15, dz=-2.0, tdz=0.6, t=t, d=d, amt=0.03)
 shot(36, s36, 'sun')
 def s37(t, d):
@@ -262,8 +262,8 @@ def s37(t, d):
         rr = random.Random(k); o.location = V((GF - 13 + rr.uniform(0, 11), rr.uniform(2, 12), Z2 + 0.3)); o.rotation_euler = (0, 0, rr.uniform(0, 3))
     PIZZA.location = V((GF - 9, 9, Z2 + 0.08)); PIZZA.rotation_euler = (math.radians(-90), 0, 0.4)
     stand(MOMOLD, (GF - 11.5, 4.5, Z2), H_N + 0.6 * math.sin(t * 2.2), 'shock' if t < d * 0.6 else 'angry', armL=-60, armR=-60)
-    stand(LEO110, (GF - 5.5, 3.0, Z2), H_W - 0.4, 'worried')
-    lk(V((GF - 3.5, -0.5, Z2 + 7.5)), V((GF - 4.0, 0.2, Z2 + 7.0)), V((GF - 9, 7, Z2 + 1.5)), V((GF - 10, 6, Z2 + 2.5)), 50, t, d)
+    stand(LEO110, (GF - 2.8, 8.5, Z2), H_W - 0.3, 'worried')
+    lk(V((GF - 2.0, 1.2, Z2 + 7.6)), V((GF - 2.4, 1.6, Z2 + 7.2)), V((GF - 9, 7.5, Z2 + 1.0)), V((GF - 10, 6.5, Z2 + 2.0)), 54, t, d)
 shot(37, s37, 'mess')
 def s38(t, d):
     inside(); door_open(1.0); stand(MOMOLD, (GF - 11.5, 4.5, Z2), H_E + 0.5, 'angry', armR=-90 + 6 * math.sin(t * 20), armL=-10)

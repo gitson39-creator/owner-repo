@@ -34,9 +34,9 @@ wall('RinB', (15.4, 0.2, 7), (GF - 8, 13.6, 10.5), RIN); wall('RinL', (0.2, 13.4
 wall('RinF1', (WA[0] - WA[2] / 2 - (GF - 15.7), 0.2, 7), ((GF - 15.7 + WA[0] - WA[2] / 2) / 2, 0.36, 10.5), RIN)
 wall('RinF2', (GF - 0.3 - (WA[0] + WA[2] / 2), 0.2, 7), ((GF - 0.3 + WA[0] + WA[2] / 2) / 2, 0.36, 10.5), RIN)
 Z2 = 7.0
-rbox('BedF', (5.2, 8, 1.2), (GF - 12.6, 9.0, Z2 + 0.6), mat('bedwood', '#E8E0D4', 0.6), None, 0.05)
-rbox('BedM', (5.0, 7.6, 0.8), (GF - 12.6, 9.0, Z2 + 1.5), mat('blanket', '#3E78D8', 0.7), None, 0.1)
-rbox('BedP', (3.6, 1.6, 0.6), (GF - 12.6, 12.0, Z2 + 2.1), WHITE, None, 0.2)
+rbox('BedF', (4.6, 7.0, 1.2), (GF - 12.7, 10.1, Z2 + 0.6), mat('bedwood', '#E8E0D4', 0.6), None, 0.05)
+rbox('BedM', (4.4, 6.6, 0.8), (GF - 12.7, 10.1, Z2 + 1.5), mat('blanket', '#3E78D8', 0.7), None, 0.1)
+rbox('BedP', (3.2, 1.4, 0.6), (GF - 12.7, 12.6, Z2 + 2.1), WHITE, None, 0.2)
 rbox('Desk2', (5, 2.6, 0.3), (GF - 3.2, 11.8, Z2 + 3.2), mat('deskw', '#F2F0EA', 0.5), None, 0.04)
 for dx in (-2.2, 2.2): box('DLeg2', (0.3, 2.4, 3.1), (GF - 3.2 + dx, 11.8, Z2 + 1.55), mat('deskw', '#F2F0EA', 0.5))
 for i, (px, png) in enumerate([(GF - 9.5, 'w_poster1.png'), (GF - 5.5, 'w_poster3.png')]): noshadow(tex_plane('PosterG', 2.4, 3.2, tex_mat('gposter%d' % i, png, 0.6), (px, 13.45, Z2 + 4.6)))
