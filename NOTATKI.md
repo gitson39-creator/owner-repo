@@ -996,3 +996,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - 18.12 03:08 UTC — k14: stille OK po poprawkach s12/s15; pełny render qk.sh (NOSTILLS=1) wystartował 03:08, N=2081 klatek. Potem gr.
 - 18.12 05:39 UTC — k14 MÓZG EINSTEINA GOTOWY: einstein_brain.mp4 (69,3 s, re-encode 9,5 Mb/s → 83 MB), wysłany. Następny: gr stille+render.
 - 18.12 05:54 UTC — gr: stille v1–v4, poprawione kadry (łóżko przesunięte od drzwi, postacie we wnętrzu twarzą na +Y, kamery w pokoju, mama przy skrzynce z boku, korytarz w tłumie). Pełny render q.sh od 05:54 (1778 klatek).
+- 18.12 08:30 UTC — gr GROUNDED FOR 100 YEARS GOTOWY: grounded.mp4 (59,3 s, 31 MB), wysłany. Wszystkie zlecenia (td, k14, gr) zakończone.
