@@ -373,7 +373,7 @@ def s15(lt, d):
     MIC.pose(CHAIR_B, 0, t, sit=1.0, jump=seat_j(MIC), armL=(50, 15, 40), armR=(55 + 95 * u2, 15, 40 - 30 * u2), head=(0, 6 * math.sin(t * 3), 0))
     exseq(MIC, t, [(0, 'happy'), (tc, 'mystic'), (t2, 'smug'), (ts - 0.1, 'worried')])
     for k, o in enumerate(QMARK[:2]):
-        if t > t2: f = smooth((t - t2 - 0.15 * k) / 0.3); o.location = (CL1 if k == 0 else CL2) + Vector((0, 0.15, 0.85 + 0.1 * f + 0.03 * math.sin(t * 5 + k))); o.scale = (0.55 * f, 0.55 * f, 0.55 * f)
+        if t > t2: f = smooth((t - t2 - 0.15 * k) / 0.3); o.location = (CL1 if k == 0 else CL2) + Vector((0, 0.15, 0.85 + 0.1 * f + 0.03 * math.sin(t * 5 + k))); o.scale = (0.2 * 0.8 * f + 1e-4, 0.25 * 0.8 * f + 1e-4, 1)
     a = R_('s15', 'craziest', off=-0.12); b = R_('s15', 'two', 3, off=-0.12)
     camseq(lt, [(0.0, LINE(SB + Vector((1.6, -2.4, 1.8)), SB + Vector((0.9, -1.9, 1.5)), TABLE_B + Vector((0, 0.4, 0.9)), TABLE_B + Vector((0, 0.5, 1.0)), 0.0, a, 66, 60)),
                 (a, ORBIT(HD(MIC), 1.5, 20, -15, 0.1, 60, 0.1, a, rmin=1.15)),
