@@ -244,7 +244,7 @@ def s35(t, d):
 shot(35, s35, 'myfam')
 def s36(t, d):
     fam_stand(); stand(MAXV, MAXE, hto(MAXE, FAMP[2]), 'shock')
-    cam_on(MOMOLD, 4.2, 40, yaw=-12, dz=0.2, t=t, d=d, amt=0.08)
+    cam_on(MOMOLD, 4.2, 40, yaw=-60, dz=0.2, t=t, d=d, amt=0.08)
 shot(36, s36, 'older')
 def s37(t, d):
     fam_stand('happy'); stand(MAXV, MAXE, hto(MAXE, FAMP[2]), 'shock')
@@ -259,7 +259,7 @@ def s38(t, d):
 shot(38, s38, 'kidnew')
 def s39(t, d):
     fam_stand(); stand(BRO, FAMP[2], hto(FAMP[2], MAXE), 'happy', armL=-20, armR=-150 + 15 * math.sin(t * 10))
-    lk(V((SX + 2.2, -19.9, 4.6)), V((SX + 2.0, -20.2, 4.5)), V((SX + 0.4, -22.6, 3.0)), V((SX + 0.4, -22.6, 3.0)), 40, t, d)
+    lk(V((SX + 2.8, -19.6, 5.6)), V((SX + 2.6, -19.8, 5.5)), V((SX + 0.4, -22.6, 3.2)), V((SX + 0.4, -22.6, 3.2)), 42, t, d)
 shot(39, s39, 'brother')
 def s40(t, d):
     fam_stand(); stand(MAXV, MAXE, hto(MAXE, FAMP[2]), 'worried')
