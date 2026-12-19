@@ -193,7 +193,7 @@ def s05(lt, d):
     u = smooth((t - tj + 0.2) / 0.3)
     MICS.pose(MSP, -20, t, armL=(90 * u + 20, 40 + 40 * u, 20), armR=(90 * u + 20, 40 + 40 * u, 20), head=(0, -8 * u, 0), jump=0.08 * math.sin(clamp((t - tj + 0.2) / 0.3) * math.pi))
     exseq(MICS, t, [(0, 'smug'), (tj - 0.2, 'laugh')])
-    camseq(lt, [(0.0, LINE(POSTER_P + Vector((0.2, -2.4, 1.6)), POSTER_P + Vector((0.6, -2.8, 1.5)), POSTER_P + Vector((0.1, 0, 1.6)), POSTER_P + Vector((0.6, 0, 1.4)), 0.0, d, 56, 64))])
+    camseq(lt, [(0.0, LINE(POSTER_P + Vector((0.4, -2.6, 1.6)), POSTER_P + Vector((0.8, -3.3, 1.5)), POSTER_P + Vector((0.4, 0, 1.5)), POSTER_P + Vector((0.75, -0.2, 1.3)), 0.0, d, 60, 66))])
 
 # ===================================================================== S06 the show: razor blades, light bulbs, dinner plates; people paid
 SHOWP = STG + Vector((0, -0.7, 0))
@@ -373,7 +373,7 @@ def s15(lt, d):
     MIC.pose(CHAIR_B, 0, t, sit=1.0, jump=seat_j(MIC), armL=(50, 15, 40), armR=(55 + 95 * u2, 15, 40 - 30 * u2), head=(0, 6 * math.sin(t * 3), 0))
     exseq(MIC, t, [(0, 'happy'), (tc, 'mystic'), (t2, 'smug'), (ts - 0.1, 'worried')])
     for k, o in enumerate(QMARK[:2]):
-        if t > t2: f = smooth((t - t2 - 0.15 * k) / 0.3); o.location = (CL1 if k == 0 else CL2) + Vector((0, 0, 0.5 + 0.15 * f + 0.03 * math.sin(t * 5 + k))); o.scale = (f, f, f)
+        if t > t2: f = smooth((t - t2 - 0.15 * k) / 0.3); o.location = (CL1 if k == 0 else CL2) + Vector((0, 0.15, 0.85 + 0.1 * f + 0.03 * math.sin(t * 5 + k))); o.scale = (0.55 * f, 0.55 * f, 0.55 * f)
     a = R_('s15', 'craziest', off=-0.12); b = R_('s15', 'two', 3, off=-0.12)
     camseq(lt, [(0.0, LINE(SB + Vector((1.6, -2.4, 1.8)), SB + Vector((0.9, -1.9, 1.5)), TABLE_B + Vector((0, 0.4, 0.9)), TABLE_B + Vector((0, 0.5, 1.0)), 0.0, a, 66, 60)),
                 (a, ORBIT(HD(MIC), 1.5, 20, -15, 0.1, 60, 0.1, a, rmin=1.15)),
