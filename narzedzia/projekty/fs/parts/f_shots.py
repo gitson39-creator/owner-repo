@@ -258,7 +258,7 @@ def s38(t, d):
     lk(V((SX + 3.0, -19.6, 7.0)), V((SX + 2.8, -19.8, 6.8)), V((SX + 0.3, -23.2, 2.8)), V((SX + 0.3, -23.2, 2.8)), 46, t, d)
 shot(38, s38, 'kidnew')
 def s39(t, d):
-    fam_stand(); stand(BRO, FAMP[2], hto(FAMP[2], MAXE), 'happy', armL=-20, armR=-150 + 15 * math.sin(t * 10))
+    fam_stand(); stand(BRO, FAMP[2], hto(FAMP[2], MAXE), 'happy', armR=-20, armL=-150 + 15 * math.sin(t * 10))
     lk(V((SX + 2.8, -19.6, 5.6)), V((SX + 2.6, -19.8, 5.5)), V((SX + 0.4, -22.6, 3.2)), V((SX + 0.4, -22.6, 3.2)), 42, t, d)
 shot(39, s39, 'brother')
 def s40(t, d):
