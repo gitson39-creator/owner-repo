@@ -255,11 +255,11 @@ shot(37, s37, 'bald')
 def s38(t, d):
     fam_stand(); stand(MAXV, MAXE, hto(MAXE, FAMP[2]), 'shock')
     stand(MOMOLD, FAMP[0], hto(FAMP[0], MAXE), 'neutral', armR=-20, sideR=25)
-    lk(V((SX + 6.8, -22.4, 7.4)), V((SX + 6.4, -22.6, 7.1)), V((SX + 0.2, -24.6, 2.8)), V((SX + 0.2, -24.6, 2.8)), 40, t, d)
+    lk(V((SX + 3.0, -20.0, 9.0)), V((SX + 2.6, -20.2, 8.6)), V((SX + 0.0, -25.0, 2.5)), V((SX + 0.0, -25.0, 2.6)), 44, t, d)
 shot(38, s38, 'kidnew')
 def s39(t, d):
     fam_stand(); stand(BRO, FAMP[2], hto(FAMP[2], MAXE), 'happy', armL=-20, armR=-150 + 15 * math.sin(t * 10))
-    lk(V((SX + 4.6, -23.2, 5.6)), V((SX + 4.3, -23.3, 5.5)), V((SX + 0.1, -24.4, 3.2)), V((SX + 0.1, -24.4, 3.2)), 40, t, d)
+    lk(V((SX + 1.2, -21.0, 6.6)), V((SX + 1.0, -21.3, 6.4)), V((SX, -24.4, 3.0)), V((SX, -24.4, 3.0)), 40, t, d)
 shot(39, s39, 'brother')
 def s40(t, d):
     fam_stand(); stand(MAXV, MAXE, hto(MAXE, FAMP[2]), 'worried')
