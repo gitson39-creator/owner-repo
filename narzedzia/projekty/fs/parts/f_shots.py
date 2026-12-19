@@ -57,7 +57,7 @@ def s06(t, d, mom=None, dad=None, kid_=None):
     p = walk(dad, (SX - 1, 1.4, 0), (SX - 24, 1.4, 0), 3.2, t + 0.6, 'happy', armL=-80, armR=-80)
     CART.location = p + V((-2.6, 0, 0)); CART.rotation_euler = (0, 0, math.pi / 2)
     walk(mom, (SX + 1, -1.2, 0), (SX - 22, -1.2, 0), 3.2, t + 0.6, 'happy')
-    lk(V((SX + 4.0, 3.0, 4.6)), V((SX + 3.0, 3.4, 4.6)), V((SX - 0.5, 15.0, 3.2)), V((SX - 12.0, 0.5, 3.0)), 46, t, d)
+    lk(V((SX + 1.5, 18.4, 5.5)), V((SX + 1.2, 18.2, 5.3)), V((SX - 3.5, 0.0, 2.5)), V((SX - 6.0, 0.0, 2.5)), 46, t, d)
 shot(6, s06, 'never')
 # ---- 7-13 the store at night
 def s07(t, d):
@@ -102,7 +102,7 @@ def s14(t, d):
     stand(MAX6, (CAF, 13.4, 0.0), H_N, 'happy', armR=-100 + 10 * math.sin(t * 12), armL=-20)
     PLATE.location = V((CAF + 0.6, 15.2, 3.55))
     if t < d * 0.5: look(V((CAF - 3.0, 3.0, 5.2)), V((CAF, 17, 5.5)), 48)
-    else: look(V((CAF + 3.0, 18.4, 9.0)), V((CAF, 13.0, 3.6)), 44)
+    else: look(V((CAF - 5.0, 12.0, 5.0)), V((CAF, 13.6, 4.0)), 44)
 shot(14, s14, 'food')
 def s15(t, d):
     PX_ = V((CAF - 4.5, 11.8, 0)); PILE.location = PX_
@@ -124,14 +124,14 @@ shot(17, s17, 'froze')
 def s18(t, d):
     stand(MAX6, (KC + 1.6, 12.0, 0), H_S, 'neutral', armL=-90, armR=-90); stand(MANQ[0], (KC - 2.2, 12.6, 0), H_S, None, armL=-90, armR=-90)
     stand(STAFF[2], (KC + 3.8, 11.0, 0), hto((KC + 3.8, 11.0), (KC + 1.6, 12.0)), 'skeptic', tilt=-10 + 6 * math.sin(t * 3), lean=6, armL=-10, armR=-10)
-    lk(V((KC - 1.2, 3.8, 4.6)), V((KC - 0.9, 4.4, 4.5)), V((KC + 2.2, 11.6, 3.5)), V((KC + 2.2, 11.6, 3.5)), 46, t, d)
+    lk(V((KC - 2.0, 1.5, 5.0)), V((KC - 1.7, 2.1, 4.9)), V((KC + 2.2, 11.6, 3.5)), V((KC + 2.2, 11.6, 3.5)), 40, t, d)
 shot(18, s18, 'manq')
 def tag_on(k): attach(TAG, k['hip'], (0.45, -0.56, 1.25), (0, 0, 0), 0.7)
 def s19(t, d):
     stand(MAX6, (KC + 1.6, 12.0, 0), H_S, 'neutral', armL=-90, armR=-90)
     stand(LADY, (KC + 3.6, 11.2, 0), hto((KC + 3.6, 11.2), (KC + 1.6, 12)), 'happy', armR=-90 + 25 * smooth(clamp(t / 0.5)), armL=-10)
     if t > 0.45: tag_on(MAX6)
-    lk(V((KC - 1.0, 3.6, 4.6)), V((KC - 0.7, 4.2, 4.5)), V((KC + 2.5, 11.6, 3.4)), V((KC + 2.5, 11.6, 3.4)), 46, t, d)
+    lk(V((KC - 1.6, 1.0, 5.0)), V((KC - 1.3, 1.6, 4.9)), V((KC + 2.6, 11.6, 3.6)), V((KC + 2.6, 11.6, 3.6)), 42, t, d)
 shot(19, s19, 'tag')
 def s20(t, d):
     stand(MAX6, (KC + 1.6, 12.0, 0), H_S, 'worried', armL=-90, armR=-90); tag_on(MAX6)
@@ -205,12 +205,12 @@ def s30(t, d):
     cam_on(MAX14, 6.0, 42, yaw=-30, dz=0.3, tdz=-0.3, t=t, d=d)
 shot(30, s30, 'nobody')
 def s31(t, d):
-    mp = LOSTP + V((4.2, -1.6, 0)); bp = mp + V((3.6, 1.2, 0))
+    mp = LOSTP + V((4.2, 2.0, 0)); bp = LOSTP + V((4.6, -1.8, 0))
     stand(MAX14, mp, hto(mp, bp), 'stars' if t > 0.5 else 'shock', armR=-80 if t > 0.5 else -10, armL=-80 if t > 0.5 else -10)
     stand(BOSS, bp, hto(bp, mp), 'smile', armR=-80 if t <= 0.5 else -10)
     if t <= 0.5: in_hand(VEST, BOSS, 'R', local=(0, -0.2, -2.1), rot=(math.radians(90), 0, 0))
     else: carry(MAX14, VEST)
-    look((mp + bp) / 2 + V((1.0, -9.8, 5.0)), (mp + bp) / 2 + V((0, 0, 3.2)), 46)
+    look((mp + bp) / 2 + V((11.0, 0.4, 5.2)), (mp + bp) / 2 + V((0, 0, 3.2)), 46)
 shot(31, s31, 'vest')
 # ---- 32-33 year ten: employee of the month
 EOP = V((SX + 12, -27.5, 0))
@@ -220,7 +220,7 @@ def s32(t, d):
         p = EOP + V(([-5.5, -3.0, 3.0, 5.5][k], -0.8 - 0.6 * (k % 2), 0))
         stand(st, p, hto(p, EOP), 'happy', armL=-100 + 20 * math.sin(t * 16 + k), armR=-100 - 20 * math.sin(t * 16 + k))
     conf(EOP + V((0, 0, 0)), t, 30, 6.0, 12.0)
-    lk(V((SX + 12.4, -16.6, 6.2)), V((SX + 12.3, -17.4, 6.0)), V((SX + 12, -30, 4.6)), V((SX + 12, -30, 4.6)), 54, t, d)
+    lk(V((SX + 12.3, -19.8, 6.0)), V((SX + 12.2, -20.4, 5.9)), V((SX + 12, -30, 4.4)), V((SX + 12, -30, 4.4)), 56, t, d)
 shot(32, s32, 'y10')
 def s33(t, d):
     lk(V((SX + 12.2, -25.8, 6.2)), V((SX + 12.1, -27.0, 6.1)), V((SX + 12, -31.6, 6.0)), V((SX + 12, -31.6, 6.0)), 40, t, d)
@@ -256,18 +256,18 @@ shot(37, s37, 'bald')
 def s38(t, d):
     fam_stand(); stand(MAXV, MAXE, hto(MAXE, FAMP[2]), 'shock')
     stand(MOMOLD, FAMP[0], hto(FAMP[0], MAXE), 'neutral', armR=-20, sideR=25)
-    cam_on(BRO, 6.0, 44, yaw=12, dz=0.6, tdz=-0.6, t=t, d=d, amt=0.08)
+    lk(V((SX + 1.8, -19.9, 4.4)), V((SX + 1.4, -20.3, 4.2)), V((SX + 0.1, -24.4, 3.0)), V((SX + 0.1, -24.4, 3.0)), 44, t, d)
 shot(38, s38, 'kidnew')
 def s39(t, d):
     fam_stand(); stand(BRO, FAMP[2], hto(FAMP[2], MAXE), 'happy', armL=-20, armR=-150 + 15 * math.sin(t * 10))
-    cam_on(BRO, 4.8, 40, yaw=20, dz=0.3, t=t, d=d, amt=0.1)
+    lk(V((SX + 1.0, -21.0, 3.7)), V((SX + 0.8, -21.4, 3.6)), V((SX, -24.4, 3.1)), V((SX, -24.4, 3.1)), 40, t, d)
 shot(39, s39, 'brother')
 def s40(t, d):
     fam_stand(); stand(MAXV, MAXE, hto(MAXE, FAMP[2]), 'worried')
     bpy.context.view_layer.update(); hm = headw(MAXV); c = (FAMP[0] + FAMP[1]) / 2 + V((0, 0, 4.8))
     dv = (hm - c); dv.z = 0; dv.normalize()
     pp = V((-dv.y, dv.x, 0))
-    lk(hm + dv * 4.6 + pp * 1.1 + V((0, 0, 1.0)), hm + dv * 4.2 + pp * 1.0 + V((0, 0, 0.9)), c, c, 46, t, d)
+    lk(hm + dv * 5.0 + pp * 2.2 + V((0, 0, 1.0)), hm + dv * 4.6 + pp * 2.1 + V((0, 0, 0.9)), c, c, 46, t, d)
 shot(40, s40, 'recog')
 def s41(t, d):
     fam_stand(); stand(MAXV, MAXE, hto(MAXE, FAMP[2]), 'grin', armL=-40, armR=-40, sideL=55 * smooth(t / 0.4), sideR=55 * smooth(t / 0.4))
@@ -277,7 +277,7 @@ def s42(t, d):
     mp = V((SX + 4.6, 12.0, 0)); stand(MAXV, mp, H_S - 0.5, 'grin', armL=-10, armR=-80, sideR=-30)
     for k, kd in enumerate([MOMOLD, DADB, BRO]):
         p = V((SX - 2.6 + 2.6 * k, 6.0 - 0.8 * (k == 1), 0)); stand(kd, p, H_N + 0.2 * (k - 1), 'neutral')
-    lk(V((SX + 10.0, 2.6, 6.2)), V((SX + 9.6, 3.2, 6.0)), V((SX + 1.6, 9.8, 2.8)), V((SX + 1.6, 9.8, 2.8)), 50, t, d)
+    lk(V((SX + 1.6, -3.0, 9.0)), V((SX + 1.7, -2.4, 8.8)), V((SX + 2.4, 11.0, 2.6)), V((SX + 2.4, 11.0, 2.6)), 50, t, d)
 shot(42, s42, 'perfect')
 def s43(t, d):
     lk(V((SX, 5.5, 3.6)), V((SX, 8.0, 3.4)), V((SX, 15.6, 2.4)), V((SX, 15.6, 2.4)), 44, t, d)
