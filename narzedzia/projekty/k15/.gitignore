@@ -1,0 +1,13 @@
+build.py
+st
+tex/
+faces/
+__pycache__/
+*.log
+music.wav
+frames
+work/
+*.mp4
+mix.wav
+mix_raw.wav
+video_noaudio.mp4
