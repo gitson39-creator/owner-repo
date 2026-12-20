@@ -1,0 +1,394 @@
+[
+{
+"i": 1,
+"name": "hook",
+"t": 0.0,
+"end": 1.5,
+"dur": 1.5,
+"ui": false
+},
+{
+"i": 2,
+"name": "worse",
+"t": 1.5,
+"end": 2.74,
+"dur": 1.24,
+"ui": false
+},
+{
+"i": 3,
+"name": "dinner",
+"t": 2.74,
+"end": 3.48,
+"dur": 0.74,
+"ui": false
+},
+{
+"i": 4,
+"name": "mom1",
+"t": 3.48,
+"end": 5.16,
+"dur": 1.68,
+"ui": false
+},
+{
+"i": 5,
+"name": "pm",
+"t": 5.16,
+"end": 6.44,
+"dur": 1.28,
+"ui": false
+},
+{
+"i": 6,
+"name": "again",
+"t": 6.44,
+"end": 7.66,
+"dur": 1.22,
+"ui": false
+},
+{
+"i": 7,
+"name": "mom2",
+"t": 7.66,
+"end": 9.16,
+"dur": 1.5,
+"ui": false
+},
+{
+"i": 8,
+"name": "same",
+"t": 9.16,
+"end": 10.3,
+"dur": 1.14,
+"ui": false
+},
+{
+"i": 9,
+"name": "times",
+"t": 10.3,
+"end": 11.58,
+"dur": 1.28,
+"ui": false
+},
+{
+"i": 10,
+"name": "dad",
+"t": 11.58,
+"end": 12.66,
+"dur": 1.08,
+"ui": false
+},
+{
+"i": 11,
+"name": "literally",
+"t": 12.66,
+"end": 13.76,
+"dur": 1.1,
+"ui": false
+},
+{
+"i": 12,
+"name": "kept",
+"t": 13.76,
+"end": 14.76,
+"dur": 1.0,
+"ui": false
+},
+{
+"i": 13,
+"name": "bonk",
+"t": 14.76,
+"end": 15.64,
+"dur": 0.88,
+"ui": false
+},
+{
+"i": 14,
+"name": "hours",
+"t": 15.64,
+"end": 16.62,
+"dur": 0.98,
+"ui": false
+},
+{
+"i": 15,
+"name": "tried",
+"t": 16.62,
+"end": 17.46,
+"dur": 0.84,
+"ui": false
+},
+{
+"i": 16,
+"name": "box",
+"t": 17.46,
+"end": 18.62,
+"dur": 1.16,
+"ui": false
+},
+{
+"i": 17,
+"name": "saidpress",
+"t": 18.62,
+"end": 19.86,
+"dur": 1.24,
+"ui": false
+},
+{
+"i": 18,
+"name": "pressede",
+"t": 19.86,
+"end": 20.56,
+"dur": 0.7,
+"ui": false
+},
+{
+"i": 19,
+"name": "weather",
+"t": 20.56,
+"end": 21.74,
+"dur": 1.18,
+"ui": false
+},
+{
+"i": 20,
+"name": "raining",
+"t": 21.74,
+"end": 22.92,
+"dur": 1.18,
+"ui": false
+},
+{
+"i": 21,
+"name": "normal",
+"t": 22.92,
+"end": 24.38,
+"dur": 1.46,
+"ui": false
+},
+{
+"i": 22,
+"name": "settings",
+"t": 24.38,
+"end": 25.26,
+"dur": 0.88,
+"ui": false
+},
+{
+"i": 23,
+"name": "fridge",
+"t": 25.26,
+"end": 26.74,
+"dur": 1.48,
+"ui": false
+},
+{
+"i": 24,
+"name": "button",
+"t": 26.74,
+"end": 27.46,
+"dur": 0.72,
+"ui": false
+},
+{
+"i": 25,
+"name": "menu",
+"t": 27.46,
+"end": 28.26,
+"dur": 0.8,
+"ui": false
+},
+{
+"i": 26,
+"name": "mommenu",
+"t": 28.26,
+"end": 29.74,
+"dur": 1.48,
+"ui": false
+},
+{
+"i": 27,
+"name": "dialogue",
+"t": 29.74,
+"end": 30.92,
+"dur": 1.18,
+"ui": false
+},
+{
+"i": 28,
+"name": "speed",
+"t": 30.92,
+"end": 32.26,
+"dur": 1.34,
+"ui": false
+},
+{
+"i": 29,
+"name": "bad",
+"t": 32.26,
+"end": 32.9,
+"dur": 0.64,
+"ui": false
+},
+{
+"i": 30,
+"name": "ran",
+"t": 32.9,
+"end": 34.06,
+"dur": 1.16,
+"ui": false
+},
+{
+"i": 31,
+"name": "pool",
+"t": 34.06,
+"end": 34.8,
+"dur": 0.74,
+"ui": false
+},
+{
+"i": 32,
+"name": "still",
+"t": 34.8,
+"end": 35.98,
+"dur": 1.18,
+"ui": false
+},
+{
+"i": 33,
+"name": "unlimited",
+"t": 35.98,
+"end": 37.58,
+"dur": 1.6,
+"ui": false
+},
+{
+"i": 34,
+"name": "looked",
+"t": 37.58,
+"end": 38.78,
+"dur": 1.2,
+"ui": false
+},
+{
+"i": 35,
+"name": "finally",
+"t": 38.78,
+"end": 40.0,
+"dur": 1.22,
+"ui": false
+},
+{
+"i": 36,
+"name": "stopped",
+"t": 40.0,
+"end": 40.58,
+"dur": 0.58,
+"ui": false
+},
+{
+"i": 37,
+"name": "headset",
+"t": 40.58,
+"end": 41.92,
+"dur": 1.34,
+"ui": false
+},
+{
+"i": 38,
+"name": "momhs",
+"t": 41.92,
+"end": 42.88,
+"dur": 0.96,
+"ui": false
+},
+{
+"i": 39,
+"name": "saw",
+"t": 42.88,
+"end": 43.8,
+"dur": 0.92,
+"ui": false
+},
+{
+"i": 40,
+"name": "above",
+"t": 43.8,
+"end": 44.58,
+"dur": 0.78,
+"ui": false
+},
+{
+"i": 41,
+"name": "tag",
+"t": 44.58,
+"end": 46.86,
+"dur": 2.28,
+"ui": false
+},
+{
+"i": 42,
+"name": "werent",
+"t": 46.86,
+"end": 47.86,
+"dur": 1.0,
+"ui": false
+},
+{
+"i": 43,
+"name": "iwas",
+"t": 47.86,
+"end": 48.46,
+"dur": 0.6,
+"ui": false
+},
+{
+"i": 44,
+"name": "players",
+"t": 48.46,
+"end": 49.22,
+"dur": 0.76,
+"ui": false
+},
+{
+"i": 45,
+"name": "playing",
+"t": 49.22,
+"end": 50.7,
+"dur": 1.48,
+"ui": false
+},
+{
+"i": 46,
+"name": "typed",
+"t": 50.7,
+"end": 51.28,
+"dur": 0.58,
+"ui": false
+},
+{
+"i": 47,
+"name": "quest",
+"t": 51.28,
+"end": 53.62,
+"dur": 2.34,
+"ui": false
+},
+{
+"i": 48,
+"name": "cantstop",
+"t": 53.62,
+"end": 55.04,
+"dur": 1.42,
+"ui": false
+},
+{
+"i": 49,
+"name": "cta",
+"t": 55.04,
+"end": 56.8,
+"dur": 1.76,
+"ui": false
+}
+]
