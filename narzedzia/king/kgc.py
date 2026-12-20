@@ -182,6 +182,7 @@ class KChar:
         leg = H * 0.21; torso_h = H - leg - 2 * R * 0.93
         self.root = empty('K_' + key, loc)
         self.hips = empty(key + '_hips', (0, 0, leg), self.root)
+        self.leg0 = leg   # rest hip height (pose() must not read back its own previous output)
         inkw = ink or R * 0.055
         skinm = soft_mat(key + '_skin', skin, 0.5, 0.35, 0.12)
         clothm = soft_mat(key + '_cloth', cloth, 0.7, 0.25, 0.10, tex=cloth_tex)
@@ -288,7 +289,7 @@ class KChar:
         if loc is not None: self.root.location = Vector(loc)
         ph = t * walk * 2 * math.pi
         self.root.rotation_euler = (math.radians(-90 * lie), 0, math.radians(yaw))
-        leg = self.hips.location.z
+        leg = self.leg0
         self.hips.location = (0, 0, (leg if not sit else leg * (1 - 0.55 * sit)) + jump + (abs(math.sin(ph)) * 0.04 * self.H if walk else 0.006 * bob * self.H * math.sin(t * 3.0)))
         self.hips.location.z = self.hips.location.z if lie == 0 else self.hips.location.z
         self.hips.rotation_euler = (math.radians(lean), math.radians(side), 0)

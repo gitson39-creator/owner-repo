@@ -468,7 +468,7 @@ def s19(lt, d):
         bpy.context.view_layer.update(); f = (t - tt) / (tc - tt); src = VIS_A + Vector((0.3, 0.0, 1.9)); dst = mouthw(WOJ, 0)
         CIG2.location = src.lerp(dst, f) + Vector((0, 0, 1.2 * math.sin(math.pi * f))); CIG2.rotation_euler = (0, t * 14, t * 5)
     elif t < tt: held(CIG2, OLD1, 'R', (0, 0, 0.03), (0, 0, 0))
-    if t > tc: puff(SMOKE[:4], mouthw(WOJ, 0) + Vector((0, -0.08, 0.05)), t, 0.9, 0.7, 0.04, 0.14)
+    if t > tc: puff(SMOKE[:3], mouthw(WOJ, 0) + Vector((0.12, -0.1, 0.12)), t, 0.7, 0.9, 0.015, 0.06, (0.25, 0, 0))
     a = R_('s19', 'threw', off=-0.12)
     camseq(lt, [(0.0, LINE(VIS_A + Vector((-1.2, -2.0, 1.7)), VIS_A + Vector((-0.4, -2.2, 1.9)), VIS_A + Vector((0.4, 2.0, 1.8)), WOJ_PEN + Vector((0, 0, 1.7)), 0.0, tc - S0('s19'), 60, 56)),
                 (tc - S0('s19'), ORBIT(lambda: WOJ.headw() + Vector((0, 0, -0.05)), 1.6, 10, -10, 0.05, 54, 0.12, tc - S0('s19'), rmin=1.2))])
