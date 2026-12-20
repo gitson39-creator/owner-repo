@@ -1021,3 +1021,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - k16 poprawki po stills: burst() skalował iskry do 1.0 (ball ma mesh r=1!) → białe plamy; teraz 0.045*(1-f), pre_all resetuje SPARK do 0.03. Brzuch niedźwiedzia: kula (y-scale 1.15, środek -0.75R) zamiast płaskiego dysku. Kamery s03/s13/s14/s16 poprawione. Pełny render od 22:13 (N=1870, ~26 kl/min, ETA ~23:30), qk.sh sam robi finish → wojtek.mp4.
 - LEKCJA: ball(...) ma mesh o promieniu 1 — scale = promień. Nigdy nie ustawiać o.scale=(1,1,1) na kulkach FX.
 - np poprawki (kod, bez renderu): panele UI nieprzezroczyste (alpha 235 + DITHERED = szum), tekst dopasowany do szerokości, ui_at kolejkowane i ustawiane po kamerze (ui_flush w apply) — wcześniej billboardy były lustrzane, gdy ui_at szło przed look(). Kamery s04,s07,s10,s11,s13,s15,s17-19,s24,s26,s27,s35,s36,s43,s45,s46. Dry 147/147 OK. Stills np dopiero po renderze k16.
+
+## 20.12 ~00:00 — WAŻNY BŁĄD kgc.py naprawiony
+- KChar.pose czytało `leg = self.hips.location.z` (własny poprzedni wynik) → przy renderze sekwencyjnym (frames) biodra rosły z każdą klatką (jump/walk bob się sumowały) → postacie lewitowały, kamera w ścianie. Stills (świeży proces) tego NIE pokazują! Fix: self.leg0 przy budowie, pose używa leg0.
+- LEKCJA: po pełnym renderze ZAWSZE sprawdzić stykówkę z gotowego mp4, nie tylko stills. Diagnostyka: symulacja sekwencyjna vs świeża (porównanie matrix_world).
+- k16 renderowany od nowa od 23:58 (ETA ~01:10). Stary zły plik w scratchpad/wojtek_bad.mp4.
