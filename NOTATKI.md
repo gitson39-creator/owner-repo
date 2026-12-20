@@ -1016,3 +1016,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 20.12 ~22:10 — wd GOTOWY
 - swap_dad.mp4 (60.6 s, 30 MB, -9.2 LUFS) w root repo, wysłany. Task #8 zakończony.
 - k16 stills: qk.sh WAITF nie utworzył katalogu st/ → stills.sh padł. Uruchomione ręcznie (mkdir st; RESX=360 bash stills.sh "" 0.3,0.75 st/r1). Pamiętaj: mkdir -p st przed stills.sh.
+
+## 20.12 ~22:20 — k16 render, np poprawki
+- k16 poprawki po stills: burst() skalował iskry do 1.0 (ball ma mesh r=1!) → białe plamy; teraz 0.045*(1-f), pre_all resetuje SPARK do 0.03. Brzuch niedźwiedzia: kula (y-scale 1.15, środek -0.75R) zamiast płaskiego dysku. Kamery s03/s13/s14/s16 poprawione. Pełny render od 22:13 (N=1870, ~26 kl/min, ETA ~23:30), qk.sh sam robi finish → wojtek.mp4.
+- LEKCJA: ball(...) ma mesh o promieniu 1 — scale = promień. Nigdy nie ustawiać o.scale=(1,1,1) na kulkach FX.
+- np poprawki (kod, bez renderu): panele UI nieprzezroczyste (alpha 235 + DITHERED = szum), tekst dopasowany do szerokości, ui_at kolejkowane i ustawiane po kamerze (ui_flush w apply) — wcześniej billboardy były lustrzane, gdy ui_at szło przed look(). Kamery s04,s07,s10,s11,s13,s15,s17-19,s24,s26,s27,s35,s36,s43,s45,s46. Dry 147/147 OK. Stills np dopiero po renderze k16.
