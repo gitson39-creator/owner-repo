@@ -342,7 +342,7 @@ def bear_bits(C):
     mz = ball('woj_muz', R * 0.36, (0, -R * 0.86, -R * 0.12), tan, (1.15, 0.55, 0.62), C.headr); parts.append(mz)
     parts.append(ball('woj_nos', R * 0.13, (0, -R * 1.06, -R * 0.02), blk, (1.3, 0.8, 0.9), C.headr))
     tw = C.torso; th = C.neck.location.z
-    parts.append(ball('woj_bel', R * 1.0, (0, -R * 1.5, th * 0.42), tan, (1.0, 0.32, 1.15), C.hips))
+    parts.append(ball('woj_bel', R * 1.0, (0, -R * 0.75, th * 0.42), tan, (1.0, 1.15, 1.1), C.hips))   # round belly (no flat plate from the side)
     bpy.context.view_layer.update()
     for o in parts: add_ink(o, R * 0.05)
     C.parts += parts; C.bits = parts

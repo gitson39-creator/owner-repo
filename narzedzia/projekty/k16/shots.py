@@ -49,6 +49,7 @@ def pre_all(t):
     CURTAIN.location = CURT + Vector((0, 0, 1.25)); CURTAIN.scale = (1, 1, 1)
     BADGE2.scale = (1, 1, 1); BAR1.location = (0, -0.1, 1.05); BAR2.location = (0, -0.1, 1.05)
     PLANK.rotation_euler = (0, 0, 0)
+    for o in SPARK: o.scale = (0.03, 0.03, 0.03)
     if _crowd_head is not None: set_face(_crowd_head, 'happy')
     for C in ALLC: C.set_expr('neutral')
 def hand(C, side='R'): bpy.context.view_layer.update(); return C.handw(side)
@@ -76,7 +77,7 @@ def burst(c, t, t0, n=16, r=0.6):
     f = (t - t0) / 0.5
     if not 0 <= f <= 1: return
     for k, o in enumerate(SPARK[:n]):
-        a_ = k * 2 * math.pi / n; rr = r * ease_out(f); o.location = Vector(c) + Vector((rr * math.cos(a_), -0.1, rr * math.sin(a_))); s = 1 - f; o.scale = (s, s, s)
+        a_ = k * 2 * math.pi / n; rr = r * ease_out(f); o.location = Vector(c) + Vector((rr * math.cos(a_), -0.1, rr * math.sin(a_))); s = 0.045 * (1 - f); o.scale = (s, s, s)
 def confetti(c, t, n=40, r=3.0, top=4.0):
     for k, o in enumerate(CONF[:n]):
         f = (t * 0.5 + k / n) % 1.0; o.location = Vector(c) + Vector((r * (((k * 0.37) % 1.0) - 0.5) * 2, -1.0 + 2.0 * ((k * 0.61) % 1.0), top * (1 - f))); o.rotation_euler = (t * 5 + k, t * 3, k)
@@ -96,7 +97,7 @@ def cub_held(H_, hyaw, t, k=CUBK, ex='happy', raise_=False):
     """baby Wojtek carried in front of holder H_ (sitting in the arms / raised up)"""
     WOJ.root.scale = (k, k, k); hp = hands(H_)
     if raise_:
-        WOJ.pose(hp + Vector((0, 0, -k * WOJ.H * 0.2)), 0, t, armL=(150, 30, 10), armR=(150, 30, 10), legL=(15, 20), legR=(-10, 20))
+        WOJ.pose(hp + Vector((0, 0.06, k * WOJ.H * 0.06)), 0, t, armL=(150, 30, 10), armR=(150, 30, 10), legL=(15, 20), legR=(-10, 20))
     else:
         WOJ.pose(hp + fv(hyaw) * 0.1 + Vector((0, 0, -k * 0.189 - 0.02)), hyaw, t, sit=1.0, armL=(40, 20, 50), armR=(40, 20, 50))
     WOJ.set_expr(ex)
@@ -141,13 +142,13 @@ HOLD_P = SA + Vector((-0.4, -1.2, 0))
 def s03(lt, d):
     t = S0('s03') + lt; L_desert(); tw = TP('wojtek')
     u = smooth((t - S0('s03')) / 0.4)
-    SOL1.pose(HOLD_P, 0, t, armL=(60 + 105 * u, 15, 40 * (1 - u)), armR=(60 + 105 * u, 15, 40 * (1 - u)), head=(-25 * u, 0, 0)); exseq(SOL1, t, [(0, 'happy'), (tw, 'laugh')])
+    SOL1.pose(HOLD_P, 0, t, armL=(60 + 116 * u, 15, 40 * (1 - u)), armR=(60 + 116 * u, 15, 40 * (1 - u)), head=(-8 * u, 0, 0)); exseq(SOL1, t, [(0, 'happy'), (tw, 'laugh')])
     cub_held(SOL1, 0, t, ex='laugh', raise_=True)
     SOL2.pose(HOLD_P + Vector((-1.3, 0.6, 0)), 20, t, armL=(150, 30, 20), armR=(150, 30, 20) if t > tw else (40, 10, 40)); exseq(SOL2, t, [(0, 'happy'), (tw, 'laugh')])
     SOL3.pose(HOLD_P + Vector((1.3, 0.7, 0)), -20, t, armL=(150, 30, 20) if t > tw else (40, 10, 40), armR=(150, 30, 20)); exseq(SOL3, t, [(0, 'grin'), (tw, 'laugh')])
     crowd_place([HOLD_P + Vector((x, y, 0)) for (x, y) in [(-2.4, 1.6), (-0.8, 2.2), (0.9, 2.3), (2.5, 1.7), (-3.4, 2.8), (3.4, 2.9)]], t, lambda k, p: yaw_to(p, HOLD_P), cheer=1.0 if t > tw else 0.0)
     if t > tw: confetti(HOLD_P + Vector((0, 0.5, 0)), t, 40, 2.6, 4.0)
-    camseq(lt, [(0.0, LINE(HOLD_P + Vector((0.6, -2.6, 0.7)), HOLD_P + Vector((0.3, -2.2, 0.5)), HOLD_P + Vector((0, 0, 2.2)), HOLD_P + Vector((0, 0, 2.4)), 0.0, d, 64, 60))])
+    camseq(lt, [(0.0, LINE(HOLD_P + Vector((0.6, -3.0, 1.25)), HOLD_P + Vector((0.3, -2.7, 1.1)), HOLD_P + Vector((0, 0, 2.0)), HOLD_P + Vector((0, 0, 2.2)), 0.0, d, 64, 60))])
 
 # ===================================================================== S04 so tiny: milk from an empty vodka bottle (tent)
 CUB4 = COT + Vector((-0.25, -0.08, 0)); SOL4 = COT + Vector((0.45, -0.05, 0))
@@ -344,7 +345,7 @@ def s13(lt, d):
     SOL2.pose(EMPTYCR.location + Vector((1.2, -0.5, 0)), -30, t, armL=(30, 40, 100) if t > to else (20, 10, 20), armR=(30, 40, 100) if t > to else (20, 10, 20)); exseq(SOL2, t, [(0, 'worried'), (to, 'sad')])
     a = R_('s13', 'the big', off=-0.12)
     camseq(lt, [(0.0, LINE(SE + Vector((6.0, -9.0, 3.6)), SE + Vector((1.0, -8.0, 2.6)), SE + Vector((0.0, 10.0, 4.0)), SE + Vector((-0.5, 4.0, 2.0)), 0.0, a, 64, 62)),
-                (a, ORBIT(lambda: EMPTYCR.location + Vector((0.5, -0.4, 1.0)), 2.6, -15, 12, 0.3, 62, 0.1, a, rmin=1.8))])
+                (a, ORBIT(lambda: EMPTYCR.location + Vector((0.5, -0.4, 1.0)), 2.6, -58, 12, 0.3, 62, 0.1, a, rmin=1.8))])
 
 # ===================================================================== S14 the bear walked to the truck, picked up a heavy crate, carried it to the guns
 TRUCK_TAIL = SE + Vector((-6.05, -1.0, 0)); W14A = SE + Vector((-5.2, -1.0, 0)); W14B = SE + Vector((-1.4, 0.9, 0))
@@ -373,7 +374,7 @@ def s14(lt, d):
     a = R_('s14', 'picked', off=-0.15); b = R_('s14', 'carried', off=-0.12)
     camseq(lt, [(0.0, LINE(SE + Vector((-1.0, -6.6, 2.0)), SE + Vector((-2.4, -6.2, 1.9)), SE + Vector((-4.0, 0.0, 1.4)), TRUCK_TAIL + Vector((0, 0, 1.3)), 0.0, a, 62, 60)),
                 (a, ORBIT(lambda: WOJ.headw() + Vector((-0.4, 0, -0.4)), 2.4, -40, 10, 0.1, 60, 0.08, a, rmin=1.7)),
-                (b, ORBIT(lambda: WOJ.headw() + Vector((0, 0, -0.3)), 2.4, -20, 16, 0.15, 60, 0.04, b, rmin=1.8))])
+                (b, ORBIT(lambda: WOJ.headw() + Vector((0, 0, -0.3)), 2.4, 100, -10, 0.15, 60, 0.04, b, rmin=1.8))])
 
 # ===================================================================== S15 then another. and another. never dropped a single one
 def stack_pos(i): return STACK_P + Vector((0.75 * (i % 2) - 0.35, 0.0, 0.45 * (i // 2)))
@@ -407,11 +408,11 @@ def s16(lt, d):
     STRIPE.hide_render = False; popscale(STRIPE, max(1e-3, popk(t, tc - 0.2, 0.3)))
     u = smooth((t - tc) / 0.25)
     WOJ.pose(W16, 0, t, armR=(40 + 70 * u, 70 * u, 30 + 110 * u), armL=(15, 30, 10), head=(-6, 0, 0)); exseq(WOJ, t, [(0, 'shock'), (tc, 'laugh')])
-    SOL1.pose(W16 + Vector((-1.3, -0.3, 0)), 30, t, armR=(110, 60, 140), armL=(10, 10, 10)); SOL1.set_expr('happy')
+    SOL1.pose(W16 + Vector((-1.2, 0.75, 0)), yaw_to(W16 + Vector((-1.2, 0.75, 0)), W16), t, armR=(110, 60, 140), armL=(10, 10, 10)); SOL1.set_expr('happy')
     crowd_place([W16 + Vector((x, y, 0)) for (x, y) in [(-2.4, 1.0), (-1.0, 1.6), (1.0, 1.6), (2.4, 1.0), (1.6, -0.6)]], t, lambda k, p: yaw_to(p, W16), salute=True)
     bpy.context.view_layer.update(); burst(STRIPE.matrix_world.translation, t, tc - 0.15, 12, 0.35)
     if t > tc: confetti(W16 + Vector((0, 0.4, 0)), t, 40, 2.4, 3.8)
-    camseq(lt, [(0.0, ORBIT(lambda: STRIPE.matrix_world.translation.copy(), 1.3, -55, 20, 0.0, 54, 0.1, rmin=0.9)),
+    camseq(lt, [(0.0, ORBIT(lambda: STRIPE.matrix_world.translation.copy() + Vector((0, 0, 0.25)), 2.0, -60, 14, 0.1, 56, 0.06, rmin=1.6)),
                 (R_('s16', 'corporal', off=-0.05), ORBIT(lambda: WOJ.headw() + Vector((0, 0, -0.3)), 2.2, -15, 10, 0.1, 60, 0.08, R_('s16', 'corporal', off=-0.05)))])
 
 # ===================================================================== S17 painted him on their trucks: a bear carrying a shell
