@@ -31,10 +31,16 @@ for nm, png, h in [('presse', 'ui_presse.png', 1.3), ('presse2', 'ui_presse2.png
                    ('dad2', 'ui_dad2.png', 6.0), ('tagmax', 'ui_tag_max.png', 1.4), ('tagp1', 'ui_tag_p1.png', 1.4), ('tagp2', 'ui_tag_p2.png', 1.4), ('quest', 'ui_quest.png', 1.8),
                    ('x47', 'ui_x47.png', 1.6), ('h3', 'ui_3h.png', 1.6)]:
     UI[nm] = ui_plane('UI_' + nm, png, h)
+UIQ = []
 def ui_at(nm, pos, k=1.0, face=None):
-    """place a UI billboard facing the camera (call after look())"""
-    o = UI[nm]; p = Vector(pos); bpy.context.view_layer.update(); c = face if face is not None else CAM.location
-    o.location = p; o.rotation_euler = (0, 0, math.atan2(c[0] - p[0], -(c[1] - p[1]))); o.scale = (max(1e-3, k),) * 3
+    """queue a UI billboard; placed facing the final camera after the shot function (ui_flush)"""
+    UIQ.append((nm, Vector(pos), k, face))
+def ui_flush():
+    bpy.context.view_layer.update()
+    for nm, p, k, face in UIQ:
+        o = UI[nm]; c = face if face is not None else CAM.location
+        o.location = p; o.rotation_euler = (0, 0, math.atan2(c[0] - p[0], -(c[1] - p[1]))); o.scale = (max(1e-3, k),) * 3
+    UIQ.clear()
 # VR headsets + controllers + broom + debris + mess
 def headset(name):
     g = empty(name, HIDE); rbox(name + 'B', (1.35, 0.7, 0.7), (0, 0, 0), mat('hset', '#F4F4F8', 0.35), g, 0.18)

@@ -82,8 +82,8 @@ def s03(t, d):
 shot(3, s03, 'dinner')
 def s04(t, d):
     max_seat('neutral'); plate_on(); mom_npc(t)
-    cam_on(MOM, 5.2, 42, yaw=-15, dz=0.2, tdz=-0.2)
-    if t > W(4, 2): ui_at('dmorning', above(MOM, 1.25), pop(t, W(4, 2)))
+    cam_on(MOM, 8.0, 44, yaw=-15, dz=0.6, tdz=0.5)
+    if t > W(4, 2): ui_at('dmorning', above(MOM, 1.05), 0.8 * pop(t, W(4, 2)))
 shot(4, s04, 'mom1')
 def s05(t, d):
     max_seat('skeptic', armR=-160 + 6 * math.sin(t * 20), armL=-60, look=0.25); plate_on()
@@ -95,8 +95,8 @@ def s06(t, d):
 shot(6, s06, 'again')
 def s07(t, d):
     max_seat('neutral'); plate_on(); mom_npc(t)
-    cam_on(MOM, 5.2, 42, yaw=-15, dz=0.2, tdz=-0.2)
-    ui_at('dmorning', above(MOM, 1.25), pop(t, 0.05))
+    cam_on(MOM, 8.0, 44, yaw=18, dz=0.6, tdz=0.5)
+    ui_at('dmorning', above(MOM, 1.05), 0.8 * pop(t, 0.05))
 shot(7, s07, 'mom2')
 def s08(t, d):
     mom_npc(t * 2.0)
@@ -111,12 +111,12 @@ shot(9, s09, 'times')
 def s10(t, d):
     max_seat('skeptic', look=-0.4); plate_on(); mom_npc(t)
     p = walk(DAD, (KX + 2.0, -6.0, 0), DADW, 10.5, t, 'smile')
-    look(V((KX + 4.0, -11.0, 6.6)), V((KX + 8.0, -1.5, 3.6)), 60)
+    look(V((KX + 14.2, -9.8, 5.8)), V((KX + 7.5, -3.6, 4.0)), 56)
 shot(10, s10, 'dad')
 def s11(t, d):
     u = clamp(t / 0.35); b = dad_bonk(t + 0.25, 2.2)
     if t > 0.3: stars(headw(DAD) + V((0, 0, 0.8)), t)
-    look(V((KX + 9.0, -9.6, 5.6)), V((KX + 13.4, -2.8, 4.4)), 46)
+    look(V((KX + 14.5, -9.0, 5.4)), V((KX + 13.4, -2.8, 4.4)), 46)
 shot(11, s11, 'literally')
 def s12(t, d):
     max_seat('skeptic', armL=-90, armR=-90, look=0.5); plate_on(); dad_bonk(t, 2.2); mom_npc(t)
@@ -128,7 +128,7 @@ def s13(t, d):
         if t >= tb - 0.15: b = 1.0 - abs(math.sin(math.pi * clamp((t - tb + 0.15) / 0.3)))
     pose(DAD, DADW + V((0.75 * b + 0.05, 0, 0)), heading=H_E, legL=25 * math.sin(t * 14), legR=-25 * math.sin(t * 14)); sf(DAD, 'smile')
     stars(headw(DAD) + V((0, 0, 0.9)), t)
-    hd = headw(DAD); look(hd + V((-1.6, -4.4, 0.4)), hd + V((0.3, 0, -0.2)), 40)
+    hd = headw(DAD); look(V((KX + 14.5, hd.y - 5.0, hd.z + 0.4)), hd + V((0.2, 0, -0.3)), 42)
 shot(13, s13, 'bonk')
 def s14(t, d):
     sitat(MAX, MAXSEAT[0], MAXSEAT[1], SEAT_TOP, H_S, 'sleep', armL=-80, armR=-80, tilt=40); plate_on(); zzz(headw(MAX), t); dad_bonk(t, 2.2); mom_npc(t)
@@ -138,7 +138,7 @@ shot(14, s14, 'hours')
 # ---- 15-20 press E to talk
 def s15(t, d):
     dad_bonk(t, 2.2); walk(MAX, (KX + 6.0, -1.0, 0), MAXD, 7.5, t, 'skeptic')
-    look(V((KX + 5.0, -10.4, 5.6)), V((KX + 10.0, -2.6, 3.6)), 54)
+    look(V((KX + 14.4, -9.8, 5.6)), V((KX + 10.6, -2.8, 3.8)), 54)
 shot(15, s15, 'tried')
 def s16(t, d):
     pose(DAD, DADW + V((0.4, 0, 0)), heading=H_E); sf(DAD, 'smile'); stand(MAX, MAXD, H_E - 0.3, 'shock' if t > 0.25 else 'skeptic')
@@ -148,17 +148,17 @@ shot(16, s16, 'box')
 def s17(t, d):
     pose(DAD, DADW + V((0.4, 0, 0)), heading=H_E); sf(DAD, 'smile'); stand(MAX, MAXD, H_E - 0.3, 'skeptic', tilt=-20)
     p = above(DAD, 1.45); ui_at('presse', p, 1.0)
-    look(p + V((-2.0, -4.6, -0.4)), p + V((0, 0, -0.3)), 44)
+    look(p + V((-1.2, -7.6, -0.9)), p + V((-0.3, 0, -0.9)), 46)
 shot(17, s17, 'saidpress')
 def s18(t, d):
     pose(DAD, DADW + V((0.4, 0, 0)), heading=H_E); sf(DAD, 'smile'); stand(MAX, MAXD, H_E - 0.3, 'smug', armR=mix(-20, -130, t / 0.2), tilt=-15)
-    p = above(DAD, 1.45); look(V((KX + 8.4, -10.0, 6.4)), V((KX + 11.0, -3.2, 5.6)), 50)
+    p = above(DAD, 1.45); look(p + V((-2.6, -7.4, -0.6)), p + V((-0.9, 0, -1.0)), 50)
     ui_at('presse2' if t > 0.18 else 'presse', p, 1.0 + 0.15 * math.sin(clamp((t - 0.18) / 0.25) * math.pi)); sparks(p, t, 0.18)
 shot(18, s18, 'pressede')
 def s19(t, d):
     pose(DAD, DADW + V((0.4, 0, 0)), heading=H_E, look=-mix(0, 1.3, t / 0.25)); sf(DAD, 'smile'); stand(MAX, MAXD, H_E - 0.3, 'skeptic')
-    look(V((KX + 9.2, -9.4, 6.0)), V((KX + 11.6, -3.4, 5.0)), 46)
-    ui_at('dweather', above(DAD, 1.5), pop(t, W(19, 2) - 0.05))
+    p = above(DAD, 1.5); look(p + V((-2.4, -7.8, -1.0)), p + V((-0.7, 0, -1.2)), 50)
+    ui_at('dweather', p, 0.85 * pop(t, W(19, 2) - 0.05))
 shot(19, s19, 'weather')
 def s20(t, d):
     pose(DAD, DADW + V((0.4, 0, 0)), heading=H_E, look=-1.3); sf(DAD, 'smile'); stand(MAX, MAXD, H_E - 0.6, 'cry', armL=-150, armR=-150, sideL=20, sideR=20)
@@ -182,7 +182,7 @@ shot(23, s23, 'fridge')
 def s24(t, d):
     fridge_out(1.0); stand(MAX, V((KX + 13.5, 9.0, 0)), H_N, 'shock', armR=mix(-40, -95, t / 0.2))
     g = V((KX + 13.5, 10.6, 4.0)); sparks(g + V((0, -0.4, 0)), t, 0.2, 1.6)
-    look(V((KX + 10.4, 6.5, 6.6)), g + V((0, 0, 0.5)), 50)
+    look(V((KX + 9.4, 9.4, 4.9)), g + V((-0.9, 0, 0.0)), 52)
 shot(24, s24, 'button')
 def s25(t, d):
     fridge_out(1.0); stand(MAX, V((KX + 8.6, -2.0, 0)), H_N, 'shock', tilt=-22)
@@ -190,10 +190,10 @@ def s25(t, d):
     ui_at('menu', MENU_P, pop(t, 0.0, 0.35)); sparks(MENU_P, t, 0.0, 3.0)
 shot(25, s25, 'menu')
 def s26(t, d):
-    fridge_out(1.0); p = MENU_P; look(p + V((0.3, -5.6, 1.2)), p + V((0.2, 0, 1.3)), 44); ui_at('mom', p, 1.0)
+    fridge_out(1.0); p = MENU_P; look(p + V((0.0, -11.0, 0.9)), p + V((0.0, 0, 0.9)), 44); ui_at('mom', p, 0.8)
 shot(26, s26, 'mommenu')
 def s27(t, d):
-    fridge_out(1.0); p = MENU_P; look(p + V((-0.3, -5.2, -1.0)), p + V((-0.1, 0, -1.2)), 44); ui_at('mom', p, 1.0)
+    fridge_out(1.0); p = MENU_P; look(p + V((0.0, -11.0, -0.9)), p + V((0.0, 0, -0.9)), 44); ui_at('mom', p, 0.8)
 shot(27, s27, 'dialogue')
 def s28(t, d):
     fridge_out(1.0); stand(MAX, V((KX + 8.2, -1.4, 0)), H_N + 0.3, 'evil', armR=-120 + 8 * math.sin(t * 18), tilt=-18)
@@ -242,12 +242,12 @@ def s34(t, d):
 shot(34, s34, 'looked')
 def s35(t, d):
     plate_on(); stand(MOM, MOMP, -0.25, 'smug', armL=-20, armR=-110 + 10 * math.sin(t * 8))
-    look(V((KX - 1.6, -8.2, 5.8)), headw(MOM) + V((0.4, 0, -0.8)), 46)
-    ui_at('dfinally', above(MOM, 1.25), pop(t, 0.05))
+    look(V((KX - 1.0, -10.0, 6.6)), headw(MOM) + V((0.3, 0, 0.1)), 50)
+    ui_at('dfinally', above(MOM, 1.1), 0.85 * pop(t, 0.05))
 shot(35, s35, 'finally')
 def s36(t, d):
     kitchen_hole(); stand(DAD, DADK, H_N, None, armL=-3, armR=-3); sf(DAD, 'smile'); hs_on(DAD, HS1)
-    look(V((KX + 10.4, -6.6, 5.4)), DADK + V((0, 0, 4.4)), 50)
+    look(V((KX + 10.0, 9.8, 5.6)), DADK + V((0, 0, 4.4)), 50)
 shot(36, s36, 'stopped')
 def s37(t, d):
     kitchen_hole(); u = smooth(t / 0.35); v = smooth((t - 0.55) / 0.35)
@@ -290,7 +290,6 @@ shot(42, s42, 'werent')
 def s43(t, d):
     kitchen_hole(); stand(MAX, MAXK, H_S, 'cry', armL=-150, armR=-150, sideL=10, sideR=10)
     cam_on(MAX, 4.2, 42, yaw=10, dz=0.2, tdz=-0.1)
-    ui_at('tagmax', above(MAX, 1.7), 1.0)
 shot(43, s43, 'iwas')
 def s44(t, d):
     kitchen_hole(); stand(MOM, MOMK, H_S, 'grin', armL=-60, armR=-60); stand(DAD, DADK, H_S, 'grin', armL=-60, armR=-60)
@@ -305,11 +304,11 @@ def s45(t, d):
     x = KX + 9.4 + 2.2 * (1 if int(t * 2.5) % 2 else -1) * smooth(((t * 2.5) % 1.0) / 0.3)
     stand(MAX, V((x, -2.2, 0)), H_S + (0.8 if int(t * 2.5) % 2 else -0.8), 'neutral', armL=-90 if int(t * 5) % 2 else -3, armR=-3 if int(t * 5) % 2 else -90)
     ui_at('tagmax', above(MAX, 1.7), 1.0)
-    look(V((KX + 9.4, 9.6, 7.8)), V((KX + 9.4, -2.2, 3.4)), 58)
+    look(V((KX + 9.4, 10.0, 10.4)), V((KX + 9.4, -2.2, 3.0)), 58)
 shot(45, s45, 'playing')
 def s46(t, d):
     kitchen_hole(); stand(MOM, MOMK, H_S, 'evil', armL=-60 + 8 * math.sin(t * 30), armR=-60 - 8 * math.sin(t * 30)); ctl_hands(MOM, CTL2, t)
-    h = headw(MOM); look(h + V((0.6, -4.0, -1.2)), h + V((0.2, 0, -2.0)), 46)
+    h = headw(MOM); look(h + V((1.4, -6.8, -0.4)), h + V((0.2, 0, -1.4)), 48)
 shot(46, s46, 'typed')
 def s47(t, d):
     kitchen_hole(); stand(MOM, MOMK, H_S, 'smug', armL=-60, armR=-60); stand(DAD, DADK, H_S, 'smug', armL=-60, armR=-60); ctl_hands(MOM, CTL2, t); ctl_hands(DAD, CTL1, t)

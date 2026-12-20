@@ -14,7 +14,9 @@ def apply(t):
     tex_swap(BOARD_M, 's_math.png'); tex_swap(TV_M, 'tv_off.png')
     for k in ALLKIDS: set_face(k, 'neutral')
     FACE_NOW.clear()
+    UIQ.clear()
     if s['fn']: s['fn'](t - s['t'], s['end'] - s['t'])
+    ui_flush()
     return s
 json.dump([{'i': s['i'], 'name': s['name'], 't': round(s['t'], 3), 'end': round(s['end'], 3), 'dur': round(s['end'] - s['t'], 3), 'ui': s['ui']} for s in SH], open(os.path.join(OUT, '_shots.json'), 'w'), indent=0)
 DYN = [CAM]

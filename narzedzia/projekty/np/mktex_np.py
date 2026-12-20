@@ -3,12 +3,14 @@ import os, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R = os.path.dirname(os.path.abspath(__file__)); FD = os.path.join(os.path.dirname(R), 'fonts')
 def F(sz, w='Black'): return ImageFont.truetype(os.path.join(FD, 'Montserrat-%s.ttf' % w), sz)
-def ct(d, cx, cy, t, f, fill):
+def ct(d, cx, cy, t, f, fill, maxw=None):
+    if maxw:
+        while d.textbbox((0, 0), t, font=f)[2] > maxw and f.size > 10: f = ImageFont.truetype(f.path, f.size - 2)
     b = d.textbbox((0, 0), t, font=f); d.text((cx - (b[2] - b[0]) / 2 - b[0], cy - (b[3] - b[1]) / 2 - b[1]), t, font=f, fill=fill)
 def lt(d, x, cy, t, f, fill):
     b = d.textbbox((0, 0), t, font=f); d.text((x - b[0], cy - (b[3] - b[1]) / 2 - b[1]), t, font=f, fill=fill)
 def save(im, n): im.save(os.path.join(R, 'tex', n))
-PANEL = (24, 28, 40, 235); EDGE = '#FFFFFF'; GOLD = '#FFD23A'; GREEN = '#4FE06A'; RED = '#FF4A4A'; BLUE = '#3AA0FF'
+PANEL = (24, 28, 40, 255); EDGE = '#FFFFFF'; GOLD = '#FFD23A'; GREEN = '#4FE06A'; RED = '#FF4A4A'; BLUE = '#3AA0FF'
 def panel(w, h, r=40, edge=EDGE, fill=PANEL):
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([6, 6, w - 7, h - 7], r, fill=fill, outline=edge, width=10); return im, d
@@ -23,7 +25,7 @@ for nm, dn in (('ui_presse.png', False), ('ui_presse2.png', True)):
 # NPC dialogue boxes
 def dlg(nm, who, txt, col):
     im, d = panel(1100, 360, 50); d.rounded_rectangle([40, -0, 420, 90], 30, fill=col); ct(d, 230, 45, who, F(60), '#FFFFFF')
-    ct(d, 550, 220, txt, F(80, 'ExtraBold'), '#FFFFFF'); d.polygon([(950, 300), (1010, 300), (980, 335)], fill='#FFFFFF'); save(im, nm)
+    ct(d, 550, 215, txt, F(80, 'ExtraBold'), '#FFFFFF', 980); d.polygon([(950, 300), (1010, 300), (980, 335)], fill='#FFFFFF'); save(im, nm)
 dlg('ui_dlg_morning.png', 'MOM', '"Good morning, sweetie!"', '#E0508A')
 dlg('ui_dlg_weather.png', 'DAD', '"Nice weather today."', '#2D63C8')
 dlg('ui_dlg_finally.png', 'MOM', '"Finally."', '#E0508A')
@@ -33,12 +35,12 @@ def menu_base(title):
     ct(d, 500, 98, title, F(100), '#FFFFFF'); return im, d
 im, d = menu_base('SETTINGS')
 for k, (who, col) in enumerate([('MOM', '#E0508A'), ('DAD', '#2D63C8'), ('MAX', '#6A6E7A')]):
-    y = 330 + k * 270; d.rounded_rectangle([80, y - 100, 920, y + 100], 40, fill=col); ct(d, 500, y, who + ('   (locked)' if who == 'MAX' else '  >'), F(86), '#FFFFFF')
+    y = 330 + k * 270; d.rounded_rectangle([80, y - 100, 920, y + 100], 40, fill=col); ct(d, 500, y, who + ('  (locked)' if who == 'MAX' else '  >'), F(86), '#FFFFFF', 780)
 save(im, 'ui_menu.png')
 def bar(d, y, label, val, frac, col):
     lt(d, 80, y - 70, label, F(70, 'ExtraBold'), '#C8CCD8')
     d.rounded_rectangle([80, y, 920, y + 70], 35, fill='#3A3F50'); d.rounded_rectangle([80, y, 80 + max(70, int(840 * frac)), y + 70], 35, fill=col)
-    ct(d, 500, y + 150, val, F(92), col)
+    ct(d, 500, y + 150, val, F(92), col, 860)
 def mom(nm, dialog, col):
     im, d = menu_base('MOM')
     bar(d, 330, 'MOOD', 'ALWAYS HAPPY', 1.0, GREEN); bar(d, 740, 'DIALOGUE', dialog, 0.12 if dialog.startswith('3') else 1.0, col); save(im, nm)
@@ -55,11 +57,11 @@ def tag(nm, name, role, col, lvl=None):
 tag('ui_tag_max.png', 'MAX', 'NPC', '#B8BCC8', 1); tag('ui_tag_p1.png', 'MOM', 'PLAYER 1', GREEN); tag('ui_tag_p2.png', 'DAD', 'PLAYER 2', GREEN)
 # quest
 im, d = panel(1100, 420, 50, GOLD); d.rounded_rectangle([40, 30, 400, 130], 30, fill=GOLD); ct(d, 220, 80, 'QUEST', F(70), '#1E1E24')
-ct(d, 550, 220, 'Clean your room', F(96), '#FFFFFF'); d.rounded_rectangle([120, 310, 980, 370], 30, fill='#3A3F50'); d.rounded_rectangle([120, 310, 200, 370], 30, fill=GOLD)
+ct(d, 550, 220, 'Clean your room', F(96), '#FFFFFF', 980); d.rounded_rectangle([120, 310, 980, 370], 30, fill='#3A3F50'); d.rounded_rectangle([120, 310, 200, 370], 30, fill=GOLD)
 ct(d, 550, 340, '0 / 1', F(44, 'ExtraBold'), '#FFFFFF'); save(im, 'ui_quest.png')
 # x47 counter, 3 hours later
 im, d = panel(600, 300, 60, GOLD); ct(d, 300, 150, 'x47', F(190), GOLD); save(im, 'ui_x47.png')
-im, d = panel(1250, 300, 60, '#FFFFFF', (240, 200, 60, 245)); ct(d, 625, 150, '3 HOURS LATER', F(120), '#1E1E24'); save(im, 'ui_3h.png')
+im, d = panel(1250, 300, 60, '#FFFFFF', (240, 200, 60, 255)); ct(d, 625, 150, '3 HOURS LATER', F(120), '#1E1E24'); save(im, 'ui_3h.png')
 # glowing settings button (gear)
 im = Image.new('RGBA', (512, 512), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
 for k in range(8):
