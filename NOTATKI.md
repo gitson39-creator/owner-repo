@@ -1012,3 +1012,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
   - k16 WOJTEK: kod gotowy (commit 1c055f8/b9b9c2d); stille + render dopiero po wd.
   - np (MY PARENTS ARE NPCs): kod gotowy i w repo (11e5aa3): parts/f_shots.py 49 ujęć (kamera nie wychodzi przez przednie ściany kuchni/pokoju — wrapper look()), g_run.py: reset lodówki (fridge_out) + FRIDGE w DYN, d3_np.py: _asp bez PIL (bpy.data.images), gear za lodówką (KX+13.5,10.72,4). dry 147/147 OK. music.wav zmiana 40,5 s. Render po k16.
   - k17 JULIANE KOEPCKE (kreskówka 3): skrypt 258 sł., Arthur take b (73,75 s; ASR 248/258 — różnice tylko liczby/„Julianne”/„passed”). Kod: mktex.py (33 tekstury: burza, niebo, widok z góry dżungli, dżungla, kadłub LANSA, kabina, cukierki, mapa „RULE #1”, znaki 1971/3 KM/DAY 5/7/10/35/1 OF 92), mkchars.sh (jul/kid/mom/dad/wc1-3 + ubrania), world.py (kabina x=0, burza x=100 z samolotem dzielonym na pół + piorun, spadanie x=150 z rzędem foteli, dżungla x=200, chata badawcza x=300, strumień x=400 z wężem/pająkiem/kajmanem, chata nad rzeką + łódka x=500, rzeka/kanoe x=600, szpital x=700), shots.py 20 scen, sfx_plan 47 SFX, music.wav (napięcie od 9,4 s). PROBE 100/100 OK. Render po np.
+
+## 20.12 ~22:10 — wd GOTOWY
+- swap_dad.mp4 (60.6 s, 30 MB, -9.2 LUFS) w root repo, wysłany. Task #8 zakończony.
+- k16 stills: qk.sh WAITF nie utworzył katalogu st/ → stills.sh padł. Uruchomione ręcznie (mkdir st; RESX=360 bash stills.sh "" 0.3,0.75 st/r1). Pamiętaj: mkdir -p st przed stills.sh.
