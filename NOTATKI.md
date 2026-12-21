@@ -1031,3 +1031,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - wojtek.mp4 (62.3 s, 77 MB) w root, wysłany. Task #9 zakończony. (2 ujęcia dorenderowane częściowo: usuwa się frames fXXXX + tails, qk.sh NOSTILLS=1 renderuje brakujące.)
 - np: 6 rund stills (v1–v6), wszystkie kadry OK. Pełny render od 02:17 (q.sh → finish.sh automatycznie, "FINISH DONE" w np/work/q.out) → out/parents_npc.mp4.
 - Następnie k17 Juliane: stills → poprawki → qk.sh.
+
+- 21.12 03:50: np MY PARENTS ARE NPCs gotowy (parents_npc.mp4, 56.8 s, 23.5 MB, -9.4 LUFS), QA contact sheet OK, wyslany. Nastepny: k17 Juliane (stills -> render). Uzytkownik przerwal wiadomosc 'jak skonczysz to zrob jeszcze 3 roblox' - zaproponowane, czeka na potwierdzenie.
