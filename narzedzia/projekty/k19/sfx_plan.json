@@ -1,0 +1,291 @@
+[
+{
+"id": 2903,
+"word": "6th",
+"dt": 0,
+"db": -14,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 1492,
+"word": "engineer",
+"dt": -0.1,
+"db": -18,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 462,
+"word": "home",
+"dt": 0,
+"db": -22,
+"len": 1.5,
+"fade": 0.52
+},
+{
+"id": 967,
+"word": "forgotten",
+"dt": 0,
+"db": -12,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 871,
+"word": "stamp",
+"dt": 0,
+"db": -16,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 1492,
+"word": "turned",
+"dt": 0,
+"db": -16,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 1059,
+"word": "815",
+"dt": -0.1,
+"db": -12,
+"len": 1.4,
+"fade": 0.49
+},
+{
+"id": 2408,
+"word": "plane",
+"dt": 0,
+"db": -14,
+"len": 2.4,
+"fade": 0.6
+},
+{
+"id": 1492,
+"word": "dropped",
+"dt": 0,
+"db": -12,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 498,
+"word": "bomb",
+"dt": 0.1,
+"db": -8,
+"len": 1.6,
+"fade": 0.56
+},
+{
+"id": 2345,
+"word": "flash",
+"dt": -0.1,
+"db": -10,
+"len": 1.4,
+"fade": 0.49
+},
+{
+"id": 2405,
+"word": "flash",
+"dt": 0.05,
+"db": -10,
+"len": 2.0,
+"fade": 0.6
+},
+{
+"id": 2903,
+"word": "three",
+"dt": 0,
+"db": -14,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 400,
+"word": "blast",
+"dt": 0,
+"db": -10,
+"len": 1.6,
+"fade": 0.56
+},
+{
+"id": 403,
+"word": "blast",
+"dt": 0.2,
+"db": -12,
+"len": 1.6,
+"fade": 0.56
+},
+{
+"id": 1209,
+"word": "eardrums",
+"dt": 0,
+"db": -16,
+"len": 1.6,
+"fade": 0.56
+},
+{
+"id": 498,
+"word": "burned",
+"dt": 0,
+"db": -14,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 189,
+"word": "shelter",
+"dt": 0,
+"db": -16,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 1059,
+"word": "train",
+"dt": 0,
+"db": -20,
+"len": 2.0,
+"fade": 0.6
+},
+{
+"id": 2350,
+"word": "nagasaki",
+"dt": 0,
+"db": -16,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 2903,
+"word": "9th",
+"dt": 0,
+"db": -14,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 195,
+"word": "work",
+"dt": 0,
+"db": -16,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 2814,
+"word": "believe",
+"dt": 0,
+"db": -18,
+"len": 0.6,
+"fade": 0.21
+},
+{
+"id": 473,
+"word": "city",
+"dt": 0.1,
+"db": -16,
+"len": 1.4,
+"fade": 0.49
+},
+{
+"id": 2345,
+"word": "moment",
+"dt": 0,
+"db": -12,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 2405,
+"word": "flashed",
+"dt": 0,
+"db": -8,
+"len": 2.0,
+"fade": 0.6
+},
+{
+"id": 400,
+"word": "white",
+"dt": 0.2,
+"db": -10,
+"len": 1.6,
+"fade": 0.56
+},
+{
+"id": 2408,
+"word": "second",
+"dt": 0,
+"db": -12,
+"len": 2.4,
+"fade": 0.6
+},
+{
+"id": 2903,
+"word": "again",
+"dt": 0,
+"db": -10,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 403,
+"word": "survived",
+"dt": -0.2,
+"db": -14,
+"len": 1.4,
+"fade": 0.49
+},
+{
+"id": 2903,
+"word": "again",
+"dt": 0,
+"db": -10,
+"len": 1.2,
+"fade": 0.42,
+"n": 2
+},
+{
+"id": 967,
+"word": "followed",
+"dt": 0,
+"db": -14,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 871,
+"word": "officially",
+"dt": 0,
+"db": -16,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 2903,
+"word": "both",
+"dt": 0,
+"db": -12,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 477,
+"word": "lived",
+"dt": -0.2,
+"db": -16,
+"len": 2.0,
+"fade": 0.6
+},
+{
+"id": 462,
+"word": "ninetythree",
+"dt": 0,
+"db": -18,
+"len": 1.6,
+"fade": 0.56
+}
+]
