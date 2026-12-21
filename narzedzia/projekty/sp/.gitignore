@@ -1,0 +1,12 @@
+frames
+st
+out
+work/q*.log
+build.py
+__pycache__
+work/st*.log
+work/*.log
+work/*.out
+t_build.py
+work/mix.wav
+work/subs.ass
