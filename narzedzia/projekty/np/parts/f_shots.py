@@ -182,7 +182,7 @@ shot(23, s23, 'fridge')
 def s24(t, d):
     fridge_out(1.0); stand(MAX, V((KX + 13.5, 9.0, 0)), H_N, 'shock', armR=mix(-40, -95, t / 0.2))
     g = V((KX + 13.5, 10.6, 4.0)); sparks(g + V((0, -0.4, 0)), t, 0.2, 1.6)
-    look(V((KX + 11.6, 3.6, 6.6)), g + V((-0.3, 0, 0.0)), 50)
+    look(V((KX + 9.0, 4.5, 6.0)), g + V((-0.4, 0, -0.2)), 52)
 shot(24, s24, 'button')
 def s25(t, d):
     fridge_out(1.0); stand(MAX, V((KX + 8.6, -2.0, 0)), H_N, 'shock', tilt=-22)
@@ -304,7 +304,7 @@ def s45(t, d):
     x = KX + 9.4 + 2.2 * (1 if int(t * 2.5) % 2 else -1) * smooth(((t * 2.5) % 1.0) / 0.3)
     stand(MAX, V((x, -2.2, 0)), H_S + (0.8 if int(t * 2.5) % 2 else -0.8), 'neutral', armL=-90 if int(t * 5) % 2 else -3, armR=-3 if int(t * 5) % 2 else -90)
     ui_at('tagmax', above(MAX, 1.7), 1.0)
-    look(V((KX + 9.4, 7.5, 6.5)), V((KX + 9.4, -2.2, 3.2)), 58)
+    look(V((KX + 9.4, -9.8, 5.4)), V((KX + 9.4, 1.0, 4.2)), 58)
 shot(45, s45, 'playing')
 def s46(t, d):
     kitchen_hole(); stand(MOM, MOMK, H_S, 'evil', armL=-60 + 8 * math.sin(t * 30), armR=-60 - 8 * math.sin(t * 30)); ctl_hands(MOM, CTL2, t)
