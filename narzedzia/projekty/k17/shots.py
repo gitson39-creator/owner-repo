@@ -57,7 +57,7 @@ def burst(c, t, t0, n=16, r=0.6):
     f = (t - t0) / 0.5
     if not 0 <= f <= 1: return
     for k, o in enumerate(SPARK[:n]):
-        a_ = k * 2 * math.pi / n; rr = r * ease_out(f); o.location = Vector(c) + Vector((rr * math.cos(a_), -0.1, rr * math.sin(a_))); s = 1 - f; o.scale = (s, s, s)
+        a_ = k * 2 * math.pi / n; rr = r * ease_out(f); o.location = Vector(c) + Vector((rr * math.cos(a_), -0.1, rr * math.sin(a_))); s = 0.045 * (1 - f); o.scale = (s, s, s)
 def confetti(c, t, n=40, r=3.0, top=4.0):
     for k, o in enumerate(CONF[:n]):
         f = (t * 0.5 + k / n) % 1.0; o.location = Vector(c) + Vector((r * (((k * 0.37) % 1.0) - 0.5) * 2, -1.0 + 2.0 * ((k * 0.61) % 1.0), top * (1 - f))); o.rotation_euler = (t * 5 + k, t * 3, k)
@@ -90,6 +90,8 @@ def wins(storm):
     for w in WINS: w.data.materials[0] = WIN_M[1 if storm else 0]
 def pre_all(t):
     DUSTT[0] = t; hide_all()
+    for o in SPARK: o.scale = (0.03, 0.03, 0.03)
+    for pr in PROPS_: pr.rotation_euler = (0, 0, 0)
     JUL.root.parent = None
     for o in JUL_GL: o.hide_render = False
     JUL_FOOT[1].data.materials[0] = JUL_SHOE; CUT.hide_render = True
