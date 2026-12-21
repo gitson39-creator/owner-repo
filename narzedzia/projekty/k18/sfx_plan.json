@@ -1,0 +1,372 @@
+[
+{
+"id": 2903,
+"word": "1940",
+"dt": 0,
+"db": -14,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 498,
+"word": "auschwitz",
+"dt": 0,
+"db": -12,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 1492,
+"word": "his",
+"dt": -0.1,
+"db": -18,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 1492,
+"word": "germans",
+"dt": -0.1,
+"db": -18,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 2408,
+"word": "camp",
+"dt": 0,
+"db": -20,
+"len": 2.0,
+"fade": 0.6
+},
+{
+"id": 2345,
+"word": "nobody",
+"dt": 0,
+"db": -16,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 871,
+"word": "craziest",
+"dt": 0,
+"db": -16,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 967,
+"word": "arrested",
+"dt": 0.05,
+"db": -14,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 461,
+"word": "morning",
+"dt": 0,
+"db": -20,
+"len": 3.0,
+"fade": 0.6
+},
+{
+"id": 615,
+"word": "grabbing",
+"dt": 0,
+"db": -18,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 1485,
+"word": "take",
+"dt": 0,
+"db": -16,
+"len": 0.7,
+"fade": 0.24
+},
+{
+"id": 187,
+"word": "wire",
+"dt": 0,
+"db": -12,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 498,
+"word": "prisoner",
+"dt": 0,
+"db": -12,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 2903,
+"word": "fiftynine",
+"dt": 0,
+"db": -15,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 2408,
+"word": "worse",
+"dt": 0,
+"db": -20,
+"len": 2.0,
+"fade": 0.6
+},
+{
+"id": 2182,
+"word": "beatings",
+"dt": 0.05,
+"db": -12,
+"len": 0.4,
+"fade": 0.14
+},
+{
+"id": 498,
+"word": "dying",
+"dt": 0,
+"db": -16,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 2903,
+"word": "fight",
+"dt": -0.05,
+"db": -10,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 1492,
+"word": "secret",
+"dt": 0,
+"db": -18,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 2350,
+"word": "smuggled",
+"dt": 0,
+"db": -18,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 871,
+"word": "safer",
+"dt": 0,
+"db": -16,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 2345,
+"word": "uprising",
+"dt": 0,
+"db": -16,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 1492,
+"word": "out",
+"dt": 0,
+"db": -16,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 2350,
+"word": "london",
+"dt": 0,
+"db": -14,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 432,
+"word": "world",
+"dt": 0,
+"db": -18,
+"len": 1.5,
+"fade": 0.52
+},
+{
+"id": 1059,
+"word": "stayed",
+"dt": 0,
+"db": -12,
+"len": 1.8,
+"fade": 0.6
+},
+{
+"id": 498,
+"word": "suspicious",
+"dt": 0,
+"db": -12,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 1492,
+"word": "go",
+"dt": 0,
+"db": -16,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 2408,
+"word": "1943",
+"dt": 0,
+"db": -18,
+"len": 1.6,
+"fade": 0.56
+},
+{
+"id": 1485,
+"word": "cut",
+"dt": 0.1,
+"db": -10,
+"len": 0.6,
+"fade": 0.21
+},
+{
+"id": 187,
+"word": "key",
+"dt": 0,
+"db": -10,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 195,
+"word": "key",
+"dt": 0.3,
+"db": -12,
+"len": 1.2,
+"fade": 0.42
+},
+{
+"id": 1492,
+"word": "ran",
+"dt": 0,
+"db": -12,
+"len": 0.8,
+"fade": 0.28
+},
+{
+"id": 871,
+"word": "free",
+"dt": 0,
+"db": -14,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 400,
+"word": "fighting",
+"dt": 0,
+"db": -14,
+"len": 1.4,
+"fade": 0.49
+},
+{
+"id": 2405,
+"word": "fighting",
+"dt": 0,
+"db": -16,
+"len": 1.4,
+"fade": 0.49
+},
+{
+"id": 498,
+"word": "twist",
+"dt": 0,
+"db": -8,
+"len": 1.5,
+"fade": 0.52
+},
+{
+"id": 195,
+"word": "war",
+"dt": 0.4,
+"db": -12,
+"len": 1.2,
+"fade": 0.42,
+"n": 2
+},
+{
+"id": 615,
+"word": "arrested",
+"dt": 0,
+"db": -16,
+"len": 0.8,
+"fade": 0.28,
+"n": 2
+},
+{
+"id": 2182,
+"word": "tortured",
+"dt": 0.1,
+"db": -14,
+"len": 0.4,
+"fade": 0.14
+},
+{
+"id": 1059,
+"word": "months",
+"dt": 0,
+"db": -16,
+"len": 1.4,
+"fade": 0.49
+},
+{
+"id": 187,
+"word": "1948",
+"dt": 0,
+"db": -12,
+"len": 1.0,
+"fade": 0.35
+},
+{
+"id": 498,
+"word": "executed",
+"dt": 0,
+"db": -8,
+"len": 1.5,
+"fade": 0.52
+},
+{
+"id": 2182,
+"word": "forbidden",
+"dt": 0.05,
+"db": -8,
+"len": 0.4,
+"fade": 0.14
+},
+{
+"id": 477,
+"word": "hero",
+"dt": -0.3,
+"db": -16,
+"len": 2.0,
+"fade": 0.6
+},
+{
+"id": 2903,
+"word": "hero",
+"dt": 0,
+"db": -12,
+"len": 1.2,
+"fade": 0.42
+}
+]
