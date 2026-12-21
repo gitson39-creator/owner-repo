@@ -1026,3 +1026,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - KChar.pose czytało `leg = self.hips.location.z` (własny poprzedni wynik) → przy renderze sekwencyjnym (frames) biodra rosły z każdą klatką (jump/walk bob się sumowały) → postacie lewitowały, kamera w ścianie. Stills (świeży proces) tego NIE pokazują! Fix: self.leg0 przy budowie, pose używa leg0.
 - LEKCJA: po pełnym renderze ZAWSZE sprawdzić stykówkę z gotowego mp4, nie tylko stills. Diagnostyka: symulacja sekwencyjna vs świeża (porównanie matrix_world).
 - k16 renderowany od nowa od 23:58 (ETA ~01:10). Stary zły plik w scratchpad/wojtek_bad.mp4.
+
+## 21.12 ~02:15 — k16 GOTOWY, np render
+- wojtek.mp4 (62.3 s, 77 MB) w root, wysłany. Task #9 zakończony. (2 ujęcia dorenderowane częściowo: usuwa się frames fXXXX + tails, qk.sh NOSTILLS=1 renderuje brakujące.)
+- np: 6 rund stills (v1–v6), wszystkie kadry OK. Pełny render od 02:17 (q.sh → finish.sh automatycznie, "FINISH DONE" w np/work/q.out) → out/parents_npc.mp4.
+- Następnie k17 Juliane: stills → poprawki → qk.sh.
