@@ -108,8 +108,12 @@ def sit_ground(C, p, yaw, t, top=0.0, **kw):
     C.pose(p, yaw, t, sit=1.0, jump=top + 0.13 - 0.0945 * C.H, legL=kw.pop('legL', (0, -90)), legR=kw.pop('legR', (0, -90)), **kw)
 def face_cam(o, p, k=1.0, base=(1, 1, 1)):
     p = Vector(p); c = CAM.location; o.location = p; o.rotation_euler = (math.radians(90), 0, math.atan2(c.x - p.x, -(c.y - p.y))); popscale(o, k, base)
+SIGNQ = []
 def pop_sign(name, p, t, t0, t1=99.0, s=1.0):
-    if t0 <= t < t1: face_cam(POPS[name], p, popk(t, t0) * s)
+    if t0 <= t < t1: SIGNQ.append((name, Vector(p), popk(t, t0) * s))
+def sign_flush():
+    for name, p, k in SIGNQ: face_cam(POPS[name], p, k)
+    SIGNQ.clear()
 def jul_in_seat(t, ex='scared', arms=None, kick=0.0):
     """Juliane strapped in the middle seat of the falling row (row = SEATROW)"""
     JUL.root.parent = SEATROW; JUL.root.matrix_parent_inverse.identity()
@@ -149,10 +153,10 @@ def s01(lt, d):
     t = S0('s01') + lt; L_cabin(); tj = TP('juliane'); tm = TP('with her mom')
     cabin_people(t)
     jul_mom_cabin(t, 'happy' if t < tm else 'laugh', 'happy', ja=((40, 10, 80), (90, 20, 100) if t > TP('amazon') - 0.3 else (30, 10, 70)), ma=((30, 10, 70), (80, -40, 60) if t > tm else (30, 10, 70)), look_win=1.0 if TP('plane') < t < tm else 0.0)
-    pop_sign('1971', SA + Vector((-0.35, JROW_Y - 1.5, 1.75)), t, TP('1971'), tj)
+    pop_sign('1971', SA + Vector((-1.3, JROW_Y + 0.35, 1.95)), t, TP('1971'), tj, 0.75)
     a = R_('s01', 'juliane', off=-0.12); b = R_('s01', 'with her mom', off=-0.12)
     camseq(lt, [(0.0, LINE(SA + Vector((0.2, JROW_Y - 5.5, 1.9)), SA + Vector((-0.1, JROW_Y - 2.4, 1.6)), SA + Vector((-0.8, JROW_Y + 1, 1.3)), SA + Vector((-1.2, JROW_Y, 1.25)), 0.0, a, 60, 54)),
-                (a, ORBIT(HD(JUL, -0.05), 1.2, 25, -6, 0.15, 52, 0.06, a, rmin=0.85)),
+                (a, LINE(SA + Vector((-0.55, JROW_Y - 1.7, 1.55)), SA + Vector((-0.75, JROW_Y - 1.45, 1.5)), HD(JUL, -0.1), HD(JUL, -0.1), a, b, 58, 54)),
                 (b, LINE(SA + Vector((-0.1, JROW_Y - 1.05, 1.5)), SA + Vector((0.0, JROW_Y - 0.9, 1.45)), lambda: (JUL.headw() + MOM.headw()) * 0.5, lambda: (JUL.headw() + MOM.headw()) * 0.5, b, d, 58, 54))])
 
 # ===================================================================== S02 half an hour later: into a giant storm (outside -> cabin shaking)
@@ -233,14 +237,14 @@ def s06(lt, d):
 # ===================================================================== S07 then the trees caught her
 def s07(lt, d):
     t = S0('s07') + lt; L_jungle(); tc = TP('caught')
-    z = 17.0 - 6.5 * (t - S0('s07')) / max(0.1, tc - S0('s07')) if t < tc else 10.5 - 4.0 * ease_out((t - tc) / 0.7)
+    z = 17.0 - 6.5 * (t - S0('s07')) / max(0.1, tc - S0('s07')) if t < tc else 10.5 - 0.5 * ease_out((t - tc) / 0.7)
     SEATROW.location = CRASH + Vector((0, 0, z)); SEATROW.rotation_euler = (math.radians(15 * math.sin(t * 5)), 0, t * 6 if t < tc else tc * 6 + (t - tc) * 1.5)
     jul_in_seat(t, 'scream' if t < tc else 'shock', kick=1.0 if t < tc else 0.3)
     for o in JUL_GL: o.hide_render = True
     if t > tc - 0.05:
         for k, o in enumerate(LEAVES):
             f = min(1.0, (t - tc + 0.05) / 1.0); a = k * 2.1; o.location = CRASH + Vector((2.2 * f * math.cos(a), 2.2 * f * math.sin(a), 10.5 + 1.6 * f - 3.0 * f * f + 0.3 * (k % 3))); o.rotation_euler = (t * 6 + k, t * 4, k)
-    camseq(lt, [(0.0, LINE(CRASH + Vector((3.4, -6.4, 13.6)), CRASH + Vector((2.6, -5.6, 11.4)), CRASH + Vector((0, 0, 13.0)), CRASH + Vector((0, 0, 9.2)), 0.0, d, 60, 58))])
+    camseq(lt, [(0.0, LINE(CRASH + Vector((3.4, -6.4, 13.6)), CRASH + Vector((2.6, -5.6, 12.0)), lambda: SEATROW.location + Vector((0, 0, 0.6)), lambda: SEATROW.location + Vector((0, 0, 0.6)), 0.0, d, 60, 58))])
     if t > tc: shake(0.05, t, 15)
 
 # ===================================================================== S08 woke up on the jungle floor: collarbone, cut, one shoe, no glasses
@@ -258,14 +262,15 @@ def s08(lt, d):
         if t > tng - 0.1: arm_r = (120, -10, 140)
         sit_ground(JUL, JWAKE, JYAW, t, armL=arm_l, armR=arm_r, head=(10 if tsh < t < tng else -5, 0, 0), lean=-8)
         exseq(JUL, t, [(0, 'dizzy'), (tbc - 0.1, 'shiver'), (tcu - 0.1, 'scared'), (tsh, 'worried'), (tng - 0.1, 'squint')])
-    if tbc - 0.05 <= t < tcu: burst(JUL.neck.matrix_world.translation + Vector((0.08, -0.12, 0.0)), t, tbc - 0.05, 10, 0.25)
+    if tbc - 0.05 <= t < tcu: bpy.context.view_layer.update(); burst(JUL.neck.matrix_world.translation + Vector((0.08, -0.12, 0.0)), t, tbc - 0.05, 10, 0.25)
     a = R_('s08', 'broken', off=-0.12); b = R_('s08', 'deep', off=-0.12); c = R_('s08', 'one shoe', off=-0.12); e = R_('s08', 'no glasses', off=-0.12)
+    def neckw(): bpy.context.view_layer.update(); return JUL.neck.matrix_world.translation.copy()
     def cutw(): bpy.context.view_layer.update(); return CUT.matrix_world.translation.copy()
     def footw(): bpy.context.view_layer.update(); return JUL_FOOT[1].matrix_world.translation.copy()
-    camseq(lt, [(0.0, LINE(JWAKE + Vector((0.6, -1.2, 5.2)), JWAKE + Vector((0.4, -1.0, 2.6)), JWAKE + Vector((0, 0.3, 0.3)), JWAKE + Vector((0, 0.1, 0.5)), 0.0, a, 60, 56)),
-                (a, LINE(lambda: JUL.neck.matrix_world.translation + Vector((0.5, -1.3, 0.4)), lambda: JUL.neck.matrix_world.translation + Vector((0.4, -1.1, 0.3)), lambda: JUL.neck.matrix_world.translation, lambda: JUL.neck.matrix_world.translation, a, b, 54, 50)),
+    camseq(lt, [(0.0, LINE(lambda: JUL.headw() + Vector((0.6, -1.6, 4.4)), lambda: JUL.headw() + Vector((0.4, -1.1, 1.9)), lambda: JUL.headw() + Vector((0, 0.3, -0.1)), lambda: JUL.headw() + Vector((0, 0.25, -0.05)), 0.0, a, 60, 56)),
+                (a, LINE(lambda: neckw() + Vector((0.5, -1.3, 0.4)), lambda: neckw() + Vector((0.4, -1.1, 0.3)), neckw, neckw, a, b, 54, 50)),
                 (b, LINE(lambda: cutw() + Vector((-0.2, -0.8, 0.25)), lambda: cutw() + Vector((-0.15, -0.65, 0.2)), cutw, cutw, b, c, 50, 46)),
-                (c, LINE(lambda: footw() + Vector((-0.3, -0.9, 0.35)), lambda: footw() + Vector((-0.25, -0.75, 0.3)), footw, footw, c, e, 52, 48)),
+                (c, LINE(lambda: footw() + Vector((-0.6, -1.5, 0.6)), lambda: footw() + Vector((-0.5, -1.3, 0.55)), lambda: footw() + Vector((0, 0, 0.15)), lambda: footw() + Vector((0, 0, 0.15)), c, e, 52, 50)),
                 (e, LINE(lambda: JUL.headw() + Vector((0.3, -1.2, 0.1)), lambda: JUL.headw() + Vector((0.2, -1.0, 0.05)), HD(JUL), HD(JUL), e, d, 50, 48))])
 
 # ===================================================================== S09 she called for her mom. nobody answered.
@@ -348,7 +353,7 @@ def s13(lt, d):
     camseq(lt, [(0.0, LINE(lambda: Vector((jx(S0('s13') + lt) - 1.2, -3.4, 1.3)), lambda: Vector((jx(S0('s13') + lt) - 1.0, -3.2, 1.2)), lambda: Vector((jx(S0('s13') + lt) + 0.6, 0.3, 0.9)), lambda: Vector((jx(S0('s13') + lt) + 0.6, 0.3, 0.9)), 0.0, a, 56, 56)),
                 (a, LINE(SNHEAD.location + Vector((0.4, -2.0, -0.1)) if False else SNAKE_P + Vector((1.2, -2.4, -0.6)), SNAKE_P + Vector((1.0, -2.0, -0.55)), SNAKE_P + Vector((0.6, -0.2, -0.6)), SNAKE_P + Vector((0.6, -0.4, -0.8)), a, b, 54, 52)),
                 (b, LINE(SPIDER_P + Vector((0.5, -1.3, 0.2)), SPIDER_P + Vector((0.4, -1.1, 0.15)), SPIDER_P, SPIDER_P, b, c, 50, 48)),
-                (c, LINE(CAIMAN_P + Vector((2.2, -2.9, 0.7)), CAIMAN_P + Vector((1.6, -2.7, 0.6)), CAIMAN_P + Vector((-0.2, -0.8, 0.4)), CAIMAN_P + Vector((-0.6, -1.2, 0.5)), c, d, 54, 56))])
+                (c, LINE(lambda: (Vector((jx(S0('s13') + lt), 0, 0.5)) + CAIMAN_P) * 0.5 + Vector((0.6, -4.2, 1.3)), lambda: (Vector((jx(S0('s13') + lt), 0, 0.5)) + CAIMAN_P) * 0.5 + Vector((0.4, -3.8, 1.2)), lambda: (Vector((jx(S0('s13') + lt), 0, 0.5)) + CAIMAN_P) * 0.5, lambda: (Vector((jx(S0('s13') + lt), 0, 0.5)) + CAIMAN_P) * 0.5, c, d, 56, 56))])
     if a <= lt < b: snake(t)
 
 # ===================================================================== S14 all she had to eat: a bag of Christmas candy
@@ -373,7 +378,7 @@ def s15(lt, d):
     t = S0('s15') + lt; L_dusk(); jungle_girl(); tf = TP('flies'); tw = TP('worms')
     if t < tf - 0.05:
         p, mv = walkpos(J15A, J15B, t, S0('s15'), tf - S0('s15')); JUL.pose(p, 90, t, walk=0.9, armL=(15, 10, 20), armR=(15, 10, 20), lean=10, head=(15, 0, 0)); JUL.set_expr('sad')
-        pop_sign('day5', p + Vector((0.3, -0.6, 2.2)), t, TP('day five'), TP('day seven')); pop_sign('day7', p + Vector((0.3, -0.6, 2.2)), t, TP('day seven'))
+        pop_sign('day5', p + Vector((0.15, -0.3, 2.45)), t, TP('day five'), TP('day seven'), 0.7); pop_sign('day7', p + Vector((0.15, -0.3, 2.45)), t, TP('day seven'), 99.0, 0.7)
     else:
         JUL.pose(J15B, 20, t, armL=(75, 5, 70), armR=(15, 10, 20), head=(22, 0, -10)); exseq(JUL, t, [(0, 'worried'), (tw, 'cry')])
         bpy.context.view_layer.update(); flies(CUT.matrix_world.translation, t)
@@ -404,7 +409,7 @@ def s16(lt, d):
                 f = (t * 3 + k / len(GASDROPS)) % 1.0; o.location = src.lerp(dst, f) + Vector((0, 0, -0.1 * math.sin(math.pi * f)))
         else:
             GASCAN.location = J16H + Vector((0.5, -0.2, 0)); worms_on_cut(t, 12, t_out=to)
-        pop_sign('35', JUL.headw() + Vector((0.55, -0.3, 0.45)), t, TP('thirtyfive'))
+        pop_sign('35', JUL.headw() + Vector((-0.4, -0.1, 0.55)), t, TP('thirtyfive'), 99.0, 0.5)
     a = R_('s16', 'boat', off=-0.12); b = R_('s16', 'little hut', off=-0.12); c = R_('s16', 'inside', off=-0.12); e = R_('s16', 'poured', off=-0.12); f_ = R_('s16', 'pulled', off=-0.12)
     def cutw(): bpy.context.view_layer.update(); return CUT.matrix_world.translation.copy()
     camseq(lt, [(0.0, LINE(lambda: JUL.root.location + Vector((-1.0, -3.0, 1.7)), lambda: JUL.root.location + Vector((-0.6, -2.8, 1.6)), HD(JUL, -0.2), HD(JUL, -0.2), 0.0, a, 56, 56)),
@@ -421,7 +426,7 @@ def s17(lt, d):
     GASCAN.location = J16H + Vector((0.5, -0.2, 0))
     sit_ground(JUL, HUT + Vector((0.1, -0.5, 0)), 0, t, top=0.375, armL=(30, 20, 30), armR=(30, 20, 30) if t < tsp else (60, 30, 60), head=(5, 0, 0))
     exseq(JUL, t, [(0, 'sleep'), (tw + 0.3, 'shock'), (tsp, 'happy')])
-    if t > tsp - 0.1: sparks(JUL.headw() + Vector((0, 0, -0.5)), t, 0.35, 16, 1.0); [setattr(o, 'location', JUL.headw() + Vector((0.45 * math.cos(t * 3 + k), 0.45 * math.sin(t * 3 + k), -0.6 + 0.08 * k)) ) for k, o in enumerate(GLOWB)]
+    if t > tsp - 0.1: sparks(JUL.headw() + Vector((0, 0, -0.5)), t, 0.35, 16, 1.0); [(setattr(o, 'location', JUL.headw() + Vector((0.5 * math.cos(t * 3 + k * 0.785), 0.5 * math.sin(t * 3 + k * 0.785), -0.7 + 0.09 * k))), setattr(o, 'scale', (0.022, 0.022, 0.022))) for k, o in enumerate(GLOWB[:8])]
     for i, C in enumerate([WC1, WC2, WC3]):
         st = WCP[i] + Vector((-6.5, -0.6, 0)); p, mv = walkpos(st, WCP[i], t, tw - 0.5 + 0.15 * i, 1.4)
         if t < tr:
@@ -456,10 +461,10 @@ def s19(lt, d):
     JUL.pose(BED + Vector((0, -0.72, 0.96)), 0, t, lie=1.0, armL=(10, 20, 20), armR=(10, 20, 20) if t < tj else (40, -10, 40), head=(-18, 0, 0)); exseq(JUL, t, [(0, 'calm'), (tj, 'happy')])
     BLANKET.location = BED + Vector((0, -0.25, 1.0))
     DP = BED + Vector((-0.95, 0.1, 0)); DAD.pose(DP, 90, t, armR=(70, -20, 30), armL=(20, 10, 20), lean=10, head=(15, 0, 0)); exseq(DAD, t, [(0, 'teary'), (tj, 'happy')])
-    pop_sign('92', BED + Vector((0.2, 0.3, 2.15)), t, tn)
+    pop_sign('92', BED + Vector((0.9, 0.9, 2.3)), t, tn, 0.75)
     a = R_('s19', 'juliane', 4, off=-0.12)
     camseq(lt, [(0.0, LINE(SH + Vector((1.4, -2.2, 1.9)), SH + Vector((0.9, -1.6, 1.75)), BED + Vector((0, 0.0, 1.4)), BED + Vector((0, 0.2, 1.5)), 0.0, a, 62, 58)),
-                (a, ORBIT(lambda: JUL.headw() + Vector((0, 0, 0.05)), 1.4, -40, 10, 0.5, 52, 0.06, a, rmin=1.1))])
+                (a, LINE(lambda: JUL.headw() + Vector((0.9, -1.0, 1.1)), lambda: JUL.headw() + Vector((0.7, -0.8, 0.9)), HD(JUL), HD(JUL), a, d, 54, 50))])
 
 # ===================================================================== S20 years later: she became a jungle scientist, like her dad
 J20 = SC_ + Vector((0.2, -1.6, 0))
@@ -489,4 +494,7 @@ PLAN = [('s01', s01, 0.0), ('s02', s02, TP('half an hour') - 0.12), ('s03', s03,
         ('s17', s17, TP('the next day') - 0.12), ('s18', s18, TP('then they took') - 0.12), ('s19', s19, TP('out of') - 0.12), ('s20', s20, TP('and years') - 0.12)]
 for i, (n, fn, t0) in enumerate(PLAN):
     t1 = PLAN[i + 1][2] if i + 1 < len(PLAN) else END
-    _SH[n] = t0; shot(n, t0, t1, fn)
+    def _wrap(fn):
+        def g(lt, d): SIGNQ.clear(); fn(lt, d); sign_flush()
+        return g
+    _SH[n] = t0; shot(n, t0, t1, _wrap(fn))
