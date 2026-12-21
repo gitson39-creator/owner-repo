@@ -285,7 +285,7 @@ def s10(lt, d):
     camseq(lt, [(0.0, LINE(SD + Vector((-14.0, -7.5, 3.2)), SD + Vector((-9.0, -8.0, 2.6)), SD + Vector((-9.0, 4.0, 2.4)), SD + Vector((-5.0, 4.0, 2.2)), 0.0, a, 62, 60)),
                 (a, ORBIT(HD(OFF), 2.0, -25, 14, 0.15, 60, 0.1, a, rmin=1.4)),
                 (b, LINE(OFF_P + Vector((-0.6, -3.4, 1.9)), OFF_P + Vector((-0.8, -3.0, 2.0)), OFF_P + Vector((-0.9, 0, 2.1)), OFF_P + Vector((-1.1, 0, 2.2)), b, c_, 60, 58)),
-                (c_, ORBIT(HD(WOJ), 1.6, -20, 12, 0.05, 56, 0.12, c_, rmin=1.2))])
+                (c_, ORBIT(HD(WOJ), 1.6, 70, 12, 0.05, 56, 0.12, c_, rmin=1.2))])
 
 # ===================================================================== S11 made Wojtek a real soldier: a name, a rank, a number, a paybook
 W11 = DESK + Vector((-1.25, -0.55, 0)); Y11 = 35; CLERK = DESK + Vector((0, 0.75, 0)); DOCP = DESK + Vector((0, -0.05, 0.795))
@@ -396,9 +396,9 @@ def s15(lt, d):
             c_ = CRATES[6 + j]; c_.location = top + Vector((0.05 * math.sin(t * 7 + j) * j, 0, 0.45 * j)); c_.rotation_euler = (0, math.radians(sw * 0.6 * (j + 1)), 0.1 * j)
     crowd_place(GUNNERS + [STACK_P + Vector((x, y, 0)) for (x, y) in [(-2.2, -0.6), (3.0, -0.4), (-1.6, 1.6)]], t, lambda k, p: yaw_to(p, WOJ.root.location), cheer=1.0 if t > tn else 0.0)
     a = R_('s15', 'another', 1, off=-0.1); b = R_('s15', 'another', 2, off=-0.1); c_ = R_('s15', 'never', 2, off=-0.12)
-    camseq(lt, [(0.0, ORBIT(STACK_P + Vector((0.2, -0.4, 1.0)), 3.0, -25, 15, 0.2, 62, 0.08)),
-                (a, ORBIT(STACK_P + Vector((0.2, -0.4, 1.0)), 2.8, 25, -15, 0.2, 62, 0.08, a)),
-                (b, ORBIT(STACK_P + Vector((0.2, -0.4, 1.2)), 3.2, -10, 12, 0.3, 64, 0.08, b)),
+    camseq(lt, [(0.0, LINE(STACK_P + Vector((3.4, -0.4, 1.5)), STACK_P + Vector((3.0, -0.9, 1.4)), STACK_P + Vector((0.3, -0.7, 1.0)), STACK_P + Vector((0.3, -0.7, 1.0)), 0.0, a, 58, 56)),
+                (a, LINE(STACK_P + Vector((-3.0, -0.2, 1.6)), STACK_P + Vector((-2.6, -0.7, 1.5)), STACK_P + Vector((0.2, -0.7, 1.1)), STACK_P + Vector((0.2, -0.7, 1.1)), a, b, 58, 56)),
+                (b, LINE(STACK_P + Vector((2.8, 0.2, 2.0)), STACK_P + Vector((2.4, -0.4, 1.8)), STACK_P + Vector((0.2, -0.6, 1.3)), STACK_P + Vector((0.2, -0.6, 1.4)), b, c_, 60, 58)),
                 (c_, LINE(STACK_P + Vector((0.6, -5.2, 1.4)), STACK_P + Vector((0.9, -5.4, 1.6)), STACK_P + Vector((1.3, -1.0, 2.2)), STACK_P + Vector((1.2, -1.8, 2.6)), c_, d, 62, 64))])
 
 # ===================================================================== S16 they made him a corporal
