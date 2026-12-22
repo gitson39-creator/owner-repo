@@ -1046,3 +1046,6 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - gm MY GRANDMA JOINED MY CLASS (22.12 00:00): skrypt 265 sł., Scruffy t2 (60,7 s, auto:262). Pipeline jak sp; d3_gm.py: drzwi klasy (DOOR obracane, w DYN), podium, plakaty VOTE GRANDMA, chodzik WALKER, plecak, torebka PURSE, taca, cukierki, konfetti, motocykl MOTO + dym, kask; postacie GMA (babcia 90, siwy kok, okulary, front 'gma' sweter z perłami), GGMA (prababcia 120, front 'ggma'), TEACH, PRINC, DAD, MOM, 5 dzieci (K3 = BULLY). 50 ujęć (dry 150/150), music przełom 22,0 s (bully). Plik wyjściowy grandma_class.mp4.
 - th EVERYONE CAN SEE MY THOUGHTS (22.12 00:10): skrypt 260 sł., Scruffy t2 (59,5 s). Dymki myśli = billboardy UI b_*.png (cloud z obrysem) + kropki DOTS (bubble(nm, kid, t, t0, side, dz, kk)); postacie MAX, MOM, DAD, TEACH, PRINC, LADY (kucharka), CRUSH (Lily), BFF, K3–K6, DOG (pies, ALLDOGS). Kolacja nocą w kuchni (NIGHT + NL ciepła lampa 2500), trzecie krzesło KChair3. 50 ujęć (dry 150/150), music przełom 14,0 s. Plik thoughts.mp4.
 - Filmy Roblox nie mają SFX (finish.sh: głos + muzyka -16 dB, -9 LUFS).
+
+## 22.12 03:37 — k18 Pilecki GOTOWY
+- pilecki.mp4 (78.9 s, przekodowany 9500k → 93 MB) w root repo, wysłany. Następny: k19 Yamaguchi (stillsy → render), potem Roblox sp, gm, th.
