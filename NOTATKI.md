@@ -1049,3 +1049,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 
 ## 22.12 03:37 — k18 Pilecki GOTOWY
 - pilecki.mp4 (78.9 s, przekodowany 9500k → 93 MB) w root repo, wysłany. Następny: k19 Yamaguchi (stillsy → render), potem Roblox sp, gm, th.
+
+## 22.12 05:43 — k19 Yamaguchi GOTOWY
+- yamaguchi.mp4 (62.2 s, 62 MB) w root repo, wysłany. Restart kontenera w trakcie renderu: qk.sh wznawia brakujące klatki (usuwać uszkodzone jpg bez FFD9). Następne: Roblox sp → gm → th.
+- KING lekcja: plane() rozmiar = skala obiektu; reset scale=(1,1,1) powiększa plansze (CERT) → ustawiać skalę jawnie.
