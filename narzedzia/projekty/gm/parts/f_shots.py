@@ -97,12 +97,12 @@ def rise(k, x, y, top, h, u, face, **kw):
 def s01(t, d):
     board('s_new.png'); class_kids(t); max_desk('worried', h=H_N + 0.5); gma_desk('happy'); backpack_on(GMA)
     ui_at('tag90', above(GMA, 1.6), pop(t, 0.3))
-    look(V((CX + 0.6, 5.6, 5.6)) + V((0, -0.8 * t, 0)), V((CX + 0.2, -3.4, 4.0)), 54)
+    look(V((CX + 2.4, 5.6, 6.0)) + V((0, -0.8 * t, 0)), V((CX + 2.4, -3.2, 4.6)), 52)
 shot(1, s01, 'hook')
 def s02(t, d):
     board('s_new.png'); gma_desk('smile', armL=-80, armR=-150 + 20 * math.sin(t * 9)); max_desk('worried', h=H_N + 0.5)
     ui_at('tag90', above(GMA, 1.5), 1.0 + 0.1 * pop(t, 0.0, 0.3))
-    cam_on(GMA, 4.2, 40, yaw=180, dz=0.1, tdz=0.0, t=t, d=d, amt=0.2)
+    cam_on(GMA, 5.0, 42, yaw=0, dz=0.5, tdz=0.2, t=t, d=d, amt=0.15)
 shot(2, s02, 'ninety')
 def s03(t, d):
     p = gma_walk(V((SCX - 2.0, -6.0, 0)), V((SCX - 2.0, 6.0, 0)), t, 1.6); backpack_on(GMA)
@@ -121,7 +121,7 @@ def s05(t, d):
 shot(5, s05, 'walked')
 def s06(t, d):
     DOOR.rotation_euler = (0, 0, math.radians(95)); p = gma_walk(V((CX + 12.0, -5.6, 0)), V((CX + 6.0, -4.6, 0)), t, 2.4, 'happy'); backpack_on(GMA)
-    w = WALKER.location; look(w + V((-2.4, -3.6, 1.4)), w + V((0, 0, 1.2)), 40)
+    look(p + V((-6.5, 0.8, 4.6)), p + V((0, 0, 2.8)), 50)
 shot(6, s06, 'walker')
 def s07(t, d):
     p = gma_walk(V((CX + 10.0, -5.0, 0)), V((CX + 5.0, -4.2, 0)), t, 2.4, 'happy'); backpack_on(GMA); class_kids(t, 'shock', turn=1.0, mode='none', tgt=(p.x, p.y))
@@ -129,12 +129,12 @@ def s07(t, d):
 shot(7, s07, 'backpack')
 def s08(t, d):
     board('s_new.png'); class_kids(t); max_desk('worried', h=H_N + 0.6 * smooth(t / 0.4)); gma_desk('happy'); backpack_on(GMA)
-    look(V((CX + 0.2, 4.4, 4.6)), V((CX + 0.0, -3.4, 4.2)), 50)
+    look(V((CX + 0.0, 9.0, 6.6)), V((CX + 0.0, -3.2, 4.0)), 52)
 shot(8, s08, 'sat')
 def s09(t, d):
-    board('s_new.png'); max_desk('skeptic', h=H_N + 0.7); gma_desk('happy', h=H_N - 0.9, armR=-120)
+    board('s_new.png'); max_desk('skeptic', h=H_N + 0.7); gma_desk('happy', h=H_N, armR=-120)
     ui_at('dsnacks', above(GMA, 1.8), pop(t, 0.1))
-    look(V((CX + 0.4, 3.6, 5.0)), V((CX + 0.2, -3.2, 4.6)), 46)
+    cam_on(GMA, 6.2, 46, yaw=14, dz=0.8, tdz=0.7)
 shot(9, s09, 'snacks')
 def s10(t, d):
     class_kids(t, 'shock', turn=smooth(t / 0.3), mode='none'); max_desk('worried'); gma_desk('smile')
@@ -159,7 +159,7 @@ shot(14, s14, 'history')
 def s15(t, d):
     board('s_hist.png'); gma_desk('smug', armR=-120, armL=-80); max_desk('shock', h=H_N + 0.6)
     ui_at('dthere', above(GMA, 1.8), pop(t, W(15, 3) - 0.1))
-    cam_on(GMA, 5.6, 42, yaw=166, dz=0.2, tdz=0.5)
+    cam_on(GMA, 5.8, 44, yaw=-14, dz=0.7, tdz=0.5)
 shot(15, s15, 'there')
 # ===================================================== 16-20 most popular, candy
 def s16(t, d):
@@ -172,12 +172,12 @@ def s17(t, d):
     gma_caf('happy'); max_caf('worried'); caf_kids(t, 'hearts')
     for j, k in enumerate([KIDS[0], KIDS[3]]):
         p = V((FX + 1.6 + 1.8 * j, 2.6, 0)); stand(k, p, hto(p, GMAC), 'hearts', armL=-60, armR=-60)
-    look(V((FX + 1.0, -8.4, 5.0)), V((FX + 1.0, 0.6, 3.6)), 48)
+    look(V((FX + 0.2, -9.6, 7.2)), V((FX + 1.0, 0.6, 3.8)), 48)
 shot(17, s17, 'everybody')
 def s18(t, d):
     gma_caf('happy', armR=-130 + 30 * math.sin(t * 8)); max_caf('happy'); caf_kids(t, 'happy', 'cheer'); purse_in(GMA, 'L')
     candy_throw(handw(GMA, 'R'), t)
-    look(V((FX + 0.4, -7.6, 4.6)), V((FX + 0.6, 0.0, 4.0)), 50)
+    look(V((FX + 0.2, -9.4, 7.2)), V((FX + 0.4, 0.0, 4.0)), 50)
 shot(18, s18, 'candy')
 def s19(t, d):
     gma_caf('grin', armR=-160, armL=-160); caf_kids(t, 'stars', 'cheer'); max_caf('happy', armL=-160, armR=-160)
@@ -206,7 +206,7 @@ def bully_hold(face='evil'):
 def s22(t, d):
     bully_hold('smug'); max_caf('cry'); u = 0.15 * clamp(t / d)
     rise(GMA, GMAC[0], GMAC[1], CAF_TOP, H_S - 0.5, u, 'angry', armL=-40, armR=-40)
-    cam_on(GMA, 5.0, 42, yaw=0, dz=0.0, tdz=0.0)
+    look(V((FX + 2.5, -9.6, 7.0)), headw(GMA) + V((0, 0, -0.6)), 44)
 shot(22, s22, 'stood')
 def s23(t, d):
     bully_hold('skeptic'); u = 0.15 + 0.15 * clamp(t / d)
@@ -216,7 +216,7 @@ shot(23, s23, 'slowly')
 def s24(t, d):
     bully_hold('skeptic'); u = 0.3 + 0.15 * clamp(t / d)
     rise(GMA, GMAC[0], GMAC[1], CAF_TOP, H_S - 0.5, u, 'angry', armL=-40, armR=-40); sweat(GMA, t)
-    look(V((FX - 3.0, -4.0, 1.6)), V((FX + 0.0, 0.0, 2.2)), 40)
+    look(V((FX + 3.6, -4.6, 3.9)), V((FX + 0.0, 0.0, 5.0)), 46)
 shot(24, s24, 'very')
 def s25(t, d):
     stand(BULLY, BUL1 + V((1.6, -0.6, 0)), hto(BUL1 + V((1.6, -0.6, 0)), GMAC) + 0.3, 'sleep', armL=-90, armR=-90); in_hand(TRAY, BULLY, 'R', local=(-0.8, -1.2, -1.9), rot=(math.radians(90), 0, 0))
@@ -227,12 +227,12 @@ GSTAND = V((FX + 0.0, -0.4, 0))
 def s26(t, d):
     bully_hold('shock'); u = clamp(t / 0.5); purse_in(GMA, 'R')
     stand(GMA, GSTAND, hto(GSTAND, BUL1 + V((1.6, -0.6, 0))), 'angry', armL=-40, armR=mix(-40, 60, u) if t < 0.6 else mix(60, -120, clamp((t - 0.6) / 0.2)), lean=10)
-    look(V((FX - 5.6, -6.6, 4.6)), V((FX - 0.6, -1.0, 4.2)), 46)
+    look(V((FX + 5.5, -6.5, 6.8)), V((FX - 0.9, -1.7, 4.2)), 46)
 shot(26, s26, 'hit')
 def s27(t, d):
     purse_in(GMA, 'R'); stand(GMA, GSTAND, hto(GSTAND, BUL1 + V((1.6, -0.6, 0))), 'angry', armL=-40, armR=-120, lean=16)
     stand(BULLY, BUL1 + V((1.6, -0.6, 0)), hto(BUL1 + V((1.6, -0.6, 0)), GMAC) + 0.3, 'shock', armL=-160, armR=-160, roll=shake(t, 10)); stars(headw(BULLY) + V((0, 0, 0.8)), t)
-    sparks(headw(BULLY), t, 0.0, 2.4); h = headw(BULLY); look(h + V((-3.6, -4.4, 0.4)), h, 40)
+    sparks(headw(BULLY), t, 0.0, 2.4); h = headw(BULLY); look(h + V((0.6, 5.2, 1.0)), h + V((0, 0, -0.3)), 46)
 shot(27, s27, 'onehit')
 def s28(t, d):
     caf_kids(t, 'shock'); max_caf('shock'); stand(GMA, GSTAND, H_S + 0.8, 'smug', armL=-40, armR=-60); purse_in(GMA, 'R')
@@ -339,21 +339,21 @@ shot(45, s45, 'moto')
 GGS = V((CX + 6.0, -5.2, 0))
 def s46(t, d):
     meeting(t, 'shock', 'shock'); gma_desk('worried', h=H_N + 1.4)
-    stand(GGMA, GGS, hto(GGS, GMAD), 'angry', armL=-3, armR=-100 + 8 * math.sin(t * 10), lean=10)
+    stand(GGMA, GGS, hto(GGS, (CX + 6.0, 2.5)), 'angry', armL=-3, armR=-100 + 8 * math.sin(t * 10), lean=6)
     MOTO.location = V((CX + 8.0, -7.0, 0)); MOTO.rotation_euler = (0, 0, -math.pi / 2)
-    if t > W(46, 6) - 0.1: ui_at('dgrades', above(GGMA, 1.9), pop(t, W(46, 6) - 0.1))
-    look(V((CX + 1.6, 4.8, 5.4)), V((CX + 4.4, -4.6, 4.2)), 50)
+    if t > W(46, 6) - 0.1: ui_at('dgrades', above(GGMA, 1.9) + V((-1.2, 0, 0)), pop(t, W(46, 6) - 0.1))
+    look(V((CX + 6.0, 2.5, 6.2)), headw(GGMA) + V((-0.6, 0, -0.4)), 46)
 shot(46, s46, 'looked')
 def s47(t, d):
-    gma_desk('cry', h=H_N + 1.4, armL=-150, armR=-150); tears(GMA, t); board('s_meet.png')
+    gma_desk('cry', h=H_N, armL=-150, armR=-150); tears(GMA, t); board('s_meet.png')
     stand(GGMA, GGS, hto(GGS, GMAD), 'angry', armL=-3, armR=-100)
     ui_at('grounded', above(GMA, 1.9), pop(t, 0.05))
-    cam_on(GMA, 5.4, 42, yaw=150, dz=0.3, tdz=0.4)
+    look(V((CX + 3.6, 3.0, 5.6)), headw(GMA) + V((0, 0, -0.4)), 46)
 shot(47, s47, 'grounded')
 def s48(t, d):
-    gma_desk('cry', h=H_N + 1.4, armL=-150, armR=-150); tears(GMA, t)
+    gma_desk('cry', h=H_N, armL=-150, armR=-150); tears(GMA, t)
     ui_at('grounded', above(GMA, 1.9), 1.0 + 0.08 * math.sin(t * 12))
-    cam_on(GMA, 3.8, 38, yaw=150, dz=0.2, tdz=0.8, t=t, d=d, amt=0.15)
+    look(V((CX + 3.3, 1.6 - 0.4 * t, 5.2)), headw(GMA) + V((0, 0, 0.2)), 42)
 shot(48, s48, 'notv')
 def s49(t, d):
     p = V((CX - 13.0, 9.6, 0)); stand(GMA, p, H_N + 0.6, 'cry', armL=-20, armR=-20, lean=8); board('s_meet.png')

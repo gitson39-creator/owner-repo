@@ -37,8 +37,8 @@ SMOKE = [obj_from(SPH, 'Smk%d' % k, HIDE, None, mat('smk', '#B8B8C0', 0.9), (0.6
 HELMET = empty('Helmet', HIDE); obj_from(SPH, 'HelB', (0, 0, 0), HELMET, mat('helm', '#1E1E24', 0.25), (0.82, 0.86, 0.75)); rbox('HelV', (1.2, 0.2, 0.4), (0, -0.75, -0.1), mat('visor', '#3A3A44', 0.1), HELMET, 0.1)
 # ---- UI billboards
 UI = {}
-for nm, png, h in [('tag90', 'ui_tag90.png', 1.2), ('tag120', 'ui_tag120.png', 1.2), ('dnew', 'ui_d_new.png', 1.5), ('dsnacks', 'ui_d_snacks.png', 1.5), ('dthere', 'ui_d_there.png', 1.5),
-                   ('dspeech', 'ui_d_speech.png', 1.5), ('dparents', 'ui_d_parents.png', 1.5), ('dgrades', 'ui_d_grades.png', 1.5), ('correct', 'ui_correct.png', 1.0), ('correct2', 'ui_correct.png', 1.0),
+for nm, png, h in [('tag90', 'ui_tag90.png', 1.2), ('tag120', 'ui_tag120.png', 1.2), ('dnew', 'ui_d_new.png', 1.05), ('dsnacks', 'ui_d_snacks.png', 1.05), ('dthere', 'ui_d_there.png', 1.05),
+                   ('dspeech', 'ui_d_speech.png', 1.05), ('dparents', 'ui_d_parents.png', 1.05), ('dgrades', 'ui_d_grades.png', 1.05), ('correct', 'ui_correct.png', 1.0), ('correct2', 'ui_correct.png', 1.0),
                    ('correct3', 'ui_correct.png', 1.0), ('min2', 'ui_2min.png', 1.4), ('p100', 'ui_100.png', 1.6), ('popular', 'ui_popular.png', 1.4), ('nap', 'ui_nap.png', 1.4),
                    ('grounded', 'ui_grounded.png', 1.6), ('y80', 'ui_80.png', 1.4), ('chant0', 'ui_chant.png', 0.9), ('chant1', 'ui_chant.png', 0.9), ('chant2', 'ui_chant.png', 0.9),
                    ('unlimited', 'ui_unlimited.png', 1.4), ('autograph', 'ui_autograph.png', 1.0), ('opt1', 'ui_opt1.png', 1.2), ('opt2', 'ui_opt2.png', 1.2), ('or', 'ui_or.png', 0.8)]:
