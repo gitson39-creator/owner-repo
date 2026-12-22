@@ -95,7 +95,7 @@ shot(3, s03, 'lunch')
 def s04(t, d):
     caf_kids(t); max_caf('happy', armL=-100, armR=-115 + 6 * math.sin(t * 10), look=-0.15)
     in_hand(SANDW, MAX, 'L', local=(0, -0.9, -1.8), rot=(0, 0, 0)); in_hand(PHONE, MAX, 'R', local=(0, -0.9, -1.9), rot=(math.radians(-70), 0, 0))
-    cam_on(MAX, 7.0, 44, yaw=-14, dz=-0.2, tdz=-1.4)
+    cam_on(MAX, 5.4, 44, yaw=-6, dz=-0.2, tdz=-1.2)
 shot(4, s04, 'sandwich')
 def s05(t, d):
     caf_kids(t); max_caf('smile', armL=-110, armR=-125 + 6 * math.sin(t * 10), look=-0.3)
@@ -144,7 +144,7 @@ def s13(t, d):
     class_kids(t, 'shock'); max_desk('shock', t, 8, armL=-150, armR=-150)
     belly('b_ring.png', 260 * (0.6 + 0.4 * math.sin(t * 30)), 'white')
     ui_at('ring', bellyw(-1.4) + V((1.6, 0, 1.2)), (1.2 if t > W(13, 2) else 0.9) * (1 + 0.08 * math.sin(t * 40))); ui_at('ring2', bellyw(-1.4) + V((-1.8, 0, 0.6)), pop(t, W(13, 2), 0.2) * 1.3)
-    cam_on(MAX, 4.2 - 0.6 * t, 40, yaw=180, dz=-0.4, tdz=-0.9)
+    look(V((MAXD[0] + 1.0, MAXD[1] + 6.4 - 0.6 * t, 4.6)), headw(MAX) + V((0, 0, -1.0)), 48)
 shot(13, s13, 'loud')
 def s14(t, d):
     u = smooth(t / 0.4); class_kids(t, 'shock', turn=u, mode='none'); max_desk('worried', t, 3, armL=-100, armR=-100)
@@ -154,7 +154,7 @@ shot(14, s14, 'class')
 def s15(t, d):
     class_kids(t, 'shock', turn=1.0, mode='none'); teacher('angry', armL=-3, armR=-100)
     ui_at('whose', above(TEACH, 1.8), pop(t, W(15, 3) - 0.1))
-    cam_on(TEACH, 7.0, 42, yaw=10, dz=0.2, tdz=0.4)
+    cam_on(TEACH, 5.6, 48, yaw=8, dz=0.9, tdz=0.6)
 shot(15, s15, 'teacher')
 def s16(t, d):
     class_kids(t, 'shock', turn=1.0, mode='none'); max_desk('worried' if t < W(16, 5) else 'grin', armL=-40, armR=-60 if t < W(16, 5) else -35)
@@ -199,12 +199,12 @@ shot(23, s23, 'speaker')
 def s24(t, d):
     stand(MOM, MOMK, H_S, 'happy', armL=-3, armR=-160, tilt=-10); in_hand(PHONE, MOM, 'R', local=(0.3, -0.5, -1.9), rot=(math.radians(-90), 0, math.radians(20)))
     ui_at('dmom', above(MOM, 1.8), pop(t, 0.05))
-    cam_on(MOM, 7.4, 44, yaw=12, dz=0.3, tdz=0.6)
+    cam_on(MOM, 5.4, 50, yaw=10, dz=1.0, tdz=0.8)
 shot(24, s24, 'sweetie')
 def s25(t, d):
     class_kids(t, 'shock', turn=1.0, mode='none'); max_desk('shock', armL=-165, armR=-165, tilt=0); belly('b_speaker.png', 260, 'green')
-    ui_at('dbelly', bellyw(-1.6) + V((0, 0, 1.2)), pop(t, W(25, 4) - 0.1))
-    look(V((MAXD[0] + 1.2, MAXD[1] + 7.6, 4.6)), headw(MAX) + V((0, 0, -1.2)), 50)
+    ui_at('dbelly', headw(MAX) + V((0, 0.8, 1.7)), pop(t, W(25, 4) - 0.1))
+    look(V((MAXD[0] + 1.2, MAXD[1] + 8.4, 5.0)), headw(MAX) + V((0, 0, -0.5)), 54)
 shot(25, s25, 'stomachsaid')
 def s26(t, d):
     class_kids(t, 'grin', turn=1.0, mode='laugh'); max_desk('cry', armL=-80, armR=-80); teacher('shock')
@@ -218,7 +218,7 @@ shot(27, s27, 'texting')
 # ===================================================== 28-33 music, video, ad
 def s28(t, d):
     max_desk('worried', armL=-60, armR=-60); sweat(MAX, t); belly('b_off.png', 0)
-    cam_on(MAX, 3.8, 38, yaw=180, dz=0.1, tdz=0.0, t=t, d=d, amt=0.25)
+    look(V((MAXD[0] + 0.6, MAXD[1] + 5.8 - 0.5 * t, 4.6)), headw(MAX) + V((0, 0, -0.5)), 40)
 shot(28, s28, 'worse')
 def s29(t, d):
     class_kids(t, 'happy', turn=1.0, mode='dance'); max_desk('shock', t, 0, armL=-70, armR=-70, tilt=6 * math.sin(t * 8)); belly('b_music.png', 300, 'yellow')
@@ -243,7 +243,7 @@ def s32(t, d):
 shot(32, s32, 'skip')
 def s33(t, d):
     max_desk('angry', t, 2, armL=-115 + 14 * math.sin(t * 30), armR=-115 - 14 * math.sin(t * 30)); belly(ad_n(CUR_T[0], T0(30)), 260, 'yellow')
-    cam_on(MAX, 5.6, 44, yaw=180, dz=-0.3, tdz=-0.9)
+    look(V((MAXD[0] - 1.2, MAXD[1] + 6.4, 4.4)), headw(MAX) + V((0, 0, -1.0)), 46)
 shot(33, s33, 'couldnt')
 # ===================================================== 34-42 nurse, battery low
 def nurse_steth(t):
@@ -255,9 +255,9 @@ def s34(t, d):
     look(V((NX - 3.8, -5.6, 5.6)) + V((0.8 * t, 0, 0)), V((NX + 0.8, 3.0, 3.6)), 54)
 shot(34, s34, 'nurse')
 def s35(t, d):
-    max_cot('shock'); nurse_steth(t); sf(NURSE, 'skeptic')
-    ui_at('dmissed', above(NURSE, 1.8), pop(t, 0.05))
-    cam_on(NURSE, 6.6, 44, yaw=-14, dz=0.3, tdz=0.5)
+    max_cot('shock'); stand(NURSE, NURSEP, H_S - 0.35, 'skeptic', armL=-3, armR=-120)
+    ui_at('dmissed', above(NURSE, 1.8) + V((-1.7, 0, 0)), pop(t, 0.05))
+    look(NURSEP + V((-1.6, -8.0, 4.4)), headw(NURSE) + V((-1.2, 0, -0.9)), 46)
 shot(35, s35, 'missed')
 def s36(t, d):
     max_cot('worried', armL=-30, armR=-30, look=0.0); MAX['neck'].rotation_euler = (math.radians(-28), 0, 0); belly('b_off.png', 80, 'red')
@@ -304,7 +304,7 @@ shot(45, s45, 'lookmom')
 def s46(t, d):
     charger_on_table(); stand(MOM, MOMK, H_S, 'angry', armL=-3, armR=-95 + 6 * math.sin(t * 14), lean=6)
     ui_at('ddare', above(MOM, 1.8), pop(t, W(46, 3) - 0.1))
-    cam_on(MOM, 5.0, 42, yaw=8, dz=0.2, tdz=0.4, t=t, d=d, amt=0.15)
+    cam_on(MOM, 6.4, 48, yaw=8, dz=0.8, tdz=0.8, t=t, d=d, amt=0.12)
 shot(46, s46, 'dare')
 def s47(t, d):
     u = clamp(t / 0.4); stand(MOM, MOMK, H_S, 'shock', armL=-150, armR=-150)
@@ -322,7 +322,7 @@ def s48(t, d):
     max_plugged(t, 'happy'); look(V((RX + 0.5, -6.6, 5.0)), V((RX + 2.6, 6.4, 3.0)), 54)
 shot(48, s48, 'night')
 def s49(t, d):
-    max_plugged(t, 'happy'); look(SOCKET + V((-1.8, -4.2, 1.0)), SOCKET + V((-0.4, 0, 0.2)), 34)
+    max_plugged(t, 'happy'); look(MAXR + V((-2.5, -6.0, 4.5)), headw(MAX) + V((0.8, 0, -1.2)), 46)
 shot(49, s49, 'plugged')
 def s50(t, d):
     max_plugged(t, 'sleep'); look(V((RX - 4.0, -7.0, 7.0)), V((RX + 1.5, 5.0, 3.0)), 60)

@@ -58,8 +58,8 @@ for k, g in enumerate(KPHONES):
 # ---- UI billboards
 UI = {}
 for nm, png, h in [('wifi', 'ui_wifi.png', 1.4), ('ring', 'ui_ring.png', 1.6), ('ring2', 'ui_ring.png', 1.6), ('ding0', 'ui_ding.png', 1.0), ('ding1', 'ui_ding.png', 1.0), ('ding2', 'ui_ding.png', 1.0),
-                   ('ding3', 'ui_ding.png', 1.0), ('ding4', 'ui_ding.png', 1.0), ('m47', 'ui_m47.png', 1.6), ('whose', 'ui_whose.png', 1.5), ('mystomach', 'ui_mystomach.png', 1.5),
-                   ('dmom', 'ui_dlg_mom.png', 1.5), ('dbelly', 'ui_dlg_belly.png', 1.5), ('ddare', 'ui_dlg_dare.png', 1.5), ('dmissed', 'ui_dlg_missed.png', 1.5),
+                   ('ding3', 'ui_ding.png', 1.0), ('ding4', 'ui_ding.png', 1.0), ('m47', 'ui_m47.png', 1.6), ('whose', 'ui_whose.png', 1.05), ('mystomach', 'ui_mystomach.png', 1.05),
+                   ('dmom', 'ui_dlg_mom.png', 1.05), ('dbelly', 'ui_dlg_belly.png', 1.05), ('ddare', 'ui_dlg_dare.png', 1.05), ('dmissed', 'ui_dlg_missed.png', 1.05),
                    ('note0', 'ui_note.png', 0.8), ('note1', 'ui_note.png', 0.8), ('note2', 'ui_note.png', 0.8), ('note3', 'ui_note.png', 0.8),
                    ('photos', 'ui_photos.png', 2.2), ('games', 'ui_games.png', 2.2), ('streak', 'ui_streak.png', 2.2), ('hotspot', 'ui_hotspot.png', 1.8),
                    ('opt1', 'ui_opt1.png', 1.2), ('opt2', 'ui_opt2.png', 1.2), ('or', 'ui_or.png', 0.8)]:
