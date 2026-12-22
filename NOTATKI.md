@@ -1070,3 +1070,6 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Nowe sety (d3_ls.py): HALL HX=10000 (szafki, szafka Maxa MLDOOR, gablota TCX, drzwi FDX, zegar, łazienka), GYM GX=10600 (galaretkowy basen JELLO), BASEMENT BX=11200 (bojler), VENT VX=11800, CLOSET QX=12400; zamrażarka FRZ w stołówce, FORT.
 - Obsada: MAX, LEO, GARY/GARYB (woźny, wąsy; B = z brodą w finale), STEVE/STEVE2 (szkielet; 2 = bluza+okulary), PRINC, MOM, DAD, KIDS; NIB (chomik = rig psa s=4.2), NIBS (mały), DOG, FATDOG.
 - Muzyka: `python3 music.py work/music.wav 575.5 8` (gitignore). Kolejność: gm → th → ls (stills QA → render ~1 doba → finish → locked_school.mp4).
+
+## 22.12 11:25 — Roblox gm MY GRANDMA JOINED MY CLASS GOTOWY
+- grandma_class.mp4 (60.7 s, 22 MB) w root, wysłany. Następne: th (stills → render) → ls.
