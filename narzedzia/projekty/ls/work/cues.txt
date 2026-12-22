@@ -1,0 +1,281 @@
+ 1 hook           2.48 I got locked inside my school for one hundred days.
+ 2 nobody         1.04 And nobody noticed.
+ 3 lastday        1.52 It was the last day before summer break.
+ 4 crazy          1.20 Everyone was going crazy.
+ 5 leo            2.86 My best friend Leo said, "Bet you can't hide in a locker for a whole minute."
+ 6 easy           0.52 Easy.
+ 7 squeeze        2.04 I squeezed into my locker. I closed the door.
+ 8 dark           1.28 It was dark. And cozy.
+ 9 smell          1.66 And it smelled like old socks and pizza.
+10 scare          1.38 I was going to jump out and scare him.
+11 eyes           2.78 But I closed my eyes for one second. Just one second.
+12 opened         2.18 When I opened them, it was quiet. Too quiet.
+13 pushed         2.24 I pushed the door. Nothing. I was stuck.
+14 kick           0.76 I kicked it.
+15 bang           0.38 Bang!
+16 face           2.00 The door flew open and I fell flat on my face.
+17 hall           0.98 The hallway was dark.
+18 clock          2.32 The clock said nine p.m. Everybody was gone.
+19 frontdoor      1.54 I ran to the front doors. Locked.
+20 backdoor       1.22 The back doors. Locked.
+21 windows        1.98 The windows. Locked, with bars.
+22 sign           3.46 There was a sign on the door. It said, "Have a great summer! See you in one hundred days."
+23 hundred        1.50 One hundred days.
+24 phone          0.86 I pulled out my phone.
+25 battery        1.30 One percent battery.
+26 called         1.84 I called my mom. The phone died.
+27 alone          0.80 I was alone.
+28 summer         2.00 In my school. For the whole summer.
+29 worry          2.86 But don't worry. My parents would definitely notice I was missing. Right?
+30 meanwhile      3.24 Meanwhile, at my house. Mom said, "Wow, it's so quiet today."
+31 dadroom        1.76 Dad said, "Max must be in his room."
+32 slide          1.94 Mom said, "Let's slide some food under his door."
+33 dogate         1.12 And my dog ate it.
+34 everyday       2.30 Every single day. For one hundred days.
+35 fat            2.69 He got very fat. And very happy.
+36 day1           1.56 Day one. I didn't sleep at all.
+37 scary          1.06 Every sound was scary.
+38 pipes          0.92 The pipes went bonk.
+39 fridge         1.44 The fridge went hmmm.
+40 fish           1.40 The fish tank went blub.
+41 ruler          2.74 I hid under the teacher's desk all night, holding a ruler like a sword.
+42 day2           1.38 Day two. I was starving.
+43 cafeteria      0.82 So I went to the cafeteria.
+44 freezer        2.42 And I found the freezer. The giant freezer.
+45 nuggets        1.08 It was full of chicken nuggets.
+46 tenk           1.48 Ten thousand chicken nuggets.
+47 realized       1.20 That's when I realized something.
+48 trapped        1.26 I wasn't trapped in my school.
+49 trappedme      1.42 My school was trapped with me.
+50 norules        2.14 No teachers. No homework. No rules.
+51 office         2.70 I ran to the principal's office. I sat in his big spinny chair.
+52 spun           1.46 I spun around twelve times.
+53 threw          0.74 I threw up a little.
+54 mic            4.26 Then I grabbed the microphone and turned on the speakers. "Attention, students. This is your new principal speaking.
+55 illegal        2.24 Homework is illegal. Recess is forever.
+56 veg            1.90 And chicken nuggets are now a vegetable."
+57 noanswer       1.88 Nobody answered. Because nobody was there.
+58 amazing        1.34 But it felt amazing.
+59 day3           2.58 Day three. I gave myself an A plus in every subject.
+60 trophy         1.32 I put my picture in the trophy case.
+61 detention      3.44 I gave detention to the empty chairs. They didn't complain. Best class ever.
+62 socks          2.98 Then I slid down the hallway in my socks. The floor was so shiny.
+63 fast           1.76 I went so fast. I couldn't stop.
+64 crash          1.34 I crashed into the trophy case.
+65 trophyfell     1.24 A trophy fell on my head.
+66 beststudent    3.39 It said, "Best Student." I took that as a sign.
+67 week1          3.80 By the end of week one, I had a plan. If I was going to live here, I needed a base.
+68 fort           2.88 I pushed every lunch table in the cafeteria into one giant fort.
+69 pizzadoor      1.38 I made a door out of a pizza box.
+70 bed            1.24 I made a bed out of gym mats.
+71 pillow         2.62 I made a pillow out of forty-seven hoodies from the lost and found.
+72 day8           1.34 Day eight. I got bored.
+73 pool           1.62 So I turned the gym into a swimming pool.
+74 nowater        1.90 But I didn't have water. I had something better.
+75 jello          2.10 Five hundred boxes of jello powder.
+76 dump           1.36 I dumped it all on the gym floor.
+77 alarm          1.26 Then I pulled the fire alarm.
+78 sprinkler      2.12 The sprinklers turned on. Water everywhere.
+79 morning        3.46 By morning, the whole gym was one giant, wobbly, strawberry jello pool.
+80 jump           0.78 I jumped in.
+81 bounce         0.74 I bounced.
+82 sank           0.44 I sank.
+83 ate            2.90 I ate my way out. Best day of my life.
+84 day12          2.52 Day twelve. I got lonely. Really lonely.
+85 friend         2.08 So I made a friend. His name was Steve.
+86 skeleton       1.82 Steve was the skeleton from science class.
+87 listener       1.90 He was a great listener. He never interrupted.
+88 jokes          1.22 He laughed at all my jokes.
+89 jaw            2.24 Well, his jaw fell off, but I think that was laughing.
+90 chess          2.26 We played chess. Steve lost every game.
+91 fishtank       1.34 We watched the fish tank together.
+92 candle         2.22 We had nugget dinners every night by candlelight.
+93 flashlight     1.34 Okay, it was a flashlight.
+94 day15          2.12 Day fifteen. I was living the dream.
+95 justme         3.56 No parents. No teachers. Just me, Steve, and ten thousand nuggets.
+96 ninek          0.96 Well, nine thousand now.
+97 heard          3.05 And then, that night, I heard something.
+98 day16          1.62 Day sixteen. It was midnight.
+99 nugget1004     2.38 I was in my fort, eating nugget number one thousand and four.
+100 keys           2.10 Then I heard it. Jingle. Jingle. Keys.
+101 squeak         2.16 Then a squeak. Squeak. Squeak. Wheels.
+102 someone        1.02 Someone was in the hallway.
+103 hid            1.42 I grabbed Steve and hid under the table.
+104 shadow         2.50 Through the window in the door, I saw a shadow. A big shadow.
+105 mop            1.08 Holding a mop.
+106 sniff          1.82 The shadow stopped. It sniffed the air.
+107 whos           3.40 Then it said, in a deep voice, "Who's eating my nuggets?"
+108 walked         1.10 Then it walked away.
+109 nosleep        1.14 I didn't sleep that night.
+110 eyelids        1.72 Steve didn't either. He doesn't have eyelids.
+111 clues          1.40 The next morning, I found clues.
+112 mopmarks       2.80 There were mop marks on the floor. Wet ones. Fresh ones.
+113 bucket         1.72 There was a bucket in the hallway that wasn't there before.
+114 bathroom       3.54 There was a sign on the bathroom door that said, "Closed for cleaning. Forever."
+115 trophycase     2.18 And the trophy case? My picture was gone.
+116 replaced       2.30 Replaced with a picture of a guy with a giant mustache.
+117 employee       3.92 Under it, it said, "Employee of the Month. Every month. Since 1998."
+118 someoneelse    1.28 Someone else was living in my school.
+119 share          3.03 And I was pretty sure he didn't want to share.
+120 findout        2.76 I needed to find out who he was. So I set a trap.
+121 nugget         2.00 I put a single chicken nugget in the middle of the hallway.
+122 hidecase       4.30 Then I hid inside the trophy case and pretended to be a trophy. I stood very still.
+123 cup            2.00 I held a little golden cup over my head.
+124 midnight       2.08 Midnight. Jingle. Jingle. He came.
+125 janitor        1.70 The janitor. He was huge.
+126 stache         1.48 He had a mustache like a broom.
+127 belt           1.70 He had a belt with a hundred keys.
+128 saw            1.70 He saw the nugget. He picked it up.
+129 sniffed        0.78 He sniffed it.
+130 looked         1.86 Then he looked straight at the trophy case.
+131 nomove         1.94 I didn't move. I didn't breathe.
+132 closer         2.76 He walked closer. And closer. He leaned in.
+133 polish         1.56 He polished my face with his rag.
+134 nice           2.82 Then he said, "Nice trophy." And walked away.
+135 close          0.96 That was close.
+136 twoweeks       5.48 For the next two weeks, we played the world's weirdest game of hide and seek. He set traps for me. I set traps for him.
+137 glue           1.58 He put glue on the nugget freezer.
+138 marbles        1.88 I put marbles all over the hallway.
+139 slipped        3.10 He slipped, spun three times, and landed in his own bucket.
+140 vents          1.56 Then I tried to escape through the air vents.
+141 crawl          1.48 I crawled for six hours.
+142 same           2.24 I came out in the exact same place I started.
+143 waiting        2.10 The janitor was waiting there. Holding a nugget.
+144 panic          0.62 I panicked.
+145 throw          1.06 I threw Steve at him.
+146 arm            2.18 Steve's arm came off. The janitor caught it.
+147 never          1.88 And then he said something I will never forget.
+148 kid            2.75 "Kid. Do you know how to get out of here?"
+149 wait           0.78 Wait. What?
+150 sat            2.46 He sat down on his bucket. He looked really tired.
+151 gary           2.52 He said, "My name is Gary. I'm the janitor here.
+152 closet         3.96 One day I fell asleep in the supply closet. When I woke up, all the doors were locked."
+153 when           1.04 I said, "When was that?"
+154 year           1.22 He said, "What year is it?"
+155 fell           1.72 I told him. He fell off his bucket.
+156 supply         3.82 He took me to the supply closet. Inside was his whole life. A sleeping bag.
+157 tv             1.94 A tiny TV that only played one channel.
+158 calendar       1.78 And a calendar from nineteen ninety-eight.
+159 tally          2.72 The wall was covered with tally marks. Thousands of them.
+160 summers        2.86 Every summer, the doors locked. Every September, the doors opened.
+161 again          2.50 And every September, Gary fell asleep in the closet again.
+162 cozy           2.34 "It's just so cozy in here," he said.
+163 diary          3.28 Then he showed me his diary. Day one. "Someone will notice I'm missing."
+164 d500           2.18 Day five hundred. "Nobody noticed I'm missing."
+165 d9000          3.32 Day nine thousand. "Made friends with a mop. His name is Kevin."
+166 kevin          2.60 He introduced me to Kevin. I introduced him to Steve.
+167 dontget        1.66 Kevin and Steve didn't get along.
+168 outside        3.20 Then Gary asked me about the outside world. I told him about smartphones.
+169 lying          1.00 He thought I was lying.
+170 games          2.56 I told him about video games you can play with kids around the world.
+171 cried          0.66 He cried.
+172 robot          2.16 I told him pizza can be delivered by a robot.
+173 fainted        0.66 He fainted.
+174 woke           2.36 When he woke up, he said, "Kid. We have to get out of here."
+175 agreed         2.54 And for the first time, I agreed.
+176 team           1.40 Gary and I became a team.
+177 corner         3.08 He knew every corner of the school. I knew what year it was.
+178 skills         1.36 Gary taught me janitor skills.
+179 surf           2.22 How to mop so fast you can surf on the wet floor.
+180 vending        1.60 How to open a vending machine with a spoon.
+181 cook           2.16 How to cook nuggets on the heater in eleven seconds.
+182 modern         2.76 I taught Gary modern skills. How to do a dance from the internet.
+183 nocap          2.16 How to say "no cap." He said it wrong every time.
+184 nohat          1.18 He said "no hat."
+185 day42          1.40 Day forty-two. We made a plan.
+186 everydoor      3.78 Every door in the school was locked with one special key. The master key.
+187 hid2           4.26 Gary said the principal hid it somewhere in the school before every summer. Gary had been looking for it for years.
+188 checked        3.24 "I've checked everywhere," he said. "Everywhere except one place."
+189 where          0.76 I said, "Where?"
+190 basement       1.42 He looked at the floor. "The basement."
+191 why            1.56 I said, "Why didn't you check the basement?"
+192 lives          3.36 He whispered, "Because of what lives down there." I said, "What lives down there?"
+193 hamster        2.50 He said, "Remember the class hamster? Mr. Nibbles?"
+194 cute           2.94 I did. Mr. Nibbles was a cute little hamster from second grade.
+195 escaped        2.20 One summer, he escaped. Nobody ever found him.
+196 living         3.96 Gary said, "He's been living in the basement. Eating nuggets. For twenty years."
+197 so             0.92 I said, "So?"
+198 notlittle      3.51 Gary said, "So he's not little anymore."
+199 day60          1.94 Day sixty. We got ready for the basement.
+200 armor          1.30 Gary made armor out of lunch trays.
+201 helmet         1.22 I made a helmet out of a bucket.
+202 support        1.70 Steve came too. For moral support.
+203 opened2        1.78 We opened the basement door. It was dark.
+204 smellb         0.94 It smelled like cheese.
+205 crumbs         2.08 And there were nugget crumbs everywhere. Big ones.
+206 squeakb        2.68 Then we heard it. Squeak. A very deep squeak.
+207 weights        1.28 Like a hamster that lifts weights.
+208 nibbles        1.58 Out of the dark came Mr. Nibbles.
+209 bus            1.36 He was the size of a school bus.
+210 cheeks         1.38 His cheeks were full of nuggets.
+211 keyneck        4.06 And around his neck, on a string, was a shiny golden key. The master key.
+212 scream         2.90 Gary screamed. I screamed. Steve's jaw fell off again.
+213 charge         1.76 Mr. Nibbles charged. We ran.
+214 boiler         1.14 He chased us around the boiler.
+215 mopthrow       2.00 Gary threw his mop. Mr. Nibbles ate it.
+216 rip            1.08 Rest in peace, Kevin.
+217 nugthrow       0.74 I threw a nugget.
+218 stopped        2.62 Mr. Nibbles stopped. He looked at the nugget. He looked at me.
+219 idea           1.44 And I had an idea.
+220 wants          2.18 "Gary! He doesn't want to eat us! He wants the nuggets!"
+221 upstairs       3.34 We ran upstairs and came back with the giant freezer. Every nugget we had left.
+222 opendoor       2.20 I opened the door. Mr. Nibbles went crazy.
+223 stuffed        2.84 He stuffed so many nuggets in his cheeks that his head got twice as big.
+224 sleepy         1.96 Then he got sleepy. Then he rolled over.
+225 snore          1.26 Then he started snoring.
+226 tiptoe         2.86 Very slowly, I tiptoed over. I reached for the key.
+227 oneeye         2.30 Mr. Nibbles opened one eye. I froze.
+228 sniffhand      1.08 He sniffed my hand.
+229 lick           0.98 And he licked me.
+230 notevil        3.42 He wasn't evil. He was just lonely. Like Gary. Like me.
+231 gavekey        2.09 Mr. Nibbles gave me the key.
+232 day91          2.68 Day ninety-one. We had the key. We ran to the front doors.
+233 keyin          1.36 I put the key in. I turned it.
+234 click          1.22 Click. Nothing happened.
+235 tinysign       3.18 Gary read the tiny sign on the door. "Doors locked until the first day of school."
+236 timer          1.96 They were on a timer. Nine more days.
+237 satdown        3.00 Gary sat down. "This happens every year," he said quietly.
+238 missit         3.90 "The night before school starts, I go into my closet. I fall asleep. And I miss it."
+239 promise        3.12 So I made a promise. "Gary. This year, you are not falling asleep."
+240 eightdays      1.18 For eight days, we got ready.
+241 cleaned        2.76 We cleaned the whole school. Well, Gary did. He can't help it.
+242 packed         3.22 We packed our stuff. Gary packed one hundred keys and a picture of Kevin.
+243 taught         1.76 We taught Mr. Nibbles to sit. And roll over.
+244 highfive       2.36 And give high fives. He knocked me across the room.
+245 day99          3.26 Day ninety-nine. The last night. The most important night.
+246 yawn           0.60 Gary yawned.
+247 splash         1.84 I splashed him with jello. He yawned again.
+248 jacks          0.94 We did jumping jacks.
+249 tag            1.36 We played tag with Mr. Nibbles.
+250 party          1.36 We had a dance party with Steve.
+251 three          3.14 At three a.m., Gary's eyes started closing. I pulled the fire alarm.
+252 five           2.96 At five a.m., he started walking toward the closet. Like a zombie.
+253 socozy         1.72 "So cozy," he mumbled.
+254 tackle         0.76 I tackled him.
+255 satonhim       1.22 Mr. Nibbles sat on him.
+256 seven          1.60 And at seven a.m., we heard it.
+257 unlocked       2.44 Click. The doors unlocked.
+258 day100         2.48 Day one hundred. The first day of school.
+259 kids           1.70 Hundreds of kids walked through the front doors.
+260 therewe        2.20 And there we were. In the middle of the hallway.
+261 jellokid       1.30 A kid covered in jello.
+262 janitorst      2.02 A janitor with a mustache down to his belly.
+263 sunglasses     1.44 A skeleton in sunglasses.
+264 bushamster     1.96 And a hamster the size of a school bus.
+265 froze2         1.08 Everyone froze.
+266 coffee         1.40 The principal dropped his coffee.
+267 leo2           4.34 My best friend Leo walked up to me. He said, "Dude. Did you stay in the locker this whole time?"
+268 yes            1.08 I said, "Yes."
+269 win            2.08 He said, "Okay. You win the bet."
+270 outside2       3.46 Gary walked outside. For the first time in years, he felt the sun on his face.
+271 phonekid       2.30 He saw a kid with a phone. The phone said, "Hello."
+272 screamed       3.36 Gary screamed and ran back inside. We're working on it.
+273 mascot         3.72 Mr. Nibbles became the official school mascot. He eats lunch with us every day.
+274 million        2.46 The cafeteria had to order one million nuggets.
+275 steveback      2.80 Steve went back to science class. But now he wears my hoodie.
+276 home           3.98 And when I finally got home, my mom hugged me and said, "Max! How was your day?"
+277 myday          1.92 My day. She thought it was one day.
+278 bedroom        1.44 Then I opened my bedroom door.
+279 plates         2.60 There were one hundred plates on the floor. All empty.
+280 dogbed         2.98 And my dog was lying on my bed. He was the size of a couch.
+281 cta           -571.48 Would you rather be locked in your school for a summer, or in a candy store?

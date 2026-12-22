@@ -10,8 +10,9 @@ def shot_at(t):
     return cur
 def apply(t):
     s = shot_at(t); CUR_T[0] = t
-    park_all(); world_state(s); NL.data.energy = 0.0; NL.location = HIDE; BCHAIR.rotation_euler = (0, 0, 0); KVIEW.location = KVIEW_HOME; TVGLOW.data.energy = 0.0; gm_reset()
-    tex_swap(BOARD_M, 's_math.png'); tex_swap(TV_M, 'tv_off.png')
+    park_all(); world_state(s); NL.data.energy = 0.0; NL.location = HIDE; BCHAIR.rotation_euler = (0, 0, 0); KVIEW.location = KVIEW_HOME; TVGLOW.data.energy = 0.0; ls_reset()
+    tex_swap(BOARD_M, 's_math.png'); tex_swap(TV_M, 'tv_off.png'); tex_swap(PIC_M, 'p_maxpic.png'); tex_swap(SIGN_M, 'p_summer.png'); tex_swap(CLOCK_M, 'p_clock9.png')
+    tex_swap(BATH_M, 'p_bath.png'); tex_swap(PHONE_M, 'p_bat1.png'); tex_swap(OSIGN_M, 's_principal.png')
     for k in ALLKIDS: set_face(k, 'neutral')
     FACE_NOW.clear()
     UIQ.clear()
@@ -22,8 +23,8 @@ json.dump([{'i': s['i'], 'name': s['name'], 't': round(s['t'], 3), 'end': round(
 DYN = [CAM]
 for k in ALLKIDS: DYN += [k['root'], k['hip'], k['neck'], k['sh']['L'], k['sh']['R'], k['hp']['L'], k['hp']['R']]
 for dg in ALLDOGS: DYN += [dg['root'], dg['body'], dg['head'], dg['jaw'], dg['tail'], dg['ears']['L'], dg['ears']['R']] + list(dg['legs'].values())
-DYN += PROPS + [BCHAIR, KVIEW, NL, DOOR]
-TEXMATS = [BOARD_M, TV_M]
+DYN += PROPS + [BCHAIR, KVIEW, NL, MLDOOR, FRZDOOR, JELLO, FRZ, VGRATE, TCPIC] + TROPHIES + GMATS
+TEXMATS = [BOARD_M, TV_M, PIC_M, SIGN_M, CLOCK_M, BATH_M, PHONE_M, OSIGN_M]
 def signature():
     v = [SKY_MODE[0], round(FILLK[0], 3), round(NL.data.energy, 1), round(TVGLOW.data.energy, 1)] + [dg['tongue'].hide_render for dg in ALLDOGS]
     for o in DYN: v += [round(x, 4) for x in o.location] + [round(x, 4) for x in o.rotation_euler] + [round(x, 4) for x in o.scale]

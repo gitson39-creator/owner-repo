@@ -1,0 +1,2250 @@
+[
+{
+"i": 1,
+"name": "hook",
+"t": 0.0,
+"end": 2.44,
+"dur": 2.44,
+"ui": false
+},
+{
+"i": 2,
+"name": "nobody",
+"t": 2.44,
+"end": 3.48,
+"dur": 1.04,
+"ui": false
+},
+{
+"i": 3,
+"name": "lastday",
+"t": 3.48,
+"end": 5.0,
+"dur": 1.52,
+"ui": false
+},
+{
+"i": 4,
+"name": "crazy",
+"t": 5.0,
+"end": 6.2,
+"dur": 1.2,
+"ui": false
+},
+{
+"i": 5,
+"name": "leo",
+"t": 6.2,
+"end": 9.06,
+"dur": 2.86,
+"ui": false
+},
+{
+"i": 6,
+"name": "easy",
+"t": 9.06,
+"end": 9.58,
+"dur": 0.52,
+"ui": false
+},
+{
+"i": 7,
+"name": "squeeze",
+"t": 9.58,
+"end": 11.62,
+"dur": 2.04,
+"ui": false
+},
+{
+"i": 8,
+"name": "dark",
+"t": 11.62,
+"end": 12.9,
+"dur": 1.28,
+"ui": false
+},
+{
+"i": 9,
+"name": "smell",
+"t": 12.9,
+"end": 14.56,
+"dur": 1.66,
+"ui": false
+},
+{
+"i": 10,
+"name": "scare",
+"t": 14.56,
+"end": 15.94,
+"dur": 1.38,
+"ui": false
+},
+{
+"i": 11,
+"name": "eyes",
+"t": 15.94,
+"end": 18.72,
+"dur": 2.78,
+"ui": false
+},
+{
+"i": 12,
+"name": "opened",
+"t": 18.72,
+"end": 20.9,
+"dur": 2.18,
+"ui": false
+},
+{
+"i": 13,
+"name": "pushed",
+"t": 20.9,
+"end": 23.14,
+"dur": 2.24,
+"ui": false
+},
+{
+"i": 14,
+"name": "kick",
+"t": 23.14,
+"end": 23.9,
+"dur": 0.76,
+"ui": false
+},
+{
+"i": 15,
+"name": "bang",
+"t": 23.9,
+"end": 24.28,
+"dur": 0.38,
+"ui": false
+},
+{
+"i": 16,
+"name": "face",
+"t": 24.28,
+"end": 26.28,
+"dur": 2.0,
+"ui": false
+},
+{
+"i": 17,
+"name": "hall",
+"t": 26.28,
+"end": 27.26,
+"dur": 0.98,
+"ui": false
+},
+{
+"i": 18,
+"name": "clock",
+"t": 27.26,
+"end": 29.58,
+"dur": 2.32,
+"ui": false
+},
+{
+"i": 19,
+"name": "frontdoor",
+"t": 29.58,
+"end": 31.12,
+"dur": 1.54,
+"ui": false
+},
+{
+"i": 20,
+"name": "backdoor",
+"t": 31.12,
+"end": 32.34,
+"dur": 1.22,
+"ui": false
+},
+{
+"i": 21,
+"name": "windows",
+"t": 32.34,
+"end": 34.32,
+"dur": 1.98,
+"ui": false
+},
+{
+"i": 22,
+"name": "sign",
+"t": 34.32,
+"end": 37.78,
+"dur": 3.46,
+"ui": false
+},
+{
+"i": 23,
+"name": "hundred",
+"t": 37.78,
+"end": 39.28,
+"dur": 1.5,
+"ui": false
+},
+{
+"i": 24,
+"name": "phone",
+"t": 39.28,
+"end": 40.14,
+"dur": 0.86,
+"ui": false
+},
+{
+"i": 25,
+"name": "battery",
+"t": 40.14,
+"end": 41.44,
+"dur": 1.3,
+"ui": false
+},
+{
+"i": 26,
+"name": "called",
+"t": 41.44,
+"end": 43.28,
+"dur": 1.84,
+"ui": false
+},
+{
+"i": 27,
+"name": "alone",
+"t": 43.28,
+"end": 44.08,
+"dur": 0.8,
+"ui": false
+},
+{
+"i": 28,
+"name": "summer",
+"t": 44.08,
+"end": 46.08,
+"dur": 2.0,
+"ui": false
+},
+{
+"i": 29,
+"name": "worry",
+"t": 46.08,
+"end": 48.94,
+"dur": 2.86,
+"ui": false
+},
+{
+"i": 30,
+"name": "meanwhile",
+"t": 48.94,
+"end": 52.18,
+"dur": 3.24,
+"ui": false
+},
+{
+"i": 31,
+"name": "dadroom",
+"t": 52.18,
+"end": 53.94,
+"dur": 1.76,
+"ui": false
+},
+{
+"i": 32,
+"name": "slide",
+"t": 53.94,
+"end": 55.88,
+"dur": 1.94,
+"ui": false
+},
+{
+"i": 33,
+"name": "dogate",
+"t": 55.88,
+"end": 57.0,
+"dur": 1.12,
+"ui": false
+},
+{
+"i": 34,
+"name": "everyday",
+"t": 57.0,
+"end": 59.3,
+"dur": 2.3,
+"ui": false
+},
+{
+"i": 35,
+"name": "fat",
+"t": 59.3,
+"end": 61.987,
+"dur": 2.687,
+"ui": false
+},
+{
+"i": 36,
+"name": "day1",
+"t": 61.987,
+"end": 63.547,
+"dur": 1.56,
+"ui": false
+},
+{
+"i": 37,
+"name": "scary",
+"t": 63.547,
+"end": 64.607,
+"dur": 1.06,
+"ui": false
+},
+{
+"i": 38,
+"name": "pipes",
+"t": 64.607,
+"end": 65.527,
+"dur": 0.92,
+"ui": false
+},
+{
+"i": 39,
+"name": "fridge",
+"t": 65.527,
+"end": 66.967,
+"dur": 1.44,
+"ui": false
+},
+{
+"i": 40,
+"name": "fish",
+"t": 66.967,
+"end": 68.367,
+"dur": 1.4,
+"ui": false
+},
+{
+"i": 41,
+"name": "ruler",
+"t": 68.367,
+"end": 71.107,
+"dur": 2.74,
+"ui": false
+},
+{
+"i": 42,
+"name": "day2",
+"t": 71.107,
+"end": 72.487,
+"dur": 1.38,
+"ui": false
+},
+{
+"i": 43,
+"name": "cafeteria",
+"t": 72.487,
+"end": 73.307,
+"dur": 0.82,
+"ui": false
+},
+{
+"i": 44,
+"name": "freezer",
+"t": 73.307,
+"end": 75.727,
+"dur": 2.42,
+"ui": false
+},
+{
+"i": 45,
+"name": "nuggets",
+"t": 75.727,
+"end": 76.807,
+"dur": 1.08,
+"ui": false
+},
+{
+"i": 46,
+"name": "tenk",
+"t": 76.807,
+"end": 78.287,
+"dur": 1.48,
+"ui": false
+},
+{
+"i": 47,
+"name": "realized",
+"t": 78.287,
+"end": 79.487,
+"dur": 1.2,
+"ui": false
+},
+{
+"i": 48,
+"name": "trapped",
+"t": 79.487,
+"end": 80.747,
+"dur": 1.26,
+"ui": false
+},
+{
+"i": 49,
+"name": "trappedme",
+"t": 80.747,
+"end": 82.167,
+"dur": 1.42,
+"ui": false
+},
+{
+"i": 50,
+"name": "norules",
+"t": 82.167,
+"end": 84.307,
+"dur": 2.14,
+"ui": false
+},
+{
+"i": 51,
+"name": "office",
+"t": 84.307,
+"end": 87.007,
+"dur": 2.7,
+"ui": false
+},
+{
+"i": 52,
+"name": "spun",
+"t": 87.007,
+"end": 88.467,
+"dur": 1.46,
+"ui": false
+},
+{
+"i": 53,
+"name": "threw",
+"t": 88.467,
+"end": 89.207,
+"dur": 0.74,
+"ui": false
+},
+{
+"i": 54,
+"name": "mic",
+"t": 89.207,
+"end": 93.467,
+"dur": 4.26,
+"ui": false
+},
+{
+"i": 55,
+"name": "illegal",
+"t": 93.467,
+"end": 95.707,
+"dur": 2.24,
+"ui": false
+},
+{
+"i": 56,
+"name": "veg",
+"t": 95.707,
+"end": 97.607,
+"dur": 1.9,
+"ui": false
+},
+{
+"i": 57,
+"name": "noanswer",
+"t": 97.607,
+"end": 99.487,
+"dur": 1.88,
+"ui": false
+},
+{
+"i": 58,
+"name": "amazing",
+"t": 99.487,
+"end": 100.827,
+"dur": 1.34,
+"ui": false
+},
+{
+"i": 59,
+"name": "day3",
+"t": 100.827,
+"end": 103.407,
+"dur": 2.58,
+"ui": false
+},
+{
+"i": 60,
+"name": "trophy",
+"t": 103.407,
+"end": 104.727,
+"dur": 1.32,
+"ui": false
+},
+{
+"i": 61,
+"name": "detention",
+"t": 104.727,
+"end": 108.167,
+"dur": 3.44,
+"ui": false
+},
+{
+"i": 62,
+"name": "socks",
+"t": 108.167,
+"end": 111.147,
+"dur": 2.98,
+"ui": false
+},
+{
+"i": 63,
+"name": "fast",
+"t": 111.147,
+"end": 112.907,
+"dur": 1.76,
+"ui": false
+},
+{
+"i": 64,
+"name": "crash",
+"t": 112.907,
+"end": 114.247,
+"dur": 1.34,
+"ui": false
+},
+{
+"i": 65,
+"name": "trophyfell",
+"t": 114.247,
+"end": 115.487,
+"dur": 1.24,
+"ui": false
+},
+{
+"i": 66,
+"name": "beststudent",
+"t": 115.487,
+"end": 118.878,
+"dur": 3.391,
+"ui": false
+},
+{
+"i": 67,
+"name": "week1",
+"t": 118.878,
+"end": 122.678,
+"dur": 3.8,
+"ui": false
+},
+{
+"i": 68,
+"name": "fort",
+"t": 122.678,
+"end": 125.558,
+"dur": 2.88,
+"ui": false
+},
+{
+"i": 69,
+"name": "pizzadoor",
+"t": 125.558,
+"end": 126.938,
+"dur": 1.38,
+"ui": false
+},
+{
+"i": 70,
+"name": "bed",
+"t": 126.938,
+"end": 128.178,
+"dur": 1.24,
+"ui": false
+},
+{
+"i": 71,
+"name": "pillow",
+"t": 128.178,
+"end": 130.798,
+"dur": 2.62,
+"ui": false
+},
+{
+"i": 72,
+"name": "day8",
+"t": 130.798,
+"end": 132.138,
+"dur": 1.34,
+"ui": false
+},
+{
+"i": 73,
+"name": "pool",
+"t": 132.138,
+"end": 133.758,
+"dur": 1.62,
+"ui": false
+},
+{
+"i": 74,
+"name": "nowater",
+"t": 133.758,
+"end": 135.658,
+"dur": 1.9,
+"ui": false
+},
+{
+"i": 75,
+"name": "jello",
+"t": 135.658,
+"end": 137.758,
+"dur": 2.1,
+"ui": false
+},
+{
+"i": 76,
+"name": "dump",
+"t": 137.758,
+"end": 139.118,
+"dur": 1.36,
+"ui": false
+},
+{
+"i": 77,
+"name": "alarm",
+"t": 139.118,
+"end": 140.378,
+"dur": 1.26,
+"ui": false
+},
+{
+"i": 78,
+"name": "sprinkler",
+"t": 140.378,
+"end": 142.498,
+"dur": 2.12,
+"ui": false
+},
+{
+"i": 79,
+"name": "morning",
+"t": 142.498,
+"end": 145.958,
+"dur": 3.46,
+"ui": false
+},
+{
+"i": 80,
+"name": "jump",
+"t": 145.958,
+"end": 146.738,
+"dur": 0.78,
+"ui": false
+},
+{
+"i": 81,
+"name": "bounce",
+"t": 146.738,
+"end": 147.478,
+"dur": 0.74,
+"ui": false
+},
+{
+"i": 82,
+"name": "sank",
+"t": 147.478,
+"end": 147.918,
+"dur": 0.44,
+"ui": false
+},
+{
+"i": 83,
+"name": "ate",
+"t": 147.918,
+"end": 150.818,
+"dur": 2.9,
+"ui": false
+},
+{
+"i": 84,
+"name": "day12",
+"t": 150.818,
+"end": 153.338,
+"dur": 2.52,
+"ui": false
+},
+{
+"i": 85,
+"name": "friend",
+"t": 153.338,
+"end": 155.418,
+"dur": 2.08,
+"ui": false
+},
+{
+"i": 86,
+"name": "skeleton",
+"t": 155.418,
+"end": 157.238,
+"dur": 1.82,
+"ui": false
+},
+{
+"i": 87,
+"name": "listener",
+"t": 157.238,
+"end": 159.138,
+"dur": 1.9,
+"ui": false
+},
+{
+"i": 88,
+"name": "jokes",
+"t": 159.138,
+"end": 160.358,
+"dur": 1.22,
+"ui": false
+},
+{
+"i": 89,
+"name": "jaw",
+"t": 160.358,
+"end": 162.598,
+"dur": 2.24,
+"ui": false
+},
+{
+"i": 90,
+"name": "chess",
+"t": 162.598,
+"end": 164.858,
+"dur": 2.26,
+"ui": false
+},
+{
+"i": 91,
+"name": "fishtank",
+"t": 164.858,
+"end": 166.198,
+"dur": 1.34,
+"ui": false
+},
+{
+"i": 92,
+"name": "candle",
+"t": 166.198,
+"end": 168.418,
+"dur": 2.22,
+"ui": false
+},
+{
+"i": 93,
+"name": "flashlight",
+"t": 168.418,
+"end": 169.758,
+"dur": 1.34,
+"ui": false
+},
+{
+"i": 94,
+"name": "day15",
+"t": 169.758,
+"end": 171.878,
+"dur": 2.12,
+"ui": false
+},
+{
+"i": 95,
+"name": "justme",
+"t": 171.878,
+"end": 175.438,
+"dur": 3.56,
+"ui": false
+},
+{
+"i": 96,
+"name": "ninek",
+"t": 175.438,
+"end": 176.398,
+"dur": 0.96,
+"ui": false
+},
+{
+"i": 97,
+"name": "heard",
+"t": 176.398,
+"end": 179.446,
+"dur": 3.048,
+"ui": false
+},
+{
+"i": 98,
+"name": "day16",
+"t": 179.446,
+"end": 181.066,
+"dur": 1.62,
+"ui": false
+},
+{
+"i": 99,
+"name": "nugget1004",
+"t": 181.066,
+"end": 183.446,
+"dur": 2.38,
+"ui": false
+},
+{
+"i": 100,
+"name": "keys",
+"t": 183.446,
+"end": 185.546,
+"dur": 2.1,
+"ui": false
+},
+{
+"i": 101,
+"name": "squeak",
+"t": 185.546,
+"end": 187.706,
+"dur": 2.16,
+"ui": false
+},
+{
+"i": 102,
+"name": "someone",
+"t": 187.706,
+"end": 188.726,
+"dur": 1.02,
+"ui": false
+},
+{
+"i": 103,
+"name": "hid",
+"t": 188.726,
+"end": 190.146,
+"dur": 1.42,
+"ui": false
+},
+{
+"i": 104,
+"name": "shadow",
+"t": 190.146,
+"end": 192.646,
+"dur": 2.5,
+"ui": false
+},
+{
+"i": 105,
+"name": "mop",
+"t": 192.646,
+"end": 193.726,
+"dur": 1.08,
+"ui": false
+},
+{
+"i": 106,
+"name": "sniff",
+"t": 193.726,
+"end": 195.546,
+"dur": 1.82,
+"ui": false
+},
+{
+"i": 107,
+"name": "whos",
+"t": 195.546,
+"end": 198.946,
+"dur": 3.4,
+"ui": false
+},
+{
+"i": 108,
+"name": "walked",
+"t": 198.946,
+"end": 200.046,
+"dur": 1.1,
+"ui": false
+},
+{
+"i": 109,
+"name": "nosleep",
+"t": 200.046,
+"end": 201.186,
+"dur": 1.14,
+"ui": false
+},
+{
+"i": 110,
+"name": "eyelids",
+"t": 201.186,
+"end": 202.906,
+"dur": 1.72,
+"ui": false
+},
+{
+"i": 111,
+"name": "clues",
+"t": 202.906,
+"end": 204.306,
+"dur": 1.4,
+"ui": false
+},
+{
+"i": 112,
+"name": "mopmarks",
+"t": 204.306,
+"end": 207.106,
+"dur": 2.8,
+"ui": false
+},
+{
+"i": 113,
+"name": "bucket",
+"t": 207.106,
+"end": 208.826,
+"dur": 1.72,
+"ui": false
+},
+{
+"i": 114,
+"name": "bathroom",
+"t": 208.826,
+"end": 212.366,
+"dur": 3.54,
+"ui": false
+},
+{
+"i": 115,
+"name": "trophycase",
+"t": 212.366,
+"end": 214.546,
+"dur": 2.18,
+"ui": false
+},
+{
+"i": 116,
+"name": "replaced",
+"t": 214.546,
+"end": 216.846,
+"dur": 2.3,
+"ui": false
+},
+{
+"i": 117,
+"name": "employee",
+"t": 216.846,
+"end": 220.766,
+"dur": 3.92,
+"ui": false
+},
+{
+"i": 118,
+"name": "someoneelse",
+"t": 220.766,
+"end": 222.046,
+"dur": 1.28,
+"ui": false
+},
+{
+"i": 119,
+"name": "share",
+"t": 222.046,
+"end": 225.073,
+"dur": 3.027,
+"ui": false
+},
+{
+"i": 120,
+"name": "findout",
+"t": 225.073,
+"end": 227.833,
+"dur": 2.76,
+"ui": false
+},
+{
+"i": 121,
+"name": "nugget",
+"t": 227.833,
+"end": 229.833,
+"dur": 2.0,
+"ui": false
+},
+{
+"i": 122,
+"name": "hidecase",
+"t": 229.833,
+"end": 234.133,
+"dur": 4.3,
+"ui": false
+},
+{
+"i": 123,
+"name": "cup",
+"t": 234.133,
+"end": 236.133,
+"dur": 2.0,
+"ui": false
+},
+{
+"i": 124,
+"name": "midnight",
+"t": 236.133,
+"end": 238.213,
+"dur": 2.08,
+"ui": false
+},
+{
+"i": 125,
+"name": "janitor",
+"t": 238.213,
+"end": 239.913,
+"dur": 1.7,
+"ui": false
+},
+{
+"i": 126,
+"name": "stache",
+"t": 239.913,
+"end": 241.393,
+"dur": 1.48,
+"ui": false
+},
+{
+"i": 127,
+"name": "belt",
+"t": 241.393,
+"end": 243.093,
+"dur": 1.7,
+"ui": false
+},
+{
+"i": 128,
+"name": "saw",
+"t": 243.093,
+"end": 244.793,
+"dur": 1.7,
+"ui": false
+},
+{
+"i": 129,
+"name": "sniffed",
+"t": 244.793,
+"end": 245.573,
+"dur": 0.78,
+"ui": false
+},
+{
+"i": 130,
+"name": "looked",
+"t": 245.573,
+"end": 247.433,
+"dur": 1.86,
+"ui": false
+},
+{
+"i": 131,
+"name": "nomove",
+"t": 247.433,
+"end": 249.373,
+"dur": 1.94,
+"ui": false
+},
+{
+"i": 132,
+"name": "closer",
+"t": 249.373,
+"end": 252.133,
+"dur": 2.76,
+"ui": false
+},
+{
+"i": 133,
+"name": "polish",
+"t": 252.133,
+"end": 253.693,
+"dur": 1.56,
+"ui": false
+},
+{
+"i": 134,
+"name": "nice",
+"t": 253.693,
+"end": 256.513,
+"dur": 2.82,
+"ui": false
+},
+{
+"i": 135,
+"name": "close",
+"t": 256.513,
+"end": 257.473,
+"dur": 0.96,
+"ui": false
+},
+{
+"i": 136,
+"name": "twoweeks",
+"t": 257.473,
+"end": 262.953,
+"dur": 5.48,
+"ui": false
+},
+{
+"i": 137,
+"name": "glue",
+"t": 262.953,
+"end": 264.533,
+"dur": 1.58,
+"ui": false
+},
+{
+"i": 138,
+"name": "marbles",
+"t": 264.533,
+"end": 266.413,
+"dur": 1.88,
+"ui": false
+},
+{
+"i": 139,
+"name": "slipped",
+"t": 266.413,
+"end": 269.513,
+"dur": 3.1,
+"ui": false
+},
+{
+"i": 140,
+"name": "vents",
+"t": 269.513,
+"end": 271.073,
+"dur": 1.56,
+"ui": false
+},
+{
+"i": 141,
+"name": "crawl",
+"t": 271.073,
+"end": 272.553,
+"dur": 1.48,
+"ui": false
+},
+{
+"i": 142,
+"name": "same",
+"t": 272.553,
+"end": 274.793,
+"dur": 2.24,
+"ui": false
+},
+{
+"i": 143,
+"name": "waiting",
+"t": 274.793,
+"end": 276.893,
+"dur": 2.1,
+"ui": false
+},
+{
+"i": 144,
+"name": "panic",
+"t": 276.893,
+"end": 277.513,
+"dur": 0.62,
+"ui": false
+},
+{
+"i": 145,
+"name": "throw",
+"t": 277.513,
+"end": 278.573,
+"dur": 1.06,
+"ui": false
+},
+{
+"i": 146,
+"name": "arm",
+"t": 278.573,
+"end": 280.753,
+"dur": 2.18,
+"ui": false
+},
+{
+"i": 147,
+"name": "never",
+"t": 280.753,
+"end": 282.633,
+"dur": 1.88,
+"ui": false
+},
+{
+"i": 148,
+"name": "kid",
+"t": 282.633,
+"end": 285.384,
+"dur": 2.751,
+"ui": false
+},
+{
+"i": 149,
+"name": "wait",
+"t": 285.384,
+"end": 286.164,
+"dur": 0.78,
+"ui": false
+},
+{
+"i": 150,
+"name": "sat",
+"t": 286.164,
+"end": 288.624,
+"dur": 2.46,
+"ui": false
+},
+{
+"i": 151,
+"name": "gary",
+"t": 288.624,
+"end": 291.144,
+"dur": 2.52,
+"ui": false
+},
+{
+"i": 152,
+"name": "closet",
+"t": 291.144,
+"end": 295.104,
+"dur": 3.96,
+"ui": false
+},
+{
+"i": 153,
+"name": "when",
+"t": 295.104,
+"end": 296.144,
+"dur": 1.04,
+"ui": false
+},
+{
+"i": 154,
+"name": "year",
+"t": 296.144,
+"end": 297.364,
+"dur": 1.22,
+"ui": false
+},
+{
+"i": 155,
+"name": "fell",
+"t": 297.364,
+"end": 299.084,
+"dur": 1.72,
+"ui": false
+},
+{
+"i": 156,
+"name": "supply",
+"t": 299.084,
+"end": 302.904,
+"dur": 3.82,
+"ui": false
+},
+{
+"i": 157,
+"name": "tv",
+"t": 302.904,
+"end": 304.844,
+"dur": 1.94,
+"ui": false
+},
+{
+"i": 158,
+"name": "calendar",
+"t": 304.844,
+"end": 306.624,
+"dur": 1.78,
+"ui": false
+},
+{
+"i": 159,
+"name": "tally",
+"t": 306.624,
+"end": 309.344,
+"dur": 2.72,
+"ui": false
+},
+{
+"i": 160,
+"name": "summers",
+"t": 309.344,
+"end": 312.204,
+"dur": 2.86,
+"ui": false
+},
+{
+"i": 161,
+"name": "again",
+"t": 312.204,
+"end": 314.704,
+"dur": 2.5,
+"ui": false
+},
+{
+"i": 162,
+"name": "cozy",
+"t": 314.704,
+"end": 317.044,
+"dur": 2.34,
+"ui": false
+},
+{
+"i": 163,
+"name": "diary",
+"t": 317.044,
+"end": 320.324,
+"dur": 3.28,
+"ui": false
+},
+{
+"i": 164,
+"name": "d500",
+"t": 320.324,
+"end": 322.504,
+"dur": 2.18,
+"ui": false
+},
+{
+"i": 165,
+"name": "d9000",
+"t": 322.504,
+"end": 325.824,
+"dur": 3.32,
+"ui": false
+},
+{
+"i": 166,
+"name": "kevin",
+"t": 325.824,
+"end": 328.424,
+"dur": 2.6,
+"ui": false
+},
+{
+"i": 167,
+"name": "dontget",
+"t": 328.424,
+"end": 330.084,
+"dur": 1.66,
+"ui": false
+},
+{
+"i": 168,
+"name": "outside",
+"t": 330.084,
+"end": 333.284,
+"dur": 3.2,
+"ui": false
+},
+{
+"i": 169,
+"name": "lying",
+"t": 333.284,
+"end": 334.284,
+"dur": 1.0,
+"ui": false
+},
+{
+"i": 170,
+"name": "games",
+"t": 334.284,
+"end": 336.844,
+"dur": 2.56,
+"ui": false
+},
+{
+"i": 171,
+"name": "cried",
+"t": 336.844,
+"end": 337.504,
+"dur": 0.66,
+"ui": false
+},
+{
+"i": 172,
+"name": "robot",
+"t": 337.504,
+"end": 339.664,
+"dur": 2.16,
+"ui": false
+},
+{
+"i": 173,
+"name": "fainted",
+"t": 339.664,
+"end": 340.324,
+"dur": 0.66,
+"ui": false
+},
+{
+"i": 174,
+"name": "woke",
+"t": 340.324,
+"end": 342.684,
+"dur": 2.36,
+"ui": false
+},
+{
+"i": 175,
+"name": "agreed",
+"t": 342.684,
+"end": 345.219,
+"dur": 2.535,
+"ui": false
+},
+{
+"i": 176,
+"name": "team",
+"t": 345.219,
+"end": 346.619,
+"dur": 1.4,
+"ui": false
+},
+{
+"i": 177,
+"name": "corner",
+"t": 346.619,
+"end": 349.699,
+"dur": 3.08,
+"ui": false
+},
+{
+"i": 178,
+"name": "skills",
+"t": 349.699,
+"end": 351.059,
+"dur": 1.36,
+"ui": false
+},
+{
+"i": 179,
+"name": "surf",
+"t": 351.059,
+"end": 353.279,
+"dur": 2.22,
+"ui": false
+},
+{
+"i": 180,
+"name": "vending",
+"t": 353.279,
+"end": 354.879,
+"dur": 1.6,
+"ui": false
+},
+{
+"i": 181,
+"name": "cook",
+"t": 354.879,
+"end": 357.039,
+"dur": 2.16,
+"ui": false
+},
+{
+"i": 182,
+"name": "modern",
+"t": 357.039,
+"end": 359.799,
+"dur": 2.76,
+"ui": false
+},
+{
+"i": 183,
+"name": "nocap",
+"t": 359.799,
+"end": 361.959,
+"dur": 2.16,
+"ui": false
+},
+{
+"i": 184,
+"name": "nohat",
+"t": 361.959,
+"end": 363.139,
+"dur": 1.18,
+"ui": false
+},
+{
+"i": 185,
+"name": "day42",
+"t": 363.139,
+"end": 364.539,
+"dur": 1.4,
+"ui": false
+},
+{
+"i": 186,
+"name": "everydoor",
+"t": 364.539,
+"end": 368.319,
+"dur": 3.78,
+"ui": false
+},
+{
+"i": 187,
+"name": "hid2",
+"t": 368.319,
+"end": 372.579,
+"dur": 4.26,
+"ui": false
+},
+{
+"i": 188,
+"name": "checked",
+"t": 372.579,
+"end": 375.819,
+"dur": 3.24,
+"ui": false
+},
+{
+"i": 189,
+"name": "where",
+"t": 375.819,
+"end": 376.579,
+"dur": 0.76,
+"ui": false
+},
+{
+"i": 190,
+"name": "basement",
+"t": 376.579,
+"end": 377.999,
+"dur": 1.42,
+"ui": false
+},
+{
+"i": 191,
+"name": "why",
+"t": 377.999,
+"end": 379.559,
+"dur": 1.56,
+"ui": false
+},
+{
+"i": 192,
+"name": "lives",
+"t": 379.559,
+"end": 382.919,
+"dur": 3.36,
+"ui": false
+},
+{
+"i": 193,
+"name": "hamster",
+"t": 382.919,
+"end": 385.419,
+"dur": 2.5,
+"ui": false
+},
+{
+"i": 194,
+"name": "cute",
+"t": 385.419,
+"end": 388.359,
+"dur": 2.94,
+"ui": false
+},
+{
+"i": 195,
+"name": "escaped",
+"t": 388.359,
+"end": 390.559,
+"dur": 2.2,
+"ui": false
+},
+{
+"i": 196,
+"name": "living",
+"t": 390.559,
+"end": 394.519,
+"dur": 3.96,
+"ui": false
+},
+{
+"i": 197,
+"name": "so",
+"t": 394.519,
+"end": 395.439,
+"dur": 0.92,
+"ui": false
+},
+{
+"i": 198,
+"name": "notlittle",
+"t": 395.439,
+"end": 398.951,
+"dur": 3.512,
+"ui": false
+},
+{
+"i": 199,
+"name": "day60",
+"t": 398.951,
+"end": 400.891,
+"dur": 1.94,
+"ui": false
+},
+{
+"i": 200,
+"name": "armor",
+"t": 400.891,
+"end": 402.191,
+"dur": 1.3,
+"ui": false
+},
+{
+"i": 201,
+"name": "helmet",
+"t": 402.191,
+"end": 403.411,
+"dur": 1.22,
+"ui": false
+},
+{
+"i": 202,
+"name": "support",
+"t": 403.411,
+"end": 405.111,
+"dur": 1.7,
+"ui": false
+},
+{
+"i": 203,
+"name": "opened2",
+"t": 405.111,
+"end": 406.891,
+"dur": 1.78,
+"ui": false
+},
+{
+"i": 204,
+"name": "smellb",
+"t": 406.891,
+"end": 407.831,
+"dur": 0.94,
+"ui": false
+},
+{
+"i": 205,
+"name": "crumbs",
+"t": 407.831,
+"end": 409.911,
+"dur": 2.08,
+"ui": false
+},
+{
+"i": 206,
+"name": "squeakb",
+"t": 409.911,
+"end": 412.591,
+"dur": 2.68,
+"ui": false
+},
+{
+"i": 207,
+"name": "weights",
+"t": 412.591,
+"end": 413.871,
+"dur": 1.28,
+"ui": false
+},
+{
+"i": 208,
+"name": "nibbles",
+"t": 413.871,
+"end": 415.451,
+"dur": 1.58,
+"ui": false
+},
+{
+"i": 209,
+"name": "bus",
+"t": 415.451,
+"end": 416.811,
+"dur": 1.36,
+"ui": false
+},
+{
+"i": 210,
+"name": "cheeks",
+"t": 416.811,
+"end": 418.191,
+"dur": 1.38,
+"ui": false
+},
+{
+"i": 211,
+"name": "keyneck",
+"t": 418.191,
+"end": 422.251,
+"dur": 4.06,
+"ui": false
+},
+{
+"i": 212,
+"name": "scream",
+"t": 422.251,
+"end": 425.151,
+"dur": 2.9,
+"ui": false
+},
+{
+"i": 213,
+"name": "charge",
+"t": 425.151,
+"end": 426.911,
+"dur": 1.76,
+"ui": false
+},
+{
+"i": 214,
+"name": "boiler",
+"t": 426.911,
+"end": 428.051,
+"dur": 1.14,
+"ui": false
+},
+{
+"i": 215,
+"name": "mopthrow",
+"t": 428.051,
+"end": 430.051,
+"dur": 2.0,
+"ui": false
+},
+{
+"i": 216,
+"name": "rip",
+"t": 430.051,
+"end": 431.131,
+"dur": 1.08,
+"ui": false
+},
+{
+"i": 217,
+"name": "nugthrow",
+"t": 431.131,
+"end": 431.871,
+"dur": 0.74,
+"ui": false
+},
+{
+"i": 218,
+"name": "stopped",
+"t": 431.871,
+"end": 434.491,
+"dur": 2.62,
+"ui": false
+},
+{
+"i": 219,
+"name": "idea",
+"t": 434.491,
+"end": 435.931,
+"dur": 1.44,
+"ui": false
+},
+{
+"i": 220,
+"name": "wants",
+"t": 435.931,
+"end": 438.111,
+"dur": 2.18,
+"ui": false
+},
+{
+"i": 221,
+"name": "upstairs",
+"t": 438.111,
+"end": 441.451,
+"dur": 3.34,
+"ui": false
+},
+{
+"i": 222,
+"name": "opendoor",
+"t": 441.451,
+"end": 443.651,
+"dur": 2.2,
+"ui": false
+},
+{
+"i": 223,
+"name": "stuffed",
+"t": 443.651,
+"end": 446.491,
+"dur": 2.84,
+"ui": false
+},
+{
+"i": 224,
+"name": "sleepy",
+"t": 446.491,
+"end": 448.451,
+"dur": 1.96,
+"ui": false
+},
+{
+"i": 225,
+"name": "snore",
+"t": 448.451,
+"end": 449.711,
+"dur": 1.26,
+"ui": false
+},
+{
+"i": 226,
+"name": "tiptoe",
+"t": 449.711,
+"end": 452.571,
+"dur": 2.86,
+"ui": false
+},
+{
+"i": 227,
+"name": "oneeye",
+"t": 452.571,
+"end": 454.871,
+"dur": 2.3,
+"ui": false
+},
+{
+"i": 228,
+"name": "sniffhand",
+"t": 454.871,
+"end": 455.951,
+"dur": 1.08,
+"ui": false
+},
+{
+"i": 229,
+"name": "lick",
+"t": 455.951,
+"end": 456.931,
+"dur": 0.98,
+"ui": false
+},
+{
+"i": 230,
+"name": "notevil",
+"t": 456.931,
+"end": 460.351,
+"dur": 3.42,
+"ui": false
+},
+{
+"i": 231,
+"name": "gavekey",
+"t": 460.351,
+"end": 462.444,
+"dur": 2.093,
+"ui": false
+},
+{
+"i": 232,
+"name": "day91",
+"t": 462.444,
+"end": 465.124,
+"dur": 2.68,
+"ui": false
+},
+{
+"i": 233,
+"name": "keyin",
+"t": 465.124,
+"end": 466.484,
+"dur": 1.36,
+"ui": false
+},
+{
+"i": 234,
+"name": "click",
+"t": 466.484,
+"end": 467.704,
+"dur": 1.22,
+"ui": false
+},
+{
+"i": 235,
+"name": "tinysign",
+"t": 467.704,
+"end": 470.884,
+"dur": 3.18,
+"ui": false
+},
+{
+"i": 236,
+"name": "timer",
+"t": 470.884,
+"end": 472.844,
+"dur": 1.96,
+"ui": false
+},
+{
+"i": 237,
+"name": "satdown",
+"t": 472.844,
+"end": 475.844,
+"dur": 3.0,
+"ui": false
+},
+{
+"i": 238,
+"name": "missit",
+"t": 475.844,
+"end": 479.744,
+"dur": 3.9,
+"ui": false
+},
+{
+"i": 239,
+"name": "promise",
+"t": 479.744,
+"end": 482.864,
+"dur": 3.12,
+"ui": false
+},
+{
+"i": 240,
+"name": "eightdays",
+"t": 482.864,
+"end": 484.044,
+"dur": 1.18,
+"ui": false
+},
+{
+"i": 241,
+"name": "cleaned",
+"t": 484.044,
+"end": 486.804,
+"dur": 2.76,
+"ui": false
+},
+{
+"i": 242,
+"name": "packed",
+"t": 486.804,
+"end": 490.024,
+"dur": 3.22,
+"ui": false
+},
+{
+"i": 243,
+"name": "taught",
+"t": 490.024,
+"end": 491.784,
+"dur": 1.76,
+"ui": false
+},
+{
+"i": 244,
+"name": "highfive",
+"t": 491.784,
+"end": 494.144,
+"dur": 2.36,
+"ui": false
+},
+{
+"i": 245,
+"name": "day99",
+"t": 494.144,
+"end": 497.404,
+"dur": 3.26,
+"ui": false
+},
+{
+"i": 246,
+"name": "yawn",
+"t": 497.404,
+"end": 498.004,
+"dur": 0.6,
+"ui": false
+},
+{
+"i": 247,
+"name": "splash",
+"t": 498.004,
+"end": 499.844,
+"dur": 1.84,
+"ui": false
+},
+{
+"i": 248,
+"name": "jacks",
+"t": 499.844,
+"end": 500.784,
+"dur": 0.94,
+"ui": false
+},
+{
+"i": 249,
+"name": "tag",
+"t": 500.784,
+"end": 502.144,
+"dur": 1.36,
+"ui": false
+},
+{
+"i": 250,
+"name": "party",
+"t": 502.144,
+"end": 503.504,
+"dur": 1.36,
+"ui": false
+},
+{
+"i": 251,
+"name": "three",
+"t": 503.504,
+"end": 506.644,
+"dur": 3.14,
+"ui": false
+},
+{
+"i": 252,
+"name": "five",
+"t": 506.644,
+"end": 509.604,
+"dur": 2.96,
+"ui": false
+},
+{
+"i": 253,
+"name": "socozy",
+"t": 509.604,
+"end": 511.324,
+"dur": 1.72,
+"ui": false
+},
+{
+"i": 254,
+"name": "tackle",
+"t": 511.324,
+"end": 512.084,
+"dur": 0.76,
+"ui": false
+},
+{
+"i": 255,
+"name": "satonhim",
+"t": 512.084,
+"end": 513.304,
+"dur": 1.22,
+"ui": false
+},
+{
+"i": 256,
+"name": "seven",
+"t": 513.304,
+"end": 514.904,
+"dur": 1.6,
+"ui": false
+},
+{
+"i": 257,
+"name": "unlocked",
+"t": 514.904,
+"end": 517.339,
+"dur": 2.435,
+"ui": false
+},
+{
+"i": 258,
+"name": "day100",
+"t": 517.339,
+"end": 519.819,
+"dur": 2.48,
+"ui": false
+},
+{
+"i": 259,
+"name": "kids",
+"t": 519.819,
+"end": 521.519,
+"dur": 1.7,
+"ui": false
+},
+{
+"i": 260,
+"name": "therewe",
+"t": 521.519,
+"end": 523.719,
+"dur": 2.2,
+"ui": false
+},
+{
+"i": 261,
+"name": "jellokid",
+"t": 523.719,
+"end": 525.019,
+"dur": 1.3,
+"ui": false
+},
+{
+"i": 262,
+"name": "janitorst",
+"t": 525.019,
+"end": 527.039,
+"dur": 2.02,
+"ui": false
+},
+{
+"i": 263,
+"name": "sunglasses",
+"t": 527.039,
+"end": 528.479,
+"dur": 1.44,
+"ui": false
+},
+{
+"i": 264,
+"name": "bushamster",
+"t": 528.479,
+"end": 530.439,
+"dur": 1.96,
+"ui": false
+},
+{
+"i": 265,
+"name": "froze2",
+"t": 530.439,
+"end": 531.519,
+"dur": 1.08,
+"ui": false
+},
+{
+"i": 266,
+"name": "coffee",
+"t": 531.519,
+"end": 532.919,
+"dur": 1.4,
+"ui": false
+},
+{
+"i": 267,
+"name": "leo2",
+"t": 532.919,
+"end": 537.259,
+"dur": 4.34,
+"ui": false
+},
+{
+"i": 268,
+"name": "yes",
+"t": 537.259,
+"end": 538.339,
+"dur": 1.08,
+"ui": false
+},
+{
+"i": 269,
+"name": "win",
+"t": 538.339,
+"end": 540.419,
+"dur": 2.08,
+"ui": false
+},
+{
+"i": 270,
+"name": "outside2",
+"t": 540.419,
+"end": 543.879,
+"dur": 3.46,
+"ui": false
+},
+{
+"i": 271,
+"name": "phonekid",
+"t": 543.879,
+"end": 546.179,
+"dur": 2.3,
+"ui": false
+},
+{
+"i": 272,
+"name": "screamed",
+"t": 546.179,
+"end": 549.539,
+"dur": 3.36,
+"ui": false
+},
+{
+"i": 273,
+"name": "mascot",
+"t": 549.539,
+"end": 553.259,
+"dur": 3.72,
+"ui": false
+},
+{
+"i": 274,
+"name": "million",
+"t": 553.259,
+"end": 555.719,
+"dur": 2.46,
+"ui": false
+},
+{
+"i": 275,
+"name": "steveback",
+"t": 555.719,
+"end": 558.519,
+"dur": 2.8,
+"ui": false
+},
+{
+"i": 276,
+"name": "home",
+"t": 558.519,
+"end": 562.499,
+"dur": 3.98,
+"ui": false
+},
+{
+"i": 277,
+"name": "myday",
+"t": 562.499,
+"end": 564.419,
+"dur": 1.92,
+"ui": false
+},
+{
+"i": 278,
+"name": "bedroom",
+"t": 564.419,
+"end": 565.859,
+"dur": 1.44,
+"ui": false
+},
+{
+"i": 279,
+"name": "plates",
+"t": 565.859,
+"end": 568.459,
+"dur": 2.6,
+"ui": false
+},
+{
+"i": 280,
+"name": "dogbed",
+"t": 568.459,
+"end": 571.439,
+"dur": 2.98,
+"ui": false
+},
+{
+"i": 281,
+"name": "cta",
+"t": 571.439,
+"end": 574.859,
+"dur": 3.42,
+"ui": false
+}
+]
