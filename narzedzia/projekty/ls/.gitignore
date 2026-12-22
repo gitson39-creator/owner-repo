@@ -10,3 +10,4 @@ work/*.out
 t_build.py
 work/mix.wav
 work/subs.ass
+work/music.wav
