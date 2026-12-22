@@ -1076,3 +1076,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 
 ## 22.12 11:52 — th: QA stills (7 rund) → pełny render ruszył
 - Lekcje Roblox: pose(look=...) jest w RADIANACH (look=20 obracało głowę losowo) → zawsze math.radians. Krzesła w kuchni (KChairB, y=KTABLE.y+4.4) zasłaniają stojące postacie — stawiać je z dala od krzeseł (MAXKS=(KX-5,3.6)). Dzieci po drugiej stronie stołu w stołówce zasłaniają plecami — kamera wyżej (z≈10) albo przestawić dzieci. Pot (sweat) przy bliskiej kamerze wygląda jak niebieskie kulki → offset 1.0*s albo bez potu.
+
+## 22.12 14:17 — th GOTOWY
+- thoughts.mp4 (59.6 s, 20.6 MB, −9.2 LUFS) w root, wysłany. Render 11:52→14:16 (1788 klatek). Waiter 2 h był ubity — restart, OK.
+- Następne: ls stills QA (281 ujęć) → render ~1 doba → locked_school.mp4.
