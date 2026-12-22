@@ -1058,3 +1058,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - swallowed_phone.mp4 (61.2 s, 31 MB) w root, wysłany. Render 720p 3 workery ~2h25 (1836 kl.).
 - Roblox lekcje: dialogi ui h=1.05 (1.5 wychodziły poza kadr); w klasie Max siedzi H_N → cam_on yaw=180 = tył głowy, ujęcia frontowe przez look() z +Y; postacie duże — kamera ≥6 j. od głowy; pochylona postać (lean) = widać czubek głowy.
 - Następne: gm → th.
+
+## 22.12 ~09:00 — prośba: 3 pomysły na 10-minutowy film Roblox (podane w czacie)
+1. I WAS STUCK IN SCHOOL FOR 100 DAYS (Max zostaje zamknięty w szkole na wakacje: przetrwanie, stołówka jako baza, woźny-boss, ucieczka)
+2. MY DOG BECAME PRESIDENT (pies Maxa wygrywa wybory: absurdalne ustawy, Max jako doradca, spisek kota, finał w Białym Domu)
+3. I SWAPPED LIVES WITH MY TEACHER FOR A WEEK (zamiana ciał/ról z nauczycielem, 7 dni = 7 rozdziałów, sekret nauczyciela, powrót)
+- 10 min ≈ 10× obecny render (ok. 1 dzień renderu 720p); struktura rozdziałowa z hookiem na początku każdego rozdziału.
