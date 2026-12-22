@@ -1080,3 +1080,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 22.12 14:17 — th GOTOWY
 - thoughts.mp4 (59.6 s, 20.6 MB, −9.2 LUFS) w root, wysłany. Render 11:52→14:16 (1788 klatek). Waiter 2 h był ubity — restart, OK.
 - Następne: ls stills QA (281 ujęć) → render ~1 doba → locked_school.mp4.
+
+## 22.12 15:51 — ls: stills QA (5 rund) → pełny render ruszył
+- 17246 klatek, 3 workery, szac. ~24 h. Wynik: out/*.mp4 → root locked_school.mp4 (re-encode jeśli >100 MB).
+- Lekcje ls: fort stał na stołach stołówki (FORTP przeniesiony do FX+12.6,1.6; dach chowany fort_open() w ujęciach z góry). Kolizja nazw materiałów ('qtvs' mat vs tex_mat) = brązowy ekran TV → sprawdzać duplikaty nazw. NIB s 4.2→2.8 (wypełniał kadr). Noc: SKIES['night'] rozjaśnione (sun 1.4, world 0.85). Kadr pionowy: poziomy FOV wąski (~35° przy fov 58) — postacie z boku znikają, celować kamerą w postać. faceplant: bez obniżania z (ciało szło pod podłogę). cam_on z yaw dla postaci H_E/H_W bywa od tyłu — sprawdzać stills.
