@@ -13,7 +13,7 @@ KIDS = [kid('K1', '#F28AB8', '#3A4A6A', 0.88, front='girl', hair='waves', hairc=
         kid('K3', '#F2C12E', '#2B2F3A', 0.86, front='kid3', hair='bob', hairc='#6B4226'), kid('K4', '#9A5AB8', '#3A4A6A', 0.9, front='mia', hair='waves', hairc='#1A1414'),
         kid('K5', '#3EB04A', '#2B2F3A', 0.9, hair='curly', hairc='#E8C060')]
 ALLKIDS = [MAX, LEO, GARY, GARYB, STEVE, STEVE2, PRINC, DAD, MOM] + KIDS
-NIB = dog('Nibbles', '#E8B070', 4.2, ear='#F2A0A0', collar='#E2382E')
+NIB = dog('Nibbles', '#E8B070', 2.8, ear='#F2A0A0', collar='#E2382E')
 NIBS = dog('NibS', '#E8B070', 0.4, ear='#F2A0A0')
 DOG = dog('Dog', '#E8A84A', 1.0, collar='#2D63C8')
 FATDOG = dog('FatDog', '#E8A84A', 2.4, collar='#2D63C8')
@@ -83,5 +83,6 @@ CUES = json.load(open(os.path.join(ROOT, 'work/cues.json')))
 def T0(i): return 0.0 if i == 0 else max(0.0, WD[CUES[i]]['t0'] - 0.04)
 def at(word_idx_in_shot, i): return WD[CUES[i] + word_idx_in_shot]['t0'] - T0(i)
 NIGHT = set()
+SKIES['night'] = ('#2A3866', '#141E44', '#A8BCFF', 1.4, (50, 0, -30), 0.85)
 def world_state(s):
     sky('night' if s['name'] in NIGHT else 'day')

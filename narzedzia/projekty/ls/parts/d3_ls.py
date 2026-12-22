@@ -125,7 +125,7 @@ for k in range(10):
 rbox('SleepBag', (3.0, 6.5, 0.7), (QX - 4.5, -0.5, 0.36), mat('sbag', '#3A7A4A', 0.8), None, 0.3); rbox('SBPillow', (2.4, 1.2, 0.6), (QX - 4.5, 2.4, 0.75), WHITE, None, 0.25)
 rbox('QTVStand', (2.6, 1.8, 2.0), (QX + 4.6, 2.6, 1.0), mat('qtvs', '#6A4A2A', 0.6), None, 0.03)
 rbox('QTV', (2.4, 1.8, 2.0), (QX + 4.6, 2.6, 3.0), mat('qtv', '#4A4A50', 0.5), None, 0.15)
-QTV_M = tex_mat('qtvs', 'p_tvstatic.png', 0.3, emit=1.2); noshadow(tex_plane('QTVScr', 1.7, 1.3, QTV_M, (QX + 4.6, 1.68, 3.05)))
+QTV_M = tex_mat('qtvscr', 'p_tvstatic.png', 0.3, emit=1.2); noshadow(tex_plane('QTVScr', 1.7, 1.3, QTV_M, (QX + 4.6, 1.68, 3.05)))
 CAL_M = tex_mat('cal98', 'p_cal1998.png', 0.6, emit=0.15); noshadow(tex_plane('QCal', 2.2, 3.0, CAL_M, (QX - 1.0, 5.7, 7.6)))
 noshadow(tex_plane('QTally', 11, 8, tex_mat('tally', 'p_tally.png', 0.8, alpha=True), (QX - 7.7, 0.5, 5.0), rot=(0, 0, math.radians(-90))))
 ceiling_light(QX, 0, 10.9, 2.0, 0.8)
@@ -144,7 +144,7 @@ for k in range(60):
     rd = random.Random(70 + k); rbox('NugP', (0.5, 0.36, 0.25), (rd.uniform(-2.0, 2.0), rd.uniform(-1.2, 1.4), 0.6 + (k // 12) * 1.3 + rd.uniform(0, 0.8)), NUGM, NUGPILE, 0.12, rot=(rd.uniform(0, 3), rd.uniform(0, 3), rd.uniform(0, 3)))
 FORT = empty('Fort', HIDE)
 _ft = mat('ftable', '#E8D8B8', 0.5)
-for k, (x, y, z, rx, rz) in enumerate([(-3.5, 0, 2.2, 90, 0), (3.5, 0, 2.2, 90, 0), (0, 2.4, 2.2, 90, 90), (0, 0, 4.6, 0, 0), (-2.0, -1.0, 5.4, 12, 20)]):
+for k, (x, y, z, rx, rz) in enumerate([(-3.3, 0.4, 2.2, 90, 90), (3.3, 0.4, 2.2, 90, 90), (0, 2.6, 2.2, 90, 0), (0, 0.4, 4.6, 0, 0), (-1.5, 0.0, 5.3, 10, 15)]):
     rbox('FortT', (7.0, 4.0, 0.4), (x, y, z), _ft, FORT, 0.05, rot=(math.radians(rx), 0, math.radians(rz)))
 rbox('FortDoor', (2.4, 0.15, 2.4), (0, -2.2, 1.3), mat('pizzab', '#C8A070', 0.7), FORT, 0.04)
 noshadow(tex_plane('FortDoorT', 2.2, 2.2, tex_mat('pizzabox', 'p_pizzabox.png', 0.6), (0, -2.3, 1.3), parent=FORT))
