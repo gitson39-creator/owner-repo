@@ -20,7 +20,7 @@ def stars(c, t, n=6, r=1.1):
 def sweat(k, t):
     h = headw(k); s = k['s']
     for j, o in enumerate(SWEAT):
-        f = (t * 1.6 + j / 4) % 1.0; o.location = h + V(((0.7 if j % 2 else -0.7) * s, -0.3 * s, (0.5 - 1.2 * f) * s))
+        f = (t * 1.6 + j / 4) % 1.0; o.location = h + V(((1.0 if j % 2 else -1.0) * s, -0.3 * s, (0.5 - 1.2 * f) * s))
 def tears(k, t):
     h = headw(k); s = k['s']
     for j, o in enumerate(TEARS):

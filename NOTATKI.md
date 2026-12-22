@@ -1073,3 +1073,6 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 
 ## 22.12 11:25 — Roblox gm MY GRANDMA JOINED MY CLASS GOTOWY
 - grandma_class.mp4 (60.7 s, 22 MB) w root, wysłany. Następne: th (stills → render) → ls.
+
+## 22.12 11:52 — th: QA stills (7 rund) → pełny render ruszył
+- Lekcje Roblox: pose(look=...) jest w RADIANACH (look=20 obracało głowę losowo) → zawsze math.radians. Krzesła w kuchni (KChairB, y=KTABLE.y+4.4) zasłaniają stojące postacie — stawiać je z dala od krzeseł (MAXKS=(KX-5,3.6)). Dzieci po drugiej stronie stołu w stołówce zasłaniają plecami — kamera wyżej (z≈10) albo przestawić dzieci. Pot (sweat) przy bliskiej kamerze wygląda jak niebieskie kulki → offset 1.0*s albo bez potu.
