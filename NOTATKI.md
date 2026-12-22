@@ -1053,3 +1053,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 22.12 05:43 — k19 Yamaguchi GOTOWY
 - yamaguchi.mp4 (62.2 s, 62 MB) w root repo, wysłany. Restart kontenera w trakcie renderu: qk.sh wznawia brakujące klatki (usuwać uszkodzone jpg bez FFD9). Następne: Roblox sp → gm → th.
 - KING lekcja: plane() rozmiar = skala obiektu; reset scale=(1,1,1) powiększa plansze (CERT) → ustawiać skalę jawnie.
+
+## 22.12 08:30 — Roblox sp I SWALLOWED MY PHONE GOTOWY
+- swallowed_phone.mp4 (61.2 s, 31 MB) w root, wysłany. Render 720p 3 workery ~2h25 (1836 kl.).
+- Roblox lekcje: dialogi ui h=1.05 (1.5 wychodziły poza kadr); w klasie Max siedzi H_N → cam_on yaw=180 = tył głowy, ujęcia frontowe przez look() z +Y; postacie duże — kamera ≥6 j. od głowy; pochylona postać (lean) = widać czubek głowy.
+- Następne: gm → th.
