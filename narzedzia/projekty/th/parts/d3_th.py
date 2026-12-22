@@ -24,7 +24,7 @@ for nm, png, h in [('school', 'b_school.png', 2.0), ('oops', 'b_oops.png', 2.0),
                    ('same', 'b_same.png', 2.0), ('nothing', 'b_nothing.png', 2.0), ('heart', 'b_heart.png', 2.4), ('finally', 'b_finally.png', 2.0), ('monday', 'b_monday.png', 2.0),
                    ('meat', 'b_meat.png', 2.0), ('cookies', 'b_cookies.png', 2.0), ('tv', 'b_tv.png', 2.0), ('fav', 'b_fav.png', 2.6), ('sorry', 'b_sorry.png', 1.8), ('card', 'b_card.png', 1.8),
                    ('x1', 'b_pizza.png', 1.6), ('x2', 'b_oops.png', 1.6), ('x3', 'b_school.png', 1.6), ('x4', 'b_same.png', 1.6), ('x5', 'b_nothing.png', 1.6), ('x6', 'b_heart.png', 1.6),
-                   ('dexcuse', 'ui_d_excuse.png', 1.4), ('dhw', 'ui_d_hw.png', 1.5), ('dyes', 'ui_d_yes.png', 1.3), ('detention', 'ui_detention.png', 1.1), ('silent', 'ui_silent.png', 1.1),
+                   ('dexcuse', 'ui_d_excuse.png', 1.05), ('dhw', 'ui_d_hw.png', 1.05), ('dyes', 'ui_d_yes.png', 1.0), ('detention', 'ui_detention.png', 1.1), ('silent', 'ui_silent.png', 1.1),
                    ('report', 'ui_report.png', 1.2), ('opt1', 'ui_opt1.png', 1.2), ('opt2', 'ui_opt2.png', 1.2), ('or', 'ui_or.png', 0.8)]:
     UI[nm] = ui_plane('UI_' + nm, png, h)
 UIQ = []

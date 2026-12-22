@@ -181,7 +181,7 @@ def s17(t, d):
 shot(17, s17, 'teacher')
 def s18(t, d):
     board('s_hw.png'); class_kids(t); max_desk('smug', armR=-175 + 5 * math.sin(t * 9)); ui_at('dyes', above(MAX, 1.7) + V((1.4, 0, 0)), pop(t, W(18, 2) - 0.1))
-    cam_on(MAX, 6.0, 44, yaw=168, dz=0.5, tdz=0.6)
+    cam_on(MAX, 6.0, 44, yaw=-12, dz=0.7, tdz=0.6)
 shot(18, s18, 'yes')
 def s19(t, d):
     board('s_hw.png'); max_desk('shock' if t > W(19, 3) else 'smug', armR=-175); class_kids(t, 'shock', turn=smooth((t - W(19, 3)) / 0.3), mode='none')
@@ -196,7 +196,7 @@ def s20(t, d):
 shot(20, s20, 'detention')
 def s21(t, d):
     board('s_detention.png'); max_desk('cry', lean=10); tears(MAX, t); bubble('unfair', MAX, t, W(21, 3) - 0.1, side=0.0, dz=2.3)
-    cam_on(MAX, 6.6, 44, yaw=170, dz=0.8, tdz=1.4)
+    cam_on(MAX, 6.6, 46, yaw=-10, dz=0.9, tdz=1.4)
 shot(21, s21, 'unfair')
 def s22(t, d):
     board('s_detention.png'); sitat(TEACH, CX + 6.0, 9.6, 2.4, H_S, 'sleep', armL=-80, armR=-80, lean=8); bubble('same', TEACH, t, W(22, 4) - 0.1, side=0.0, dz=2.2)
