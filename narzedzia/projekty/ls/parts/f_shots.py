@@ -124,7 +124,7 @@ def s_bang(t, d):
 shot(15, s_bang, 'bang')
 def s_face(t, d):
     lockdoor(115); u = smooth(clamp(t / 0.45)); faceplant(MAX, V((MLX, 6.0 - 2.4 * u, 0)), H_S, u, 'shock' if u < 1 else 'dizzy' if False else 'worried')
-    lamp((MLX + 2, 0.0, 6.0), 1400, NIGHTB); look(V((MLX + 5.6, -1.0, 3.8)), V((MLX, 1.4, 0.6)), 52)
+    lamp((MLX + 2, 0.0, 6.0), 1400, NIGHTB); look(V((MLX + 5.6, -2.4, 3.8)), V((MLX, 0.6, 0.6)), 52)
 shot(16, s_face, 'face')
 def s_hall(t, d):
     stand(MAX, V((MLX + 1.0, 3.0, 0)), H_S + 0.6 * math.sin(t * 2.0), 'worried'); lamp((MLX, -2.0, 9.0), 900, NIGHTB)
@@ -340,9 +340,9 @@ def s_fort(t, d):
 shot(68, s_fort, 'fort')
 def s_pizzadoor(t, d): fort_on(); stand(MAX, FORTP + V((1.6, -4.4, 0)), H_S + 0.6, 'grin', armL=-3, armR=-150); look(FORTP + V((-1.6, -12.0, 4.4)), FORTP + V((0.6, -3.0, 2.6)), 50)
 shot(69, s_pizzadoor, 'pizzadoor')
-def s_bed(t, d): fort_open(); lie(MAX, FORTP + V((0.0, -1.2, 0.75)), H_S, 'happy'); look(FORTP + V((0.0, -4.6, 6.6)), FORTP + V((0.0, 0.6, 1.0)), 50)
+def s_bed(t, d): fort_open(); lie(MAX, FORTP + V((0.0, -2.0, 0.75)), H_S, 'happy'); look(FORTP + V((0.0, -4.6, 6.6)), FORTP + V((0.0, 0.6, 1.0)), 50)
 shot(70, s_bed, 'bed')
-def s_pillow(t, d): fort_open(); lie(MAX, FORTP + V((0.0, -1.2, 0.75)), H_S, 'stars'); look(FORTP + V((1.2, -2.0, 6.4)), headw(MAX), 42)
+def s_pillow(t, d): fort_open(); lie(MAX, FORTP + V((0.0, -2.0, 0.75)), H_S, 'stars'); look(FORTP + V((1.2, -2.0, 6.4)), headw(MAX), 42)
 shot(71, s_pillow, 'pillow')
 def s_day8(t, d):
     floorsit(MAX, GX, -2.0, H_S, 'skeptic', armL=-40, armR=-40); ui_pop('day8', V((GX, -2.0, 8.0)), t, 0.05); look(V((GX + 3.0, -14.0, 6.0)), V((GX, 0.0, 3.0)), 52)
@@ -364,7 +364,7 @@ def s_dump(t, d):
 shot(76, s_dump, 'dump')
 def s_alarm(t, d):
     u = clamp((t - 0.3) / 0.3); stand(MAX, V((GX - 22.0, 6.0, 0)), H_W, 'evil', armL=-3, armR=-150 + 60 * u); rbox_on = 1
-    look(V((GX - 24.0, 1.0, 5.0)), V((GX - 22.0, 6.0, 4.0)), 50)
+    cam_on(MAX, 6.0, 46, yaw=110, dz=0.6, tdz=0.2)
 shot(77, s_alarm, 'alarm')
 def rain(t, c, area=20.0, top=15.0):
     for k, o in enumerate(DROPS):
@@ -423,7 +423,7 @@ def dinner(t):
     fort_open(); floorsit(MAX, FORTP.x - 1.2, FORTP.y - 0.6, H_E + 0.3, 'happy', armL=-60, armR=-90 + 15 * math.sin(t * 10)); floorsit(STEVE, FORTP.x + 1.4, FORTP.y - 0.6, H_W - 0.3, 'neutral')
     FLASH.location = V((FORTP.x + 0.1, FORTP.y - 1.0, 0.65)); FLASH.rotation_euler = (0, 0, 0); PLATES[0].location = V((FORTP.x + 0.1, FORTP.y - 1.8, 0.65))
     for k, o in enumerate(NUGS[:5]): o.location = PLATES[0].location + V((0.3 * math.cos(k * 1.3), 0.3 * math.sin(k * 1.3), 0.15))
-    lamp((FORTP.x + 0.1, FORTP.y - 1.4, 2.4), 700, (1.0, 0.85, 0.55))
+    lamp((FORTP.x + 0.1, FORTP.y - 1.4, 3.4), 1600, (1.0, 0.85, 0.55))
 def s_candle(t, d): dinner(t); look(FORTP + V((0.4, -8.0, 8.4)), FORTP + V((0.1, -0.6, 2.2)), 54)
 shot(92, s_candle, 'candle')
 def s_flashlight(t, d): dinner(t); look(FLASH.location + V((1.6, -3.6, 5.6)), FLASH.location + V((0, 0.4, 0.6)), 46)
@@ -456,7 +456,7 @@ shot(101, s_squeak, 'squeak')
 def s_someone(t, d): lamp((HX + 3, 0.0, 6.0), 800, NIGHTB); BUCKET.location = V((HX + 6.0, 3.0, 0)); look(V((HX - 10.0, -2.0, 4.0)), V((HX + 6.0, 4.0, 2.0)), 46)
 shot(102, s_someone, 'someone')
 def s_hid(t, d):
-    fort_open(); u = clamp(t / 0.6); lie(MAX, FORTP + V((-0.8, -1.2, 0.75)), H_S, 'shock'); STEVE['root'].location = HIDE; lie(STEVE, FORTP + V((0.8, -1.2, 0.75)), H_S, 'neutral')
+    fort_open(); u = clamp(t / 0.6); lie(MAX, FORTP + V((-0.8, -2.0, 0.75)), H_S, 'shock'); STEVE['root'].location = HIDE; lie(STEVE, FORTP + V((0.8, -2.0, 0.75)), H_S, 'neutral')
     lamp(FORTP + V((0, -3, 4)), 700, NIGHTB); look(FORTP + V((0.0, -4.2, 7.0)), FORTP + V((0, 0.6, 1.0)), 50)
 shot(103, s_hid, 'hid')
 CDOOR = V((FX + 17.5, -6.0, 0))
@@ -475,9 +475,9 @@ def s_whos(t, d):
 shot(107, s_whos, 'whos')
 def s_walked(t, d): gary_shadow(t, 1.5 * t); GARY['root'].rotation_euler.z = H_E; lamp((FX + 17.4, -6.0, 8.0), 1800, NIGHTB); look(V((FX + 9.0, -7.0, 4.6)), V((FX + 15.6, -6.0, 5.0)), 46)
 shot(108, s_walked, 'walked')
-def s_nosleep(t, d): fort_open(); lie(MAX, FORTP + V((-0.8, -1.2, 0.75)), H_S, 'shock'); lie(STEVE, FORTP + V((0.8, -1.2, 0.75)), H_S, 'neutral'); lamp(FORTP + V((0, -3, 4)), 700, NIGHTB); look(FORTP + V((-1.6, -2.4, 6.0)), headw(MAX), 40)
+def s_nosleep(t, d): fort_open(); lie(MAX, FORTP + V((-0.8, -2.0, 0.75)), H_S, 'shock'); lie(STEVE, FORTP + V((0.8, -2.0, 0.75)), H_S, 'neutral'); lamp(FORTP + V((0, -3, 4)), 700, NIGHTB); look(FORTP + V((-1.6, -2.4, 6.0)), headw(MAX), 40)
 shot(109, s_nosleep, 'nosleep')
-def s_eyelids(t, d): fort_open(); lie(MAX, FORTP + V((-0.8, -1.2, 0.75)), H_S, 'worried'); lie(STEVE, FORTP + V((0.8, -1.2, 0.75)), H_S, 'neutral'); lamp(FORTP + V((0, -3, 4)), 700, NIGHTB); look(FORTP + V((1.6, -2.4, 6.0)), headw(STEVE), 38)
+def s_eyelids(t, d): fort_open(); lie(MAX, FORTP + V((-0.8, -2.0, 0.75)), H_S, 'worried'); lie(STEVE, FORTP + V((0.8, -2.0, 0.75)), H_S, 'neutral'); lamp(FORTP + V((0, -3, 4)), 700, NIGHTB); look(FORTP + V((1.6, -2.4, 6.0)), headw(STEVE), 38)
 shot(110, s_eyelids, 'eyelids')
 def s_clues(t, d): stand(MAX, V((HX - 6.0, HY, 0)), H_S, 'skeptic', armL=-3, armR=-150); hcam(HX - 6.0, t, d, 7.0, 5.0, 4.0, 44, 1.0)
 shot(111, s_clues, 'clues')
@@ -552,13 +552,13 @@ def s_closer(t, d):
 shot(132, s_closer, 'closer')
 GC = V((TCX - 0.2, 3.8, 0))
 def s_polish(t, d):
-    hall_night(); in_case('shock', t); gary_at(GC, H_N, 'happy', mop=False, armR=-120, lean=22); RAG.location = headw(MAX) + V((0.4 * math.sin(t * 16), -0.9, 0.1)); RAG.rotation_euler = (0, 0, 0)
-    look(TCP + V((3.4, -0.4, 4.8)), headw(MAX) + V((0, -0.2, -0.2)), 40)
+    hall_night(); in_case('shock', t); gary_at(GC + V((1.6, 0.0, 0)), H_N - 0.3, 'happy', mop=False, armR=-120, lean=10); RAG.location = headw(MAX) + V((0.4 * math.sin(t * 16), -0.9, 0.1)); RAG.rotation_euler = (0, 0, 0)
+    look(TCP + V((-3.6, -5.0, 5.4)), headw(MAX) + V((0, -0.2, -0.2)), 40)
 shot(133, s_polish, 'polish')
 def s_nice(t, d):
-    hall_night(); in_case('worried', t); w = t > W(134, 4) - 0.05; p = GC + (V((-6.0 * (t - W(134, 4)), 0, 0)) if w else V((0, 0, 0)))
+    hall_night(); in_case('worried', t); w = t > W(134, 4) - 0.05; p = GC + V((1.6, 0, 0)) + (V((-6.0 * (t - W(134, 4)), 0, 0)) if w else V((0, 0, 0)))
     gary_at(p, H_W if w else H_N, 'smile'); ui_pop('d_nice', above(GARY, 1.7) + V((-0.5, 0, 0)) if not w else V((TCX - 1.6, 3.0, 9.0)), t, 0.1)
-    look(V((TCX + 4.6, 4.4, 5.4)), V((TCX - 0.6, 5.0, 4.6)), 54)
+    look(V((TCX - 3.4, -1.6, 6.0)), V((TCX + 0.4, 5.0, 4.6)), 54)
 shot(134, s_nice, 'nice')
 def s_close(t, d): hall_night(); stand(MAX, TCP, H_S, 'cry', armL=-3, armR=-3); MAX['root'].location.z = 0.6 - 0.3 * clamp(t / d); CUP.location = HIDE; look(TCP + V((0.0, -3.6, 4.4)), headw(MAX) + V((0, 0, -0.3)), 40)
 shot(135, s_close, 'close')
@@ -685,7 +685,7 @@ def s_kevin(t, d):
 shot(166, s_kevin, 'kevin')
 def s_dontget(t, d):
     closet_light(); kevin_mop(V((QX - 0.8, 1.0, 0)), t); MOP.rotation_euler = (0, math.radians(-12), 0); steve_at(V((QX + 1.0, 1.0, 0)), H_W, 'angry', armL=-90, armR=-90)
-    look(V((QX - 0.2, -2.6, 3.0)), V((QX + 0.2, 1.0, 2.0)), 50)
+    look(V((QX - 2.6, -2.4, 3.2)), V((QX - 0.6, 1.0, 1.8)), 48)
 shot(167, s_dontget, 'dontget')
 def chat(gface, mface, t, garm=-40):
     closet_light(); floorsit(GARY, QX - 2.0, 1.2, H_E - 0.4, gface, armL=-40, armR=garm); floorsit(MAX, QX + 2.2, 1.2, H_W + 0.4, mface, armL=-40, armR=-90 + 15 * math.sin(t * 8))
@@ -727,12 +727,12 @@ VM = V((HX + 14.0, 7.0, 0))
 def s_vending(t, d):
     stand(MAX, VM + V((0.0, -2.4, 0)), H_N, 'evil', armL=-3, armR=-100 + 10 * math.sin(t * 20)); held(RULER, MAX, 'R', local=(0, -0.4, -2.0), rot=(math.radians(-90), 0, 0))
     for k, o in enumerate(NUGS[:4]): o.location = VM + V((-0.6 + k * 0.4, -1.3, 0.2 + 0.4 * ((t * 2 + k * 0.3) % 1)))
-    look(VM + V((5.4, -1.2, 4.4)), VM + V((0, -1.6, 3.0)), 50)
+    cam_on(MAX, 6.0, 46, yaw=-75, dz=0.6, tdz=-0.2)
 shot(180, s_vending, 'vending')
 def s_cook(t, d):
     HTR = V((CX - 14.2, 0.0, 1.6)); stand(GARY, V((CX - 11.0, 0.0, 0)), H_W, 'smug', armL=-3, armR=-90); held(NUGBIG, GARY, 'R', local=(0, -0.6, -2.1), rot=(0, 0, 0))
     for k, o in enumerate(SMOKE[:4]): f = (t * 0.8 + k * 0.25) % 1.0; o.location = HTR + V((0.8, 0.3 * k - 0.5, 2.0 + 3.0 * f)); s_ = 0.3 + 0.5 * f; o.scale = (s_,) * 3
-    look(V((CX - 14.0, -5.0, 6.0)), V((CX - 12.2, 0.0, 3.6)), 50)
+    cam_on(GARY, 5.6, 46, yaw=110, dz=0.6, tdz=0.0)
 shot(181, s_cook, 'cook')
 def dance(k, p, h, t, face='grin', amp=1.0):
     c = math.sin(t * 9); pose(k, V(p) + V((0, 0, 0.25 * abs(c))), heading=h + 0.3 * math.sin(t * 4.5), armL=-90 + 70 * c * amp, armR=-90 - 70 * c * amp, legL=20 * c, legR=-20 * c, lean=6 * c); sf(k, face)
@@ -1004,7 +1004,7 @@ shot(248, s_jacks, 'jacks')
 def s_tag(t, d):
     hall_night(); u = clamp(t / d); p = V((HX - 14.0 + 24.0 * u, HY, 0)); c = math.sin(t * 16)
     pose(MAX, p, heading=H_E, legL=45 * c, legR=-45 * c, armL=-160, armR=-160); sf(MAX, 'grin'); pose(GARY, p + V((-3.4, -1.0, 0)), heading=H_E, legL=-45 * c, legR=45 * c, armL=-90, armR=-90); sf(GARY, 'worried')
-    dpose(NIB, p + V((-13.0, 0.5, 0)), H_E, 'run', t, jaw=25, speed=1.4); look(p + V((-7.0, -9.5, 7.0)), p + V((-6.0, 0, 3.6)), 64)
+    dpose(NIB, p + V((-13.0, 0.5, 0)), H_E, 'run', t, jaw=25, speed=1.4); look(V((p.x + 6.0, -6.0, 7.0)), p + V((-7.0, 0, 3.0)), 60)
 shot(249, s_tag, 'tag')
 def s_party(t, d):
     hall_night(); lamp((HX, 0.0, 6.0), 1600, (1.0, 0.4 + 0.4 * math.sin(t * 6), 0.8)); dance(MAX, V((HX + 2.0, HY, 0)), H_S, t, 'grin'); dance(STEVE, V((HX - 0.4, HY + 0.4, 0)), H_S, t + 0.3, 'happy'); dance(GARY, V((HX - 3.0, HY, 0)), H_S, t * 0.5, 'sleep', 0.4)
@@ -1030,11 +1030,11 @@ def s_tackle(t, d):
     pose(MAX, p, heading=H_W, armL=-170, armR=-170, lean=70); sf(MAX, 'angry')
     if u < 1: zombie(GARY, V((HX - 11.0, HY, 0)), H_W, t)
     else: lie(GARY, V((HX - 11.0, HY, 0.4)), H_W, 'shock'); stars(above(GARY, 0.2), t)
-    look(V((HX - 9.0, -5.0, 5.0)), V((HX - 11.5, HY, 1.6)), 54)
+    look(V((HX - 6.0, -6.8, 6.0)), V((HX - 11.5, HY, 1.6)), 58)
 shot(254, s_tackle, 'tackle')
 def s_satonhim(t, d):
     hall_night(); lie(GARY, V((HX - 11.0, HY, 0.4)), H_W, 'shock'); dpose(NIB, V((HX - 11.0, HY + 2.0, 0)), H_S + 0.4, 'sit', t, jaw=10, wag=1.6)
-    look(V((HX - 2.0, -6.8, 8.0)), V((HX - 11.0, HY + 1.0, 4.0)), 64)
+    look(V((HX - 4.0, -4.0, 3.0)), V((HX - 11.0, HY, 1.0)), 58)
 shot(255, s_satonhim, 'satonhim')
 def s_seven(t, d):
     lamp((FDX, 1.0, 7.0), 1600, (1.0, 0.9, 0.7)); ui_pop('am7', V((HX - 8.0, 6.4, 7.6)), t, 0.05, 0.8); tex_swap(CLOCK_M, 'p_clock7.png')
