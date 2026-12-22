@@ -94,7 +94,7 @@ def pre_all(t):
     DESK.rotation_euler = (0, 0, 0); DESK.location = SE + Vector((0.8, 0.5, 0)); WINFLASH.scale = (1, 1, 1)
     COUNTRY.location = SD + Vector((0, 4.0, 1.4)); FLASHB.scale = (1, 1, 1)
     for o in (BRIEF, SUIT, HANKO, CERT, BOMBER, BOMB, NAGB): o.rotation_euler = (0, 0, 0); o.scale = (1, 1, 1)
-    CERT.rotation_euler = (math.radians(90), 0, 0); NAGB.rotation_euler = (math.radians(90), 0, 0)
+    CERT.rotation_euler = (math.radians(90), 0, 0); CERT.scale = (0.18, 0.24, 1); NAGB.rotation_euler = (math.radians(90), 0, 0)
 def smoke_side(C, t, n=6, side='L'):
     src = hand(C, side); sh = C.root.location + Vector((0, 0, C.H * 0.75))
     for k, o in enumerate(SMOKE[:n]):
@@ -251,7 +251,7 @@ def s10(lt, d):
     TSUB.pose(TB_P, yaw_to(TB_P, BOSS_P), t, armL=(10, 8, 15), armR=(10, 8, 15)); TSUB.set_expr('worried')
     a = R_('s10', 'one bomb', off=-0.12)
     camseq(lt, [(0.0, LINE(lambda: BOSS.headw() + Vector((-0.5, -1.5, 0.1)), lambda: BOSS.headw() + Vector((-0.4, -1.2, 0.08)), HD(BOSS), HD(BOSS), 0.0, a, 52, 50)),
-                (a, LINE(lambda: TSUB.headw() + Vector((-0.7, -0.6, 0.15)), lambda: TSUB.headw() + Vector((-0.6, -0.45, 0.12)), lambda: BOSS.headw() + Vector((0, 0, -0.1)), lambda: BOSS.headw() + Vector((0, 0, -0.1)), a, d, 54, 52))])
+                (a, LINE(SE + Vector((-2.8, 0.1, 1.5)), SE + Vector((-2.65, 0.1, 1.45)), SE + Vector((0.45, 0.1, 1.15)), SE + Vector((0.45, 0.1, 1.15)), a, d, 64, 62))])
 
 # ===================================================================== S11 And right at that moment, the window flashed white.
 def s11(lt, d):
@@ -262,7 +262,7 @@ def s11(lt, d):
     WINFLASH.location = WIN_E + Vector((0, -0.04, 0)); WINFLASH.scale = (max(1e-3, k),) * 3
     SE_W.data.energy = 4000 * k; charlight(0.42 + 0.6 * k, 10)
     whiteout(0.0 if t < twh else smooth((t - twh) / (END_OF('s11') - twh)))
-    camseq(lt, [(0.0, LINE(SE + Vector((-0.4, -2.2, 1.6)), SE + Vector((-0.6, -0.6, 1.62)), WIN_E + Vector((0.6, 0, -0.3)), WIN_E, 0.0, d, 58, 52))])
+    camseq(lt, [(0.0, LINE(SE + Vector((-0.4, -2.3, 1.65)), SE + Vector((-0.55, -1.5, 1.7)), WIN_E + Vector((0.6, 0, -0.3)), WIN_E, 0.0, d, 58, 54))])
 
 # ===================================================================== S12 The second atomic bomb had just hit Nagasaki. Three kilometers away. Again.
 MUSH_P = SF + Vector((2.5, 15.0, 0))
@@ -285,12 +285,12 @@ def s13(lt, d):
     for k, o in enumerate(PAPERS):
         rd = random.Random(30 + k); f = (lt * 0.25 + rd.random()) % 1.0
         o.location = SE + Vector((rd.uniform(-2, 2) + 0.2 * math.sin(t * 3 + k), rd.uniform(-1.5, 1.5), 2.6 - 2.5 * f)); o.rotation_euler = (math.radians(90 + 40 * math.sin(t * 4 + k)), 0, t + k)
-    puff(SMOKE[:6], SE + Vector((0, 0.5, 0.2)), t, 0.4, 1.2, 0.3, 0.9, (0.5, 0, 0))
+    puff(SMOKE[:6], SE + Vector((0.6, 1.4, 0.2)), t, 0.4, 1.0, 0.12, 0.4, (0.5, 0, 0))
     u = ease_out(clamp((t - ts + 0.15) / 0.45))
     TSUB.pose(TS13, 0, t, jump=-0.9 * (1 - u), armL=(160, 30, 20) if t > ta else (30, 20, 40 + 30 * math.sin(t * 12)), armR=(160, 30, 20) if t > ta else (30, 20, 40 - 30 * math.sin(t * 12))); exseq(TSUB, t, [(0, 'dizzy'), (ts + 0.3, 'grin'), (ta, 'laugh')])
     BOSS.pose(SE + Vector((1.3, 0.2, 0)), -30, t, jump=-0.55, armL=(150, 30, 40), armR=(150, 30, 40)); BOSS.set_expr('shock')
     pop_sign('again', TSUB.headw() + Vector((0.2, -0.1, 0.65)), t, ta, 99.0, 0.6)
-    camseq(lt, [(0.0, LINE(SE + Vector((0.3, -2.2, 1.4)), SE + Vector((0.2, -1.9, 1.45)), TS13 + Vector((0.4, 0, 1.2)), TS13 + Vector((0.3, 0, 1.45)), 0.0, d, 58, 56))])
+    camseq(lt, [(0.0, LINE(SE + Vector((-1.0, -2.6, 1.6)), SE + Vector((-0.9, -2.3, 1.6)), TS13 + Vector((0.2, 0, 1.15)), TS13 + Vector((0.2, 0, 1.35)), 0.0, d, 60, 58))])
 
 # ===================================================================== S14 He later said: I thought the mushroom cloud had followed me from Hiroshima.
 def s14(lt, d):
@@ -305,12 +305,12 @@ def s14(lt, d):
 TO15 = SW + Vector((0.0, 0.0, 0))
 def s15(lt, d):
     t = S0('s15') + lt; L_home(); tb = TP('both')
-    TSUO.pose(TO15, 0, t, armL=(80, -5, 70), armR=(80, -5, 70), head=(8, 0, 0)); exseq(TSUO, t, [(0, 'calm'), (TP('officially'), 'content'), (tb, 'happy')])
-    CERT.location = hands(TSUO) + Vector((0, -0.06, 0.18)); CERT.rotation_euler = (math.radians(90 + 8), 0, 0)
+    TSUO.pose(TO15, 0, t, armL=(55, -5, 70), armR=(55, -5, 70), head=(8, 0, 0)); exseq(TSUO, t, [(0, 'calm'), (TP('officially'), 'content'), (tb, 'happy')])
+    CERT.location = hands(TSUO) + Vector((0, -0.1, 0.02)); CERT.rotation_euler = (math.radians(90 + 8), 0, 0); CERT.scale = (0.2, 0.27, 1)
     pop_sign('both', TSUO.headw() + Vector((0.0, -0.1, 0.62)), t, tb, 99.0, 0.6)
     a = R_('s15', 'officially', off=-0.15)
     camseq(lt, [(0.0, LINE(SW + Vector((0.6, -2.8, 1.6)), SW + Vector((0.4, -2.2, 1.55)), lambda: TSUO.headw() + Vector((0, 0, -0.35)), lambda: TSUO.headw() + Vector((0, 0, -0.3)), 0.0, a, 56, 54)),
-                (a, LINE(lambda: CERT.location + Vector((0.3, -1.4, 0.35)), lambda: CERT.location + Vector((0.2, -1.2, 0.3)), lambda: (CERT.location + TSUO.headw()) * 0.5, lambda: (CERT.location + TSUO.headw()) * 0.5 + Vector((0, 0, 0.08)), a, d, 52, 50))])
+                (a, LINE(lambda: TSUO.headw() + Vector((0.3, -1.9, -0.25)), lambda: TSUO.headw() + Vector((0.22, -1.6, -0.25)), lambda: TSUO.headw() + Vector((0, 0, -0.38)), lambda: TSUO.headw() + Vector((0, 0, -0.34)), a, d, 54, 52))])
 
 # ===================================================================== S16 He spent his last years speaking against nuclear weapons, and lived to ninety-three.
 TO16 = POD + Vector((0, 0.45, 0))
