@@ -112,10 +112,10 @@ def s01(lt, d):
     t = S0('s01') + lt; L_camp(); to = TP('on purpose')
     crowd_place(PRIS, ROLL_P[:10], t, lambda k, p: 0, 'droop')
     G1.pose(SB + Vector((-2.5 + 0.6 * math.sin(t * 0.5), 3.1, 0)), 90, t, walk=0.8, armL=(10, 10, 15), armR=(10, 10, 15))
-    if t < to - 0.1:
+    if t < to - 0.4:
         WIT.pose(W01, 180, t, armL=(10, 10, 15), armR=(10, 10, 15)); WIT.set_expr('neutral')
     else:
-        u = smooth((t - to + 0.1) / 0.4); WIT.pose(W01, mix(180, 10, u), t, armR=(mix(10, 60, u), -10, mix(15, 120, u)), armL=(10, 10, 15), head=(0, 6, 0)); WIT.set_expr('smug')
+        u = smooth((t - to + 0.4) / 0.3); WIT.pose(W01, mix(180, 10, u), t, armR=(mix(10, 60, u), -10, mix(15, 120, u)), armL=(10, 10, 15), head=(0, 6, 0)); WIT.set_expr('smug')
     pop_sign('1940', SB + Vector((-1.3, 1.0, 2.7)), t, TP('1940'), to, 0.9)
     a = R_('s01', 'on purpose', off=-0.15)
     camseq(lt, [(0.0, LINE(SB + Vector((2.2, -4.6, 1.8)), SB + Vector((1.3, -3.0, 1.7)), SB + Vector((-0.6, 5.0, 2.0)), SB + Vector((0.2, 4.0, 1.8)), 0.0, a, 58, 54)),
@@ -155,9 +155,9 @@ def s04(lt, d):
             g = min(1.0, (t - ta) / 0.7); o.location = hand(FRIEND, 'R') + Vector((-0.4 * g * (0.5 + 0.1 * k), -0.1 + 0.05 * (k % 3), 0.2 + 0.5 * g - 0.9 * g * g + 0.02 * k))
     a = R_('s04', 'craziest', off=-0.15); b = R_('s04', 'he would', off=-0.12)
     mid = lambda: (WIT.headw() + FRIEND.headw()) * 0.5
-    camseq(lt, [(0.0, LINE(SW + Vector((0.2, -2.0, 1.55)), SW + Vector((0.0, -1.6, 1.5)), mid, mid, 0.0, a, 58, 56)),
+    camseq(lt, [(0.0, LINE(lambda: mid() + Vector((2.0, -1.85, 0.35)), lambda: mid() + Vector((1.8, -1.65, 0.3)), mid, mid, 0.0, a, 58, 56)),
                 (a, LINE(lambda: WIT.headw() + Vector((0.9, -1.0, 0.1)), lambda: WIT.headw() + Vector((0.75, -0.85, 0.08)), HD(WIT, 0.05), HD(WIT, 0.05), a, b, 52, 50)),
-                (b, LINE(SW + Vector((0.3, -1.9, 1.45)), SW + Vector((0.1, -1.6, 1.4)), mid, mid, b, d, 60, 58))])
+                (b, LINE(lambda: mid() + Vector((-1.9, -1.8, 0.35)), lambda: mid() + Vector((-1.7, -1.6, 0.3)), mid, mid, b, d, 58, 56))])
 
 # ===================================================================== S05 One morning in Warsaw, German soldiers were grabbing people off the street.
 CIV0 = [SA + Vector((2.8 + 0.7 * (k % 4), -0.6 + 0.8 * (k // 4) - 0.2 * (k % 2), 0)) for k in range(8)]
@@ -206,8 +206,8 @@ def s08(lt, d):
     crowd_place(PRIS, ROLL_P[8:], t, lambda k, p: 0, 'droop')
     WITP.pose(WP08, 0, t, armL=(10, 8, 15), armR=(10, 8, 15), head=(22, 0, 0)); WITP.set_expr('sad')
     pc = lambda: pw(PATCH)
-    pop_sign('4859', pw(PATCH) + Vector((0.42, -0.2, 0.3)), t, tn, 99.0, 0.38)
-    camseq(lt, [(0.0, LINE(lambda: pc() + Vector((0.25, -1.0, 0.25)), lambda: pc() + Vector((0.15, -0.6, 0.15)), pc, lambda: pc() + Vector((0.12, 0, 0.12)), 0.0, d, 50, 48))])
+    pop_sign('4859', pw(PATCH) + Vector((0.62, -0.25, 0.62)), t, tn, 99.0, 0.24)
+    camseq(lt, [(0.0, LINE(lambda: pc() + Vector((0.35, -1.9, 0.45)), lambda: pc() + Vector((0.25, -1.5, 0.4)), lambda: pc() + Vector((0.3, 0, 0.35)), lambda: pc() + Vector((0.3, 0, 0.4)), 0.0, d, 52, 50))])
 
 # ===================================================================== S09 worse than anyone imagined. hunger. beatings. disease. people dying every day.
 def s09(lt, d):
@@ -250,13 +250,13 @@ def s11(lt, d):
     t = S0('s11') + lt; L_barrack(); ts = TP('they smuggled'); tm = TP('moved friends'); tp = TP('and planned')
     a = ts - 0.12 - S0('s11'); b = tm - 0.12 - S0('s11'); c = tp - 0.12 - S0('s11')
     if lt < a:
-        ps = [(WITP, TABLE_C + Vector((0.0, -0.75, 0))), (JAN, TABLE_C + Vector((0.95, 0.1, 0))), (EDEK, TABLE_C + Vector((-0.95, 0.1, 0)))]
+        ps = [(WITP, TABLE_C + Vector((0.0, 0.75, 0))), (JAN, TABLE_C + Vector((0.95, 0.1, 0))), (EDEK, TABLE_C + Vector((-0.95, 0.1, 0)))]
         for C, p in ps: C.pose(p, yaw_to(p, TABLE_C), t, armR=(85, 0, 10), armL=(10, 8, 15), lean=8); C.set_expr('smug' if C is WITP else 'grin')
     elif lt < b:
         EDEK.pose(SICK_P + Vector((0, 0, 0.12)), 90, t, lie=1.0, armL=(10, 20, 20), armR=(10, 20, 20) if t < ts + 0.6 else (60, 10, 40)); EDEK.set_expr('sad' if t < ts + 0.6 else 'happy')
         JP = SC_ + Vector((0.5, 1.6, 0)); JAN.pose(JP, yaw_to(JP, SICK_P), t, armR=(70, -10, 20), armL=(10, 8, 15), lean=12); JAN.set_expr('happy')
         held(BREAD, JAN, 'R', (0, 0, 0.0))
-        WITP.pose(SC_ + Vector((-0.6, 1.0, 0)), yaw_to(SC_ + Vector((-0.6, 1.0, 0)), SICK_P), t); WITP.set_expr('smug')
+        WITP.pose(SC_ + Vector((1.2, 1.4, 0)), yaw_to(SC_ + Vector((1.2, 1.4, 0)), SICK_P), t); WITP.set_expr('smug')
     elif lt < c:
         JP = SC_ + Vector((0.4, 0.2, 0)); JAN.pose(JP, 0, t, armR=(95, -10, 120), armL=(10, 8, 15)); JAN.set_expr('laugh')
         WITP.pose(SC_ + Vector((-0.6, 0.4, 0)), 20, t, armR=(20, 10, 20)); WITP.set_expr('smug')
@@ -266,9 +266,9 @@ def s11(lt, d):
         JAN.pose(BP + Vector((-0.6, 0.7, 0)), yaw_to(BP + Vector((-0.6, 0.7, 0)), MAPB_P), t, lean=10); JAN.set_expr('grin')
         EDEK.pose(BP + Vector((-0.7, -0.8, 0)), yaw_to(BP + Vector((-0.7, -0.8, 0)), MAPB_P), t, lean=10); EDEK.set_expr('happy')
     camseq(lt, [(0.0, ORBIT(TABLE_C + Vector((0, -0.1, 1.15)), 2.0, -25, 18, 0.5, 58, 0.05, rmin=1.5)),
-                (a, LINE(SC_ + Vector((1.4, -0.4, 1.5)), SC_ + Vector((1.1, -0.1, 1.4)), SICK_P + Vector((0.4, 0, 0.4)), SICK_P + Vector((0.3, 0, 0.35)), a, b, 56, 54)),
+                (a, LINE(SC_ + Vector((-1.7, 0.9, 1.4)), SC_ + Vector((-1.5, 1.1, 1.35)), SICK_P + Vector((0.4, -0.5, 0.5)), SICK_P + Vector((0.35, -0.5, 0.5)), a, b, 56, 54)),
                 (b, LINE(SC_ + Vector((0.0, -1.9, 1.5)), SC_ + Vector((0.0, -1.6, 1.5)), lambda: JAN.headw() + Vector((-0.3, 0, 0.1)), lambda: JAN.headw() + Vector((-0.3, 0, 0.15)), b, c, 56, 54)),
-                (c, LINE(MAPB_P + Vector((-2.7, -1.5, -0.1)), MAPB_P + Vector((-2.4, -1.2, -0.1)), MAPB_P + Vector((-0.5, -0.1, -0.2)), MAPB_P + Vector((-0.3, 0, -0.15)), c, d, 58, 56))])
+                (c, LINE(MAPB_P + Vector((-0.4, 2.0, -0.2)), MAPB_P + Vector((-0.45, 1.75, -0.2)), MAPB_P + Vector((-0.8, -0.45, -0.3)), MAPB_P + Vector((-0.7, -0.4, -0.25)), c, d, 60, 58))])
 
 # ===================================================================== S12 he wrote reports; smuggled out to London; telling the world
 def mapxy(px, py): return EMAP_P + Vector(((px / 1536 - 0.5) * 2.0, -0.04, (0.5 - py / 1152) * 1.5))
@@ -290,7 +290,7 @@ def s12(lt, d):
         u = smooth((t - ts) / 0.6); BREAD.location = hand(JAN, 'L') + Vector((0, 0, 0.04)); ROLL.location = hand(WITP, 'R').lerp(BREAD.location, u)
         if u >= 1.0: ROLL.location = PARK
         mid = lambda: (hand(WITP, 'R') + hand(JAN, 'L')) * 0.5
-        camseq(lt, [(a, LINE(lambda: mid() + Vector((0.2, -0.9, 0.35)), lambda: mid() + Vector((0.15, -0.75, 0.3)), mid, mid, a, b, 50, 48))])
+        camseq(lt, [(a, LINE(lambda: mid() + Vector((0.3, -1.7, 0.55)), lambda: mid() + Vector((0.2, -1.45, 0.5)), lambda: mid() + Vector((0, 0, 0.3)), lambda: mid() + Vector((0, 0, 0.3)), a, b, 54, 52))])
     elif lt < c:
         L_office(); u = smooth((t - tl) / (tw - tl - 0.1))
         PAPER.location = route(u) + Vector((0, -0.02, 0)); PAPER.rotation_euler = (0, math.radians(15 * math.sin(t * 8)), 0); PAPER.scale = (0.55, 0.55, 0.55)
@@ -351,11 +351,11 @@ def s15(lt, d):
                 burst(WIRE_CUT, t, tc + 0.1, 12, 0.18)
             camseq(lt, [(0.0, LINE(WIRE_CUT + Vector((-0.9, -0.7, -0.15)), WIRE_CUT + Vector((-0.75, -0.55, -0.12)), WIRE_CUT, WIRE_CUT, 0.0, a, 50, 48))])
         else:
-            WP = DOOR_P + Vector((0.55, -0.6, 0)); WITP.pose(WP, 180, t, armR=(85, 5, 40), armL=(10, 8, 15), lean=6); WITP.set_expr('squint' if t < tk else 'grin')
+            WP = DOOR_P + Vector((1.45, -0.3, 0)); WITP.pose(WP, -90, t, armR=(85, 5, 40), armL=(10, 8, 15), lean=6); WITP.set_expr('squint' if t < tk else 'grin')
             KEY.location = KEYHOLE + Vector((0, -0.03, 0)); KEY.rotation_euler = (0, math.radians(-90 * smooth((t - to - 0.2) / 0.4)), math.radians(90))
             u = smooth((t - tk) / 0.5); DOOR.rotation_euler = (0, 0, math.radians(-100 * u))
-            JAN.pose(WP + Vector((-0.8, -0.5, 0)), 160, t, head=(0, 0, -30)); JAN.set_expr('worried')
-            camseq(lt, [(a, LINE(KEYHOLE + Vector((-0.6, -0.9, 0.2)), DOOR_P + Vector((-0.4, -2.0, 1.4)), KEYHOLE, DOOR_P + Vector((0.5, 0, 1.2)), a, c, 50, 56))])
+            JAN.pose(WP + Vector((-0.25, -0.75, 0)), yaw_to(WP + Vector((-0.25, -0.75, 0)), KEYHOLE), t, head=(0, 0, 0)); JAN.set_expr('worried')
+            camseq(lt, [(a, LINE(DOOR_P + Vector((0.1, -1.3, 1.45)), DOOR_P + Vector((-0.3, -2.1, 1.5)), KEYHOLE + Vector((0.3, -0.1, 0.15)), DOOR_P + Vector((0.8, -0.5, 1.2)), a, c, 52, 58))])
     else:
         L_night()
         for i, C in enumerate([WITP, JAN, EDEK]):
@@ -378,7 +378,7 @@ def s16(lt, d):
         for k, o in enumerate(FIRE):
             f = (t * 2.0 + k / len(FIRE)) % 1.0; o.location = SF + Vector((3.0 + 0.3 * math.sin(k), 4.0, 0.3 + 1.2 * f)); s = 0.4 * (1 - f) + 0.1; o.scale = (s, s, s)
         puff(SMOKE, SF + Vector((3.0, 4.2, 1.2)), t, 0.6, 2.5, 0.3, 1.2, (0.6, 0, 0))
-        camseq(lt, [(a, LINE(lambda: WITA.root.location + Vector((-1.0, -2.8, 1.2)), lambda: WITA.root.location + Vector((0.2, -2.4, 1.1)), HD(WITA, -0.2), HD(WITA, -0.2), a, d, 56, 54))])
+        camseq(lt, [(a, LINE(lambda: WITA.root.location + Vector((1.7, 2.0, 2.4)), lambda: WITA.root.location + Vector((1.4, 1.7, 2.2)), HD(WITA, -0.15), HD(WITA, -0.15), a, d, 56, 54))])
 
 # ===================================================================== S17 the dark twist: the communists arrest him as a spy
 def s17(lt, d):
@@ -417,8 +417,8 @@ def s19(lt, d):
     WIFE.pose(WFP, 90, t, armR=(85, -5, 40), armL=(30, 10, 60)); WIFE.set_expr('teary')
     WITJ.pose(WJP, -90, t, armL=(85, 5, 40), armR=(10, 8, 15), head=(6, 0, 0)); exseq(WITJ, t, [(0, 'sad'), (TP('told'), 'talk'), (ta, 'calm')])
     if TP('told') < t < ta: talkflap(WITJ, t, 'talk', 'sad', 5.0)
-    camseq(lt, [(0.0, LINE(SG + Vector((0.0, -2.1, 1.6)), SG + Vector((0.0, -1.7, 1.55)), SG + Vector((0, 0.2, 1.45)), SG + Vector((0, 0.2, 1.45)), 0.0, a, 56, 52)),
-                (a, LINE(lambda: WITJ.headw() + Vector((-0.9, -0.9, 0.05)), lambda: WITJ.headw() + Vector((-0.75, -0.75, 0.03)), HD(WITJ, -0.05), HD(WITJ, -0.05), a, d, 50, 48))])
+    camseq(lt, [(0.0, LINE(SG + Vector((0.4, -2.3, 1.6)), SG + Vector((0.35, -2.0, 1.55)), SG + Vector((0, 0.2, 1.45)), SG + Vector((0, 0.2, 1.45)), 0.0, a, 56, 52)),
+                (a, LINE(lambda: WITJ.headw() + Vector((-0.6, -1.2, 0.08)), lambda: WITJ.headw() + Vector((-0.58, -1.05, 0.06)), HD(WITJ, -0.12), HD(WITJ, -0.12), a, d, 58, 56))])
 
 # ===================================================================== S20 forty years forbidden. today Poland calls him a hero.
 NEWS_P = SG + Vector((-1.6, -0.4, 1.5))
