@@ -149,7 +149,7 @@ for k, (x, y, z, rx, rz) in enumerate([(-3.3, 0.4, 2.2, 90, 90), (3.3, 0.4, 2.2,
 rbox('FortDoor', (2.4, 0.15, 2.4), (0, -2.2, 1.3), mat('pizzab', '#C8A070', 0.7), FORT, 0.04)
 noshadow(tex_plane('FortDoorT', 2.2, 2.2, tex_mat('pizzabox', 'p_pizzabox.png', 0.6), (0, -2.3, 1.3), parent=FORT))
 rbox('FortMat', (5.6, 3.6, 0.6), (0, 0.4, 0.3), mat('gmat', '#2D63C8', 0.6), FORT, 0.12)
-for k in range(8): rd = random.Random(30 + k); obj_from(SPH, 'Hoodie', (rd.uniform(-2, 2), rd.uniform(0.5, 1.8), 0.9 + rd.uniform(0, 0.4)), FORT, mat('hood%d' % (k % 4), ['#E2382E', '#3A72C8', '#3EB04A', '#F2C12E'][k % 4], 0.85), (0.9, 0.7, 0.35))
+for k in range(8): rd = random.Random(30 + k); obj_from(SPH, 'Hoodie', (rd.uniform(-2, 2), rd.uniform(1.5, 2.1), 0.9 + rd.uniform(0, 0.4)), FORT, mat('hood%d' % (k % 4), ['#E2382E', '#3A72C8', '#3EB04A', '#F2C12E'][k % 4], 0.85), (0.9, 0.7, 0.35))
 # ---- office: principal sign + microphone
 OSIGN_M = MATS['s_office']
 MIC = empty('Mic', HIDE); obj_from(CYL, 'MicBase', (0, 0, 0.05), MIC, mat('micb', '#1E1E24', 0.3), (0.5, 0.5, 0.1)); obj_from(CYL, 'MicPole', (0, 0, 0.8), MIC, GREYM, (0.06, 0.06, 0.8))
