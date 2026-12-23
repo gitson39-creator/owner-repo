@@ -1084,3 +1084,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 22.12 15:51 — ls: stills QA (5 rund) → pełny render ruszył
 - 17246 klatek, 3 workery, szac. ~24 h. Wynik: out/*.mp4 → root locked_school.mp4 (re-encode jeśli >100 MB).
 - Lekcje ls: fort stał na stołach stołówki (FORTP przeniesiony do FX+12.6,1.6; dach chowany fort_open() w ujęciach z góry). Kolizja nazw materiałów ('qtvs' mat vs tex_mat) = brązowy ekran TV → sprawdzać duplikaty nazw. NIB s 4.2→2.8 (wypełniał kadr). Noc: SKIES['night'] rozjaśnione (sun 1.4, world 0.85). Kadr pionowy: poziomy FOV wąski (~35° przy fov 58) — postacie z boku znikają, celować kamerą w postać. faceplant: bez obniżania z (ciało szło pod podłogę). cam_on z yaw dla postaci H_E/H_W bywa od tyłu — sprawdzać stills.
+
+## 23.12 10:55 — ls GOTOWY (I WAS LOCKED IN MY SCHOOL FOR 100 DAYS, 9:35)
+- Render 15:51 → 10:37 (z restartem kontenera o ~02:40; wznowienie q.sh bez rm frames działa — RESUME pomija gotowe klatki). finish 8 min.
+- Wynik out/ 211 MB (1080x1920, 2.66 Mb/s) → reguła 9500k nie pasuje do 10-min filmów! Dla długich: 2-pass `-b:v 1150k`, aac 160k → 95 MB, jakość OK.
+- Root: locked_school.mp4. -9.3 LUFS, 2316 słów napisów.
