@@ -1,13 +1,46 @@
 [
- ["N", "He hadn't eaten in forty days. That's when the devil showed up."],
- ["N", "The Spirit had led Jesus into the wilderness. Forty days of fasting, and now he was starving."],
- ["S", "If you are the Son of God, tell these stones to become bread."],
- ["J", "Man shall not live on bread alone, but on every word that comes from the mouth of God."],
- ["N", "So the devil took him to the holy city, to the highest point of the temple."],
- ["S", "Throw yourself down. It is written, his angels will catch you."],
- ["J", "It is also written: do not put the Lord your God to the test."],
- ["N", "Then, a very high mountain. Every kingdom of the world, shining below."],
- ["S", "All of this is yours, if you bow down and worship me."],
- ["J", "Away from me, Satan! Worship the Lord your God, and serve him only."],
- ["N", "Then the devil left him. And angels came, and served him."]
+ [
+  "N",
+  "He hadn't eaten in forty days. That's when the devil showed up."
+ ],
+ [
+  "N",
+  "Jesus was led by the Spirit into the wilderness. After fasting forty days and forty nights, he was hungry."
+ ],
+ [
+  "S",
+  "If you are the Son of God, tell these stones to become bread."
+ ],
+ [
+  "J",
+  "Man shall not live on bread alone, but on every word that comes from the mouth of God."
+ ],
+ [
+  "N",
+  "So the devil took him to the holy city, to the highest point of the temple."
+ ],
+ [
+  "S",
+  "If you are the Son of God, throw yourself down. For it is written: He will command his angels concerning you, and they will lift you up in their hands, so that you will not strike your foot against a stone."
+ ],
+ [
+  "J",
+  "It is also written: do not put the Lord your God to the test."
+ ],
+ [
+  "N",
+  "Again, the devil took him to a very high mountain and showed him all the kingdoms of the world and their splendor."
+ ],
+ [
+  "S",
+  "All this I will give you, if you will bow down and worship me."
+ ],
+ [
+  "J",
+  "Away from me, Satan! For it is written: Worship the Lord your God, and serve him only."
+ ],
+ [
+  "N",
+  "Then the devil left him, and angels came and attended him."
+ ]
 ]

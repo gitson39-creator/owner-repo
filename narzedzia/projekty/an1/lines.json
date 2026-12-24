@@ -10,73 +10,73 @@
   {
    "i": 1,
    "who": "N",
-   "text": "The Spirit had led Jesus into the wilderness. Forty days of fasting, and now he was starving.",
+   "text": "Jesus was led by the Spirit into the wilderness. After fasting forty days and forty nights, he was hungry.",
    "t0": 4.387,
-   "t1": 10.49
+   "t1": 10.087
   },
   {
    "i": 2,
    "who": "S",
    "text": "If you are the Son of God, tell these stones to become bread.",
-   "t0": 11.89,
-   "t1": 15.559
+   "t0": 11.487,
+   "t1": 15.156
   },
   {
    "i": 3,
    "who": "J",
    "text": "Man shall not live on bread alone, but on every word that comes from the mouth of God.",
-   "t0": 16.159,
-   "t1": 22.17
+   "t0": 15.756,
+   "t1": 21.767
   },
   {
    "i": 4,
    "who": "N",
    "text": "So the devil took him to the holy city, to the highest point of the temple.",
-   "t0": 23.97,
-   "t1": 27.612
+   "t0": 23.567,
+   "t1": 27.209
   },
   {
    "i": 5,
    "who": "S",
-   "text": "Throw yourself down. It is written, his angels will catch you.",
-   "t0": 28.212,
-   "t1": 31.812
+   "text": "If you are the Son of God, throw yourself down. For it is written: He will command his angels concerning you, and they will lift you up in their hands, so that you will not strike your foot against a stone.",
+   "t0": 27.809,
+   "t1": 40.189
   },
   {
    "i": 6,
    "who": "J",
    "text": "It is also written: do not put the Lord your God to the test.",
-   "t0": 32.362,
-   "t1": 37.176
+   "t0": 40.739,
+   "t1": 45.553
   },
   {
    "i": 7,
    "who": "N",
-   "text": "Then, a very high mountain. Every kingdom of the world, shining below.",
-   "t0": 38.976,
-   "t1": 42.617
+   "text": "Again, the devil took him to a very high mountain and showed him all the kingdoms of the world and their splendor.",
+   "t0": 47.353,
+   "t1": 52.281
   },
   {
    "i": 8,
    "who": "S",
-   "text": "All of this is yours, if you bow down and worship me.",
-   "t0": 43.267,
-   "t1": 46.53
+   "text": "All this I will give you, if you will bow down and worship me.",
+   "t0": 52.931,
+   "t1": 56.539
   },
   {
    "i": 9,
    "who": "J",
-   "text": "Away from me, Satan! Worship the Lord your God, and serve him only.",
-   "t0": 47.18,
-   "t1": 53.071
+   "text": "Away from me, Satan! For it is written: Worship the Lord your God, and serve him only.",
+   "t0": 57.189,
+   "t1": 64.857
   },
   {
    "i": 10,
    "who": "N",
-   "text": "Then the devil left him. And angels came, and served him.",
-   "t0": 55.071,
-   "t1": 57.409
+   "text": "Then the devil left him, and angels came and attended him.",
+   "t0": 66.857,
+   "t1": 69.4
   }
  ],
- "end": 60.309
+ "end": 72.3
 }
