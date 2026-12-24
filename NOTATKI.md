@@ -1089,3 +1089,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Render 15:51 → 10:37 (z restartem kontenera o ~02:40; wznowienie q.sh bez rm frames działa — RESUME pomija gotowe klatki). finish 8 min.
 - Wynik out/ 211 MB (1080x1920, 2.66 Mb/s) → reguła 9500k nie pasuje do 10-min filmów! Dla długich: 2-pass `-b:v 1150k`, aac 160k → 95 MB, jakość OK.
 - Root: locked_school.mp4. -9.3 LUFS, 2316 słów napisów.
+
+## 24.12 — pytanie: anime z posta X (renproton, 20 repo)
+- Lista: ClaudeAnimationBase, HyperFrames, Remotion, p5.js, AniDoc, See-through, Mesh Avatar Studio, LangCore Live2D, Inochi2D, three-vrm, Kalidokit, EasyVtuber, Open-LLM-VTuber, CosyVoice, ACE-Step 1.5, AniSora, FramePack, Wan2.2, LayerDiffuse, Video2X.
+- Kontener: brak GPU (4 CPU, 15 GB RAM); github.com spoza scope → 403. Modele wideo/AI (AniSora, FramePack, Wan2.2, See-through, AniDoc, LayerDiffuse, ACE-Step) wymagają GPU → tu niewykonalne. Webcam/live (Kalidokit, EasyVtuber, Open-LLM-VTuber) nie dotyczą produkcji offline.
+- Wykonalne tu: Remotion/HyperFrames/p5.js/three-vrm (headless Chromium), Blender toon/cel (jak Roblox/KING), ElevenLabs głos, Video2X-podobny upscale CPU (wolno). Alternatywa z prawdziwym ruchem anime: Higgsfield MCP (/anime-studio) — płatne kredyty usera.
