@@ -1,0 +1,82 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "who": "N",
+   "text": "He hadn't eaten in forty days. That's when the devil showed up.",
+   "t0": 0.3,
+   "t1": 3.187
+  },
+  {
+   "i": 1,
+   "who": "N",
+   "text": "The Spirit had led Jesus into the wilderness. Forty days of fasting, and now he was starving.",
+   "t0": 4.387,
+   "t1": 10.49
+  },
+  {
+   "i": 2,
+   "who": "S",
+   "text": "If you are the Son of God, tell these stones to become bread.",
+   "t0": 11.89,
+   "t1": 15.559
+  },
+  {
+   "i": 3,
+   "who": "J",
+   "text": "Man shall not live on bread alone, but on every word that comes from the mouth of God.",
+   "t0": 16.159,
+   "t1": 22.17
+  },
+  {
+   "i": 4,
+   "who": "N",
+   "text": "So the devil took him to the holy city, to the highest point of the temple.",
+   "t0": 23.97,
+   "t1": 27.612
+  },
+  {
+   "i": 5,
+   "who": "S",
+   "text": "Throw yourself down. It is written, his angels will catch you.",
+   "t0": 28.212,
+   "t1": 31.812
+  },
+  {
+   "i": 6,
+   "who": "J",
+   "text": "It is also written: do not put the Lord your God to the test.",
+   "t0": 32.362,
+   "t1": 37.176
+  },
+  {
+   "i": 7,
+   "who": "N",
+   "text": "Then, a very high mountain. Every kingdom of the world, shining below.",
+   "t0": 38.976,
+   "t1": 42.617
+  },
+  {
+   "i": 8,
+   "who": "S",
+   "text": "All of this is yours, if you bow down and worship me.",
+   "t0": 43.267,
+   "t1": 46.53
+  },
+  {
+   "i": 9,
+   "who": "J",
+   "text": "Away from me, Satan! Worship the Lord your God, and serve him only.",
+   "t0": 47.18,
+   "t1": 53.071
+  },
+  {
+   "i": 10,
+   "who": "N",
+   "text": "Then the devil left him. And angels came, and served him.",
+   "t0": 55.071,
+   "t1": 57.409
+  }
+ ],
+ "end": 60.309
+}
