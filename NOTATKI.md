@@ -1094,3 +1094,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Lista: ClaudeAnimationBase, HyperFrames, Remotion, p5.js, AniDoc, See-through, Mesh Avatar Studio, LangCore Live2D, Inochi2D, three-vrm, Kalidokit, EasyVtuber, Open-LLM-VTuber, CosyVoice, ACE-Step 1.5, AniSora, FramePack, Wan2.2, LayerDiffuse, Video2X.
 - Kontener: brak GPU (4 CPU, 15 GB RAM); github.com spoza scope → 403. Modele wideo/AI (AniSora, FramePack, Wan2.2, See-through, AniDoc, LayerDiffuse, ACE-Step) wymagają GPU → tu niewykonalne. Webcam/live (Kalidokit, EasyVtuber, Open-LLM-VTuber) nie dotyczą produkcji offline.
 - Wykonalne tu: Remotion/HyperFrames/p5.js/three-vrm (headless Chromium), Blender toon/cel (jak Roblox/KING), ElevenLabs głos, Video2X-podobny upscale CPU (wolno). Alternatywa z prawdziwym ruchem anime: Higgsfield MCP (/anime-studio) — płatne kredyty usera.
+
+## 24.12 — użytkownik: „anime: temptation of christ in the bible” → projekt an1 (sposób ANIME, nowy: sposoby/anime.md)
+- Potem użytkownik: **„ma to byc w 100% zgodne z biblia”** → ZASADA na stałe dla tematów biblijnych: tekst dosłownie wg Biblii (NIV), bez dodanych cudów (kamień NIE zmienia się w chleb), bez rogów szatana, bez aureoli, bez dymu „znikania” (szatan po prostu odchodzi — Mt 4:11), anioły przychodzą i usługują na górze.
+- Przenagrano 6 linii dosłownie z Mt 4:1-11 (NIV). vo.wav 72.3 s, 197 słów, 31 ujęć.
+- **ElevenLabs: zostało ~70 znaków do 2027-01-12** — nowe filmy z głosem EL niemożliwe bez dokupienia/odnowienia limitu.

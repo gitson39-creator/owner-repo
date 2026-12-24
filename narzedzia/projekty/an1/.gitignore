@@ -2,3 +2,7 @@ work/
 frames/
 st/
 build.py
+mix.wav
+mix_raw.wav
+video_noaudio.mp4
+test*.mp4
