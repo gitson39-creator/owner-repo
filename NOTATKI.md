@@ -1099,3 +1099,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Potem użytkownik: **„ma to byc w 100% zgodne z biblia”** → ZASADA na stałe dla tematów biblijnych: tekst dosłownie wg Biblii (NIV), bez dodanych cudów (kamień NIE zmienia się w chleb), bez rogów szatana, bez aureoli, bez dymu „znikania” (szatan po prostu odchodzi — Mt 4:11), anioły przychodzą i usługują na górze.
 - Przenagrano 6 linii dosłownie z Mt 4:1-11 (NIV). vo.wav 72.3 s, 197 słów, 31 ujęć.
 - **ElevenLabs: zostało ~70 znaków do 2027-01-12** — nowe filmy z głosem EL niemożliwe bez dokupienia/odnowienia limitu.
+
+## 25.12 03:20 — an1 GOTOWY (Temptation of Christ, anime, 72.6 s)
+- temptation.mp4 (53 MB, 1080x1920, −14.7 LUFS) w root, wysłany. Render 21:15→02:29 (2169 klatek, 3 workery, ~19 s/klatkę/worker) + poprawka ujęcia „feet” (kamera za parapetem → sama ściana; poprawione, przerenderowane 113 klatek).
+- Lekcja: ujęcia na wieży z parapetem — kamera musi być nad parapetem (z ≥ PINZ+2).
