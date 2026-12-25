@@ -120,7 +120,7 @@ def s_satcu2(t, d):
 shot('satcu2', WT(5, 21) - 0.1, WT(5, 30) - 0.1, s_satcu2, cut=True)
 def s_feet(t, d):
     tem(); pin_cast(t, 'stern', 'smirk'); k = t / d
-    look(V(PIN.x + 5.5 - 0.8 * k, PIN.y - 8, PINZ - 0.6), V(PJ.x, PJ.y, PINZ + 1.3), 24)
+    look(V(PIN.x + 6.5 - 0.8 * k, PIN.y - 9.5, PINZ + 2.4), V((PJ.x + PS.x) / 2, (PJ.y + PS.y) / 2, PINZ + 0.9), 32)
 shot('feet', WT(5, 30) - 0.1, LT(6) - 0.2, s_feet)
 def s_jprof(t, d):
     T0 = LT(6) - 0.2; tem(); pin_cast(t, mouth('J', t + T0, 'stern', 'stern_t', 'stern_t2'), 'smirk')
