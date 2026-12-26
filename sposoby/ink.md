@@ -62,3 +62,6 @@ Tylko historia: bohater cofa się w czasie, zna przyszłość, ma jeden konkretn
 - `en3/life.js` (nakładka, wczytywana przed `film_end.js`): kołysanie i powolny ruch kamery, gesty postaci bez podanej pozy, przechodnie na pierwszym planie, mewy, ochrona napisów przed przycięciem i licznikiem. Bez niej film miał 7,7% ruchu, z nią 13,9%. Lista `NOFG` = zbliżenia i sceny ciche bez przechodniów.
 - Noc: tusz na granacie znika, więc linie fal rysować jaśniejsze od tła, nie INK.
 - Ujęcia krótsze niż 0,9 s wypisać przed renderem (skrypt planu ujęć): zwykle to zły punkt zaczepienia słowa.
+
+## Dźwięk (po akceptacji niemej wersji)
+Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy z głosu) → shots.js + late.js + arkusz ujęć → render → mk_sound.py/dzwiek.sh → mixqa.py + asrmix.py → montaż. Muzyka z epoki filmu, jeden powracający motyw bohatera, cisza przed największym żartem. Wzór: narzedzia/projekty/en3.

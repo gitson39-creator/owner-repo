@@ -1134,7 +1134,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 
 ## 26.12 — Film 2 INK, wersja NIEMA: „Could You Secretly Live in a Mall for a Year?” (7:22, projekt en2)
 - Plik `mall_year_preview.mp4`: obraz + pasek z tekstem lektora EN i PL. ElevenLabs: 0 znaków zużytych.
-- Czeka na ocenę użytkownika. Jeśli się spodoba: głos (Mark, eleven_v4), dźwięk, wersja bez paska.
+- Zaakceptowane 26.12, dźwięk dodany (niżej).
 - Prawdziwe wydarzenie w środku: Providence Place Mall, 2003–2007 (Boston Globe, 99% Invisible); bohater, Gary i reszta zmyślone.
 
 ## 26.12 — OCENA filmu 2 INK (mall): „wizualnie jest w miare dobrze”, ale temat ma być HISTORYCZNY
@@ -1149,5 +1149,13 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 26.12 — Film 3 INK, wersja NIEMA: „Could You Save the Titanic If You Knew It Would Sink?” (13:07, projekt en3)
 - Plik `titanic_preview.mp4` (HQ tylko w wysyłce): obraz + pasek z tekstem lektora EN i PL. ElevenLabs: 0 znaków zużytych.
 - Pomiar: ruch 13,1% (wzór 11,8%), pola 59% (wzór 45%), martwe klatki 0%, linie 18,7% (wzór 21,5%, niżej, bo połowa filmu dzieje się nocą).
-- Czeka na ocenę użytkownika. Jeśli się spodoba: głos (Mark, eleven_v4, ok. 9,5 tys. znaków), dźwięk, wersja bez paska.
+- Zaakceptowane 26.12, dźwięk dodany (niżej).
 - Zmyślone: bohater, Nora, plany ratunku, 1178 uratowanych. Prawdziwe: liczby, „Shut up, I am busy”, pożar węgla, klucz, SS New York, Violet Jessop.
+
+## 26.12 — Film 3 INK „Titanic”: użytkownik zaakceptował („dodaj głos, muzykę i efekty do Titanica”)
+- Lektor: Mark (`UgBBYS2sOqTuMpoF3BR0`, eleven_v4), 12 rozdziałów po jednym nagraniu. Zużycie: 2777 znaków z konta (tekst ma 9,2 tys.; ten model liczy mniej). Zostało ok. 31,2 tys. z 40 tys.
+- Film skrócił się do 11:23, bo prawdziwy głos jest szybszy niż szacunek z niemej wersji.
+- Dźwięk (własna synteza): `muzyka.py` (ragtime, walc, marsz kotłowni, motyw Nory, kwintet), `efekty.py`, `tlo.py`, składanie `bash dzwiek.sh mf` (sama poprawka efektów: `f`). Mastering -15 LUFS.
+- Pliki: `titanic.mp4` (720p w repo), HQ 1080p w wysyłce, `titanic_napisy_EN.srt` do YouTube.
+- LEKCJE: listy wyjątków (sceny bez przechodniów) wiązać z kwestią lektora, nie z sekundą. Po nagraniu głosu zawsze: `node shots.js`, `node late.js` i arkusz wszystkich ujęć.
+- Fakty dosprawdzone: 2 wanny, elektryczny wielbłąd, 600 t węgla, 29 kotłów, godzina opóźnienia. 40 t ziemniaków to szacunek z listy zapasów Olympica.
