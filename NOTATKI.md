@@ -1122,3 +1122,4 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 26.12 — użytkownik przysłał nowy klucz ElevenLabs i zlecił pierwszy film kanału INK
 - „upewnij sie ze film jest idealny tak samo glos i dzwiek, bez zadnych wad i niedociagniec bo pierwszy film jest najwazniejszy”.
 - Klucz tylko w scratchpad/.el_key2, nigdy w repo. Film: „Could You Become a God in Ancient Egypt With a Phone?” → projekt `narzedzia/projekty/en1/`.
+- Film 1 INK: obraz, muzyka, efekty, miks i 3 miniatury gotowe; teksty do publikacji w `kanal/film1_egypt/publikacja.md`; plik `egypt_god.mp4` w katalogu głównym. Następne w planie: Titanic, bankier w średniowieczu.

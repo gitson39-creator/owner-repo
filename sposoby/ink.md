@@ -8,7 +8,7 @@ Nie kopiować postaci, scen, tekstów ani nazwy kanału „ends”: własny boha
 - `render.js <katalog> 1.2,3.4,` = klatki próbne.
 
 ## Głos INK
-- „Mark - Natural Conversations” `UgBBYS2sOqTuMpoF3BR0`, eleven_multilingual_v2, bez przyspieszania. Alternatywa Mark Dynamic `3jR9BuQAOPMWUjWpi0ll`; wybór po teście na nowym kluczu.
+- „Mark - Natural Conversations” `UgBBYS2sOqTuMpoF3BR0`, **eleven_v4**, stability .5, similarity .8, speaker boost, bez przyspieszania (wybrany po teście, użyty w filmie 1).
 - Pauzy: „Well.” i przed puentą; 2–5 s samego obrazu po najważniejszych liczbach.
 
 ## Scenariusz
@@ -24,3 +24,9 @@ Nie kopiować postaci, scen, tekstów ani nazwy kanału „ends”: własny boha
 
 ## Dopracować przed pełnym filmem
 Obrót głowy i profil, chód po scenie, więcej typów postaci, bogatszy pierwszy plan i cienie, ruch ust, lepsze próbki instrumentów CC0. Próbka jest prostsza od wzorca.
+
+## Silnik pełnego filmu (en1, 26.12.2026) — kopiować jako punkt startu
+- `narzedzia/projekty/en1/`: `script.py` → `tts.py` → `voqa.py` → `assemble.py` (times.json ze słowami) → `film.js` (ujęcia przypięte do słów przez `W('seg','słowo')`) → `render.js` → `sound.py` → `mixqa.py` + `asrmix.py` → ffmpeg. Miniatury: `thumb.js`. Pełny render 16 tys. klatek ≈ 5–6 min.
+- `sound.py`: muzyka zmienia się co rozdział i milknie przed puentą; efekty przypięte do tych samych słów co obraz; ściszanie pod głosem; ciche tło otoczenia, żeby cisza nie była martwa. Mastering: +3,6 dB i limiter z nadpróbkowaniem → −14,6 LUFS, szczyt −1,7 dBFS.
+- Kontrole: przegląd co 50. klatki, skan błysków 1-klatkowych i zamrożeń (różnice klatek 160×90), ASR gotowego miksu względem scenariusza.
+- Lekcje: tabliczki rysowane przed bohaterem w kodzie chowają się za jego głową → stawiać z boku; telefon w dłoni: dłoń trzyma dół ekranu, tekst nad dłonią.

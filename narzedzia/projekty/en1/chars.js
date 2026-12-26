@@ -6,7 +6,7 @@ function hero(x,y,s,t,o={}){X.save();X.translate(x,y);if(!o.nosh)shadow(0,2,95*s
   limb([hx,hipY],F,125,125,(st!=null||sit||o.ft)?-1:(i?-.2:.2),62,50,{f:i?'#efe6cf':'#d5c8ac',w:0,rim,s:7+i,h:{c:'#c9b991',g:16,w:5,from:.72,to:1}});const q=F[0],w=F[1]+22;shape([[q-30,w-30],[q+22,w-30],[q+52,w-12],[q+54,w],[q-32,w]],{sm:1,f:'#d8412f',w:0,rim,s:9});shape(rect(q-32,w-7,87,8),{f:'#7b1d18',w:0,s:3})});
  X.save();if(lean)X.transform(1,0,-lean*.12,1,0,0);
  const armB=o.hb||[-105,-250],armF=o.hf||[120,-250],dy=sit*150+bob,ab0=[armB[0],armB[1]+dy],af0=[armF[0],armF[1]+dy];
- const ab=limb([sh[0]-62,sh[1]+34],ab0,115,115,o.bb??1,56,44,{f:HDD,w:0,rim,s:12});if(o.propB)o.propB(ab.e);hand(ab.e[0],ab.e[1],Math.atan2(ab.e[1]-ab.j[1],ab.e[0]-ab.j[0])+(o.rb||0),SKD,{w:0,k:.95,c:'#123f75',rim:9});
+ const ab=limb([sh[0]-62,sh[1]+34],ab0,115,115,o.bb??1,56,44,{f:o.robe?SKD:HDD,w:0,rim,s:12});if(o.propB)o.propB(ab.e);hand(ab.e[0],ab.e[1],Math.atan2(ab.e[1]-ab.j[1],ab.e[0]-ab.j[0])+(o.rb||0),SKD,{w:0,k:.95,c:'#123f75',rim:9});
  const T=[[sh[0]-78,sh[1]+22],[sh[0]-40,sh[1]],[sh[0]+42,sh[1]],[sh[0]+78,sh[1]+24],[78,hipY-20],[70,hipY+30],[-70,hipY+30],[-80,hipY-20]];
  shape(T,{sm:2,f:o.robe||HD,w:0,rim,s:14,h:{c:o.robe?'#c9b991':HDD,g:15,w:7,from:.62,to:1}});
  if(!o.robe){shape([[-46,hipY-62],[46,hipY-62],[58,hipY],[-58,hipY]],{f:HDD,w:0,s:15});stroke([[sh[0]-14,sh[1]+18],[sh[0]-16,sh[1]+80]],5,'#fff6df');stroke([[sh[0]+16,sh[1]+18],[sh[0]+19,sh[1]+70]],5,'#fff6df');
@@ -39,11 +39,12 @@ function person(x,y,s,t,o={}){const q=o.id||1,sex=o.sex||(q%3==2?'f':'m'),sk=o.s
  if(kn<.55)[-26,26].forEach((d,i)=>{let F=[d*1.1,-14];if(st!=null){const p=st+i*3.1416;F=[d*.3+Math.sin(p)*66,-14-Math.max(0,Math.cos(p))*36]}F[1]-=cower*60;limb([d,-230],F,112,112,st!=null?-1:i?-.15:.15,40,30,{f:sk,s:q+i,w:6,tick:INK});shape([[F[0]-22,F[1]-2],[F[0]+30,F[1]-2],[F[0]+40,F[1]+14],[F[0]-24,F[1]+14]],{sm:1,f:sk,s:q,w:5})});
  if(kn>=.55)shape([[-92,-150],[92,-150],[100,-125],[-100,-125]],{f:sk,s:q,w:5});
  let U=POSE[o.pose||'hips'].map(a=>[...a]);if(o.hl)U[0]=o.hl;if(o.hr)U[1]=o.hr;if(o.pose=='up'||o.pose=='wave'){U[1][1]+=Math.sin(t*9+q)*14;if(o.pose=='up')U[0][1]-=Math.sin(t*9+q)*14}
- const arm=(d,i)=>{const up=U[i][1]<-470,a=limb([d*64,-430+br],[U[i][0],U[i][1]+br],112,108,(o.bend?.[i])??(up?-d*.7:-d),38,28,{f:sk,s:q+5+i,w:6,tick:INK});hand(a.e[0],a.e[1],up?-1.57:Math.atan2(a.e[1]-a.j[1],a.e[0]-a.j[0]),sk,{k:.72,s:q+4,w:6});if(o.rich)shape(ell(mix(a.j[0],a.e[0],.75),mix(a.j[1],a.e[1],.75),17,13),{f:col,s:q,w:5})};
+ const arm=(d,i)=>{const up=U[i][1]<-470,a=limb([d*64,-430+br],[U[i][0],U[i][1]+br],112,108,(o.bend?.[i])??(o.pose=='face'?d*.8:up?-d*.7:-d),38,28,{f:sk,s:q+5+i,w:6,tick:INK});hand(a.e[0],a.e[1],up?-1.57:Math.atan2(a.e[1]-a.j[1],a.e[0]-a.j[0]),sk,{k:.72,s:q+4,w:6});if(o.rich)shape(ell(mix(a.j[0],a.e[0],.75),mix(a.j[1],a.e[1],.75),17,13),{f:col,s:q,w:5})};
  if(o.behind)[-1,1].forEach(arm);
  // tułów
  const bw=be*40;
  if(sex=='f'){shape([[-60,-446+br],[60,-446+br],[52,-320],[70,-240],[84,-60-kn*70],[-84,-60-kn*70],[-70,-240],[-52,-320]],{sm:1,f:o.dress||LIN,s:q+1,h:{r:1.57,g:19,w:7,from:.1,to:1.1}});shape([[-60,-450+br],[-30,-450+br],[-20,-400],[-46,-390]],{f:sk,w:0});shape([[60,-450+br],[30,-450+br],[20,-400],[46,-390]],{f:sk,w:0});shape(rect(-62,-300,124,18),{f:col,s:q+4,w:5})}
+ else if(o.shirt){[-28,28].forEach((d,i)=>shape([[d-32,-262],[d+32,-262],[d+24,-14],[d-24,-14]],{f:o.kilt,s:q+i,h:{g:18,w:6,from:.65,to:1}}));shape([[-72,-446+br],[72,-446+br],[66,-250],[-66,-250]],{sm:1,f:o.shirt,s:q+1,h:{g:16,w:6,from:.62,to:1}});[-1,1].forEach(d=>stroke([[0,-404],[d*26,-446+br]],5,INK));for(let i=0;i<3;i++)fill(ell(0,-380+i*42,5),INK)}
  else{shape([[-72,-446+br],[72,-446+br],[60+bw,-320],[60+bw,-250],[-60-bw,-250],[-60-bw,-320]],{sm:1,f:sk,s:q+1,h:{g:14,w:6,from:.62,to:1}});stroke([[-34,-392],[-8,-384]],4,INK);stroke([[12,-384],[38,-392]],4,INK);if(be)fill(ell(6,-285,4,6),INK);
  shape([[-64-bw,-268],[64+bw,-268],[92+bw*.6,-128-kn*8],[-92-bw*.6,-128-kn*8]],{f:o.kilt||LIN,s:q+2,h:{r:1.57,g:18,w:7,from:.1,to:1}});shape([[-16,-268],[18,-268],[26,-146],[2,-124],[-22,-146]],{f:o.rich?col:'#efe2c4',s:q+3,w:5});shape(rect(-66-bw,-280,132+bw*2,22),{f:col,s:q+4})}
  if(o.leop){shape([[-70,-446],[-20,-446],[62,-280],[40,-250],[-30,-260]],{f:'#e8b64c',s:q,w:5});for(let i=0;i<9;i++)fill(ell(-40+i*9+rnd(i,2)*14,-420+i*17+rnd(i,1)*14,6,5),'#5b3414')}
@@ -84,7 +85,7 @@ function profile(x,y,s,t,o={}){const q=o.id||1,sex=o.sex||(q%3==2?'f':'m'),sk=o.
  if(q%4==3)shape(ell(-10,-92,12,17),{f:sk,s:q,w:5});else shape([[-72,-60],[-74,-150],[-30,-196],[30,-190],[52,-150],[4,-142],[0,-60],[-10,-6],[-76,-6]],{sm:1,f:HK,s:q+7});if(q%2)stroke([[-70,-146],[48,-152]],13,col,3);
  shape([[6,-104],[24,-118],[44,-106],[24,-94]],{sm:1,f:'#fffaf0',w:5,s:3});fill(ell(27+(o.look||0),-106,7,8),INK);stroke([[4,-104],[-16,-100]],5,INK);stroke([[4,-132],[44,-134]],6,INK);stroke([[38,-44],[54,-46]],5,INK);X.restore()}
 // ===== ZWIERZĘTA =====
-function cat(x,y,s,t,o={}){X.save();X.translate(x,y);if(!o.nosh)shadow(0,0,60*s);X.scale(s*(o.flip?-1:1),s);const tw=Math.sin(t*3)*20,C='#17182c';const tl=[[36,-14],[84,-6],[108,-40+tw*.4],[96+tw*.6,-88]];curve(tl,17,C,3);
+function cat(x,y,s,t,o={}){X.save();X.translate(x,y);if(!o.nosh)shadow(0,0,60*s);X.scale(s*(o.flip?-1:1),s);const tw=Math.sin(t*3)*20,C=o.c||'#17182c';const tl=[[36,-14],[84,-6],[108,-40+tw*.4],[96+tw*.6,-88]];curve(tl,17,C,3);
  if(o.walk!=null){const w=o.walk;[[-46,0],[-26,3.14],[30,1.6],[48,4.7]].forEach(([a,p])=>limb([a,-50],[a+Math.sin(w+p)*22,-6],28,28,-1,17,13,{f:C,w:0,s:2}));shape([[-66,-60],[-40,-92],[40,-90],[64,-60],[50,-34],[-50,-34]],{sm:2,f:C,w:3,s:2});X.translate(-46,38)}
  else shape([[-44,0],[-50,-50],[-22,-104],[30,-84],[62,-30],[58,0]],{sm:2,f:C,w:3,s:2});
  X.save();X.translate(-22,-134);X.rotate((o.tilt||0)+Math.sin(t*1.1)*.03);shape([[-42,-14],[-36,-54],[-14,-30],[14,-30],[34,-56],[42,-14],[32,24],[0,36],[-32,24]],{sm:1,f:C,w:3,s:4});const bl=fr(t*.31)>.95||o.sleep;[-17,16].forEach(q=>{if(bl)stroke([[q-10,0],[q,4],[q+10,0]],4,'#f2c230');else{fill(ell(q,0,11,o.half?6:10),'#f2c230');fill(ell(q+(o.lx||0)*4,(o.ly||0)*3,3.2,o.half?5:8.5),'#111')}});fill([[-4,12],[4,12],[0,17]],'#e88f8f');[-1,1].forEach(d=>[0,1].forEach(i=>stroke([[d*14,14+i*5],[d*48,10+i*9]],2,'#8d90b8')));X.restore();X.restore()}
