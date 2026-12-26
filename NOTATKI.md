@@ -1103,3 +1103,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 25.12 03:20 — an1 GOTOWY (Temptation of Christ, anime, 72.6 s)
 - temptation.mp4 (53 MB, 1080x1920, −14.7 LUFS) w root, wysłany. Render 21:15→02:29 (2169 klatek, 3 workery, ~19 s/klatkę/worker) + poprawka ujęcia „feet” (kamera za parapetem → sama ściana; poprawione, przerenderowane 113 klatek).
 - Lekcja: ujęcia na wieży z parapetem — kamera musi być nad parapetem (z ≥ PINZ+2).
+
+## 26.12 — pytanie: „czy mozesz przeanalizowac film youtube caly jesli wysle ci link”
+- TEST: YouTube DZIAŁA z kontenera (wcześniej blokowany). Sposób: `pip install -U "yt-dlp[default]"`, potem
+  `python3 -m yt_dlp --js-runtimes node --remote-components ejs:github -o "<dir>/v.%(ext)s" <URL>` (bez tego: błąd „n challenge” / brak formatów).
+- Odpowiedź: tak — pobranie całości, ASR transkrypcja z czasami, klatki co 0,1–1 s, pomiary (tempo mowy, cięcia, napisy, kolory, muzyka, głośność).
