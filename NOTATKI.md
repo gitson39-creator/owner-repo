@@ -1108,3 +1108,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - TEST: YouTube DZIAŁA z kontenera (wcześniej blokowany). Sposób: `pip install -U "yt-dlp[default]"`, potem
   `python3 -m yt_dlp --js-runtimes node --remote-components ejs:github -o "<dir>/v.%(ext)s" <URL>` (bez tego: błąd „n challenge” / brak formatów).
 - Odpowiedź: tak — pobranie całości, ASR transkrypcja z czasami, klatki co 0,1–1 s, pomiary (tempo mowy, cięcia, napisy, kolory, muzyka, głośność).
+
+## 26.12 — zlecenie: pełna analiza filmu i kanału „ends” (link EsX3aJU-5hg) — ZROBIONE
+- Życzenie: „masz potrafic robic identyczne filmy”, głos ten sam, nic nie pisać w trakcie, na końcu rozpisać proces wybicia kanału YT. Użytkownik obiecał nowy klucz ElevenLabs.
+- Wynik: `analizy/ends_analiza.md`, nowy sposób `sposoby/ink.md`, silnik `narzedzia/projekty/en0/`, próbka `styl_ink_test.mp4` (15 s).
+- Decyzje: 2D canvas zamiast Blendera; głos z rodziny „Mark” (ElevenLabs); własny niebieski bohater, nie kopia czerwonego.
+- Stary klucz: zostały 284 znaki. Następny krok po nowym kluczu: pierwszy pełny film w sposobie INK.
