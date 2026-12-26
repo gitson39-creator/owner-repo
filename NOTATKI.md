@@ -1159,3 +1159,6 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Pliki: `titanic.mp4` (720p w repo), HQ 1080p w wysyłce, `titanic_napisy_EN.srt` do YouTube.
 - LEKCJE: listy wyjątków (sceny bez przechodniów) wiązać z kwestią lektora, nie z sekundą. Po nagraniu głosu zawsze: `node shots.js`, `node late.js` i arkusz wszystkich ujęć.
 - Fakty dosprawdzone: 2 wanny, elektryczny wielbłąd, 600 t węgla, 29 kotłów, godzina opóźnienia. 40 t ziemniaków to szacunek z listy zapasów Olympica.
+
+## 26.12 — użytkownik: „zrób miniaturę, tytuł i opis do Titanica” — ZROBIONE
+- `kanal/film3_titanic/`: miniatury A/B/C (główna B „DON'T TURN”), `publikacja.md` (tytuł, opis z rozdziałami i źródłami, komentarz, tagi, ustawienia). Skrypt: `narzedzia/projekty/en3/thumb.js`.
