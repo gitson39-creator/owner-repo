@@ -1145,3 +1145,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 26.12 — WYBÓR: pomysł 3, Titanic → projekt en3 (film 3 INK)
 - Słowa: „3, postaraj sie powyzej 10 minut ale musi byc ciagle coekawy wiec pomysl nad skryptem zeby trzymal w napieciu tak jak film referencyjny”.
 - Ustalenia: >10 min, scenariusz trzymający w napięciu jak wzór, najpierw film niemy.
+
+## 26.12 — Film 3 INK, wersja NIEMA: „Could You Save the Titanic If You Knew It Would Sink?” (13:07, projekt en3)
+- Plik `titanic_preview.mp4` (HQ tylko w wysyłce): obraz + pasek z tekstem lektora EN i PL. ElevenLabs: 0 znaków zużytych.
+- Pomiar: ruch 13,1% (wzór 11,8%), pola 59% (wzór 45%), martwe klatki 0%, linie 18,7% (wzór 21,5%, niżej, bo połowa filmu dzieje się nocą).
+- Czeka na ocenę użytkownika. Jeśli się spodoba: głos (Mark, eleven_v4, ok. 9,5 tys. znaków), dźwięk, wersja bez paska.
+- Zmyślone: bohater, Nora, plany ratunku, 1178 uratowanych. Prawdziwe: liczby, „Shut up, I am busy”, pożar węgla, klucz, SS New York, Violet Jessop.
