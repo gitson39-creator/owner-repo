@@ -30,3 +30,4 @@ Obrót głowy i profil, chód po scenie, więcej typów postaci, bogatszy pierws
 - `sound.py`: muzyka zmienia się co rozdział i milknie przed puentą; efekty przypięte do tych samych słów co obraz; ściszanie pod głosem; ciche tło otoczenia, żeby cisza nie była martwa. Mastering: +3,6 dB i limiter z nadpróbkowaniem → −14,6 LUFS, szczyt −1,7 dBFS.
 - Kontrole: przegląd co 50. klatki, skan błysków 1-klatkowych i zamrożeń (różnice klatek 160×90), ASR gotowego miksu względem scenariusza.
 - Lekcje: tabliczki rysowane przed bohaterem w kodzie chowają się za jego głową → stawiać z boku; telefon w dłoni: dłoń trzyma dół ekranu, tekst nad dłonią.
+- Lekcja (film 1): przegląd klatek co 1,7 s to za mało. Przycięta głowa w 1,3 s wyszła dopiero przy gęstszym. Zawsze przeglądać co 0,5 s i osobno pierwsze 3 sekundy co 0,1 s. Limit wysyłki pliku: 400 MB.
