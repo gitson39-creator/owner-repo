@@ -1118,3 +1118,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 26.12 — użytkownik: „swietnie”, prosi o komplet ustawień kanału INK (nazwa, profilowe, opis, rozgrzewanie, stare konto)
 - Propozycja: kanał **Totally Solid Plan**, `@TotallySolidPlan` (26.12 adres nie istniał, 404), hasło „What could go wrong?”. Grafiki: `kanal/profilowe.png`, `kanal/baner.jpg` (skrypt `narzedzia/projekty/en0/brand.js`).
 - Rekomendacja: nowy kanał, bez rozgrzewania; najpierw weryfikacja telefonu i zaawansowana; publikacja dopiero z 2–3 gotowymi filmami.
+
+## 26.12 — użytkownik przysłał nowy klucz ElevenLabs i zlecił pierwszy film kanału INK
+- „upewnij sie ze film jest idealny tak samo glos i dzwiek, bez zadnych wad i niedociagniec bo pierwszy film jest najwazniejszy”.
+- Klucz tylko w scratchpad/.el_key2, nigdy w repo. Film: „Could You Become a God in Ancient Egypt With a Phone?” → projekt `narzedzia/projekty/en1/`.
