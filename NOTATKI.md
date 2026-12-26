@@ -1125,3 +1125,9 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Film 1 INK: obraz, muzyka, efekty, miks i 3 miniatury gotowe; teksty do publikacji w `kanal/film1_egypt/publikacja.md`; plik `egypt_god.mp4` w katalogu głównym. Następne w planie: Titanic, bankier w średniowieczu.
 
 ## 26.12 — Film 1 INK GOTOWY: egypt_god.mp4 (8:54, 1080p30, −14,7 LUFS), wysłany w wersji HQ 335 MB (HQ tylko w wysyłce, w repo 95 MB)
+
+## 26.12 — OCENA UŻYTKOWNIKA filmu 1 INK (egypt_god): ODRZUCONY
+- Słowa: „strasznie slaby film, tragedia, zmarnowales tylko znaki z elevenlabsa”, „kompletnie nic sie nie dzieje”, „po prostu nudny”, „temat jest tez nudny”.
+- Polecenia: przeanalizować wzorcowy film (ends, EsX3aJU-5hg) od nowa pod kątem ilości rzeczy, ludzi i animacji na ekranie; wymyślić INNY temat na podstawie tej analizy; następny film zrobić BEZ DŹWIĘKU.
+- **ZASADA NA STAŁE: najpierw niemy film do akceptacji, dopiero gdy się spodoba, głos ElevenLabs i dźwięk.** Nie zużywać znaków wcześniej.
+- Nie publikować egypt_god.
