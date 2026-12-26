@@ -1136,3 +1136,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Plik `mall_year_preview.mp4`: obraz + pasek z tekstem lektora EN i PL. ElevenLabs: 0 znaków zużytych.
 - Czeka na ocenę użytkownika. Jeśli się spodoba: głos (Mark, eleven_v4), dźwięk, wersja bez paska.
 - Prawdziwe wydarzenie w środku: Providence Place Mall, 2003–2007 (Boston Globe, 99% Invisible); bohater, Gary i reszta zmyślone.
+
+## 26.12 — OCENA filmu 2 INK (mall): „wizualnie jest w miare dobrze”, ale temat ma być HISTORYCZNY
+- Słowa: „film ma byc zwiazany z hustoria wlasnie cos w stylu tego ze sie cofnal 100 lat i musi byc miliarderem daj mi 3 pomysly”.
+- **ZASADA dla kanału INK: bohater cofa się w czasie, zna przyszłość i ma konkretny cel (majątek / przetrwanie).** Poziom obrazu z en2 zostaje jako minimum. Galerii nie udźwiękawiać bez polecenia.
+- Podane pomysły: 1) Pompeje rok przed wybuchem (polecany), 2) gorączka złota 1848, 3) Titanic 1912. Czeka na wybór; potem znowu najpierw film niemy.
