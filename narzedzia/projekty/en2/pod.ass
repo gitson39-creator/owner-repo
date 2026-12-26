@@ -1,0 +1,152 @@
+[Script Info]
+PlayResX: 1920
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
+Style: E,DejaVu Sans,37,&H00FFFFFF,&H00000000,&H00000000,1,1,0,0,8,40,40,1092
+Style: P,DejaVu Sans,31,&H0066D0FF,&H00000000,&H00000000,0,1,0,0,2,40,40,12
+[Events]
+Format: Layer,Start,End,Style,Text
+Dialogue: 0,0:00:00.00,0:00:02.91,E,Your rent just went up. Again.
+Dialogue: 0,0:00:00.00,0:00:02.91,P,Znowu podnieśli ci czynsz.
+Dialogue: 0,0:00:02.96,0:00:10.71,E,Meanwhile, right across the street, there's a building with\Nheating, forty bathrooms, a food court, and about two hundred beds.
+Dialogue: 0,0:00:02.96,0:00:10.71,P,A po drugiej stronie ulicy stoi budynek z ogrzewaniem,\Nczterdziestoma łazienkami, strefą jedzenia i jakimiś dwustoma łóżkami.
+Dialogue: 0,0:00:10.77,0:00:15.24,E,And every single night, everybody goes home and leaves it empty.
+Dialogue: 0,0:00:10.77,0:00:15.24,P,I co wieczór wszyscy idą do domu, a on zostaje pusty.
+Dialogue: 0,0:00:15.29,0:00:21.24,E,So could you secretly live in a mall for an entire year?
+Dialogue: 0,0:00:15.29,0:00:21.24,P,Czy dałoby się więc potajemnie mieszkać w galerii handlowej przez cały rok?
+Dialogue: 0,0:00:21.29,0:00:30.38,E,The rules are simple. You can't go outside, you can't get\Ncaught, and all you have is the twenty dollars in your pocket.
+Dialogue: 0,0:00:21.29,0:00:30.38,P,Zasady są proste. Nie możesz wyjść na zewnątrz, nie możesz\Ndać się złapać i masz tylko dwadzieścia dolarów w kieszeni.
+Dialogue: 0,0:00:30.43,0:00:35.25,E,Which is now sixteen dollars, because you smelled the pretzels.
+Dialogue: 0,0:00:30.43,0:00:35.25,P,Czyli już szesnaście, bo poczułeś zapach precli.
+Dialogue: 0,0:00:35.30,0:00:42.21,E,At nine o'clock the mall closes, and you do the obvious thing. You get into a bed.
+Dialogue: 0,0:00:35.30,0:00:42.21,P,O dziewiątej galeria się zamyka, a ty robisz to, co oczywiste. Kładziesz się do łóżka.
+Dialogue: 0,0:00:42.26,0:00:49.17,E,It's the best bed you've ever been in. It costs\Nnine thousand dollars, and tonight it's free.
+Dialogue: 0,0:00:42.26,0:00:49.17,P,To najlepsze łóżko w twoim życiu. Kosztuje dziewięć tysięcy dolarów, a dziś jest za darmo.
+Dialogue: 0,0:00:49.22,0:00:51.66,E,You last eleven minutes.
+Dialogue: 0,0:00:49.22,0:00:51.66,P,Wytrzymujesz jedenaście minut.
+Dialogue: 0,0:00:51.71,0:00:58.26,E,Because after closing, the whole floor is watched\Nby motion sensors. And you just rolled over.
+Dialogue: 0,0:00:51.71,0:00:58.26,P,Bo po zamknięciu całego piętra pilnują czujniki ruchu. A ty właśnie przewróciłeś się na drugi bok.
+Dialogue: 0,0:00:58.30,0:01:03.76,E,The alarm goes off, and Gary, the night guard, comes running. Well, walking.
+Dialogue: 0,0:00:58.30,0:01:03.76,P,Włącza się alarm i Gary, nocny strażnik, przybiega. No dobrze, przychodzi.
+Dialogue: 0,0:01:03.81,0:01:09.75,E,You have about ten seconds to hide, and you're standing next to a clothing store.
+Dialogue: 0,0:01:03.81,0:01:09.75,P,Masz jakieś dziesięć sekund, żeby się schować, a stoisz obok sklepu z ubraniami.
+Dialogue: 0,0:01:09.80,0:01:12.80,E,So you become a mannequin.
+Dialogue: 0,0:01:09.80,0:01:12.80,P,Zostajesz więc manekinem.
+Dialogue: 0,0:01:12.84,0:01:21.07,E,Gary looks at you. He looks at your price tag. And then he hangs his coat on you.
+Dialogue: 0,0:01:12.84,0:01:21.07,P,Gary patrzy na ciebie. Patrzy na twoją metkę. A potem wiesza na tobie swój płaszcz.
+Dialogue: 0,0:01:21.12,0:01:27.67,E,So you survive the first night. But you can't\Nsleep anywhere the sensors can see you.
+Dialogue: 0,0:01:21.12,0:01:27.67,P,Przeżywasz więc pierwszą noc. Ale nie możesz spać nigdzie, gdzie widzą cię czujniki.
+Dialogue: 0,0:01:27.72,0:01:33.29,E,Luckily, there's one kind of room where nobody is allowed to put a camera.
+Dialogue: 0,0:01:27.72,0:01:33.29,P,Na szczęście jest jeden rodzaj pomieszczenia, w którym nikomu nie wolno zamontować kamery.
+Dialogue: 0,0:01:33.34,0:01:40.73,E,So for the next two weeks you sleep in a\Nbathroom, sitting on a toilet, with your feet up.
+Dialogue: 0,0:01:33.34,0:01:40.73,P,Przez następne dwa tygodnie śpisz więc w toalecie, siedząc na sedesie, z nogami w górze.
+Dialogue: 0,0:01:40.78,0:01:45.26,E,By day sixteen, your spine is shaped like a question mark.
+Dialogue: 0,0:01:40.78,0:01:45.26,P,Szesnastego dnia twój kręgosłup ma kształt znaku zapytania.
+Dialogue: 0,0:01:45.31,0:01:51.73,E,And now you have a bigger problem. You're out of money, and you're starving.
+Dialogue: 0,0:01:45.31,0:01:51.73,P,A teraz masz większy problem. Skończyły ci się pieniądze i umierasz z głodu.
+Dialogue: 0,0:01:51.78,0:01:55.17,E,But the food court gives out free samples.
+Dialogue: 0,0:01:51.78,0:01:55.17,P,Ale w strefie jedzenia rozdają darmowe próbki.
+Dialogue: 0,0:01:55.22,0:02:03.59,E,One little cube of chicken is about twenty calories, and\Nyou need two thousand a day. So that's one hundred cubes.
+Dialogue: 0,0:01:55.22,0:02:03.59,P,Jedna kostka kurczaka to około dwudziestu kalorii, a ty\Npotrzebujesz dwóch tysięcy dziennie. Czyli stu kostek.
+Dialogue: 0,0:02:03.64,0:02:10.91,E,Around cube number nine, the sample lady starts to\Nrecognize you. So you come back with a mustache.
+Dialogue: 0,0:02:03.64,0:02:10.91,P,Mniej więcej przy dziewiątej kostce pani od próbek zaczyna cię poznawać. Wracasz więc z wąsami.
+Dialogue: 0,0:02:10.96,0:02:16.03,E,Then with a hat. Then as a family of four.
+Dialogue: 0,0:02:10.96,0:02:16.03,P,Potem w kapeluszu. Potem jako czteroosobowa rodzina.
+Dialogue: 0,0:02:16.08,0:02:23.10,E,But the real jackpot comes at closing time, when the\Npretzel stand throws away everything it didn't sell.
+Dialogue: 0,0:02:16.08,0:02:23.10,P,Ale prawdziwy skarb trafia się przy zamykaniu, kiedy\Nstoisko z preclami wyrzuca wszystko, czego nie sprzedało.
+Dialogue: 0,0:02:23.15,0:02:28.22,E,That's sixty pretzels, or twenty thousand calories. Every single night.
+Dialogue: 0,0:02:23.15,0:02:28.22,P,To sześćdziesiąt precli, czyli dwadzieścia tysięcy kalorii. Każdej nocy.
+Dialogue: 0,0:02:28.27,0:02:36.63,E,So now you just need a real place to live. And for\Nthat, you need the most powerful object ever invented.
+Dialogue: 0,0:02:28.27,0:02:36.63,P,Teraz potrzebujesz już tylko prawdziwego mieszkania. A\Ndo tego najpotężniejszego przedmiotu, jaki wymyślono.
+Dialogue: 0,0:02:36.69,0:02:39.41,E,An orange vest.
+Dialogue: 0,0:02:36.69,0:02:39.41,P,Pomarańczowej kamizelki.
+Dialogue: 0,0:02:39.47,0:02:50.01,E,If you walk through a staff door in a hoodie, you're a criminal.\NIf you do it in a vest, people ask you where the toilets are.
+Dialogue: 0,0:02:39.47,0:02:50.01,P,Jeśli wejdziesz drzwiami dla personelu w bluzie, jesteś przestępcą.\NJeśli wejdziesz w kamizelce, ludzie pytają cię o toaletę.
+Dialogue: 0,0:02:50.06,0:02:58.80,E,With a vest and a clipboard, you can go anywhere.\NThe roof. The tunnels. Gary even holds the door.
+Dialogue: 0,0:02:50.06,0:02:58.80,P,W kamizelce i z podkładką wejdziesz wszędzie. Na dach. Do tuneli. Gary nawet przytrzyma ci drzwi.
+Dialogue: 0,0:02:58.85,0:03:03.69,E,And it turns out malls are full of places that nobody remembers.
+Dialogue: 0,0:02:58.85,0:03:03.69,P,I okazuje się, że galerie są pełne miejsc, o których nikt nie pamięta.
+Dialogue: 0,0:03:03.75,0:03:12.47,E,This actually happened. In 2003, a group of artists in Rhode\NIsland found an empty space inside the walls of their mall.
+Dialogue: 0,0:03:03.75,0:03:12.47,P,To się wydarzyło naprawdę. W 2003 roku grupa artystów z Rhode\NIsland znalazła pustą przestrzeń w ścianach swojej galerii.
+Dialogue: 0,0:03:12.53,0:03:24.89,E,They carried in a sofa, a table, a TV, and a PlayStation. Then they built a\Nwall out of more than a hundred concrete blocks, and put a locked door in it.
+Dialogue: 0,0:03:12.53,0:03:24.89,P,Wnieśli kanapę, stół, telewizor i PlayStation. Potem zbudowali\Nścianę z ponad stu betonowych bloczków i wstawili drzwi z zamkiem.
+Dialogue: 0,0:03:24.94,0:03:30.65,E,They lived there on and off for almost four years, and nobody noticed.
+Dialogue: 0,0:03:24.94,0:03:30.65,P,Mieszkali tam z przerwami przez prawie cztery lata i nikt nie zauważył.
+Dialogue: 0,0:03:30.70,0:03:35.91,E,You find yours on day thirty-one, behind the room where they keep Christmas.
+Dialogue: 0,0:03:30.70,0:03:35.91,P,Swoje miejsce znajdujesz trzydziestego pierwszego\Ndnia, za magazynem, w którym trzymają Boże Narodzenie.
+Dialogue: 0,0:03:35.96,0:03:40.87,E,It's dusty, it's dark, and a pigeon already lives there.
+Dialogue: 0,0:03:35.96,0:03:40.87,P,Jest tam kurz, jest ciemno i mieszka tam już gołąb.
+Dialogue: 0,0:03:40.92,0:03:47.95,E,But it's seven hundred square feet, and in this city\Nthat's worth about three thousand dollars a month.
+Dialogue: 0,0:03:40.92,0:03:47.95,P,Ale ma sześćdziesiąt pięć metrów kwadratowych, a w tym\Nmieście to jakieś trzy tysiące dolarów miesięcznie.
+Dialogue: 0,0:03:48.00,0:03:55.64,E,So you move in. You carry a sofa straight through\Nthe food court, in the middle of a Saturday.
+Dialogue: 0,0:03:48.00,0:03:55.64,P,Wprowadzasz się więc. Niesiesz kanapę przez sam środek strefy jedzenia, w sobotnie popołudnie.
+Dialogue: 0,0:03:55.69,0:04:00.03,E,Nobody stops you. Gary takes the other end.
+Dialogue: 0,0:03:55.69,0:04:00.03,P,Nikt cię nie zatrzymuje. Gary łapie za drugi koniec.
+Dialogue: 0,0:04:00.08,0:04:08.92,E,And by day sixty, you've got a sofa, a rug, a lamp,\Nand a TV, all from the stuff the stores throw away.
+Dialogue: 0,0:04:00.08,0:04:08.92,P,I sześćdziesiątego dnia masz już kanapę, dywan, lampę i\Ntelewizor, wszystko z rzeczy, które sklepy wyrzucają.
+Dialogue: 0,0:04:08.97,0:04:12.36,E,And this is where it gets really good.
+Dialogue: 0,0:04:08.97,0:04:12.36,P,I tu zaczyna być naprawdę dobrze.
+Dialogue: 0,0:04:12.41,0:04:22.12,E,You shower at the gym. You see every movie. And you get\Nso good at the claw machine that they have to move it.
+Dialogue: 0,0:04:12.41,0:04:22.12,P,Kąpiesz się na siłowni. Oglądasz każdy film. I jesteś tak\Ndobry w automacie z chwytakiem, że muszą go przestawić.
+Dialogue: 0,0:04:22.17,0:04:26.65,E,By day one hundred, you've saved eight thousand dollars in rent.
+Dialogue: 0,0:04:22.17,0:04:26.65,P,Setnego dnia masz już osiem tysięcy dolarów zaoszczędzonych na czynszu.
+Dialogue: 0,0:04:26.70,0:04:32.15,E,There's only one person in the whole building who knows. And she's six.
+Dialogue: 0,0:04:26.70,0:04:32.15,P,W całym budynku wie o tobie tylko jedna osoba. Ma sześć lat.
+Dialogue: 0,0:04:32.20,0:04:40.18,E,She tells her mom there's a man living in the wall. Her mom buys her an ice cream.
+Dialogue: 0,0:04:32.20,0:04:40.18,P,Mówi mamie, że w ścianie mieszka człowiek. Mama kupuje jej loda.
+Dialogue: 0,0:04:40.23,0:04:43.98,E,And then comes the one day you forgot about.
+Dialogue: 0,0:04:40.23,0:04:43.98,P,A potem nadchodzi jedyny dzień, o którym zapomniałeś.
+Dialogue: 0,0:04:44.03,0:04:47.26,E,Black Friday.
+Dialogue: 0,0:04:44.03,0:04:47.26,P,Black Friday.
+Dialogue: 0,0:04:47.31,0:04:55.06,E,Twenty thousand people come through the doors before breakfast, and\Nyou get carried through eleven stores without touching the floor.
+Dialogue: 0,0:04:47.31,0:04:55.06,P,Dwadzieścia tysięcy ludzi wpada przez drzwi jeszcze przed śniadaniem, a ciebie\Ntłum przenosi przez jedenaście sklepów i ani razu nie dotykasz podłogi.
+Dialogue: 0,0:04:55.12,0:05:01.66,E,When you finally crawl home, there's a hole in your wall. And your sofa is gone.
+Dialogue: 0,0:04:55.12,0:05:01.66,P,Kiedy wreszcie doczołgujesz się do domu, w ścianie jest dziura. A twojej kanapy nie ma.
+Dialogue: 0,0:05:01.71,0:05:04.54,E,Somebody bought it.
+Dialogue: 0,0:05:01.71,0:05:04.54,P,Ktoś ją kupił.
+Dialogue: 0,0:05:04.59,0:05:11.87,E,And it gets worse. It's almost Christmas, and everything\NChristmas is stored right in front of your door.
+Dialogue: 0,0:05:04.59,0:05:11.87,P,I robi się gorzej. Zaraz są święta, a wszystko, co świąteczne, stoi dokładnie przed twoimi drzwiami.
+Dialogue: 0,0:05:11.92,0:05:20.53,E,The door opens. Six people are staring at you. You're wrapped\Nin a red blanket, and you haven't shaved since summer.
+Dialogue: 0,0:05:11.92,0:05:20.53,P,Drzwi się otwierają. Gapi się na ciebie sześć osób. Jesteś\Nowinięty czerwonym kocem i nie goliłeś się od lata.
+Dialogue: 0,0:05:20.58,0:05:24.15,E,And the manager says, you're late.
+Dialogue: 0,0:05:20.58,0:05:24.15,P,A kierownik mówi: „Spóźniłeś się”.
+Dialogue: 0,0:05:24.20,0:05:27.13,E,So now you're Santa.
+Dialogue: 0,0:05:24.20,0:05:27.13,P,No i jesteś Świętym Mikołajem.
+Dialogue: 0,0:05:27.18,0:05:30.57,E,Three hundred kids a day, for twenty-four days.
+Dialogue: 0,0:05:27.18,0:05:30.57,P,Trzysta dzieci dziennie, przez dwadzieścia cztery dni.
+Dialogue: 0,0:05:30.62,0:05:34.74,E,And on the very last day, she's next in line.
+Dialogue: 0,0:05:30.62,0:05:34.74,P,A ostatniego dnia następna w kolejce jest ona.
+Dialogue: 0,0:05:34.79,0:05:39.99,E,She leans in, and she whispers, I know you live in the wall.
+Dialogue: 0,0:05:34.79,0:05:39.99,P,Nachyla się i szepcze: „Wiem, że mieszkasz w ścianie”.
+Dialogue: 0,0:05:40.04,0:05:44.22,E,You negotiate. It costs you sixty pretzels.
+Dialogue: 0,0:05:40.04,0:05:44.22,P,Negocjujecie. Kosztuje cię to sześćdziesiąt precli.
+Dialogue: 0,0:05:44.27,0:05:49.44,E,Then January comes, and it gets quiet. Way too quiet.
+Dialogue: 0,0:05:44.27,0:05:49.44,P,Potem przychodzi styczeń i robi się cicho. O wiele za cicho.
+Dialogue: 0,0:05:49.49,0:05:56.51,E,Because a mall is only a good place to hide as long as people keep shopping in it.
+Dialogue: 0,0:05:49.49,0:05:56.51,P,Bo galeria jest dobrą kryjówką tylko dopóty, dopóki ludzie robią w niej zakupy.
+Dialogue: 0,0:05:56.56,0:06:03.11,E,One by one, the stores close. First the\Nshoes, then the toys, and then the pretzels.
+Dialogue: 0,0:05:56.56,0:06:03.11,P,Sklepy zamykają się jeden po drugim. Najpierw buty, potem zabawki, a potem precle.
+Dialogue: 0,0:06:03.16,0:06:10.07,E,By day three hundred and fifty, there are two\Npeople left in the building. You, and Gary.
+Dialogue: 0,0:06:03.16,0:06:10.07,P,Trzysta pięćdziesiątego dnia w budynku zostają dwie osoby. Ty i Gary.
+Dialogue: 0,0:06:10.12,0:06:17.15,E,And Gary is so bored that, for the first time\Nin his life, he checks every single door.
+Dialogue: 0,0:06:10.12,0:06:17.15,P,A Gary tak się nudzi, że pierwszy raz w życiu sprawdza każde drzwi po kolei.
+Dialogue: 0,0:06:17.20,0:06:22.40,E,On day three hundred and sixty-four, at eleven fifty-nine p.m., he opens yours.
+Dialogue: 0,0:06:17.20,0:06:22.40,P,Trzysta sześćdziesiątego czwartego dnia, o dwudziestej\Ntrzeciej pięćdziesiąt dziewięć, otwiera twoje.
+Dialogue: 0,0:06:22.45,0:06:28.89,E,He looks at the rug. He looks at the lamp. He looks at the pigeon.
+Dialogue: 0,0:06:22.45,0:06:28.89,P,Patrzy na dywan. Patrzy na lampę. Patrzy na gołębia.
+Dialogue: 0,0:06:28.94,0:06:35.96,E,And he says, oh, so you got the wall. I'm in the mattress store.
+Dialogue: 0,0:06:28.94,0:06:35.96,P,I mówi: „A, czyli ty masz ścianę. Ja mieszkam w sklepie z materacami”.
+Dialogue: 0,0:06:36.01,0:06:40.63,E,He's been living here for six years.
+Dialogue: 0,0:06:36.01,0:06:40.63,P,Mieszka tu od sześciu lat.
+Dialogue: 0,0:06:40.69,0:06:50.50,E,So could you actually do it? The real ones got caught in 2007,\Nafter almost four years, because one of them brought home a guest.
+Dialogue: 0,0:06:40.69,0:06:50.50,P,Czy dałoby się to więc zrobić naprawdę? Tamci prawdziwi wpadli w 2007\Nroku, po prawie czterech latach, bo jeden z nich przyprowadził gościa.
+Dialogue: 0,0:06:50.56,0:07:00.38,E,He was banned from the mall for life. Until somebody made a\Nmovie about it, and the mall let him back in to watch it.
+Dialogue: 0,0:06:50.56,0:07:00.38,P,Dostał dożywotni zakaz wstępu. Dopóki ktoś nie nakręcił o tym\Nfilmu i galeria nie wpuściła go z powrotem, żeby mógł go obejrzeć.
+Dialogue: 0,0:07:00.43,0:07:08.54,E,As for you, on day three hundred and sixty-five you walk out\Nof the front door, almost twenty-nine thousand dollars richer.
+Dialogue: 0,0:07:00.43,0:07:08.54,P,A ty trzysta sześćdziesiątego piątego dnia wychodzisz głównymi\Ndrzwiami, bogatszy o prawie dwadzieścia dziewięć tysięcy dolarów.
+Dialogue: 0,0:07:08.59,0:07:15.78,E,And you look across the street, at your old apartment building. They tore it down.
+Dialogue: 0,0:07:08.59,0:07:15.78,P,I patrzysz na drugą stronę ulicy, na swoją starą kamienicę. Zburzyli ją.
+Dialogue: 0,0:07:15.83,0:07:22.01,E,They're building a mall.
+Dialogue: 0,0:07:15.83,0:07:22.01,P,Budują galerię handlową.

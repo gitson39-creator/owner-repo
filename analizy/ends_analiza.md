@@ -38,3 +38,12 @@ Link: https://youtu.be/EsX3aJU-5hg. Obejrzane: cały film 1 kl./s (953 kadry), h
 
 ## Zastrzeżenia
 Jeden przebój to jeden przypadek. CTR, retencja i źródła ruchu są widoczne tylko dla właściciela, więc przyczyny sukcesu są wnioskiem z filmu, nie pomiarem. Narzędzie autora nie jest znane.
+
+## Ponowna analiza: ile się dzieje na ekranie (26.12.2026, po odrzuceniu filmu 1)
+Pomiar (`narzedzia/projekty/en2/m.py`, 10 kl./s, ekran podzielony na 144 pola): w oryginale w ruchu jest średnio 11,8% pikseli i 45% pól (mediana 42%), prawie martwych klatek 5%, gęstość linii 21,5%. Nasz film 1: 3,8% / 18% / 10%, martwe 35%, linie 12,8%.
+- Tło wypełnione od krawędzi do krawędzi: półki z setkami towarów, szyldy, okna z ludźmi, pranie. Nigdy pusta ściana.
+- W prawie każdym ujęciu 4–12 osób; za bohaterem stale ktoś przechodzi (przygaszony kolorem tła), z przodu duże, ucięte kadrem postacie.
+- Każde zdanie ma własny fizyczny gag z rekwizytem (jajko na włazie, pękający termometr, lawina kawy z kotem).
+- W jednym ujęciu łańcuch 4–6 drobnych zdarzeń na 6 s.
+- Oczy i głowy ruszają się cały czas; rekwizyty wracają i się zbierają; liczby są przedmiotami w świecie filmu.
+- Wolny dryf kamery + nagłe odjazdy odsłaniające żart; w tle kurz, ptaki, chmury. Kryzys = szary świat, bohater dalej kolorowy.

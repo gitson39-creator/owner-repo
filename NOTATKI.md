@@ -1131,3 +1131,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Polecenia: przeanalizować wzorcowy film (ends, EsX3aJU-5hg) od nowa pod kątem ilości rzeczy, ludzi i animacji na ekranie; wymyślić INNY temat na podstawie tej analizy; następny film zrobić BEZ DŹWIĘKU.
 - **ZASADA NA STAŁE: najpierw niemy film do akceptacji, dopiero gdy się spodoba, głos ElevenLabs i dźwięk.** Nie zużywać znaków wcześniej.
 - Nie publikować egypt_god.
+
+## 26.12 — Film 2 INK, wersja NIEMA: „Could You Secretly Live in a Mall for a Year?” (7:22, projekt en2)
+- Plik `mall_year_preview.mp4`: obraz + pasek z tekstem lektora EN i PL. ElevenLabs: 0 znaków zużytych.
+- Czeka na ocenę użytkownika. Jeśli się spodoba: głos (Mark, eleven_v4), dźwięk, wersja bez paska.
+- Prawdziwe wydarzenie w środku: Providence Place Mall, 2003–2007 (Boston Globe, 99% Invisible); bohater, Gary i reszta zmyślone.

@@ -31,3 +31,17 @@ Obrót głowy i profil, chód po scenie, więcej typów postaci, bogatszy pierws
 - Kontrole: przegląd co 50. klatki, skan błysków 1-klatkowych i zamrożeń (różnice klatek 160×90), ASR gotowego miksu względem scenariusza.
 - Lekcje: tabliczki rysowane przed bohaterem w kodzie chowają się za jego głową → stawiać z boku; telefon w dłoni: dłoń trzyma dół ekranu, tekst nad dłonią.
 - Lekcja (film 1): przegląd klatek co 1,7 s to za mało. Przycięta głowa w 1,3 s wyszła dopiero przy gęstszym. Zawsze przeglądać co 0,5 s i osobno pierwsze 3 sekundy co 0,1 s. Limit wysyłki pliku: 400 MB.
+
+## GĘSTOŚĆ — obowiązkowa od filmu 2 (film 1 odrzucony jako „nudny, nic się nie dzieje”)
+- Cel z `python3 narzedzia/projekty/en2/m.py <film> <nazwa>`: piksele w ruchu ≥ 11,8%, pola w ruchu ≥ 45%, martwe klatki ≤ 5%, linie ≥ 21,5%. Nie oddawać filmu poniżej.
+- Tło pełne, 4–12 osób w ujęciu, ktoś przechodzi z przodu, każde zdanie = osobny gag z rekwizytem, ujęcia > 5 s dzielić.
+- Temat: fantazja, którą widz sam miał, z jasną zasadą i licznikiem (nie wykład). Bohater w tarapatach co kilkanaście sekund.
+
+## KOLEJNOŚĆ PRACY — na stałe
+1. Scenariusz → `en2/script.py` (czasy szacowane 165 słów/min, napisy EN+PL w `pod.ass`).
+2. Obraz bez dźwięku. Podgląd: obraz 1080p + pasek 200 px pod spodem z tekstem lektora po angielsku i polsku. 0 znaków ElevenLabs.
+3. Dopiero po akceptacji: głos, czasy z nagrania, dźwięk, wersja bez paska.
+
+## Silnik en2 (punkt startu kolejnych filmów)
+`ink.js` + `chars.js` + `kit.js` (ludzie, tłum, sklepy, atrium, korytarz, strefa jedzenia, pokój, ulica, meble) → `film.js`, `film2.js` (ujęcia `S_('linia','słowo',(u,d,t)=>…)`) → `film_end.js` → `render.js`. `sheet.sh <nazwa> <od> <do> <krok>` = arkusze kontrolne.
+- Lewy górny róg (x<450, y<260) zajmuje licznik: nic ważnego tam nie stawiać. `n:0` w `hall` = domyślny tłum, pusty korytarz to `n:.001`.
