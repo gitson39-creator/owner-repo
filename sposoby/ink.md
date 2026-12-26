@@ -45,3 +45,17 @@ Obrót głowy i profil, chód po scenie, więcej typów postaci, bogatszy pierws
 ## Silnik en2 (punkt startu kolejnych filmów)
 `ink.js` + `chars.js` + `kit.js` (ludzie, tłum, sklepy, atrium, korytarz, strefa jedzenia, pokój, ulica, meble) → `film.js`, `film2.js` (ujęcia `S_('linia','słowo',(u,d,t)=>…)`) → `film_end.js` → `render.js`. `sheet.sh <nazwa> <od> <do> <krok>` = arkusze kontrolne.
 - Lewy górny róg (x<450, y<260) zajmuje licznik: nic ważnego tam nie stawiać. `n:0` w `hall` = domyślny tłum, pusty korytarz to `n:.001`.
+
+## TEMAT — zasada od 26.12.2026
+Tylko historia: bohater cofa się w czasie, zna przyszłość, ma jeden konkretny cel i liczbę do pobicia. Najpierw 3 pomysły do wyboru albo temat podany przez użytkownika.
+
+## NAPIĘCIE — budowa scenariusza z en3 (Titanic)
+- Odliczanie na ekranie przez cały film, potem drugie odliczanie, i liczba do pobicia (712 z 2207).
+- Ponumerowane plany, każdy zawodzi z innego, prawdziwego powodu, a porażka pogarsza sytuację.
+- 3–4 stałe postacie i drobiazgi z początku (łyżka, taca, ludzie z kotłowni), które wracają jako rozwiązanie.
+- W środku decyzja moralna, w której wiedza o przyszłości nie wystarcza. Na końcu ostatnie miejsce i koszt dla bohatera.
+- Prawdziwe fakty jako najmocniejsze zwroty („Shut up, I am busy”). Finał zamyka się pętlą i otwiera następną historię.
+
+## Silnik en3 (najnowszy punkt startu)
+`en3/ship.js` (statek, pokłady, kotłownia, radio, mostek, łodzie, licznik) + `film.js`, `film2.js`, `film3.js`. `bash rev.sh <nazwa> <od s> <do s>` = po 2 kadry z każdego ujęcia w kilka sekund; oglądać przed pełnym renderem.
+- Napisy i dymki: x > 450 przy górze kadru (licznik), dymek nie wyżej niż y = 140 przy zbliżeniu kamery.

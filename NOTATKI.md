@@ -1141,3 +1141,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Słowa: „film ma byc zwiazany z hustoria wlasnie cos w stylu tego ze sie cofnal 100 lat i musi byc miliarderem daj mi 3 pomysly”.
 - **ZASADA dla kanału INK: bohater cofa się w czasie, zna przyszłość i ma konkretny cel (majątek / przetrwanie).** Poziom obrazu z en2 zostaje jako minimum. Galerii nie udźwiękawiać bez polecenia.
 - Podane pomysły: 1) Pompeje rok przed wybuchem (polecany), 2) gorączka złota 1848, 3) Titanic 1912. Czeka na wybór; potem znowu najpierw film niemy.
+
+## 26.12 — WYBÓR: pomysł 3, Titanic → projekt en3 (film 3 INK)
+- Słowa: „3, postaraj sie powyzej 10 minut ale musi byc ciagle coekawy wiec pomysl nad skryptem zeby trzymal w napieciu tak jak film referencyjny”.
+- Ustalenia: >10 min, scenariusz trzymający w napięciu jak wzór, najpierw film niemy.

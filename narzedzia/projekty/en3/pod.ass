@@ -1,0 +1,238 @@
+[Script Info]
+PlayResX: 1920
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
+Style: E,DejaVu Sans,37,&H00FFFFFF,&H00000000,&H00000000,1,1,0,0,8,40,40,1092
+Style: P,DejaVu Sans,31,&H0066D0FF,&H00000000,&H00000000,0,1,0,0,2,40,40,12
+[Events]
+Format: Layer,Start,End,Style,Text
+Dialogue: 0,0:00:00.00,0:00:05.56,E,You wake up in a tiny bunk, and somebody's foot is in your face.
+Dialogue: 0,0:00:00.00,0:00:05.56,P,Budzisz się na ciasnej pryczy, a ktoś trzyma ci stopę na twarzy.
+Dialogue: 0,0:00:05.61,0:00:13.81,E,Your phone has no signal. Your ticket cost seven pounds.\NAnd there's a kid staring at you, eating a potato.
+Dialogue: 0,0:00:05.61,0:00:13.81,P,Telefon nie ma zasięgu. Bilet kosztował siedem funtów.\NA jakieś dziecko gapi się na ciebie i je ziemniaka.
+Dialogue: 0,0:00:13.86,0:00:21.20,E,But honestly, it's a really nice ship. It's warm,\Nit's brand new, and everybody's in a great mood.
+Dialogue: 0,0:00:13.86,0:00:21.20,P,Ale szczerze mówiąc, to naprawdę ładny statek. Jest\Nciepło, wszystko nowe i wszyscy mają świetny humor.
+Dialogue: 0,0:00:21.25,0:00:26.05,E,And then you read the lifebelt.
+Dialogue: 0,0:00:21.25,0:00:26.05,P,A potem czytasz napis na kole ratunkowym.
+Dialogue: 0,0:00:26.10,0:00:34.26,E,It's April tenth, 1912. In four days, eleven hours and\Nforty minutes, this ship is going to hit an iceberg.
+Dialogue: 0,0:00:26.10,0:00:34.26,P,Jest dziesiąty kwietnia 1912 roku. Za cztery dni, jedenaście\Ngodzin i czterdzieści minut ten statek uderzy w górę lodową.
+Dialogue: 0,0:00:34.31,0:00:38.94,E,And you're the only person in the world who knows.
+Dialogue: 0,0:00:34.31,0:00:38.94,P,I jesteś jedyną osobą na świecie, która o tym wie.
+Dialogue: 0,0:00:38.99,0:00:42.89,E,So could you save the Titanic?
+Dialogue: 0,0:00:38.99,0:00:42.89,P,Czy udałoby ci się więc uratować Titanica?
+Dialogue: 0,0:00:42.94,0:00:55.37,E,Here's the score. There will be two thousand, two hundred and seven people on board.\NIn real history, seven hundred and twelve of them live. That's your number to beat.
+Dialogue: 0,0:00:42.94,0:00:55.37,P,Oto wynik. Na pokładzie będzie dwa tysiące dwieście siedem osób. W prawdziwej\Nhistorii przeżywa siedemset dwanaście. To liczba, którą musisz pobić.
+Dialogue: 0,0:00:55.42,0:01:00.61,E,Plan one is simple. The Titanic can't sink if it never leaves.
+Dialogue: 0,0:00:55.42,0:01:00.61,P,Plan pierwszy jest prosty. Titanic nie zatonie, jeśli nigdy nie wypłynie.
+Dialogue: 0,0:01:00.66,0:01:11.21,E,You have ten minutes. So you run down to the dock, grab the thickest\Nrope you can find, and tie the Titanic to the ship next door.
+Dialogue: 0,0:01:00.66,0:01:11.21,P,Masz dziesięć minut. Zbiegasz więc na nabrzeże, łapiesz najgrubszą\Nlinę, jaką widzisz, i przywiązujesz Titanica do sąsiedniego statku.
+Dialogue: 0,0:01:11.26,0:01:18.90,E,The Titanic pulls away. The rope goes tight.\NAnd then the other ship starts coming with it.
+Dialogue: 0,0:01:11.26,0:01:18.90,P,Titanic odpływa. Lina się napina. I wtedy drugi statek rusza razem z nim.
+Dialogue: 0,0:01:18.95,0:01:29.14,E,That part really happened. The Titanic was so big that it sucked\Nanother liner off the dock, and they missed each other by a few feet.
+Dialogue: 0,0:01:18.95,0:01:29.14,P,To się wydarzyło naprawdę. Titanic był tak wielki, że\Nzassał z nabrzeża inny liniowiec i minęły się o jakiś metr.
+Dialogue: 0,0:01:29.19,0:01:35.20,E,The whole mess delays the Titanic by almost an hour. And you are thrilled.
+Dialogue: 0,0:01:29.19,0:01:35.20,P,Całe zamieszanie opóźnia Titanica o prawie godzinę. A ty jesteś zachwycony.
+Dialogue: 0,0:01:35.25,0:01:38.30,E,Until you do the math.
+Dialogue: 0,0:01:35.25,0:01:38.30,P,Dopóki nie zaczynasz liczyć.
+Dialogue: 0,0:01:38.35,0:01:46.96,E,If it had left on time, it might have passed that\Nspot an hour early, and never met the iceberg at all.
+Dialogue: 0,0:01:38.35,0:01:46.96,P,Gdyby wypłynął o czasie, mógłby minąć to miejsce\Ngodzinę wcześniej i w ogóle nie spotkać góry lodowej.
+Dialogue: 0,0:01:47.01,0:01:52.50,E,So you didn't stop the disaster. You made the appointment.
+Dialogue: 0,0:01:47.01,0:01:52.50,P,Czyli nie powstrzymałeś katastrofy. Ty ją umówiłeś.
+Dialogue: 0,0:01:52.55,0:01:56.21,E,Okay. Plan two. Just tell the captain.
+Dialogue: 0,0:01:52.55,0:01:56.21,P,Dobra. Plan drugi. Po prostu powiedz kapitanowi.
+Dialogue: 0,0:01:56.26,0:02:04.30,E,But the captain eats dinner in first class. You\Nlive in third. And between the two, there's a gate.
+Dialogue: 0,0:01:56.26,0:02:04.30,P,Ale kapitan je kolację w pierwszej klasie. Ty mieszkasz w trzeciej. A pomiędzy nimi jest krata.
+Dialogue: 0,0:02:04.35,0:02:10.20,E,So you use the oldest trick in the world. You carry a tray.
+Dialogue: 0,0:02:04.35,0:02:10.20,P,Używasz więc najstarszej sztuczki świata. Niesiesz tacę.
+Dialogue: 0,0:02:10.25,0:02:21.51,E,And it works. First class has a swimming pool, a squash court, and a gym with\Nan electric camel. Third class has two bathtubs, for seven hundred people.
+Dialogue: 0,0:02:10.25,0:02:21.51,P,I to działa. Pierwsza klasa ma basen, kort do squasha i siłownię z\Nelektrycznym wielbłądem. Trzecia klasa ma dwie wanny na siedemset osób.
+Dialogue: 0,0:02:21.56,0:02:32.47,E,Only one person notices you. Her name is Violet, she's a stewardess, and last\Nyear she was on the Titanic's sister ship when it crashed into a warship.
+Dialogue: 0,0:02:21.56,0:02:32.47,P,Zauważa cię tylko jedna osoba. Ma na imię Violet, jest stewardesą, a rok temu\Nbyła na siostrzanym statku Titanica, kiedy ten zderzył się z okrętem wojennym.
+Dialogue: 0,0:02:32.52,0:02:35.98,E,She's a real person. Remember her.
+Dialogue: 0,0:02:32.52,0:02:35.98,P,To prawdziwa postać. Zapamiętaj ją.
+Dialogue: 0,0:02:36.03,0:02:45.61,E,You find the captain. You lean in, and you tell him that on\NSunday night, at eleven forty, he's going to hit an iceberg.
+Dialogue: 0,0:02:36.03,0:02:45.61,P,Znajdujesz kapitana. Nachylasz się i mówisz mu, że w niedzielę\No dwudziestej trzeciej czterdzieści uderzy w górę lodową.
+Dialogue: 0,0:02:45.66,0:02:49.48,E,He asks how you could possibly know that.
+Dialogue: 0,0:02:45.66,0:02:49.48,P,Pyta, skąd możesz to wiedzieć.
+Dialogue: 0,0:02:49.53,0:02:53.79,E,And you say, I saw the movie.
+Dialogue: 0,0:02:49.53,0:02:53.79,P,A ty odpowiadasz: „Widziałem film”.
+Dialogue: 0,0:02:53.84,0:03:06.52,E,So you show him proof. It's a novel about the biggest ship in the world, which hits\Nan iceberg in April, and doesn't have enough lifeboats. The ship is called the Titan.
+Dialogue: 0,0:02:53.84,0:03:06.52,P,Pokazujesz więc dowód. To powieść o największym statku świata, który w\Nkwietniu uderza w górę lodową i ma za mało szalup. Statek nazywa się Titan.
+Dialogue: 0,0:03:06.57,0:03:12.07,E,That's a real book. It came out fourteen years before the Titanic.
+Dialogue: 0,0:03:06.57,0:03:12.07,P,To prawdziwa książka. Ukazała się czternaście lat przed Titanikiem.
+Dialogue: 0,0:03:12.12,0:03:17.72,E,The captain reads the back cover, and says it sounds a bit unrealistic.
+Dialogue: 0,0:03:12.12,0:03:17.72,P,Kapitan czyta opis na okładce i mówi, że to trochę mało realistyczne.
+Dialogue: 0,0:03:17.77,0:03:23.68,E,And then a large man with a mustache asks to see your ticket.
+Dialogue: 0,0:03:17.77,0:03:23.68,P,A potem wielki mężczyzna z wąsami prosi o twój bilet.
+Dialogue: 0,0:03:23.73,0:03:30.30,E,He's the ship's policeman, and he locks you\Nin a storeroom, with forty tons of potatoes.
+Dialogue: 0,0:03:23.73,0:03:30.30,P,To statkowy policjant. Zamyka cię w magazynie z czterdziestoma tonami ziemniaków.
+Dialogue: 0,0:03:30.35,0:03:36.00,E,One day goes by. Then the lock clicks. And it's the kid.
+Dialogue: 0,0:03:30.35,0:03:36.00,P,Mija cały dzień. Potem klika zamek. A w drzwiach stoi to dziecko.
+Dialogue: 0,0:03:36.05,0:03:45.63,E,Her name is Nora. She's seven, she's from the bunk above\Nyours, and she can open any door on this ship with a spoon.
+Dialogue: 0,0:03:36.05,0:03:45.63,P,Ma na imię Nora. Ma siedem lat, śpi na pryczy nad tobą i otworzy łyżką każde drzwi na tym statku.
+Dialogue: 0,0:03:45.68,0:03:56.42,E,She's moving to New York with her mom and her baby brother.\NAnd she asks you if it's true. If the ship is going to sink.
+Dialogue: 0,0:03:45.68,0:03:56.42,P,Przeprowadza się do Nowego Jorku z mamą i małym\Nbraciszkiem. I pyta cię, czy to prawda. Czy statek zatonie.
+Dialogue: 0,0:03:56.47,0:04:04.61,E,And you know the real numbers. Out of every three\Nchildren in third class, two didn't make it.
+Dialogue: 0,0:03:56.47,0:04:04.61,P,A ty znasz prawdziwe liczby. Z każdej trójki dzieci w trzeciej klasie dwoje nie przeżyło.
+Dialogue: 0,0:04:04.66,0:04:10.16,E,So you look at her, and you promise she's going to be fine.
+Dialogue: 0,0:04:04.66,0:04:10.16,P,Patrzysz więc na nią i obiecujesz, że nic jej nie będzie.
+Dialogue: 0,0:04:10.21,0:04:14.23,E,And now you actually have to do it.
+Dialogue: 0,0:04:10.21,0:04:14.23,P,I teraz naprawdę musisz to zrobić.
+Dialogue: 0,0:04:14.28,0:04:18.41,E,Plan three. If nobody listens, slow down the ship.
+Dialogue: 0,0:04:14.28,0:04:18.41,P,Plan trzeci. Skoro nikt nie słucha, spowolnij statek.
+Dialogue: 0,0:04:18.46,0:04:27.94,E,Down here there are twenty-nine boilers, and they eat more than\Nsix hundred tons of coal a day. All of it shoveled by hand.
+Dialogue: 0,0:04:18.46,0:04:27.94,P,Tu na dole jest dwadzieścia dziewięć kotłów, które zjadają\Nponad sześćset ton węgla dziennie. Wszystko przerzucane łopatą.
+Dialogue: 0,0:04:27.99,0:04:34.82,E,So you put on a cap, you walk in, and you tell everybody to take a break.
+Dialogue: 0,0:04:27.99,0:04:34.82,P,Zakładasz więc czapkę, wchodzisz i mówisz wszystkim, żeby zrobili sobie przerwę.
+Dialogue: 0,0:04:34.87,0:04:41.02,E,And they'd love to. But one of the coal bunkers is on fire.
+Dialogue: 0,0:04:34.87,0:04:41.02,P,Chętnie by zrobili. Ale jeden z magazynów węgla się pali.
+Dialogue: 0,0:04:41.07,0:04:47.08,E,Also real. The Titanic left the dock already burning, and it burned for days.
+Dialogue: 0,0:04:41.07,0:04:47.08,P,To też prawda. Titanic wypłynął z portu, już się paląc, i palił się przez kilka dni.
+Dialogue: 0,0:04:47.13,0:04:55.28,E,And there's only one way to put it out. You have\Nto shovel all that burning coal into the boilers.
+Dialogue: 0,0:04:47.13,0:04:55.28,P,A ugasić to można tylko w jeden sposób. Trzeba wrzucić cały ten płonący węgiel do kotłów.
+Dialogue: 0,0:04:55.33,0:05:01.18,E,So you spend a full day, personally, making the Titanic go faster.
+Dialogue: 0,0:04:55.33,0:05:01.18,P,Spędzasz więc cały dzień na osobistym przyspieszaniu Titanica.
+Dialogue: 0,0:05:01.23,0:05:04.64,E,Plan four. The lookouts don't have binoculars.
+Dialogue: 0,0:05:01.23,0:05:04.64,P,Plan czwarty. Marynarze na oku nie mają lornetki.
+Dialogue: 0,0:05:04.69,0:05:13.31,E,An officer got moved off the ship at the last minute,\Nand he went home with the locker key in his pocket.
+Dialogue: 0,0:05:04.69,0:05:13.31,P,Jednego oficera w ostatniej chwili zdjęto ze statku\Ni pojechał do domu z kluczem do szafki w kieszeni.
+Dialogue: 0,0:05:13.36,0:05:21.97,E,So you borrow a pair of opera glasses from a countess,\Nand you climb the mast, in the dark, in a hoodie.
+Dialogue: 0,0:05:13.36,0:05:21.97,P,Pożyczasz więc lornetkę teatralną od hrabiny i wspinasz się na maszt, po ciemku, w bluzie.
+Dialogue: 0,0:05:22.02,0:05:31.03,E,The lookout is so happy he almost cries. He looks left.\NHe looks right. And he says, I can see everything.
+Dialogue: 0,0:05:22.02,0:05:31.03,P,Marynarz jest tak szczęśliwy, że prawie płacze. Patrzy\Nw lewo. Patrzy w prawo. I mówi: „Widzę wszystko”.
+Dialogue: 0,0:05:31.08,0:05:34.84,E,He's looking at the first class buffet.
+Dialogue: 0,0:05:31.08,0:05:34.84,P,Patrzy na bufet pierwszej klasy.
+Dialogue: 0,0:05:34.89,0:05:45.44,E,And it gets worse. On Sunday night there's no moon, no wind, and\Nno waves. It's a black iceberg, on black water, under a black sky.
+Dialogue: 0,0:05:34.89,0:05:45.44,P,A jest jeszcze gorzej. W niedzielną noc nie ma księżyca, wiatru ani\Nfal. To czarna góra lodowa na czarnej wodzie pod czarnym niebem.
+Dialogue: 0,0:05:45.49,0:05:49.96,E,You can't zoom in on something you can't see.
+Dialogue: 0,0:05:45.49,0:05:49.96,P,Nie da się przybliżyć czegoś, czego nie widać.
+Dialogue: 0,0:05:50.01,0:05:52.50,E,And then it's Sunday.
+Dialogue: 0,0:05:50.01,0:05:52.50,P,A potem przychodzi niedziela.
+Dialogue: 0,0:05:52.55,0:05:59.67,E,All day long, other ships keep sending the\Nsame message. Ice. Ice. Ice. Seven warnings.
+Dialogue: 0,0:05:52.55,0:05:59.67,P,Przez cały dzień inne statki wysyłają tę samą wiadomość. Lód. Lód. Lód. Siedem ostrzeżeń.
+Dialogue: 0,0:05:59.72,0:06:05.83,E,And the Titanic doesn't slow down. Because in 1912, nobody slowed down for ice.
+Dialogue: 0,0:05:59.72,0:06:05.83,P,A Titanic nie zwalnia. Bo w 1912 roku nikt nie zwalniał z powodu lodu.
+Dialogue: 0,0:06:05.88,0:06:15.00,E,So plan five is the radio room. It's run by two guys in their\Ntwenties, and mostly, they send postcards for rich people.
+Dialogue: 0,0:06:05.88,0:06:15.00,P,Planem piątym jest więc kabina radiowa. Pracuje tu dwóch chłopaków\Npo dwudziestce i głównie wysyłają pozdrowienia od bogaczy.
+Dialogue: 0,0:06:15.05,0:06:21.78,E,The machine broke the night before, so they're\Nhundreds of messages behind. And very, very tired.
+Dialogue: 0,0:06:15.05,0:06:21.78,P,Poprzedniej nocy sprzęt się zepsuł, więc mają setki\Nwiadomości zaległości. I są bardzo, bardzo zmęczeni.
+Dialogue: 0,0:06:21.83,0:06:31.05,E,And then the closest ship around calls them. The Californian. It's\Nstopped, it's surrounded by ice, and it's trying to warn them.
+Dialogue: 0,0:06:21.83,0:06:31.05,P,I wtedy odzywa się najbliższy statek w okolicy.\NCalifornian. Stoi, otacza go lód i próbuje ich ostrzec.
+Dialogue: 0,0:06:31.10,0:06:36.47,E,And the Titanic answers. Shut up. I am busy.
+Dialogue: 0,0:06:31.10,0:06:36.47,P,A Titanic odpowiada: „Zamknij się. Jestem zajęty”.
+Dialogue: 0,0:06:36.52,0:06:39.37,E,That is a real message.
+Dialogue: 0,0:06:36.52,0:06:39.37,P,To prawdziwa wiadomość.
+Dialogue: 0,0:06:39.42,0:06:50.46,E,So this is it. One button, one ship, close enough to save everybody.\NYou dive across the desk, you grab the key, and you realize something.
+Dialogue: 0,0:06:39.42,0:06:50.46,P,To jest ta chwila. Jeden przycisk, jeden statek, dość blisko, żeby uratować\Nwszystkich. Rzucasz się przez biurko, łapiesz za klucz i coś do ciebie dociera.
+Dialogue: 0,0:06:50.51,0:06:54.16,E,You don't know Morse code.
+Dialogue: 0,0:06:50.51,0:06:54.16,P,Nie znasz alfabetu Morse'a.
+Dialogue: 0,0:06:54.21,0:06:57.71,E,You just sent the word potato.
+Dialogue: 0,0:06:54.21,0:06:57.71,P,Właśnie wysłałeś słowo „ziemniak”.
+Dialogue: 0,0:06:57.76,0:07:06.01,E,And at eleven thirty, the only radio operator on the\NCalifornian takes off his headphones, and goes to bed.
+Dialogue: 0,0:06:57.76,0:07:06.01,P,A o dwudziestej trzeciej trzydzieści jedyny radiotelegrafista\NCaliforniana zdejmuje słuchawki i idzie spać.
+Dialogue: 0,0:07:06.06,0:07:10.28,E,You have ten minutes left. And exactly one idea.
+Dialogue: 0,0:07:06.06,0:07:10.28,P,Zostało ci dziesięć minut. I dokładnie jeden pomysł.
+Dialogue: 0,0:07:10.33,0:07:20.28,E,After the disaster, one of the men who designed the Titanic was asked\Nwhat would have happened if it had just hit the iceberg head on.
+Dialogue: 0,0:07:10.33,0:07:20.28,P,Po katastrofie jednego z konstruktorów Titanica zapytano,\Nco by było, gdyby statek po prostu uderzył w górę dziobem.
+Dialogue: 0,0:07:20.33,0:07:26.44,E,He said the front would be crushed. But the ship would have made it.
+Dialogue: 0,0:07:20.33,0:07:26.44,P,Powiedział, że dziób byłby zmiażdżony. Ale statek by dopłynął.
+Dialogue: 0,0:07:26.49,0:07:30.45,E,What sank the Titanic was the turn.
+Dialogue: 0,0:07:26.49,0:07:30.45,P,Titanica zatopił skręt.
+Dialogue: 0,0:07:30.50,0:07:36.81,E,So your last plan is the worst plan anyone has ever had. Don't turn.
+Dialogue: 0,0:07:30.50,0:07:36.81,P,Twój ostatni plan to najgorszy plan w dziejach. Nie skręcaj.
+Dialogue: 0,0:07:36.86,0:07:45.09,E,You run past the policeman. You run past the\Ncaptain's door. And you hear the bell. Three times.
+Dialogue: 0,0:07:36.86,0:07:45.09,P,Przebiegasz obok policjanta. Przebiegasz obok drzwi kapitana. I słyszysz dzwon. Trzy razy.
+Dialogue: 0,0:07:45.14,0:07:47.83,E,Iceberg. Right ahead.
+Dialogue: 0,0:07:45.14,0:07:47.83,P,Góra lodowa. Na wprost.
+Dialogue: 0,0:07:47.88,0:07:56.23,E,You grab the wheel, and you hold it straight. Five\Nmen are pulling on you, and you don't let go.
+Dialogue: 0,0:07:47.88,0:07:56.23,P,Łapiesz ster i trzymasz go prosto. Ciągnie cię pięciu ludzi, a ty nie puszczasz.
+Dialogue: 0,0:07:56.28,0:08:02.02,E,And then you remember who sleeps at the front of the ship.
+Dialogue: 0,0:07:56.28,0:08:02.02,P,I wtedy przypominasz sobie, kto śpi na dziobie statku.
+Dialogue: 0,0:08:02.07,0:08:07.87,E,The guys from the boiler room. The ones you shoveled coal with.
+Dialogue: 0,0:08:02.07,0:08:07.87,P,Chłopaki z kotłowni. Ci, z którymi przerzucałeś węgiel.
+Dialogue: 0,0:08:07.92,0:08:11.52,E,You let go for one second.
+Dialogue: 0,0:08:07.92,0:08:11.52,P,Puszczasz na jedną sekundę.
+Dialogue: 0,0:08:11.57,0:08:15.86,E,And the ship turns.
+Dialogue: 0,0:08:11.57,0:08:15.86,P,I statek skręca.
+Dialogue: 0,0:08:15.91,0:08:21.86,E,It doesn't even feel like a crash. In first class, somebody's drink wobbles.
+Dialogue: 0,0:08:15.91,0:08:21.86,P,To nawet nie przypomina zderzenia. W pierwszej klasie komuś drży drink.
+Dialogue: 0,0:08:21.91,0:08:32.20,E,But six compartments are open to the sea, and the Titanic can only\Nsurvive four. So a new clock starts. Two hours and forty minutes.
+Dialogue: 0,0:08:21.91,0:08:32.20,P,Ale woda wlewa się do sześciu przedziałów, a Titanic przetrwa zalanie\Nnajwyżej czterech. Rusza więc nowy zegar. Dwie godziny i czterdzieści minut.
+Dialogue: 0,0:08:32.25,0:08:37.49,E,You lost the ship. So stop trying to save the ship.
+Dialogue: 0,0:08:32.25,0:08:37.49,P,Statek przepadł. Przestań więc ratować statek.
+Dialogue: 0,0:08:37.54,0:08:47.22,E,There are twenty lifeboats, with seats for eleven hundred and seventy-eight\Npeople. In real history, they left with more than four hundred seats empty.
+Dialogue: 0,0:08:37.54,0:08:47.22,P,Jest dwadzieścia szalup, a w nich miejsca dla tysiąca stu siedemdziesięciu ośmiu\Nosób. W prawdziwej historii odpłynęły z ponad czterystoma pustymi miejscami.
+Dialogue: 0,0:08:47.27,0:08:51.18,E,That's the last plan. Fill every seat.
+Dialogue: 0,0:08:47.27,0:08:51.18,P,Oto ostatni plan. Zapełnij każde miejsce.
+Dialogue: 0,0:08:51.23,0:09:03.21,E,But nobody wants to get in. The ship is warm, the lights are on, and the\Nband is playing. The lifeboat is a wooden bucket, hanging over a black hole.
+Dialogue: 0,0:08:51.23,0:09:03.21,P,Ale nikt nie chce wsiadać. Na statku jest ciepło, światła świecą,\Norkiestra gra. A szalupa to drewniane wiadro nad czarną dziurą.
+Dialogue: 0,0:09:03.26,0:09:08.91,E,The first boat has room for sixty-five. It's about to leave with twenty-eight.
+Dialogue: 0,0:09:03.26,0:09:08.91,P,W pierwszej szalupie jest miejsce dla sześćdziesięciu\Npięciu osób. Zaraz odpłynie z dwudziestoma ośmioma.
+Dialogue: 0,0:09:08.96,0:09:16.65,E,So you put a velvet rope in front of it, and\Nyou say, sorry, this one's very exclusive.
+Dialogue: 0,0:09:08.96,0:09:16.65,P,Stawiasz więc przed nią aksamitny sznur i mówisz: „Przykro mi, ta jest bardzo ekskluzywna”.
+Dialogue: 0,0:09:16.70,0:09:19.11,E,Sixty-five.
+Dialogue: 0,0:09:16.70,0:09:19.11,P,Sześćdziesiąt pięć.
+Dialogue: 0,0:09:19.16,0:09:26.44,E,The next one has forty seats, and in real\Nhistory it left with twelve people. Not tonight.
+Dialogue: 0,0:09:19.16,0:09:26.44,P,Następna ma czterdzieści miejsc, a w prawdziwej\Nhistorii odpłynęła z dwunastoma osobami. Nie dzisiaj.
+Dialogue: 0,0:09:26.49,0:09:34.02,E,And then a hand grabs your shoulder. It's the\Npoliceman. He's been chasing you for four days.
+Dialogue: 0,0:09:26.49,0:09:34.02,P,I wtedy czyjaś ręka łapie cię za ramię. To policjant. Goni cię od czterech dni.
+Dialogue: 0,0:09:34.07,0:09:42.92,E,He looks at you. He looks at the deck, and\Nit's tilting. And he says, what do you need?
+Dialogue: 0,0:09:34.07,0:09:42.92,P,Patrzy na ciebie. Patrzy na pokład, a pokład się przechyla. I mówi: „Czego potrzebujesz?”
+Dialogue: 0,0:09:42.97,0:09:50.76,E,But the boats are filling up with the wrong\Nend of the ship. And that's when it hits you.
+Dialogue: 0,0:09:42.97,0:09:50.76,P,Ale szalupy zapełnia nie ten koniec statku. I wtedy to do ciebie dociera.
+Dialogue: 0,0:09:50.81,0:09:53.62,E,Where's Nora?
+Dialogue: 0,0:09:50.81,0:09:53.62,P,Gdzie jest Nora?
+Dialogue: 0,0:09:53.67,0:10:06.47,E,Third class is all the way at the bottom, at the end of a maze. Nobody has\Nshown them the way out, and half the signs are in a language they can't read.
+Dialogue: 0,0:09:53.67,0:10:06.47,P,Trzecia klasa jest na samym dole, na końcu labiryntu. Nikt nie pokazał im\Nwyjścia, a wielu z nich nie potrafi przeczytać tabliczek po angielsku.
+Dialogue: 0,0:10:06.52,0:10:12.01,E,So everybody on the ship is running up. And you run down.
+Dialogue: 0,0:10:06.52,0:10:12.01,P,Wszyscy na statku biegną więc w górę. A ty biegniesz w dół.
+Dialogue: 0,0:10:12.06,0:10:22.08,E,The water is already on the stairs. It's below freezing.\NYou go left. You go right. And you hit a locked gate.
+Dialogue: 0,0:10:12.06,0:10:22.08,P,Woda jest już na schodach. Ma temperaturę poniżej zera. Skręcasz\Nw lewo. Skręcasz w prawo. I trafiasz na zamkniętą kratę.
+Dialogue: 0,0:10:22.13,0:10:26.70,E,There's nobody. Just water, and the lights flickering.
+Dialogue: 0,0:10:22.13,0:10:26.70,P,Nie ma nikogo. Tylko woda i migające światła.
+Dialogue: 0,0:10:26.75,0:10:32.58,E,And then, from the other side, you hear a spoon.
+Dialogue: 0,0:10:26.75,0:10:32.58,P,I wtedy z drugiej strony słyszysz łyżkę.
+Dialogue: 0,0:10:32.63,0:10:42.81,E,It's Nora. And behind her is everybody. Hundreds of people, holding hands,\Nall the way down the hall. She's been opening doors since midnight.
+Dialogue: 0,0:10:32.63,0:10:42.81,P,To Nora. A za nią są wszyscy. Setki ludzi trzymających się za\Nręce, przez cały korytarz. Od północy otwiera kolejne drzwi.
+Dialogue: 0,0:10:42.86,0:10:50.85,E,She just doesn't know the way up. But you do.\NBecause for one night, you carried a tray.
+Dialogue: 0,0:10:42.86,0:10:50.85,P,Nie zna tylko drogi na górę. Ale ty ją znasz. Bo przez jeden wieczór nosiłeś tacę.
+Dialogue: 0,0:10:50.90,0:10:58.32,E,Through the kitchen. Past the swimming pool. Past\Nthe camel. And right up the grand staircase.
+Dialogue: 0,0:10:50.90,0:10:58.32,P,Przez kuchnię. Obok basenu. Obok wielbłąda. I prosto w górę głównymi schodami.
+Dialogue: 0,0:10:58.37,0:11:04.37,E,And the boats go down full. Nine hundred. A thousand. Eleven hundred.
+Dialogue: 0,0:10:58.37,0:11:04.37,P,I szalupy schodzą na wodę pełne. Dziewięćset. Tysiąc. Tysiąc sto.
+Dialogue: 0,0:11:04.42,0:11:10.42,E,Until there's one boat left. And in that boat, there's one seat.
+Dialogue: 0,0:11:04.42,0:11:10.42,P,Aż zostaje jedna szalupa. A w tej szalupie jedno miejsce.
+Dialogue: 0,0:11:10.47,0:11:19.73,E,Nora is already in, with her mom and her brother. She's\Nholding out her hand. And she says, that one's yours.
+Dialogue: 0,0:11:10.47,0:11:19.73,P,Nora już w niej siedzi, z mamą i bratem. Wyciąga rękę. I mówi: „To twoje”.
+Dialogue: 0,0:11:19.78,0:11:27.40,E,And behind you, there's a boy from the\Nboiler room. He can't be more than eighteen.
+Dialogue: 0,0:11:19.78,0:11:27.40,P,A za tobą stoi chłopak z kotłowni. Nie ma więcej niż osiemnaście lat.
+Dialogue: 0,0:11:27.45,0:11:31.66,E,Eleven hundred and seventy-eight. Every single seat.
+Dialogue: 0,0:11:27.45,0:11:31.66,P,Tysiąc sto siedemdziesiąt osiem. Każde miejsce.
+Dialogue: 0,0:11:31.71,0:11:38.82,E,Nora yells that you promised. And you tell her, I promised you'd be fine.
+Dialogue: 0,0:11:31.71,0:11:38.82,P,Nora krzyczy, że obiecałeś. A ty mówisz: „Obiecałem, że tobie nic nie będzie”.
+Dialogue: 0,0:11:38.87,0:11:43.28,E,The band keeps playing. That's real, too.
+Dialogue: 0,0:11:38.87,0:11:43.28,P,Orkiestra gra dalej. To też prawda.
+Dialogue: 0,0:11:43.33,0:11:50.56,E,At two twenty in the morning, the lights go out.
+Dialogue: 0,0:11:43.33,0:11:50.56,P,O drugiej dwadzieścia w nocy gasną światła.
+Dialogue: 0,0:11:50.61,0:12:01.50,E,Eleven hundred and seventy-eight. That's four hundred and sixty-six more people\Nthan history saved. And more than a thousand who still had nowhere to sit.
+Dialogue: 0,0:11:50.61,0:12:01.50,P,Tysiąc sto siedemdziesiąt osiem. To o czterysta sześćdziesiąt sześć osób więcej,\Nniż ocaliła historia. I ponad tysiąc takich, dla których wciąż zabrakło miejsca.
+Dialogue: 0,0:12:01.55,0:12:07.05,E,You close your eyes. And you wake up in your own bed.
+Dialogue: 0,0:12:01.55,0:12:07.05,P,Zamykasz oczy. I budzisz się we własnym łóżku.
+Dialogue: 0,0:12:07.10,0:12:16.21,E,You grab your phone, and you search for one name.\NAnd there she is. Nora. A hundred and one years old.
+Dialogue: 0,0:12:07.10,0:12:16.21,P,Łapiesz telefon i wpisujesz jedno imię. I jest. Nora. Sto jeden lat.
+Dialogue: 0,0:12:16.26,0:12:20.14,E,Still holding the spoon.
+Dialogue: 0,0:12:16.26,0:12:20.14,P,Wciąż trzyma łyżkę.
+Dialogue: 0,0:12:20.19,0:12:30.28,E,So could you save the Titanic? The ship, probably not. But\Nthe Titanic didn't just run out of time. It ran out of seats.
+Dialogue: 0,0:12:20.19,0:12:30.28,P,Czy udałoby ci się więc uratować Titanica? Statek raczej nie.\NAle na Titanicu zabrakło nie tylko czasu. Zabrakło miejsc.
+Dialogue: 0,0:12:30.33,0:12:38.78,E,After that night, the rules changed. A seat for every\Nperson, and somebody listening to the radio, all night long.
+Dialogue: 0,0:12:30.33,0:12:38.78,P,Po tamtej nocy zmieniono zasady. Miejsce dla każdego i ktoś, kto słucha radia przez całą noc.
+Dialogue: 0,0:12:38.83,0:12:44.83,E,So you put down the phone, and you finally go back to sleep.
+Dialogue: 0,0:12:38.83,0:12:44.83,P,Odkładasz więc telefon i wreszcie zasypiasz.
+Dialogue: 0,0:12:44.88,0:12:49.81,E,And you wake up with somebody's foot in your face.
+Dialogue: 0,0:12:44.88,0:12:49.81,P,I budzisz się z czyjąś stopą na twarzy.
+Dialogue: 0,0:12:49.86,0:12:57.74,E,It's 1916. It's the Titanic's other sister ship.\NAnd Violet is already putting on her lifebelt.
+Dialogue: 0,0:12:49.86,0:12:57.74,P,Jest 1916 rok. To drugi siostrzany statek Titanica. A Violet już zakłada kamizelkę ratunkową.
+Dialogue: 0,0:12:57.79,0:13:06.83,E,She looks at you, and she says, oh no. Not you again.
+Dialogue: 0,0:12:57.79,0:13:06.83,P,Patrzy na ciebie i mówi: „O nie. Tylko nie ty”.
