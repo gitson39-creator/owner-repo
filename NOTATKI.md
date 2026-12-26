@@ -1123,3 +1123,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - „upewnij sie ze film jest idealny tak samo glos i dzwiek, bez zadnych wad i niedociagniec bo pierwszy film jest najwazniejszy”.
 - Klucz tylko w scratchpad/.el_key2, nigdy w repo. Film: „Could You Become a God in Ancient Egypt With a Phone?” → projekt `narzedzia/projekty/en1/`.
 - Film 1 INK: obraz, muzyka, efekty, miks i 3 miniatury gotowe; teksty do publikacji w `kanal/film1_egypt/publikacja.md`; plik `egypt_god.mp4` w katalogu głównym. Następne w planie: Titanic, bankier w średniowieczu.
+
+## 26.12 — Film 1 INK GOTOWY: egypt_god.mp4 (8:54, 1080p30, −14,7 LUFS), wysłany w wersji HQ 335 MB (HQ tylko w wysyłce, w repo 95 MB)
