@@ -59,3 +59,6 @@ Tylko historia: bohater cofa się w czasie, zna przyszłość, ma jeden konkretn
 ## Silnik en3 (najnowszy punkt startu)
 `en3/ship.js` (statek, pokłady, kotłownia, radio, mostek, łodzie, licznik) + `film.js`, `film2.js`, `film3.js`. `bash rev.sh <nazwa> <od s> <do s>` = po 2 kadry z każdego ujęcia w kilka sekund; oglądać przed pełnym renderem.
 - Napisy i dymki: x > 450 przy górze kadru (licznik), dymek nie wyżej niż y = 140 przy zbliżeniu kamery.
+- `en3/life.js` (nakładka, wczytywana przed `film_end.js`): kołysanie i powolny ruch kamery, gesty postaci bez podanej pozy, przechodnie na pierwszym planie, mewy, ochrona napisów przed przycięciem i licznikiem. Bez niej film miał 7,7% ruchu, z nią 13,9%. Lista `NOFG` = zbliżenia i sceny ciche bez przechodniów.
+- Noc: tusz na granacie znika, więc linie fal rysować jaśniejsze od tła, nie INK.
+- Ujęcia krótsze niż 0,9 s wypisać przed renderem (skrypt planu ujęć): zwykle to zły punkt zaczepienia słowa.
