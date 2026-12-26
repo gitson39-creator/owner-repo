@@ -1114,3 +1114,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Wynik: `analizy/ends_analiza.md`, nowy sposób `sposoby/ink.md`, silnik `narzedzia/projekty/en0/`, próbka `styl_ink_test.mp4` (15 s).
 - Decyzje: 2D canvas zamiast Blendera; głos z rodziny „Mark” (ElevenLabs); własny niebieski bohater, nie kopia czerwonego.
 - Stary klucz: zostały 284 znaki. Następny krok po nowym kluczu: pierwszy pełny film w sposobie INK.
+
+## 26.12 — użytkownik: „swietnie”, prosi o komplet ustawień kanału INK (nazwa, profilowe, opis, rozgrzewanie, stare konto)
+- Propozycja: kanał **Totally Solid Plan**, `@TotallySolidPlan` (26.12 adres nie istniał, 404), hasło „What could go wrong?”. Grafiki: `kanal/profilowe.png`, `kanal/baner.jpg` (skrypt `narzedzia/projekty/en0/brand.js`).
+- Rekomendacja: nowy kanał, bez rozgrzewania; najpierw weryfikacja telefonu i zaawansowana; publikacja dopiero z 2–3 gotowymi filmami.
