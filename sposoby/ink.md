@@ -34,6 +34,8 @@ Obrót głowy i profil, chód po scenie, więcej typów postaci, bogatszy pierws
 
 ## GĘSTOŚĆ — obowiązkowa od filmu 2 (film 1 odrzucony jako „nudny, nic się nie dzieje”)
 - Cel z `python3 narzedzia/projekty/en2/m.py <film> <nazwa>`: piksele w ruchu ≥ 11,8%, pola w ruchu ≥ 45%, martwe klatki ≤ 5%, linie ≥ 21,5%. Nie oddawać filmu poniżej.
+- Przed pełnym renderem ZAWSZE `python3 pomiar.py od:do` (en5): ta sama miara, 15 s filmu mierzy się w ok. 12 s. W en5 zmierzyłem ruch dopiero po pełnym renderze i trzeba było renderować drugi raz.
+- Długie sceny w jednym miejscu (zasada nadrzędna) robią się martwe, jeśli kamera stoi: `camK` w `en5/stage.js` ma stałe płynięcie (43 px, okres ok. 8 s, zoom ±1,2%), a postacie kołysanie tułowia, głowy i dłoni, mocniejsze przy mówieniu.
 - Tło pełne, 4–12 osób w ujęciu, ktoś przechodzi z przodu, każde zdanie = osobny gag z rekwizytem, ujęcia > 5 s dzielić.
 - Temat: fantazja, którą widz sam miał, z jasną zasadą i licznikiem (nie wykład). Bohater w tarapatach co kilkanaście sekund.
 

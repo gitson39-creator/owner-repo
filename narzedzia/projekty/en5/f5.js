@@ -44,7 +44,7 @@ SC('n1',(u,d,t)=>{const RT=W('n1',"it's")-.15;if(t<RT){const z=T('n1');camK(t,[[
  camK(t,[[T('n1'),900,540,1.0],[ar-.4,1100,440,1.0],[re,800,540,1.12],[n2,1100,580,1.26],[br-.6,1060,540,1.1],[tw-.3,1040,540,1.16],[dn,1130,580,1.3],[fo-.8,1040,540,1.12],[n3,940,560,1.14],[pu-.2,1080,600,1.34],[pc-.6,1000,540,1.12],[n4,1060,580,1.24],[no,980,580,1.34],[ev-.3,1000,540,1.0]]);
  stand61(t);
  // Kroc w okienku
- X.save();X.beginPath();X.rect(1010,560,340,180);X.clip();KR(t,[[T('n1'),{x:1180,y:1010,s:.78,pose:'hips',mouth:'smile',eye:{lx:-.7,lid:.2}}],[n2,{pose:'wave',mouth:'talk'}],[wn,{pose:'hold',mouth:'talk'}],[dn-.2,{pose:'shrug',mouth:'sad',eye:{lx:-.6,lid:.1,ang:1}}],[n3,{pose:'chin',mouth:'flat'}],[pu+.4,{pose:'hold',mouth:'O',eye:{lid:0,lx:-.4,ly:.5}}],[int,{mouth:'smile',eye:{lid:.1,lx:-.7}}],[n4,{pose:'chin',mouth:'talk',eye:{lid:.2,lx:-.7}}],[no+.2,{mouth:'flat',eye:{lid:.5,lx:-.7}}],[ev,{mouth:'laugh',pose:'up'}]]);X.restore();
+ X.save();X.beginPath();X.rect(1010,560,340,180);X.clip();KR(t,[[T('n1'),{x:1170,y:952,s:.62,pose:'hips',mouth:'smile',eye:{lx:-.7,lid:.2}}],[n2,{pose:'wave',mouth:'talk'}],[wn,{pose:'hold',mouth:'talk'}],[dn-.2,{pose:'shrug',mouth:'sad',eye:{lx:-.6,lid:.1,ang:1}}],[n3,{pose:'chin',mouth:'flat'}],[pu+.4,{pose:'hold',mouth:'O',eye:{lid:0,lx:-.4,ly:.5}}],[int,{mouth:'smile',eye:{lid:.1,lx:-.7}}],[n4,{pose:'chin',mouth:'talk',eye:{lid:.2,lx:-.7}}],[no+.2,{mouth:'flat',eye:{lid:.5,lx:-.7}}],[ev,{mouth:'laugh',pose:'up'}]]);X.restore();
  poly(rect(990,736,380,24),{f:'#fffaf0',w:6});burger(1290,734,.6);if(t>pu+.5)cashP(1110,736,.75,7);
  HSG(420,420);
  // auto

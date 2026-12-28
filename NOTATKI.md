@@ -1202,3 +1202,10 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Wzór działa na „ale / więc”: pomysł widza → przeszkoda → decyzja → skutek → następny krok. Film 4 był listą „i potem”.
 - Nowa historia: bar Dottie, stołek obok Earl (sprzedawca papierosów z akcjami Philip Morris za 400 dol.). Ciastka → Radio → bank pada (zero) → Monopoly z Lizzie Magie → Disney → McDonald's → miliard w sierpniu 1987 → krach 19.10.1987 → dolar ze ściany → 2026: rodzina Earla ma miliard.
 - Scenariusz gotowy (EN + PL, ok. 15 min), fakty w `en5/FAKTY.md`. Następny krok: film NIEMY, bez ElevenLabs.
+
+## 28.12 — film 1926, wersja 2 (en5): NIEMA, robiona po „rob”
+- 23 sceny w stałych miejscach (metro, Times Square, bar Dottie w siedmiu epokach, kuchnia, fabryka czekolady, broker, bank, dom Lizzie Magie, dom towarowy, park, hamburgery, metro 2026). Długość 15:06.
+- Bohater na ekranie 98% czasu (pomiar koloru skóry co sekundę, pierwszy render).
+- Pierwszy render odrzuciłem sam: ok. połowa klatek prawie martwa. Po poprawce (żywa kamera i postacie) martwe klatki 1–3%, pola w ruchu 45–54%.
+- Fakty: potwierdzone płaca 1926 (FRED), Ibbotson 330,67; podatek 1936 przeliczony (681 tys.). Bez źródła z sieci: RCA 85 na początku 1928 (Galbraith). Sprawdzić przed głosem.
+- ElevenLabs: 0 znaków. Głos, muzyka i efekty dopiero po akceptacji.
