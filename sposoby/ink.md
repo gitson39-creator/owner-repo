@@ -80,3 +80,6 @@ Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy 
 - Tytuł na tablicy: co najmniej 70 px od góry, bo najazd kamery go ucina.
 - Licznik zajmuje x<560, y<220 przy kwocie miliarda. Cylinder i ręce w górze też tam wchodzą.
 - Pointa z kilkoma postaciami: ten, o kogo chodzi, rysowany na końcu i na środku.
+- `cached(klucz, …)`: klucz musi zawierać KAŻDY parametr, od którego zależy tło (błąd z tablicą na zapleczu: raz była, raz jej nie było). Test: `en4/klucze.js`.
+- Bohater siedzący za stołem: `nolegs:1`, inaczej spod blatu wystaje pasek butów.
+- Klatki z JPG mają matrycę BT.601: przy końcowym kodowaniu przeliczać na BT.709.

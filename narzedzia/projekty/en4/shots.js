@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage();p.on('pageerror',e=>console.error(e.message));await p.goto('file:///home/user/owner-repo/narzedzia/projekty/en4/page.html');console.log(JSON.stringify(await p.evaluate(()=>SH.map(s=>[s[0],s[2].id]))));await b.close()})()
