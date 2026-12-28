@@ -1177,3 +1177,8 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - **DLACZEGO Titanic wyszedł tragicznie (porównanie ze wzorem kadr po kadrze):** (1) wszystko, także tło, miało ten sam czarny kontur → brak głębi, papka; (2) sceny stały: postać + wyskakująca tabliczka zamiast gagu, który się nakręca; (3) sztuczni przechodnie z przodu (`life.js`) podbijali pomiar ruchu, a zasłaniali scenę; (4) wszyscy ludzie to ta sama chuda sylwetka, twarze w poziome paski, oczy jak okulary; (5) postacie zachodziły na bohatera.
 - Pomiar ruchu to NIE miara jakości. Oceniać kadry obok wzoru.
 - Scenariusz en4: bohater pamięta tylko 5 faktów o latach 20. i zapisuje je na ręce. Deszcz rozmazuje listę (RADIO → RODEO, data krachu bez ostatniej cyfry). Dottie (sklep z kapeluszami, zakłady) notuje wszystko, co on mówi, i to jej zeszyt robi miliard. Nic z filmu wzorcowego: bez lodów, krzyżówek, Coca-Coli, Birdseye, Miami, IBM, Apple, sklepikarki, kota, długu 2,35 i żartu z banknotem.
+
+## 28.12 — Film 4 INK, wersja NIEMA: „You Go Back 100 Years With $100. Become a Billionaire.” (13:57, projekt en4)
+- Plik `billionaire_1926_preview.mp4` (HQ tylko w wysyłce): obraz + pasek EN i PL. ElevenLabs: 0 znaków. Czeka na ocenę użytkownika; głos i dźwięk dopiero po akceptacji.
+- Fakty sprawdzone u źródeł: Radio 85→420 w 1928 (Galbraith, The Great Crash), głosy w samolocie (Lindbergh, The Spirit of St. Louis), brak radia, walka Dempsey–Tunney 13:5, finał 1926, Rothstein, krach, Livermore (groźby i ochroniarz), depozyt 10%, płaca ok. 100 dol. miesięcznie.
+- Zmyślone: bohater, Dottie, zeszyt, byk Calvin, zakład 100:1, wielkość zakładów i majątku.

@@ -72,3 +72,11 @@ Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy 
 - Każda scena to gag, który się zmienia: zaczyna się w jednym stanie, kończy w innym. Tabliczka z napisem to nie gag.
 - Zakaz sztucznych przechodniów przed kamerą. Nic nie zachodzi na twarz bohatera.
 - Nie projektować pod wskaźnik ruchu.
+
+## Silnik en4 (najnowszy punkt startu)
+`en4/ink.js` (kreska, tekst) + `art.js`, `hero.js`, `cast.js` (postacie) + `sets*.js` (miejsca) + `core.js` (kamera, licznik, `S_`) → `film1–4.js` → `film_end.js`. Czasy i napisy: `script.py`.
+- Przegląd zawsze w tej kolejności: 2–3 kadry z każdego ujęcia → pierwsza klatka po każdym cięciu → 2 klatki na sekundę z gotowego renderu → test skoków i zastygnięć.
+- Postać za ladą: jej spódnica i nogi muszą być niżej niż blat, inaczej wygląda, jakby stała na ladzie.
+- Tytuł na tablicy: co najmniej 70 px od góry, bo najazd kamery go ucina.
+- Licznik zajmuje x<560, y<220 przy kwocie miliarda. Cylinder i ręce w górze też tam wchodzą.
+- Pointa z kilkoma postaciami: ten, o kogo chodzi, rysowany na końcu i na środku.
