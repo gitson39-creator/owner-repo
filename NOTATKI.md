@@ -1168,3 +1168,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Wcześniej podane i niewybrane: Pompeje, gorączka złota 1848. Krachu 1929 nie proponować (za blisko filmu wzorcowego).
 - Ocena: „hujnia, zrob cos z pieniedzmi”. Trzy powyższe ODRZUCONE. **Tematy INK mają kręcić się wokół PIENIĘDZY** (bohater w przeszłości, zna przyszłość, cel = majątek).
 - Nowe pomysły (fakty sprawdzone na Wikipedii): 1) Niemcy 1923, hiperinflacja, „Everyone Is a Trillionaire” (polecany; wzór: Hugo Stinnes, „Inflation King”), 2) Apple 1976, 10% za 800 dolarów (Ronald Wayne), 3) Mansa Musa 1324, wydać złoto najbogatszego władcy. Czeka na wybór, potem film niemy.
+- Ocena drugiej trójki: ODRZUCONA („ma byc cofniecie sie w czasie i cos z pieniedzmi”). LEKCJA: pomysł ma być prosty i w jednym zdaniu: cofasz się do roku X z rzeczą Y i masz zostać miliarderem. Bez lekcji ekonomii, podawać krótko.
+- Trzecia trójka: 1) 1926 ze 100 dolarami → miliarder (polecany, to pierwotne życzenie użytkownika), 2) 2010 ze 100 dolarami → Bitcoin, 3) 1855 z walizką puszek → aluminium droższe od złota.
