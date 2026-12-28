@@ -87,3 +87,42 @@ Powód: „cały czas na ekranie ziomek jest gdzieś, widz wie gdzie (…) a tut
 - **Za dużo osób na raz** (Dempsey, Tunney, Ruth, Rothstein, Lindbergh, bankier, Livermore, Dottie, prawnuczka) i żadna nie ma stałego miejsca. Dottie bywa w sklepie, na zapleczu, w apartamencie, na giełdzie i w biurze.
 - **Przejścia bez drogi:** cięcie z biura na huśtawkę, z huśtawki na parkiet.
 - Miasto to ciągle ta sama generyczna pierzeja sklepów, bez nazwy i bez znaku rozpoznawczego.
+
+## CZWARTA ANALIZA (28.12.2026): HISTORIA
+Pytanie: dlaczego wzór się rozumie i chce się wiedzieć, co dalej, a film 4 to była lista scen.
+
+### Łańcuch wzoru: każdy krok wynika z poprzedniego
+1. Masz 20 dolarów → ale banknotu jeszcze nie wydrukowano → **więc** musisz zarobić pierwszego dolara.
+2. Upał, umiesz zrobić loda na patyku → sprzedajesz → wszyscy kopiują → **więc** trzeba następnego pomysłu.
+3. Coca-Cola: za duża, wyjdzie 20 mln, brakuje 980 → **więc** połowa tam, połowa w coś małego.
+4. Mrożone ryby od bankruta, ale poznajesz nazwisko z zamrażarki → **więc** dajesz mu 30 tys.
+5. Miami: łatwe pieniądze → chciwość i dług → brak drewna → zero. **Bo** pożyczył.
+6. Miotła. Zostaje tylko to, czego bank nie chciał (ryby) → milion.
+7. Krach: zna rok, nie zna dnia, a już raz się sparzył → **więc** czeka w obligacjach.
+8. 1932: IBM (waga na ladzie). Ale ostatnio „coś, co na pewno kiedyś nastąpi” skończyło się miotłą → **więc** rezygnuje. To jest błąd, na którym stoi cały film.
+9. Supermarkety → grosz z dolara, to nie wystarczy → **więc** ziemia pod przedmieścia, tym razem bez długu.
+10. Apple → pieniędzy za mało, dwaj ludzie w garażu nie wezmą więcej → 700 mln, brakuje 300.
+11. Ta sama waga na ladzie: miliard był pod ręką w 1932. Wystarczyło nic nie robić.
+12. Ostatnie zdanie wraca do banknotu 20 dolarów z pierwszego.
+
+### Z czego to jest zrobione
+- **Widz gra razem z bohaterem.** Każdy krok zaczyna się od pomysłu, który widz sam by miał (Coca-Cola, krach, Apple). Zaraz pada powód, czemu to nie takie proste. Widz myśli „a, no tak” i czeka na następny ruch.
+- **Przeszkoda jest silnikiem.** Nic się nie dzieje „a potem”. Zawsze „ale” albo „więc”.
+- **Kłopot robi bohater, nie pech.** Chciwość w Miami, potem strach przy IBM. Jedna wada przechodzi w drugą.
+- **Rachunek jest uczciwy.** Po każdym etapie wiadomo, ile ma i ile brakuje.
+- **Rozwiązanie widać od początku** i nikt go nie zauważa.
+- **Jeden człowiek pamięta wszystko.** Sklepikarka zadaje proste pytania, które zadałby widz.
+
+### Czemu film 4 tego nie miał
+| | wzór | film 4 |
+|---|---|---|
+| so / but / because na 1000 słów | 31,3 | 16,5 |
+| zdania od „And” | 17 | 53 |
+| co napędza akcję | decyzja bohatera i jej skutek | cudzy wynik: mecz, lot, walka |
+| czy widz ma ten pomysł sam | tak | nie, to ciekawostki sportowe |
+| skąd klęska | własna chciwość | zbieg okoliczności |
+| rozwiązanie | stoi na ladzie od początku | dochodzi na końcu |
+
+### Nowa historia (projekt `narzedzia/projekty/en5`)
+Pełny tekst EN + PL z miejscami: `script.py`. Fakty: `FAKTY.md`. Kontrola: `python3 sprawdz.py`.
+Szkielet mechaniki jest świadomie taki jak we wzorze. Kroki, ludzie, miejsca i zdania są własne.

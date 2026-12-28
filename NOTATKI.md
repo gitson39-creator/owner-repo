@@ -1191,4 +1191,14 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Obejrzane wszystkie 953 kadry wzoru i 837 kadrów en4, policzone tą samą miarą: bohater w konkretnym miejscu 77% kontra 40%, pustka i wstawki 8% kontra 35%, pobyt w miejscu 11,7 s kontra 5,8 s.
 - Główna przyczyna: temat (obstawianie cudzych wydarzeń), nie tylko rysunki. Filmu 4 nie przerabiamy, następny film ma nową fabułę.
 - Zasady z progami: `sposoby/ink.md` (ZASADA NADRZĘDNA). Analiza: `analizy/ends_analiza.md`. Narzędzie: `narzedzia/analiza_wzorca/`.
-- Propozycja następnego filmu (czeka na „rób”, bez głosu): cofasz się o 100 lat i idziesz w ślad za Route 66 na zachód; dom = przydrożny bar i jego właścicielka. Fakty do sprawdzenia w źródłach przed scenariuszem.
+- (Propozycja z Route 66 została odrzucona przez użytkownika, patrz niżej.)
+
+## 28.12 — uwaga użytkownika po trzeciej analizie
+Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak byl tylko kurwa ustal hustorie taka jak we wzorcowym filmie, widze ze dalej nie rozumiesz wiec przeabalizuj jeszcze raz”.
+- Route 66 ODRZUCONE. Zostaje film „cofasz się o 100 lat (1926) ze 100 dolarami, masz zostać miliarderem”. Zmienia się HISTORIA: ma być zbudowana jak we wzorze.
+- Czwarta analiza wzoru ma dotyczyć historii (przyczyna → skutek), nie obrazu.
+
+### Wynik czwartej analizy i NOWA HISTORIA filmu 1926 (projekt en5)
+- Wzór działa na „ale / więc”: pomysł widza → przeszkoda → decyzja → skutek → następny krok. Film 4 był listą „i potem”.
+- Nowa historia: bar Dottie, stołek obok Earl (sprzedawca papierosów z akcjami Philip Morris za 400 dol.). Ciastka → Radio → bank pada (zero) → Monopoly z Lizzie Magie → Disney → McDonald's → miliard w sierpniu 1987 → krach 19.10.1987 → dolar ze ściany → 2026: rodzina Earla ma miliard.
+- Scenariusz gotowy (EN + PL, ok. 15 min), fakty w `en5/FAKTY.md`. Następny krok: film NIEMY, bez ElevenLabs.

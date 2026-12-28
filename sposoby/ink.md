@@ -108,3 +108,11 @@ Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy 
 - bohater w całości w konkretnym miejscu: min. 75% czasu; wstawki i pustka razem: maks. 8%, sama pustka: maks. 1%;
 - średni pobyt: min. 11 s; zmian tła: maks. 7 na minutę; miejsce-dom: min. 18% filmu;
 - TEST NIEMY: dla losowych 20 kadrów bez napisów odpowiedź na „gdzie, kto, co robi” musi być oczywista. Jeden niejasny kadr = poprawka.
+
+**Historia (czwarta analiza, 28.12.2026)**
+- Test spójnika: między każdymi dwiema scenami da się wstawić tylko „ale” albo „więc”. Jeśli pasuje „a potem”, scena wylatuje.
+- Każdy krok: pomysł, który widz sam by miał → powód, czemu to nie takie proste → bohater robi coś rękami → konkretny wynik w dolarach i ile brakuje.
+- Klęska w środku wynika z decyzji bohatera. Lekcja z niej steruje następnymi krokami.
+- Rozwiązanie finału stoi w kadrze od pierwszej wizyty w miejscu-domu i jest wymienione w każdej epoce.
+- Ostatnia scena wraca do przedmiotu lub kłopotu z pierwszej minuty.
+- Progi (`en5/sprawdz.py`): so+but+because min. 28 na 1000 słów, zdań od „And” maks. 20, licznik bez niewyjaśnionych skoków. Zero wspólnych ciągów 6 słów z narracją wzoru.
