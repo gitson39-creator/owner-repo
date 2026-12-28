@@ -1162,3 +1162,7 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 
 ## 26.12 — użytkownik: „zrób miniaturę, tytuł i opis do Titanica” — ZROBIONE
 - `kanal/film3_titanic/`: miniatury A/B/C (główna B „DON'T TURN”), `publikacja.md` (tytuł, opis z rozdziałami i źródłami, komentarz, tagi, ustawienia). Skrypt: `narzedzia/projekty/en3/thumb.js`.
+
+## 28.12 — użytkownik: „daj 3 pomysly na film” (kanał INK)
+- Podane: 1) Sarajewo 1914, powstrzymać I wojnę światową (polecany), 2) tulipomania 1636, zostać najbogatszym i zdążyć przed krachem, 3) wielki pożar Londynu 1666, zatrzymać ogień. Czeka na wybór; potem najpierw film niemy.
+- Wcześniej podane i niewybrane: Pompeje, gorączka złota 1848. Krachu 1929 nie proponować (za blisko filmu wzorcowego).
