@@ -5,7 +5,7 @@ const W=(id,w,n=0)=>T(id,w,n);
 // klucze liczbowe: [[czas,wartość|tablica,trwanie]]
 function kf(t,K){let v=K[0][1];for(let i=1;i<K.length;i++){const[a,b,d=.6]=K[i];if(t<a)break;const k=d<=0?1:eio((t-a)/d);v=Array.isArray(b)?b.map((q,j)=>mix(v[j],q,k)):mix(v,b,k)}return v}
 // kamera: [[czas,x,y,zoom,trwanie]], trwanie 0 = cięcie w tym samym miejscu; lekki oddech
-function camK(t,K){const v=kf(t,K.map(k=>[k[0],[k[1],k[2],k[3]],k[4]??1.1]));cam(v[0]+wob(t,.31,5),v[1]+wob(t,.37,3,1),v[2])}
+function camK(t,K){const v=kf(t,K.map(k=>[k[0],[k[1],k[2],k[3]],k[4]??1.1]));const A=43/v[2];cam(v[0]+wob(t,.82,A)+wob(t,.31,8),v[1]+wob(t,.67,A*.4,1),v[2]*(1.012+wob(t,.53,.012,2)))}
 // aktor: [[czas,{x,y,s,pose,...}]] – własności się kumulują, x = marsz, dłonie płynnie między pozami
 const NUM=['y','s','sit','r','tilt','hx','hy','age'];
 function actS(t,K,H){let o={},x=null,mv=0,dir=0,arr=-9,pv=null,pt=-9;

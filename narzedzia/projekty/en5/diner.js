@@ -38,6 +38,8 @@ function diner(t,yr,o={}){const E=ERA[yr];cached('din'+yr+(o.lamp?1:0),()=>{grad
  // kalendarz z rokiem: zegar całego filmu
  if(o.cal!==0)at(470,330,1,()=>{Rf(-62,-72,136,160,'#2a1838',.2);poly(rect(-68,-80,136,160),{f:'#fffaf0',w:5});poly(rect(-68,-80,136,44),{f:'#c23b33',w:5});txt(o.mon||'',0,-57,30,'#fffaf0');txt(''+(o.yr||yr),0,20,62,'#2a2238')},wob(t,1.1,.012));
  // dolar na ścianie
+ // życie: przechodnie za szybą
+ X.save();X.beginPath();X.rect(-240,30,420,402);X.clip();for(let i=0;i<4;i++){const d=i%2?1:-1,x=-330+fr(rnd(i,yr%50)+t*(.075+.02*rnd(i,8))*d+9)*620;guy(x,520+i*8,.62,t,{id:140+i+yr%40,step:t*6.5+i,flip:d<0,nosh:1,hat:yr>1965?'none':undefined})}X.globalAlpha=.3;Rf(-240,30,420,402,E.out=='snow'?'#e6e8ea':'#fbe9c0');X.restore();
  if(o.dollar)dollarW(662,120,1.15*(o.dollar===true?1:back(cl(o.dollar))));
  if(yr<1950)radioB(1770,452,.85,t,o.radio);
  if(yr==1964||yr==1972||yr==1987||o.tv)tv(1790,470,.62,o.tvf||(()=>{fill(rect(-160,-140,320,280),'#7fa0b0');lines(-150,150,-110,110,16,'#fff',5,.3,Math.floor(t*8))}),{c:'#8a5a34'});
