@@ -1170,3 +1170,10 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Nowe pomysły (fakty sprawdzone na Wikipedii): 1) Niemcy 1923, hiperinflacja, „Everyone Is a Trillionaire” (polecany; wzór: Hugo Stinnes, „Inflation King”), 2) Apple 1976, 10% za 800 dolarów (Ronald Wayne), 3) Mansa Musa 1324, wydać złoto najbogatszego władcy. Czeka na wybór, potem film niemy.
 - Ocena drugiej trójki: ODRZUCONA („ma byc cofniecie sie w czasie i cos z pieniedzmi”). LEKCJA: pomysł ma być prosty i w jednym zdaniu: cofasz się do roku X z rzeczą Y i masz zostać miliarderem. Bez lekcji ekonomii, podawać krótko.
 - Trzecia trójka: 1) 1926 ze 100 dolarami → miliarder (polecany, to pierwotne życzenie użytkownika), 2) 2010 ze 100 dolarami → Bitcoin, 3) 1855 z walizką puszek → aluminium droższe od złota.
+
+## 28.12 — WYBÓR: film 4 INK = „You Go Back 100 Years With $100. Become a Billionaire” (1926) → projekt en4
+- Słowa: „zrob nr 1, ale postaraj sie, nie spiesz sie ma byc bez zadnych bledow bo poprzedni film byl tragiczny”.
+- Czyli Titanic (en3) po obejrzeniu oceniony jako TRAGICZNY. Nie traktować go jako wzoru jakości; najpierw ustalić przyczyny. Najpierw wersja niema.
+- **DLACZEGO Titanic wyszedł tragicznie (porównanie ze wzorem kadr po kadrze):** (1) wszystko, także tło, miało ten sam czarny kontur → brak głębi, papka; (2) sceny stały: postać + wyskakująca tabliczka zamiast gagu, który się nakręca; (3) sztuczni przechodnie z przodu (`life.js`) podbijali pomiar ruchu, a zasłaniali scenę; (4) wszyscy ludzie to ta sama chuda sylwetka, twarze w poziome paski, oczy jak okulary; (5) postacie zachodziły na bohatera.
+- Pomiar ruchu to NIE miara jakości. Oceniać kadry obok wzoru.
+- Scenariusz en4: bohater pamięta tylko 5 faktów o latach 20. i zapisuje je na ręce. Deszcz rozmazuje listę (RADIO → RODEO, data krachu bez ostatniej cyfry). Dottie (sklep z kapeluszami, zakłady) notuje wszystko, co on mówi, i to jej zeszyt robi miliard. Nic z filmu wzorcowego: bez lodów, krzyżówek, Coca-Coli, Birdseye, Miami, IBM, Apple, sklepikarki, kota, długu 2,35 i żartu z banknotem.

@@ -65,3 +65,10 @@ Tylko historia: bohater cofa się w czasie, zna przyszłość, ma jeden konkretn
 
 ## Dźwięk (po akceptacji niemej wersji)
 Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy z głosu) → shots.js + late.js + arkusz ujęć → render → mk_sound.py/dzwiek.sh → mixqa.py + asrmix.py → montaż. Muzyka z epoki filmu, jeden powracający motyw bohatera, cisza przed największym żartem. Wzór: narzedzia/projekty/en3.
+
+## NOWE ZASADY OBRAZU od filmu 4 (Titanic odrzucony jako tragiczny)
+- Tło BEZ czarnego konturu: płaskie plamy, cieniowanie w tym samym kolorze, mgiełka. Tusz tylko na postaciach i rekwizytach w grze.
+- Sylwetki mają się różnić na pierwszy rzut oka (beczka, tyczka, trójkąt, gruszka, dziecko). Kreskowanie z boku, nigdy przez twarz.
+- Każda scena to gag, który się zmienia: zaczyna się w jednym stanie, kończy w innym. Tabliczka z napisem to nie gag.
+- Zakaz sztucznych przechodniów przed kamerą. Nic nie zachodzi na twarz bohatera.
+- Nie projektować pod wskaźnik ruchu.
