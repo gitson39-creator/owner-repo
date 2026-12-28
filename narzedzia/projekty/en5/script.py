@@ -73,7 +73,7 @@ l3|The broker says it's a company that draws a mouse. You say, I know. So you bu
 l4|And then you do the hardest thing you've done so far. Nothing. For thirteen years.|A potem robisz najtrudniejszą rzecz do tej pory. Nic. Przez trzynaście lat.|300000|1942|1.2
 @PARK W KALIFORNII 1955|wchodzi z Dottie i Earlem przez bramę, wyciąga jej obcas z asfaltu, sprzedaje ciastka z walizki
 m1|In July of 1955, Disney opens a park in California, so you take Dottie and Earl. And it's a disaster.|W lipcu 1955 Disney otwiera park w Kalifornii, więc zabierasz Dottie i Earla. I to jest katastrofa.|300000|JULY 1955|.4
-m2|Thousands of people get in with fake tickets. The food runs out. There are hardly any water fountains, because the plumbers were on strike. And Dottie's heel gets stuck in the street.|Tysiące ludzi wchodzą na fałszywe bilety. Kończy się jedzenie. Prawie nie ma kraników z wodą, bo hydraulicy strajkowali. A obcas Dottie więźnie w jezdni.|300000|JULY 17, 1955|.6
+m2|Thousands of people get in with fake tickets. The food runs out. There are hardly any water fountains, because the plumbers were on strike. And Dottie's heel gets stuck in the street.|Tysiące ludzi wchodzi na fałszywe bilety. Kończy się jedzenie. Prawie nie ma kraników z wodą, bo hydraulicy strajkowali. A obcas Dottie więźnie w jezdni.|300000|JULY 17, 1955|.6
 m3|Everybody there thinks this place is going to be closed by Christmas. Except for you. So you open your suitcase, and since you never travel without cookies, you're also the only one selling lunch.|Wszyscy są pewni, że do świąt to miejsce zamkną. Wszyscy oprócz ciebie. Otwierasz więc walizkę, a że nigdy nie podróżujesz bez ciastek, tylko ty sprzedajesz obiad.|300000|JULY 17, 1955|.7
 m4|You were right. So by 1961, let's say your shares are worth six million dollars. Dottie asks if that's a billion. It's a little more than half of one percent.|Miałeś rację. Przyjmijmy więc, że do 1961 twoje akcje są warte sześć milionów. Dottie pyta, czy to już miliard. To trochę ponad pół procenta.|300000-6000000|1961|.7
 @BUDKA Z HAMBURGERAMI, ILLINOIS 1961|podjeżdża autem, staje w kolejce, wykłada pieniądze w okienku, przewraca kotlety
@@ -109,7 +109,7 @@ r3|This part is real. The best stock in America over almost a hundred years wasn
 r4|If you bought four hundred dollars of it at the end of 1925, and you put every dividend back in, then by the end of 2023, before taxes, it was worth more than one billion dollars.|Gdybyś kupił ją za czterysta dolarów pod koniec 1925 i dokładał każdą dywidendę, to pod koniec 2023, przed podatkami, byłaby warta ponad miliard dolarów.|1|2026|2.0
 r5|You baked, you beat the crash, you built five thousand board games by hand. Earl sat next to you and ate eleven cookies.|Piekłeś, przechytrzyłeś krach, zrobiłeś ręcznie pięć tysięcy gier. Earl siedział obok i zjadł jedenaście ciastek.|1|2026|1.0
 r6|He even told you about it on the very first day. But you knew that cigarettes were a terrible idea, so you never asked about the stock.|Powiedział ci o tym nawet pierwszego dnia. Ale ty wiedziałeś, że papierosy to okropny pomysł, więc nigdy nie zapytałeś o akcje.|1|2026|.8
-r7|So a hundred years really is enough time to turn a few hundred dollars into a billion. But only barely. It takes about ninety-eight of them, so you don't get to be there. Neither did Earl.|Sto lat naprawdę wystarczy więc, żeby z kilkuset dolarów zrobić miliard. Ale ledwo. Trwa to jakieś dziewięćdziesiąt osiem z nich, więc cię przy tym nie będzie. Earla też nie było.|1|2026|1.2
+r7|So a hundred years really is enough time to turn a few hundred dollars into a billion. But only barely. It takes about ninety-eight of them, so you don't get to be there. Neither did Earl.|Sto lat naprawdę wystarczy więc, żeby z kilkuset dolarów zrobić miliard. Ale ledwo. Zajmuje to jakieś dziewięćdziesiąt osiem z nich, więc cię przy tym nie będzie. Earla też nie było.|1|2026|1.2
 r8|But Dottie lived to be a hundred and one. Because in 1926, somebody told her to put out a cigarette.|Ale Dottie dożyła stu jeden lat. Bo w 1926 ktoś kazał jej zgasić papierosa.|1|2026|2.0
 r9|So you sit down on your old stool, you order a coffee, and you put Dottie's dollar on the counter.|Siadasz więc na swoim starym stołku, zamawiasz kawę i kładziesz na ladzie dolara Dottie.|1|2026|1.0
 r10|The kid looks at it, and he's really sorry. It's six dollars and fifty cents.|Chłopak patrzy i bardzo mu przykro. Kosztuje sześć pięćdziesiąt.|1|2026|1.2
@@ -135,7 +135,15 @@ if __name__=='__main__':
         k=min((abs(m.start()-len(s)/2),m.start()) for m in re.finditer(' ',s))[1];return s[:k]+'\\N'+s[k+1:]
     with open('pod.ass','w') as f:
         f.write('[Script Info]\nPlayResX: 1920\nPlayResY: 1280\nScaledBorderAndShadow: yes\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: E,DejaVu Sans,37,&H00FFFFFF,&H00000000,&H00000000,1,1,0,0,8,40,40,1092\nStyle: P,DejaVu Sans,31,&H0066D0FF,&H00000000,&H00000000,0,1,0,0,2,40,40,12\n[Events]\nFormat: Layer,Start,End,Style,Text\n')
+        # długie kwestie dzielimy między zdaniami, żeby EN i PL miały najwyżej po 2 linie (pasek ma 200 px)
+        from itertools import combinations
+        sp=lambda s:re.split(r'(?<=[.?!])\s+(?=[A-ZŻŹĆŚŁÓ„"0-9])',s);ev=0
         for k,l in enumerate(L):
             e=L[k+1]['a']-.05 if k+1<len(L) else t
-            f.write(f"Dialogue: 0,{ts(l['a'])},{ts(e)},E,{wrap(l['en'],82)}\nDialogue: 0,{ts(l['a'])},{ts(e)},P,{wrap(l['pl'],100)}\n")
+            E,P=sp(l['en']),sp(l['pl']);C=[(l['en'],l['pl'],0)];n=2
+            while max(max(len(c[0]),len(c[1])*.9) for c in C)>150 and n<=len(E)==len(P):
+                C=min(([(' '.join(E[i:j]),' '.join(P[i:j]),len(' '.join(E[:i]).split())) for i,j in zip((0,)+q,q+(len(E),))] for q in combinations(range(1,len(E)),n-1)),key=lambda c:max(len(x[0])+len(x[1]) for x in c));n+=1
+            for q,(en,pl,i) in enumerate(C):
+                a=l['a'] if q==0 else l['w'][i][1]-.05;b=l['w'][C[q+1][2]][1]-.1 if q+1<len(C) else e;ev+=1
+                f.write(f"Dialogue: 0,{ts(a)},{ts(b)},E,{wrap(en,82)}\nDialogue: 0,{ts(a)},{ts(b)},P,{wrap(pl,100)}\n")
     print(len(L),'linii',sum(len(l['en'].split()) for l in L),'słów',J['dur'],'s',J['dur']/60)

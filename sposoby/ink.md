@@ -120,3 +120,4 @@ Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy 
 - Progi (`en5/sprawdz.py`): so+but+because min. 28 na 1000 słów, zdań od „And” maks. 20, licznik bez niewyjaśnionych skoków. Zero wspólnych ciągów 6 słów z narracją wzoru.
 - Pasek z napisami jest POD obrazem: `pad=1920:1280:0:0`. W en5 dałem `0:200` i pasek trafił na górę, a napisy na obraz. Po KAŻDYM kodowaniu obejrzeć klatki z gotowego mp4, nie tylko z odcinków.
 - Zasypianie i przejścia w czerń: czerń najwyżej 0,3 s (w en5 było 1,5 s już w 3. sekundzie filmu).
+- Pasek mieści najwyżej 2 linie EN + 2 linie PL. Długie kwestie `script.py` dzieli między zdaniami; przed kodowaniem `python3 napisy.py` (8 s) sprawdza, czy nic nie wchodzi na obraz i czy języki się nie stykają. W en5 4-liniowe kwestie wypchnęły polski napis na obraz.
