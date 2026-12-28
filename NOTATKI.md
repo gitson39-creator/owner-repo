@@ -1182,3 +1182,13 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 - Plik `billionaire_1926_preview.mp4` (HQ tylko w wysyłce): obraz + pasek EN i PL. ElevenLabs: 0 znaków. Czeka na ocenę użytkownika; głos i dźwięk dopiero po akceptacji.
 - Fakty sprawdzone u źródeł: Radio 85→420 w 1928 (Galbraith, The Great Crash), głosy w samolocie (Lindbergh, The Spirit of St. Louis), brak radia, walka Dempsey–Tunney 13:5, finał 1926, Rothstein, krach, Livermore (groźby i ochroniarz), depozyt 10%, płaca ok. 100 dol. miesięcznie.
 - Zmyślone: bohater, Dottie, zeszyt, byk Calvin, zakład 100:1, wielkość zakładów i majątku.
+
+## 28.12 — OCENA filmu 4 INK (1926, wersja niema): ODRZUCONY
+- Słowa: „caly czas na ekranie ziomek jest gdzies, widz wie gdzie, wie co sie dzieje na ekranie i sie utozsamia z np. kasjerka ze sklepu, wie ze jest w miami jak jest w miami (…) a tutaj sa jakies losowe sceny i losowe pierdolenie nie wiadomo gdzie jestes kim jestes i co sie dzieje”.
+- Polecenie: OD NOWA przeanalizować film wzorcowy (ends, EsX3aJU-5hg), pod kątem miejsca, ciągłości i zrozumiałości akcji.
+
+### Wynik trzeciej analizy wzoru (28.12)
+- Obejrzane wszystkie 953 kadry wzoru i 837 kadrów en4, policzone tą samą miarą: bohater w konkretnym miejscu 77% kontra 40%, pustka i wstawki 8% kontra 35%, pobyt w miejscu 11,7 s kontra 5,8 s.
+- Główna przyczyna: temat (obstawianie cudzych wydarzeń), nie tylko rysunki. Filmu 4 nie przerabiamy, następny film ma nową fabułę.
+- Zasady z progami: `sposoby/ink.md` (ZASADA NADRZĘDNA). Analiza: `analizy/ends_analiza.md`. Narzędzie: `narzedzia/analiza_wzorca/`.
+- Propozycja następnego filmu (czeka na „rób”, bez głosu): cofasz się o 100 lat i idziesz w ślad za Route 66 na zachód; dom = przydrożny bar i jego właścicielka. Fakty do sprawdzenia w źródłach przed scenariuszem.

@@ -83,3 +83,28 @@ Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy 
 - `cached(klucz, …)`: klucz musi zawierać KAŻDY parametr, od którego zależy tło (błąd z tablicą na zapleczu: raz była, raz jej nie było). Test: `en4/klucze.js`.
 - Bohater siedzący za stołem: `nolegs:1`, inaczej spod blatu wystaje pasek butów.
 - Klatki z JPG mają matrycę BT.601: przy końcowym kodowaniu przeliczać na BT.709.
+
+
+## ZASADA NADRZĘDNA od 28.12.2026: WIDZ ZAWSZE WIE, GDZIE JEST BOHATER, KTO TO JEST I CO ROBI
+(film 4 odrzucony za „losowe sceny”; pełna analiza: `analizy/ends_analiza.md`, trzecia analiza. Ta sekcja wygrywa z każdą wcześniejszą zasadą tego pliku.)
+
+**Temat**
+- Bohater sam zarabia rękami: buduje, sprzedaje, wozi, kupuje. ZAKAZ fabuły, w której tylko obstawia lub ogląda cudze wydarzenia.
+- 6–8 dużych miejsc na film. Jeden pomysł na pieniądze = jedno miejsce = jedna osoba. Miejsca, które widz rozpozna bez podpisu.
+
+**Miejsce**
+- Najpierw tabela miejsc, potem scenariusz, na końcu ujęcia. Każde ujęcie ma wpisane: miejsce, kto w kadrze, co bohater robi ciałem.
+- Wejście do nowego miejsca: lektor nazywa je w pierwszym zdaniu + szeroki kadr z bohaterem + napis w świecie + 2–3 znaki rozpoznawcze.
+- Bohater przemieszcza się na ekranie (idzie, jedzie, leci) i niesie rekwizyt z poprzedniego miejsca. Żadnych skoków bez drogi.
+- W miejscu zostajemy 20–45 s i dzieje się w nim 5–8 rzeczy po kolei. Zmienia się sytuacja, kadr i stan miejsca, a nie tło.
+- Każde miejsce ma własną paletę i układ. ZAKAZ generycznej pierzei jako tła do wszystkiego.
+- ZAKAZ promieni, pustej panoramy, wykresu w próżni i ręki na tle. Metafora musi być miejscem (podłoga, ściany, drzwi, bohater w środku) i ma wracać.
+
+**Ludzie**
+- Jedno miejsce-dom z jedną osobą, ok. 20% filmu, minimum 8 powrotów, zawsze ten sam kadr i te same rekwizyty. Osoba wchodzi przed 1:30 przez zdarzenie, chce jednej prostej rzeczy, reaguje na każdą wygraną i klęskę, starzeje się z bohaterem.
+- Najwyżej 4 inne ważne postacie, każda na stałe w swoim miejscu.
+
+**Progi (sprawdza `python3 narzedzia/analiza_wzorca/licz.py`, przed renderem i po nim)**
+- bohater w całości w konkretnym miejscu: min. 75% czasu; wstawki i pustka razem: maks. 8%, sama pustka: maks. 1%;
+- średni pobyt: min. 11 s; zmian tła: maks. 7 na minutę; miejsce-dom: min. 18% filmu;
+- TEST NIEMY: dla losowych 20 kadrów bez napisów odpowiedź na „gdzie, kto, co robi” musi być oczywista. Jeden niejasny kadr = poprawka.

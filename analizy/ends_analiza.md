@@ -47,3 +47,43 @@ Pomiar (`narzedzia/projekty/en2/m.py`, 10 kl./s, ekran podzielony na 144 pola): 
 - W jednym ujęciu łańcuch 4–6 drobnych zdarzeń na 6 s.
 - Oczy i głowy ruszają się cały czas; rekwizyty wracają i się zbierają; liczby są przedmiotami w świecie filmu.
 - Wolny dryf kamery + nagłe odjazdy odsłaniające żart; w tle kurz, ptaki, chmury. Kryzys = szary świat, bohater dalej kolorowy.
+
+## TRZECIA ANALIZA (28.12.2026, po odrzuceniu filmu 4): GDZIE JESTEM, KIM JESTEM, CO SIĘ DZIEJE
+Powód: „cały czas na ekranie ziomek jest gdzieś, widz wie gdzie (…) a tutaj są jakieś losowe sceny”. Podstawa: 953 kadry wzoru (1 kl./s) i 837 kadrów en4 obejrzane po kolei, każda sekunda ręcznie przypisana do miejsca (`narzedzia/analiza_wzorca/`, liczy `licz.py`; dokładność ok. 1 s na cięcie). Filmu nie dało się pobrać ponownie (YouTube blokuje serwer), użyto kadrów i transkrypcji z pierwszego pobrania.
+
+| Miara | Wzór | en4 |
+|---|---|---|
+| Bohater (cała postać) w konkretnym miejscu | 76,8% | 40,4% |
+| Wstawki i pustka razem (blat, kartka, promienie, wykres) | 8,2% | 34,6% |
+| w tym czysta pustka (promienie, wykres, ręka na tle) | 0,5% | 23,7% |
+| Bohatera nie ma w kadrze | 18,7% | 38,4% |
+| Średni pobyt w jednym miejscu | 11,7 s | 5,8 s |
+| Pobyty co najmniej 10 s | 40 z 80 | 16 z 105 |
+| Zmian tła na minutę | 6,5 | 13,1 |
+| Miejsce-dom | sklep 213 s, 11 wizyt | sklep z kapeluszami 74 s, 12 wizyt |
+
+### Jak wzór mówi GDZIE
+1. **Wejście do miejsca zawsze w 3 krokach:** lektor nazywa miejsce („small grocery store”, „beach at Coney Island”, „near the fish market”, „Miami Beach is still just sand”, „On Long Island”, „fly to California”), w kadrze jest napis należący do świata (GROCERIES, FISH MARKET, tablica MIAMI BEACH 1925, ogon samolotu 1976), a miejsce ma 2–3 znaki rozpoznawcze (diabelski młyn i molo; palmy, turkus i krab; maszty i most; półki, lada, waga, kot).
+2. **Bohater przechodzi z miejsca do miejsca na oczach widza.** Miami (5:38): stoi w śniegu w Nowym Jorku w płaszczu i z walizką „N.Y.”, zima odsuwa się jak kurtyna, płaszcz odlatuje, zostaje plaża, ta sama walizka, tablica MIAMI BEACH 1925. Powrót (7:34): ta sama walizka stoi w sklepie, w środku piasek, krab i tabliczka SOLD, nad głową chmurka. Gazeta z plaży spada mu na twarz i zdejmuje ją już w swoim pokoju. Do Kalifornii leci samolotem widocznym w kadrze.
+3. **Zostaje tam na cały pomysł.** Plaża 32 s, port 49 s (razem ze wspomnieniem z Arktyki i wizją mrożonek), pole ziemniaków 41 s, sklep po Miami 36 s. W jednym miejscu dzieje się 5–8 rzeczy po kolei; zmienia się sytuacja, nie tło.
+4. **Pole ziemniaków się zmienia, ale to dalej to samo pole:** pole → market → domy → bank, fryzjer, buty → słoik z czynszem. Widz widzi skutek decyzji w miejscu, które zna.
+5. **Inna paleta na miejsce i czas:** sklep zawsze brąz i zieleń, Miami turkus i róż, Kryzys szary, lata 70. pomarańczowe.
+
+### Jak wzór mówi KTO
+6. **Jedna osoba = jedno miejsce = jedna rola:** sklepikarka (sklep), Birdseye (port), bankier w cylindrze (bank), fryzjer, dwóch Steve'ów (garaż). Nowa osoba wchodzi, robiąc coś w swoim miejscu.
+7. **Sklepikarka to drugi bohater.** Wchodzi w 1:24 przez wypadek (rozsypana kawa), chce czegoś prostego (2,35 dolara), ma jeden charakter (sucha, nic jej nie rusza), ZAWSZE stoi za tą samą ladą z tym samym kotem, wagą i kartką „YOU OWE ME $2.35”. Wraca po każdym sukcesie i każdej klęsce, starzeje się razem z bohaterem (na końcu ma 90 lat). Widz mierzy nią całą historię. Ona też wychodzi do świata bohatera (kasa w markecie, płot przy polu).
+8. **Relacja jest zwyczajna i znajoma:** dług w sklepie, prośba o pracę, miotła bez „a nie mówiłam”. Każdy to zna, stąd utożsamienie.
+
+### Jak wzór mówi CO SIĘ DZIEJE
+9. **Bohater WYKONUJE czynność ze zdania.** „You walk into a grocery store” = wchodzi. „You knock over a sack of coffee” = przewraca. Sprzedaje lody, drukuje, wbija tabliczki SOLD, zamiata, przecina wstęgi. Czasowniki narracji to ruchy ciała.
+10. **Pieniądze widać jako rzecz w miejscu:** kolejka po lody, pociąg pełen ludzi z książką, 800 tabliczek na plaży, 30 świecących marketów.
+11. **Nawet metafora jest miejscem.** Giełda = wesołe miasteczko z kolejką i budką BET AGAINST IT, czekanie na komputery = poczekalnia z numerkiem, brakujące pieniądze = mur, przy którym bohater stoi. Jest podłoga, tło, drzwi i bohater w środku. Poczekalnia, mur i sklep z firmami wracają, więc widz je już zna.
+12. **Wstawka jest wyjątkiem i leży na znanym blacie** (rachunek na ladzie, monety na stole, mapa działek). Zaraz potem wracamy do tej samej osoby w tym samym miejscu.
+
+### Co zepsuło en4 (przyczyny, nie objawy)
+- **Temat.** Bohater obstawia cudze wydarzenia, więc jest widzem. Boks, baseball, lot Lindbergha i Livermore to historie innych ludzi; na ekranie są Dempsey, Ruth i pilot, a nie on. Samo przerysowanie obrazków tego nie naprawi.
+- **Ręka z listą na tle promieni** wraca kilkanaście razy: nie ma miejsca, nie ma postaci.
+- **Zmiana tła co 4–5 s**, bo każde zdanie dostało własny obrazek. To pokaz slajdów, nie historia.
+- **Za dużo osób na raz** (Dempsey, Tunney, Ruth, Rothstein, Lindbergh, bankier, Livermore, Dottie, prawnuczka) i żadna nie ma stałego miejsca. Dottie bywa w sklepie, na zapleczu, w apartamencie, na giełdzie i w biurze.
+- **Przejścia bez drogi:** cięcie z biura na huśtawkę, z huśtawki na parkiet.
+- Miasto to ciągle ta sama generyczna pierzeja sklepów, bez nazwy i bez znaku rozpoznawczego.
