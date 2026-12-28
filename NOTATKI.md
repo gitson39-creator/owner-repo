@@ -1210,3 +1210,6 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Fakty: potwierdzone płaca 1926 (FRED), Ibbotson 330,67; podatek 1936 przeliczony (681 tys.). Bez źródła z sieci: RCA 85 na początku 1928 (Galbraith). Sprawdzić przed głosem.
 - ElevenLabs: 0 znaków. Głos, muzyka i efekty dopiero po akceptacji.
 - Drugi render: znalazłem i poprawiłem pasek na złej stronie, 1,5 s czerni przy zasypianiu (dodane „Zzz”) i tabliczkę wchodzącą pod licznik pieniędzy. Zmienione minuty: 0, 11, 13.
+- GOTOWE i wysłane: `billionaire_1926_v2_preview.mp4` (kopia w repo, 96 MB), HQ 374 MB wysłane w czacie. 15:06, 27 194 klatki, bez dźwięku.
+- Pomiary końcowe: bohater na ekranie 99,1% czasu, prawie nieruchome klatki 0–2% na minutę, pola w ruchu 49–72%, piksele w ruchu 10,4–16,1%, gęstość linii 14,5–27% (cel 21,5% nieosiągnięty w większości minut), najdłuższa czerń 0,23 s.
+- Czekam na ocenę użytkownika. Dopiero po akceptacji: sprawdzić RCA 85 (początek 1928), potem głos, muzyka i efekty.
