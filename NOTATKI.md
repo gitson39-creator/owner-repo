@@ -1166,3 +1166,5 @@ Te same zasady co lista 6: zwrot, fortel albo przypadek, kolorowy świat, bez na
 ## 28.12 — użytkownik: „daj 3 pomysly na film” (kanał INK)
 - Podane: 1) Sarajewo 1914, powstrzymać I wojnę światową (polecany), 2) tulipomania 1636, zostać najbogatszym i zdążyć przed krachem, 3) wielki pożar Londynu 1666, zatrzymać ogień. Czeka na wybór; potem najpierw film niemy.
 - Wcześniej podane i niewybrane: Pompeje, gorączka złota 1848. Krachu 1929 nie proponować (za blisko filmu wzorcowego).
+- Ocena: „hujnia, zrob cos z pieniedzmi”. Trzy powyższe ODRZUCONE. **Tematy INK mają kręcić się wokół PIENIĘDZY** (bohater w przeszłości, zna przyszłość, cel = majątek).
+- Nowe pomysły (fakty sprawdzone na Wikipedii): 1) Niemcy 1923, hiperinflacja, „Everyone Is a Trillionaire” (polecany; wzór: Hugo Stinnes, „Inflation King”), 2) Apple 1976, 10% za 800 dolarów (Ronald Wayne), 3) Mansa Musa 1324, wydać złoto najbogatszego władcy. Czeka na wybór, potem film niemy.
