@@ -1209,3 +1209,4 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Pierwszy render odrzuciłem sam: ok. połowa klatek prawie martwa. Po poprawce (żywa kamera i postacie) martwe klatki 1–3%, pola w ruchu 45–54%.
 - Fakty: potwierdzone płaca 1926 (FRED), Ibbotson 330,67; podatek 1936 przeliczony (681 tys.). Bez źródła z sieci: RCA 85 na początku 1928 (Galbraith). Sprawdzić przed głosem.
 - ElevenLabs: 0 znaków. Głos, muzyka i efekty dopiero po akceptacji.
+- Drugi render: znalazłem i poprawiłem pasek na złej stronie, 1,5 s czerni przy zasypianiu (dodane „Zzz”) i tabliczkę wchodzącą pod licznik pieniędzy. Zmienione minuty: 0, 11, 13.

@@ -28,11 +28,12 @@ SC('p4',(u,d,t)=>{const ca=W('p4','cake'),wk=W('p4','walk'),lk=W('p4','looking')
  if(on(t,dy-.5,p8))sayB(700,320,340,110,()=>txt('ABOUT A DAY.',0,3,54,'#2a2238'),{u:t-dy+.5,tx:-40});
  if(on(t,sm-.3,p10-.2))sayB(1390,300,360,130,()=>txt('$7,000,000',0,4,70,'#2f7a46'),{u:t-sm+.3,tx:-70})});
 // ===== 21. METRO 1987 → 2026 =====
-SC('q1',(u,d,t)=>{const si=W('q1','sit'),cl_=W('q1','close'),wa=W('q1','wake'),q2=T('q2'),on1=W('q2','one'),now=t>(cl_+wa)/2+.35;const dk=t<wa?P(t,cl_+.3,.7):1-P(t,wa,.35);
+SC('q1',(u,d,t)=>{const si=W('q1','sit'),cl_=W('q1','close'),wa=W('q1','wake'),q2=T('q2'),on1=W('q2','one'),now=t>wa-.1;const dk=t<wa-.1?P(t,wa-.6,.4):1-P(t,wa,.3);
  camK(t,[[T('q1'),960,520,1.0],[cl_-.2,960,500,1.2],[wa,960,500,1.3,0],[wa+1,960,520,1.04,1.3],[q2+1.4,1000,470,1.36]]);metro(t,{now:true,sp:1.1});
  if(now)busy(t,true);else[[21,250],[34,520],[47,1400],[58,1670]].forEach(([i,x],k)=>guy(x,770,.9,t,{id:i,fem:k%2==1,b:k%2?'dame':['norm','barrel'][k>>1],sit:1,nosh:1,flip:k>1,hat:'none',pose:'hold',eye:{lid:.4,lx:.5},prop:e=>k%2?0:paperH([e[0]-10,e[1]+10],.62)}));
  HA(t,now?[[T('q1'),{x:960,y:770,s:.98,sit:1,nosh:1,age:0,pose:'belly',mouth:'o',eye:EY.sleep,tilt:.2}],[wa+.1,{pose:'hold',tilt:0,eye:EB('wow',t),mouth:'o'}],[wa+1.1,{pose:'up',mouth:'laugh',eye:EB('happy',t)}],[q2,{pose:'chin',mouth:'flat',eye:EB('side',t)}],[W('q2','pocket')-.5,{pose:'hold',eye:EB('down',t),mouth:'flat'}],[on1-.3,{pose:'give',hf:[130,-430],prop:billP('$1',150),mouth:'smirk',eye:EB('side',t)}]]:
   [[T('q1'),{x:1700,y:900,s:.98,age:4,bowt:1,pose:null,mouth:'smirk',eye:EB('happy',t)}],[T('q1')+.1,{x:960,v:420}],[si,{y:770,sit:1,nosh:1,pose:'hold',prop:billP('$1',120)}],[cl_,{eye:EY.sleep,tilt:.2,mouth:'o'}]]);
+ if(!now)for(let i=0;i<3;i++){const k=(t-(cl_+.1))/1.1-i*.28;if(k>0&&k<1)txt('Z',1115+i*34+k*30,450-k*150-i*20,54+k*50,'#fffaf0',{ol:'#2a2238',ow:12})}
  if(dk>0)Rf(-490,-410,2900,1900,'#0c0a18',dk)});
 // ===== 22. DOTTIE'S 2026 =====
 const KID=(x,y,s,t,o={})=>guy(x,y,s,t,{id:470,fem:false,b:'norm',sk:SKN[1],coat:'#5f6a7a',head:'long',nose:'hook',must:0,hair:'#7a3f22',notie:1,nocol:1,...EHAT,mouth:'smile',pose:'hips',eye:{lid:.2,lx:-.5},nolegs:1,nosh:1,front:(top,b,hip,hem)=>poly([[-44,top+58],[44,top+58],[54,hip+40],[-54,hip+40]],{f:'#2f7f86',w:4.5,s:3}),...o});
