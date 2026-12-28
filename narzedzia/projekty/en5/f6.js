@@ -1,7 +1,7 @@
 // ===== 19. BAR Z HAMBURGERAMI, sierpień 1987 =====
 SC('p1',(u,d,t)=>{const ea=W('p1','eating'),ca=W('p1','call'),mo=W('p1','most'),mu=W('p1','mouse'),bi=W('p1','billion'),p2=T('p2'),yr=W('p2','sixtyone'),wi=W('p2','window'),dl=W('p2','dollar'),go=W('p2','go'),p3=T('p3'),oc=W('p3','october'),de=W('p3','decide'),pr=W('p3','present');NWT.p1=[mo,bi+.4];
  camK(t,[[T('p1'),960,540,1.0],[ea,860,560,1.2],[ca,1480,520,1.16],[mo,1420,500,1.1],[bi-.3,1400,500,1.16],[p2,1000,540,1.06],[wi-.3,960,340,1.3],[dl-.5,925,340,1.9],[go,900,480,1.12],[p3,860,520,1.18],[pr-.4,840,540,1.26]]);
- joint(t);dollarW(1035,322,.62);DO(840,560,.42,t,{age:4,nolegs:1,nosh:1,pose:'hips',eye:{lid:.4}});X.save();X.beginPath();X.rect(690,430,470,24);X.clip();Rf(690,430,470,24,'#8c3f3a');X.restore();
+ joint(t);dollarW(1035,322,.62);clipTo(rect(690,262,470,150),()=>DO(840,560,.42,t,{age:4,nolegs:1,nosh:1,pose:'hips',eye:{lid:.4}}));
  const ph=on(t,ca-.6,p2+.3);payph(1700,400,ph);
  [[330,1],[1330,3]].forEach(([x,i],k)=>{});GA_(440,140,940,.9,t,{fem:true,b:'dame',hat:'none',coat:'#c77ab0',sit:.6,nosh:0,pose:'hold',prop:e=>burger(e[0]-4,e[1]-14,.6)});
  const seat=t<ca-.6||t>p2+1;chair(720,985,1.05,'#c8372f');
