@@ -1260,3 +1260,9 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Uwaga techniczna: 2 z 90 samochodów mają celowo skalę 0 (ukryte), dlatego po eksporcie trzeba je usunąć (`fixglb.py`); to nie jest błąd strony.
 - WYNIK PRÓBY: `spacer3d/{kuchnia,salon,lazienka}_przed_po.jpg` (1600×900, ok. 5 min na kadr na 4 rdzeniach). Dodane przeze mnie: lampy sufitowe w holu, korytarzach i łazience. Do poprawy: widok za oknem, powtarzalne słoje na szafie, fugi trawertynu w łazience zniknęły w renderze.
 - Lekcja: zrzuty „przed” trzymać pod inną nazwą niż rendery i robić po wczytaniu wszystkich mebli (186 siatek), w `?q=2`.
+
+### 29.12 — „rob” + nowa prośba o Widok 3D i okolicę (w trakcie)
+- Użytkownik: **„rob”** (działająca wersja testowa pod osobnym adresem, obecna strona nietknięta) oraz **„popraw tez zeby widok 3d byl fotorealistyczny, na okolo teren najlepiej tez nie taki robloxowy”**.
+- Plan: światło odbite i nieba liczone w Blenderze (Cycles) i zapisane w teksturach, słońce na żywo (ostre cienie); osobna mapa dla mieszkania urządzonego i dla stanu deweloperskiego.
+- Okolica: drzewa z prawdziwych skanów (Poly Haven, CC0) w 64 kierunkach, teren i dachy z renderu z góry (z cieniami drzew), elewacje z renderu okien i balkonów, prawdziwe niebo HDRI, mgiełka w oddali. Układ okolicy zostaje umowny, bo adresu budynku nie da się pewnie ustalić.
+- Publikacja: prywatna strona testowa, link dla użytkownika, zrzuty ekranu w repo.
