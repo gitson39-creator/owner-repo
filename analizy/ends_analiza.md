@@ -126,3 +126,34 @@ Pytanie: dlaczego wzór się rozumie i chce się wiedzieć, co dalej, a film 4 t
 ### Nowa historia (projekt `narzedzia/projekty/en5`)
 Pełny tekst EN + PL z miejscami: `script.py`. Fakty: `FAKTY.md`. Kontrola: `python3 sprawdz.py`.
 Szkielet mechaniki jest świadomie taki jak we wzorze. Kroki, ludzie, miejsca i zdania są własne.
+
+
+## PIĄTA ANALIZA (29.12.2026): JAK JEST OPOWIEDZIANA HISTORIA, wszystkie 3 filmy
+Szczegóły: `ends_film1_rozbior.md`, `ends_film2_rozbior.md`, `ends_film3_rozbior.md`. Filmu 3 nie oglądałem, serwer nie może go pobrać (opis, rozdziały, kadry, źródła).
+
+### Wspólne prawo trzech filmów
+**Sukces jest przyczyną klęski.** Miami: miałeś rację i dlatego przegrałeś. Bufet: „bycie popularnym to najgorsze, co może cię spotkać”. Praca: awans i sława ujawniają oszusta (wniosek, filmu 3 nie widziałem). Film to jedna myśl, sprawdzana na coraz większą skalę.
+
+### Cztery haki otwarte naraz
+1. Pytanie z tytułu (odpowiedź dopiero w ok. 90%).
+2. Liczba do pobicia (miliard, 9 dolarów, ile dni).
+3. Najbliższy mały kłopot, zamykany co 20–60 s.
+4. Rzecz w kadrze, której nikt nie komentuje (waga, kartka, chłopiec), wypłacana na końcu.
+
+### Budowa kroku
+Pomysł, który WIDZ już ma → jeden konkretny powód, czemu nie → bohater poprawia pomysł → działa ZA DOBRZE → to rodzi następny kłopot.
+
+### Punkty na osi
+cel ≤ 15 s · pierwszy cios 17–22 s · zegar ok. 33 s · pytanie wprost 38 s · fałszywe zwycięstwo ok. 26% · odwrócenie ról ok. 58% · odkrycie 82–90% · odpowiedź „tak” z przepisem · ostatnie zdanie = przedmiot z pierwszej minuty.
+
+### Pomiary
+| | wzór | bufet | en5 |
+|---|---|---|---|
+| zmiany kadru na minutę | 20,7 | 19,9 | 7,5 |
+| w pierwszej minucie | 36 | 25 | 5 |
+| mediana ujęcia | 2,2 s | 2,2 s | 5,0 s |
+| słów w zdaniu | 14,8 | 13,1 | 10,7 |
+| zdania do 5 słów | 6% | 11% | 22% |
+| odwrócenia losu na minutę | 1,8 | 0,9 | 1,6 |
+- Liczba zwrotów nas NIE różni. Różni: kto wymyślił pomysł, jedna myśl przez cały film i tempo kadru.
+- KOREKTA poprzednich wniosków: „zmiana tła co 4–5 s to pokaz slajdów” było prawdą o MIEJSCU, ale wyciągnąłem z tego za długie ujęcia. Miejsce ma być stałe, kadr ma się zmieniać co 2–3 s.

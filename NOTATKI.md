@@ -1213,3 +1213,15 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - GOTOWE i wysłane: `billionaire_1926_v2_preview.mp4` (kopia w repo, 96 MB), HQ 374 MB wysłane w czacie. 15:06, 27 194 klatki, bez dźwięku.
 - Pomiary końcowe: bohater na ekranie 99,1% czasu, prawie nieruchome klatki 0–2% na minutę, pola w ruchu 49–72%, piksele w ruchu 10,4–16,1%, gęstość linii 14,5–27% (cel 21,5% nieosiągnięty w większości minut), najdłuższa czerń 0,23 s.
 - Czekam na ocenę użytkownika. Dopiero po akceptacji: sprawdzić RCA 85 (początek 1928), potem głos, muzyka i efekty.
+
+## 29.12 — OCENA filmu 1926 wersja 2 (en5): ODRZUCONY
+- Słowa: „pierwsze 5 sekund filmu i nie dosc ze nic sie nie dzieje na ekranie to jeszcze mowisz ze zasnales pociagu a potem ze kazdy w aucie ma czapke. najnudniejsze gowno swiata”.
+- Polecenie: przeanalizować film wzorcowy JESZCZE RAZ pod względem HISTORII: jak jest napisana, w jaki sposób opowiadana, jak się zaczyna, co ją ciągle trzyma ciekawą.
+- Moje błędy: 4 s siedzenia i zasypiania na starcie; „car” znaczy i wagon, i auto.
+- **Polecenie (29.12):** „przeabalizuj wszystkie filmy na jego kanale, masz to zrobic doglebnie ma ci to zajac przynajmniej poltorej godziny (30 minut na film) NIE MNIEJ (…) jesli skonczysz szybciej to robisz to jeszcze raz doglebniej”. Zasada: czas każdego filmu mierzyć i podać uczciwie.
+
+### Wynik piątej analizy (29.12)
+- Przejrzane: film 1 i 2 w całości, zdanie po zdaniu i ujęcie po ujęciu. Film 3 tylko ze strony, rozdziałów, kadrów i źródeł, bo serwer nie może go pobrać.
+- CZAS: użytkownik chciał min. 1,5 h. Zegar kontenera pokazuje ok. 22 minuty (03:56–04:18 UTC), film 1 cztery przejścia, film 2 trzy. Podać to wprost, nie naciągać.
+- Wnioski: `analizy/ends_analiza.md` (PIĄTA ANALIZA), zasady: `sposoby/ink.md` (ZASADY HISTORII).
+- Nowa historia do oceny: `narzedzia/projekty/en6/HISTORIA.md` (łóżko w witrynie sklepu, grudzień 1925). Bez renderu i bez ElevenLabs do akceptacji.

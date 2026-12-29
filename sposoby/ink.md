@@ -121,3 +121,19 @@ Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy 
 - Pasek z napisami jest POD obrazem: `pad=1920:1280:0:0`. W en5 dałem `0:200` i pasek trafił na górę, a napisy na obraz. Po KAŻDYM kodowaniu obejrzeć klatki z gotowego mp4, nie tylko z odcinków.
 - Zasypianie i przejścia w czerń: czerń najwyżej 0,3 s (w en5 było 1,5 s już w 3. sekundzie filmu).
 - Pasek mieści najwyżej 2 linie EN + 2 linie PL. Długie kwestie `script.py` dzieli między zdaniami; przed kodowaniem `python3 napisy.py` (8 s) sprawdza, czy nic nie wchodzi na obraz i czy języki się nie stykają. W en5 4-liniowe kwestie wypchnęły polski napis na obraz.
+
+
+## ZASADY HISTORII od 29.12.2026 (en5 odrzucony jako „najnudniejszy”)
+- **Pierwszy kadr jest PO zdarzeniu.** Bohater już w kłopocie, wokół tłum. Zakaz: zasypianie, jazda, siedzenie, czarny ekran, wprowadzenie.
+- W pierwszych 12 s ok. 10 różnych zdarzeń w obrazie. Cała sytuacja w jednym zdaniu.
+- Cel ≤ 15 s, pierwszy cios ≤ 22 s, zegar ≤ 35 s, pytanie wprost do widza ≤ 40 s.
+- Słowa jednoznaczne: sprawdzić każdy rzeczownik, czy nie ma drugiego znaczenia („car”).
+- Jedna myśl na film, zapisana jednym zdaniem przed scenariuszem. Każdy rozdział ją sprawdza. Sukces rodzi następną klęskę.
+- Krok zaczyna pomysł WIDZA, nie bohatera. Porażka ma jeden konkretny, prawdziwy powód.
+- Rozwiązanie w kadrze od 1. minuty i w każdym rozdziale. Rzeczy wracają.
+- Zdania średnio 13–15 słów, najwyżej ok. 10% króciutkich, na cios. Cisza 2–3 s PO puencie.
+- Kadr zmienia się ok. 20 razy na minutę (pierwsza minuta 25+), ale MIEJSCE zostaje. Mierzyć: `narzedzia/analiza_wzorca/ciecia.py`. Długie ujęcie tylko, gdy coś w nim rośnie.
+- Rozdziały łączy przedmiot albo ruch, nie cięcie. Jedna postać z tła żyje własnym życiem i się starzeje.
+- Kolor pokazuje stan świata. Prawdziwe historie mają osobną, stałą formę.
+- Ten sam widok postępu wraca 3–4 razy. Ostatni kadr zbiera rzeczy z początku.
+- Najpierw historia do akceptacji (`en6/HISTORIA.md`), potem scenariusz, potem film niemy.
