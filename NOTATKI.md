@@ -1250,3 +1250,11 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - `billionaire_1925.mp4` (720p, 96 MB, w repo), HQ 1080p 386 MB wysłany w rozmowie; napisy `billionaire_1925_napisy_EN.srt`; teksty i miniatury `kanal/film4_1925/`.
 - 11:14 (674,17 s, 20 225 klatek), −15,3 LUFS, szczyt −1,0 dBFS, bez czarnych i zamrożonych klatek, cały tekst zrozumiały w miksie (rozpoznawanie mowy).
 - Głos: Mark (ElevenLabs), 3944 kredyty. Dźwięk: `muzyka6.py`, `efekty6.py`, `tlo6.py`, `mk_sound.py`, `dzwiek.sh`; montaż `final_v.sh`. Muzyka zmienia się z epoką (ragtime 1925 → rock'n'roll 1961 → funk 1972 → syntezatory 1987 → lo-fi 2026); motyw „czapki” wraca przy każdej kartce akcji.
+
+## 29.12 — PROJEKT: spacer 3D apartamentu (spacerpowisle.pages.dev)
+- To projekt użytkownika, robiony wspólnie wcześniej (Blender). Apartament 191 m², 8 piętro, taras na dachu. Pytanie: czy z planu + Higgsfield da się zrobić fotorealizm.
+- Strona: three.js, geometria liczona w kodzie z planu (`js/flat.js`), światło w czasie rzeczywistym; brak wypalonego światła odbitego — to główny powód „komputerowego” wyglądu.
+- Higgsfield: w tej sesji nie ma narzędzi do wgrywania i generowania obrazów, próba niewykonana, 0 kredytów wydane.
+- Próba na prawdziwym modelu: eksport sceny ze strony do GLB (`glb.js`, `fixglb.py`) i render Cycles w Blenderze (`cyc.py`, `fix.py`). Wyniki w `spacer3d/`. Układ ścian i mebli identyczny, bo to ta sama geometria.
+- Droga do fotorealistycznego spaceru: wypalić światło z Cycles do tekstur (lightmapy) i podmienić na stronie; Higgsfield tylko do zdjęć/filmów reklamowych i widoku za oknem.
+- Uwaga techniczna: 2 z 90 samochodów mają celowo skalę 0 (ukryte), dlatego po eksporcie trzeba je usunąć (`fixglb.py`); to nie jest błąd strony.
