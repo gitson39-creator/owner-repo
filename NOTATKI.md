@@ -1236,3 +1236,6 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Pomiary gotowego pliku: 273 cięcia, 23,2 na minutę, 30 w pierwszej minucie, najdłuższe ujęcie 4,9 s, zero czerni. Prawie martwe klatki 0–4% na minutę, wyjątki: minuta 7 (9%) i 12 (10%).
 - Napisy: `script.py` dzieli też kwestie z różną liczbą zdań EN i PL. `napisy.py`: 0 klatek na obrazie.
 - ElevenLabs: 0 znaków. Czekam na ocenę. Po akceptacji: sprawdzić RCA 85 (początek 1928), datę założenia Apple i ok. 9000 banków, potem głos, muzyka i efekty.
+
+## 29.12 — „dobrze dodaj dzwiek”
+- en6 (witryna 1925) ZAAKCEPTOWANY jako film niemy. Robię głos ElevenLabs, muzykę i efekty.
