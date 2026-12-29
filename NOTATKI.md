@@ -1232,3 +1232,7 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - en6 narysowany od zera na silniku en5: 268 ujęć w 11:46 (ok. 23 na minutę; en5 miał 7,5, wzór ok. 21). Otwarcie: 6 różnych ujęć w pierwszych 9 sekundach.
 - Stałe miejsce: witryna sklepu HALLOWAY'S (widok od środka na ulicę i konkurenta naprzeciwko) w jedenastu epokach 1925–2026. Benny (rudy, czerwony szalik) w tle każdego rozdziału, a papier za 400 dol. widać cały czas: czapka → klin pod stołem → łata na pękniętej szybie → rama.
 - Przed renderem: początek i koniec każdego ujęcia (`en6/klatki.sh`, 44 s, 4 części naraz), test tła (`klucze.js` w trzech częściach, 0 błędów). Fakty: `en6/FAKTY.md`.
+- GOTOWE i wysłane (29.12): en6 wersja NIEMA, `billionaire_1925_window_preview.mp4` (kopia w repo, 88 MB), HQ 292 MB w czacie. 11:46, 21 194 klatki.
+- Pomiary gotowego pliku: 273 cięcia, 23,2 na minutę, 30 w pierwszej minucie, najdłuższe ujęcie 4,9 s, zero czerni. Prawie martwe klatki 0–4% na minutę, wyjątki: minuta 7 (9%) i 12 (10%).
+- Napisy: `script.py` dzieli też kwestie z różną liczbą zdań EN i PL. `napisy.py`: 0 klatek na obrazie.
+- ElevenLabs: 0 znaków. Czekam na ocenę. Po akceptacji: sprawdzić RCA 85 (początek 1928), datę założenia Apple i ok. 9000 banków, potem głos, muzyka i efekty.
