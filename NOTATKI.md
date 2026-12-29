@@ -1258,3 +1258,5 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Próba na prawdziwym modelu: eksport sceny ze strony do GLB (`glb.js`, `fixglb.py`) i render Cycles w Blenderze (`cyc.py`, `fix.py`). Wyniki w `spacer3d/`. Układ ścian i mebli identyczny, bo to ta sama geometria.
 - Droga do fotorealistycznego spaceru: wypalić światło z Cycles do tekstur (lightmapy) i podmienić na stronie; Higgsfield tylko do zdjęć/filmów reklamowych i widoku za oknem.
 - Uwaga techniczna: 2 z 90 samochodów mają celowo skalę 0 (ukryte), dlatego po eksporcie trzeba je usunąć (`fixglb.py`); to nie jest błąd strony.
+- WYNIK PRÓBY: `spacer3d/{kuchnia,salon,lazienka}_przed_po.jpg` (1600×900, ok. 5 min na kadr na 4 rdzeniach). Dodane przeze mnie: lampy sufitowe w holu, korytarzach i łazience. Do poprawy: widok za oknem, powtarzalne słoje na szafie, fugi trawertynu w łazience zniknęły w renderze.
+- Lekcja: zrzuty „przed” trzymać pod inną nazwą niż rendery i robić po wczytaniu wszystkich mebli (186 siatek), w `?q=2`.
