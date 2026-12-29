@@ -136,4 +136,10 @@ Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy 
 - Rozdziały łączy przedmiot albo ruch, nie cięcie. Jedna postać z tła żyje własnym życiem i się starzeje.
 - Kolor pokazuje stan świata. Prawdziwe historie mają osobną, stałą formę.
 - Ten sam widok postępu wraca 3–4 razy. Ostatni kadr zbiera rzeczy z początku.
-- Najpierw historia do akceptacji (`en6/HISTORIA.md`), potem scenariusz, potem film niemy.
+- Nie wysyłać historii do akceptacji: od razu film niemy (polecenie z 29.12).
+
+## TECHNIKA en6 (29.12.2026), wzór do następnych filmów
+- Krótkie ujęcia przez `S_(kwestia, słowo, rysunek)`: 2–4 na kwestię, średnio 2,6 s. Złe słowo-kotwica nie wywraca pliku, tylko wypisuje „SLOWO …”. Pułapka: `S_('j1','one')` bierze PIERWSZE „one” w kwestii, przy powtórkach dawać `['one',1]`.
+- Przegląd: `en6/klatki.sh katalog` (początek i koniec każdego ujęcia), `en6/ujecia.py` (jeden zakres), `node klucze.js 0:.36` (część ujęć).
+- Rodzaje ujęć na zmianę: miejsce szeroko → zbliżenie twarzy → duży rekwizyt na promieniach (`GAG`) → karta „TRUE STORY” w sepii (`TRUE6`) dla prawdziwych wydarzeń.
+- Licznik majątku zmienia się dopiero na słowie, na którym obraz to pokazuje (`NWT`), inaczej zdradza puentę.

@@ -1,0 +1,208 @@
+[Script Info]
+PlayResX: 1920
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
+Style: E,DejaVu Sans,37,&H00FFFFFF,&H00000000,&H00000000,1,1,0,0,8,40,40,1092
+Style: P,DejaVu Sans,31,&H0066D0FF,&H00000000,&H00000000,0,1,0,0,2,40,40,12
+[Events]
+Format: Layer,Start,End,Style,Text
+Dialogue: 0,0:00:00.00,0:00:07.78,E,You wake up in a store window in New York. It's December\N1925, and there are three hundred people watching you sleep.
+Dialogue: 0,0:00:00.00,0:00:07.78,P,Budzisz się na wystawie sklepu w Nowym Jorku. Jest grudzień 1925 i trzysta osób patrzy, jak śpisz.
+Dialogue: 0,0:00:07.83,0:00:16.24,E,But you know everything that's going to happen for the next hundred\Nyears. So becoming a billionaire should take about a week, right?
+Dialogue: 0,0:00:07.83,0:00:16.24,P,Ale ty wiesz wszystko, co się wydarzy przez następne sto lat.\NWięc zostanie miliarderem powinno zająć jakiś tydzień, prawda?
+Dialogue: 0,0:00:16.29,0:00:21.36,E,Well, unfortunately, the guy who starts Nvidia\Nwon't be born for another thirty-seven years.
+Dialogue: 0,0:00:16.29,0:00:21.36,P,Niestety człowiek, który założy Nvidię, urodzi się dopiero za trzydzieści siedem lat.
+Dialogue: 0,0:00:21.41,0:00:28.86,E,Apple is fifty years away. And if you're just going\Nto wait for Bitcoin, you'll be a hundred and eight.
+Dialogue: 0,0:00:21.41,0:00:28.86,P,Apple jest za pięćdziesiąt lat. A jeśli chcesz po prostu\Npoczekać na Bitcoina, będziesz mieć sto osiem lat.
+Dialogue: 0,0:00:28.91,0:00:35.67,E,So right now, you've got no money, you've got\Nno shoes, and there's a price tag on your toe.
+Dialogue: 0,0:00:28.91,0:00:35.67,P,Więc na razie nie masz pieniędzy, nie masz butów, a na palcu u nogi wisi ci metka z ceną.
+Dialogue: 0,0:00:35.72,0:00:38.56,E,So what would you do first?
+Dialogue: 0,0:00:35.72,0:00:38.56,P,Więc od czego byś zaczął?
+Dialogue: 0,0:00:38.61,0:00:45.37,E,Before you can answer, the manager walks in, and\Nher name is Dottie, and you're in her best bed.
+Dialogue: 0,0:00:38.61,0:00:45.37,P,Zanim odpowiesz, wchodzi kierowniczka. Nazywa się Dottie, a ty leżysz w jej najlepszym łóżku.
+Dialogue: 0,0:00:45.42,0:00:54.08,E,But she isn't angry, because for the first time since she put\Nthat bed in the window, everybody on the street is looking at it.
+Dialogue: 0,0:00:45.42,0:00:54.08,P,Ale nie jest zła. Bo pierwszy raz, odkąd wystawiła to łóżko, patrzy na nie cała ulica.
+Dialogue: 0,0:00:54.13,0:00:59.59,E,So she offers you five dollars a day to go back to sleep.
+Dialogue: 0,0:00:54.13,0:00:59.59,P,Więc proponuje ci pięć dolarów dziennie, żebyś spał dalej.
+Dialogue: 0,0:00:59.64,0:01:01.68,E,This really worked, by the way.
+Dialogue: 0,0:00:59.64,0:01:01.68,P,To zresztą naprawdę działało.
+Dialogue: 0,0:01:01.73,0:01:10.43,E,In 1921, a hypnotist put a woman to sleep in a store window in\NArkansas, and they needed the police to hold back the crowd.
+Dialogue: 0,0:01:01.73,0:01:10.43,P,W 1921 hipnotyzer uśpił kobietę na wystawie sklepu w\NArkansas i do pilnowania tłumu potrzebna była policja.
+Dialogue: 0,0:01:10.48,0:01:21.27,E,And a crowd is worth money. So on the second day, a man named Earl walks\Nin, and he sells cigarettes, so he wants to hang a sign over your bed.
+Dialogue: 0,0:01:10.48,0:01:21.27,P,A tłum jest wart pieniądze. Więc drugiego dnia wchodzi niejaki Earl\Ni chce powiesić reklamę nad twoim łóżkiem. Sprzedaje papierosy.
+Dialogue: 0,0:01:21.32,0:01:29.14,E,He doesn't have any cash, so he pays you with four hundred\Ndollars of stock in a small company called Philip Morris.
+Dialogue: 0,0:01:21.32,0:01:29.14,P,Nie ma gotówki. Więc płaci ci akcjami za czterysta dolarów w małej firmie Philip Morris.
+Dialogue: 0,0:01:29.19,0:01:39.34,E,But you're from 2026, so you know exactly what cigarettes do. So you give\Nthe stock to a kid outside the window, and you tell him never to smoke.
+Dialogue: 0,0:01:29.19,0:01:39.34,P,Ale jesteś z 2026 roku, więc dobrze wiesz, co robią papierosy. Oddajesz\Nwięc akcje chłopcu zza szyby i mówisz mu, żeby nigdy nie palił.
+Dialogue: 0,0:01:39.39,0:01:44.22,E,His name is Benny. He folds it into a hat.
+Dialogue: 0,0:01:39.39,0:01:44.22,P,Ma na imię Benny. Składa z nich czapkę.
+Dialogue: 0,0:01:44.27,0:01:52.30,E,By Friday, you've made twenty-five dollars. So at this rate, you'll\Nbe a billionaire in about five hundred and fifty thousand years.
+Dialogue: 0,0:01:44.27,0:01:52.30,P,Do piątku masz dwadzieścia pięć dolarów. W tym tempie będziesz\Nmiliarderem za jakieś pięćset pięćdziesiąt tysięcy lat.
+Dialogue: 0,0:01:52.35,0:01:57.69,E,And then, the store across the street puts twins in their window.
+Dialogue: 0,0:01:52.35,0:01:57.69,P,A potem sklep naprzeciwko kładzie na wystawie bliźniaczki.
+Dialogue: 0,0:01:57.74,0:02:05.68,E,So you need something that they can't just copy. And you're\Nfrom the future, so the obvious thing is to invent something.
+Dialogue: 0,0:01:57.74,0:02:05.68,P,Potrzebujesz więc czegoś, czego nie da się tak po prostu\Nskopiować. A skoro jesteś z przyszłości, wystarczy coś wynaleźć.
+Dialogue: 0,0:02:05.73,0:02:13.96,E,So you draw a phone, and Dottie asks you how it works, and\Nthat's when you realize that you have absolutely no idea.
+Dialogue: 0,0:02:05.73,0:02:13.96,P,Rysujesz więc telefon. Dottie pyta, jak to działa. I\Nwtedy dociera do ciebie, że nie masz zielonego pojęcia.
+Dialogue: 0,0:02:14.01,0:02:21.72,E,You've used about a thousand inventions in your life, and\Nit turns out that you can't build a single one of them.
+Dialogue: 0,0:02:14.01,0:02:21.72,P,Używałeś w życiu z tysiąca wynalazków i okazuje się, że nie umiesz zbudować ani jednego.
+Dialogue: 0,0:02:21.77,0:02:23.95,E,Except for one.
+Dialogue: 0,0:02:21.77,0:02:23.95,P,Oprócz jednego.
+Dialogue: 0,0:02:24.00,0:02:31.84,E,In real life, nobody published the recipe for chocolate chip\Ncookies until 1938. And the store has a kitchen in the basement.
+Dialogue: 0,0:02:24.00,0:02:31.84,P,W rzeczywistości przepis na ciastka z kawałkami czekolady\Nukazał się dopiero w 1938. A sklep ma w piwnicy kuchnię.
+Dialogue: 0,0:02:31.89,0:02:39.17,E,So you burn the first batch, and then you burn the\Nsecond batch, and Benny eats eleven from the third.
+Dialogue: 0,0:02:31.89,0:02:39.17,P,Przypalasz więc pierwszą blachę. Potem drugą. Z trzeciej Benny zjada jedenaście.
+Dialogue: 0,0:02:39.22,0:02:47.88,E,Then you push the oven up to the window, you open a little\Nvent to the street, and you let the smell do the rest.
+Dialogue: 0,0:02:39.22,0:02:47.88,P,Potem przysuwasz piec do szyby, otwierasz mały otwór na ulicę i resztę robi zapach.
+Dialogue: 0,0:02:47.93,0:02:51.50,E,The twins lose their whole crowd before lunch.
+Dialogue: 0,0:02:47.93,0:02:51.50,P,Bliźniaczki tracą cały tłum jeszcze przed obiadem.
+Dialogue: 0,0:02:51.55,0:03:00.76,E,You sell four thousand cookies a week for two cents each, and you keep\Nabout half. So by the next winter, you've got two thousand dollars.
+Dialogue: 0,0:02:51.55,0:03:00.76,P,Sprzedajesz cztery tysiące ciastek tygodniowo po dwa centy i połowa\Nzostaje dla ciebie. Więc do następnej zimy masz dwa tysiące dolarów.
+Dialogue: 0,0:03:00.81,0:03:10.33,E,But it's a cookie, so it isn't exactly a secret. Pretty soon, every\Nbakery in the city is making them, and your two cents turn into one.
+Dialogue: 0,0:03:00.81,0:03:10.33,P,Ale to ciastko, więc żadna tajemnica. Wkrótce robi je każda\Npiekarnia w mieście i z twoich dwóch centów robi się jeden.
+Dialogue: 0,0:03:10.38,0:03:18.85,E,And that's the problem. Anything you can make, somebody else can\Ncopy. But every single one of those cookies needs a chocolate bar.
+Dialogue: 0,0:03:10.38,0:03:18.85,P,I to jest problem. Wszystko, co umiesz zrobić, ktoś inny może skopiować.\NAle do każdego z tych ciastek potrzebna jest tabliczka czekolady.
+Dialogue: 0,0:03:18.90,0:03:26.20,E,So you go to the chocolate factory, and you offer\Nthem the recipe, so they can print it on the wrapper.
+Dialogue: 0,0:03:18.90,0:03:26.20,P,Idziesz więc do fabryki czekolady i proponujesz im przepis, żeby drukowali go na opakowaniu.
+Dialogue: 0,0:03:26.25,0:03:33.76,E,The woman who really invented it is said to have sold those\Nrights for one dollar. You ask for twenty-five thousand.
+Dialogue: 0,0:03:26.25,0:03:33.76,P,Kobieta, która naprawdę je wymyśliła, podobno sprzedała te\Nprawa za jednego dolara. Ty chcesz dwudziestu pięciu tysięcy.
+Dialogue: 0,0:03:33.81,0:03:40.43,E,They laugh for quite a while. And then you take the lid off the tray.
+Dialogue: 0,0:03:33.81,0:03:40.43,P,Śmieją się dość długo. A potem zdejmujesz pokrywkę z tacy.
+Dialogue: 0,0:03:40.48,0:03:48.83,E,So now you've got twenty-seven thousand dollars, and you know something\Nthat nobody else on Wall Street knows. You know when it ends.
+Dialogue: 0,0:03:40.48,0:03:48.83,P,Masz więc dwadzieścia siedem tysięcy dolarów i wiesz coś, czego\Nnie wie nikt inny na Wall Street. Wiesz, kiedy to się skończy.
+Dialogue: 0,0:03:48.88,0:03:53.74,E,So you put all of it into the Radio Corporation of America. And you pay cash,
+Dialogue: 0,0:03:48.88,0:03:53.74,P,Wkładasz więc wszystko w Radio Corporation of America. I płacisz gotówką.
+Dialogue: 0,0:03:53.79,0:03:59.03,E,because everybody else is borrowing, and you've seen how this one turns out.
+Dialogue: 0,0:03:53.79,0:03:59.03,P,Wszyscy inni pożyczają, ale ty wiesz, jak to się kończy.
+Dialogue: 0,0:03:59.08,0:04:03.94,E,In 1928 alone, it goes from eighty-five dollars to four hundred and twenty.
+Dialogue: 0,0:03:59.08,0:04:03.94,P,W samym 1928 kurs rośnie z osiemdziesięciu pięciu dolarów do czterystu dwudziestu.
+Dialogue: 0,0:04:03.99,0:04:12.78,E,Everybody tells you to hold on. But you remember exactly one date from\Nhistory class, and it's October, 1929. So in September, you sell.
+Dialogue: 0,0:04:03.99,0:04:12.78,P,Wszyscy mówią, żebyś trzymał. Ale z lekcji historii pamiętasz\Ndokładnie jedną datę: październik 1929. Więc we wrześniu sprzedajesz.
+Dialogue: 0,0:04:12.83,0:04:20.74,E,You walk out with a hundred and sixty thousand dollars, and\Na few weeks later, the whole thing comes down behind you.
+Dialogue: 0,0:04:12.83,0:04:20.74,P,Wychodzisz ze stu sześćdziesięcioma tysiącami, a kilka\Ntygodni później wszystko wali się za twoimi plecami.
+Dialogue: 0,0:04:20.79,0:04:24.68,E,For once, everything went exactly the way you planned.
+Dialogue: 0,0:04:20.79,0:04:24.68,P,Wreszcie wszystko poszło dokładnie tak, jak zaplanowałeś.
+Dialogue: 0,0:04:24.73,0:04:30.61,E,So you do the responsible thing, and you put it all in the bank.
+Dialogue: 0,0:04:24.73,0:04:30.61,P,Robisz więc to, co rozsądne, i wpłacasz wszystko do banku.
+Dialogue: 0,0:04:30.66,0:04:39.96,E,It's called the Bank of United States, so it sounds pretty safe. Dottie\Nkeeps her money in a coffee can, and you tell her that's adorable.
+Dialogue: 0,0:04:30.66,0:04:39.96,P,Nazywa się „Bank of United States”, więc brzmi dość bezpiecznie.\NDottie trzyma pieniądze w puszce po kawie. Mówisz jej, że to urocze.
+Dialogue: 0,0:04:40.01,0:04:50.57,E,And then, on December eleventh, 1930, you go to take some of it out, and\Nthere's a line. And at the front of the line, there's a locked door.
+Dialogue: 0,0:04:40.01,0:04:50.57,P,A potem, jedenastego grudnia 1930, idziesz coś wypłacić i\Njest kolejka. A na początku kolejki są zamknięte drzwi.
+Dialogue: 0,0:04:50.62,0:04:55.58,E,Because everybody remembers the crash.\NNobody remembers what happened to the banks.
+Dialogue: 0,0:04:50.62,0:04:55.58,P,Bo krach pamiętają wszyscy. Nikt nie pamięta, co stało się z bankami.
+Dialogue: 0,0:04:55.63,0:05:05.98,E,There were about four hundred thousand customers, and most of them had to\Nwait years to get even a part of it back. So today, you've got a coat.
+Dialogue: 0,0:04:55.63,0:05:05.98,P,Klientów było około czterystu tysięcy i większość latami\Nczekała choćby na część pieniędzy. Więc dzisiaj masz płaszcz.
+Dialogue: 0,0:05:06.03,0:05:14.80,E,So you walk back to the store, and Dottie doesn't\Nsay anything. She just pulls back the blanket.
+Dialogue: 0,0:05:06.03,0:05:14.80,P,Wracasz więc do sklepu. A Dottie nic nie mówi. Tylko odchyla kołdrę.
+Dialogue: 0,0:05:14.85,0:05:19.68,E,By 1933, nobody's buying beds, because nobody's\Nbuying anything. But the store is warm,
+Dialogue: 0,0:05:14.85,0:05:19.68,P,W 1933 nikt nie kupuje łóżek, bo nikt nie kupuje niczego. Ale w sklepie jest ciepło.
+Dialogue: 0,0:05:19.73,0:05:25.00,E,so people come in, and they sit there all day, and they're really, really bored.
+Dialogue: 0,0:05:19.73,0:05:25.00,P,Ludzie przychodzą więc, siedzą cały dzień i strasznie się nudzą.
+Dialogue: 0,0:05:25.05,0:05:33.33,E,So one night, you take a bed sheet, and you draw a\Nboard on it. Streets. Rent. Little houses. A jail.
+Dialogue: 0,0:05:25.05,0:05:33.33,P,Pewnej nocy bierzesz więc prześcieradło i rysujesz na\Nnim planszę. Ulice. Czynsz. Małe domki. Więzienie.
+Dialogue: 0,0:05:33.38,0:05:39.07,E,By midnight, Earl owns half the city, Dottie's in jail, and nobody has gone home.
+Dialogue: 0,0:05:33.38,0:05:39.07,P,O północy Earl ma pół miasta, Dottie siedzi w więzieniu, a nikt nie poszedł do domu.
+Dialogue: 0,0:05:39.12,0:05:44.04,E,It's Monopoly. In real life, a man named\NCharles Darrow became a millionaire from it.
+Dialogue: 0,0:05:39.12,0:05:44.04,P,To Monopoly. W rzeczywistości Charles Darrow został dzięki niemu milionerem.
+Dialogue: 0,0:05:44.09,0:05:51.08,E,But a woman named Lizzie Magie had patented her version\Nthirty years earlier, and she got five hundred dollars.
+Dialogue: 0,0:05:44.09,0:05:51.08,P,Ale Lizzie Magie opatentowała swoją wersję trzydzieści lat wcześniej i dostała pięćset dolarów.
+Dialogue: 0,0:05:51.13,0:05:57.90,E,So you do it a little differently. You knock\Non her door, and you split it with her.
+Dialogue: 0,0:05:51.13,0:05:57.90,P,Robisz to więc trochę inaczej. Pukasz do jej drzwi i dzielisz się z nią po połowie.
+Dialogue: 0,0:05:57.95,0:06:00.75,E,The game company says that it's too complicated.
+Dialogue: 0,0:05:57.95,0:06:00.75,P,Firma od gier mówi, że to za skomplikowane.
+Dialogue: 0,0:06:00.80,0:06:07.79,E,So you make five thousand of them by hand, you put\Nthem in the window, and they're gone before Christmas.
+Dialogue: 0,0:06:00.80,0:06:07.79,P,Robicie więc pięć tysięcy sztuk ręcznie, stawiacie na wystawie i znikają przed świętami.
+Dialogue: 0,0:06:07.84,0:06:13.75,E,So the game company calls you back, and it turns out that they've always loved it.
+Dialogue: 0,0:06:07.84,0:06:13.75,P,Firma od gier oddzwania więc i okazuje się, że zawsze uwielbiała tę grę.
+Dialogue: 0,0:06:13.80,0:06:18.08,E,And by 1936, your half is one million dollars.
+Dialogue: 0,0:06:13.80,0:06:18.08,P,A do 1936 twoja połowa to milion dolarów.
+Dialogue: 0,0:06:18.13,0:06:26.35,E,So let's say that a billion dollars is the Empire State\NBuilding. A million dollars gets you up to your knee.
+Dialogue: 0,0:06:18.13,0:06:26.35,P,Załóżmy więc, że miliard dolarów to Empire State Building. Milion sięga ci do kolana.
+Dialogue: 0,0:06:26.40,0:06:34.32,E,And then the tax man shows up, because in 1936, the top\Nrate is seventy-nine percent. So actually, it's your ankle.
+Dialogue: 0,0:06:26.40,0:06:34.32,P,A potem zjawia się poborca, bo w 1936 najwyższa stawka to\Nsiedemdziesiąt dziewięć procent. Więc właściwie to kostka.
+Dialogue: 0,0:06:34.37,0:06:41.07,E,And that's the real problem. You can't earn a billion\Ndollars, because somebody takes most of it every time.
+Dialogue: 0,0:06:34.37,0:06:41.07,P,I to jest prawdziwy problem. Miliarda nie da się zarobić, bo za każdym razem ktoś zabiera większość.
+Dialogue: 0,0:06:41.12,0:06:46.33,E,So you have to buy something small, let it get big, and never sell it.
+Dialogue: 0,0:06:41.12,0:06:46.33,P,Trzeba więc kupić coś małego, pozwolić temu urosnąć i nigdy nie sprzedawać.
+Dialogue: 0,0:06:46.38,0:06:53.43,E,Earl asks you, like what? And you tell him that you'll know it when you see it.
+Dialogue: 0,0:06:46.38,0:06:53.43,P,Earl pyta: „Na przykład co?”. Mówisz mu, że poznasz, jak zobaczysz.
+Dialogue: 0,0:06:53.48,0:07:00.78,E,It takes you six years. And then, in 1942, you\Nfind it on the floor of your old broker's office.
+Dialogue: 0,0:06:53.48,0:07:00.78,P,Zajmuje ci to sześć lat. A potem, w 1942, znajdujesz\Nto na podłodze w biurze swojego dawnego maklera.
+Dialogue: 0,0:07:00.83,0:07:05.97,E,It's a cartoon studio from California. Two\Nyears ago, the shares cost twenty-five dollars.
+Dialogue: 0,0:07:00.83,0:07:05.97,P,To studio kreskówek z Kalifornii. Dwa lata temu akcje kosztowały dwadzieścia pięć dolarów.
+Dialogue: 0,0:07:06.02,0:07:12.47,E,But then the war closed off Europe, two of the big\Nmovies lost money, and now they're three fifty.
+Dialogue: 0,0:07:06.02,0:07:12.47,P,Ale wojna odcięła Europę, dwa duże filmy przyniosły straty i teraz są po trzy pięćdziesiąt.
+Dialogue: 0,0:07:12.52,0:07:20.97,E,The broker says it's a company that draws a mouse, and you\Nsay, I know, and you buy every share that he can find.
+Dialogue: 0,0:07:12.52,0:07:20.97,P,Makler mówi, że to firma, która rysuje mysz. Mówisz:\N„Wiem”. I kupujesz każdą akcję, jaką zdoła znaleźć.
+Dialogue: 0,0:07:21.02,0:07:27.08,E,And then, you do the hardest thing you've done so far. Nothing.
+Dialogue: 0,0:07:21.02,0:07:27.08,P,A potem robisz najtrudniejszą rzecz do tej pory. Nic.
+Dialogue: 0,0:07:27.13,0:07:31.12,E,For nineteen years.
+Dialogue: 0,0:07:27.13,0:07:31.12,P,Przez dziewiętnaście lat.
+Dialogue: 0,0:07:31.17,0:07:40.99,E,So let's say that by 1961, that's six million dollars. So on the Empire\NState Building, you've finally made it to the top of the front door.
+Dialogue: 0,0:07:31.17,0:07:40.99,P,Załóżmy więc, że do 1961 to sześć milionów dolarów. Na Empire State\NBuilding sięgasz więc wreszcie do górnej krawędzi drzwi wejściowych.
+Dialogue: 0,0:07:41.04,0:07:46.84,E,And you're sixty now, so you can't just wait for\None thing anymore. So you drive out to Illinois,
+Dialogue: 0,0:07:41.04,0:07:46.84,P,A masz już sześćdziesiąt lat, więc nie możesz czekać tylko na jedną rzecz.
+Dialogue: 0,0:07:46.89,0:07:52.46,E,because there's a hamburger stand with two\Nyellow arches, and you'd know it anywhere.
+Dialogue: 0,0:07:46.89,0:07:52.46,P,Jedziesz więc do Illinois, bo stoi tam budka z hamburgerami\Nz dwoma żółtymi łukami. Wszędzie byś ją poznał.
+Dialogue: 0,0:07:52.51,0:08:01.31,E,It's run by a man named Ray Kroc. He needs two point seven million\Ndollars to buy out the McDonald brothers, and he doesn't have it.
+Dialogue: 0,0:07:52.51,0:08:01.31,P,Prowadzi ją Ray Kroc. Potrzebuje dwóch milionów siedmiuset\Ntysięcy, żeby wykupić braci McDonald, i nie ma tyle.
+Dialogue: 0,0:08:01.37,0:08:06.70,E,So you sell half of your mouse, and you put the money in his window.
+Dialogue: 0,0:08:01.37,0:08:06.70,P,Sprzedajesz więc pół swojej myszy i kładziesz pieniądze w jego okienku.
+Dialogue: 0,0:08:06.75,0:08:13.62,E,He asks you what you know about hamburgers.\NYou say, nothing. But I know how this ends.
+Dialogue: 0,0:08:06.75,0:08:13.62,P,Pyta, co wiesz o hamburgerach. Mówisz: „Nic. Ale wiem, jak to się skończy”.
+Dialogue: 0,0:08:13.67,0:08:18.37,E,And you're right again. The mouse gets bigger, and the arches get everywhere.
+Dialogue: 0,0:08:13.67,0:08:18.37,P,I znowu masz rację. Mysz rośnie, a łuki są wszędzie.
+Dialogue: 0,0:08:18.42,0:08:24.14,E,And in 1972, they open one across the street, right where the twins used to be.
+Dialogue: 0,0:08:18.42,0:08:24.14,P,A w 1972 otwierają się naprzeciwko, dokładnie tam, gdzie kiedyś leżały bliźniaczki.
+Dialogue: 0,0:08:24.19,0:08:29.79,E,So now nobody looks at Dottie's window anymore. And this time, that's your fault.
+Dialogue: 0,0:08:24.19,0:08:29.79,P,Więc teraz nikt już nie patrzy na wystawę Dottie. I tym razem to twoja wina.
+Dialogue: 0,0:08:29.84,0:08:37.87,E,So you buy her the whole building. She says that's very\Nsweet, and that you're going to be late for your billion.
+Dialogue: 0,0:08:29.84,0:08:37.87,P,Kupujesz jej więc całą kamienicę. Mówi, że to bardzo miłe i że spóźnisz się na swój miliard.
+Dialogue: 0,0:08:37.92,0:08:45.32,E,And you almost are. You turn seventy. You turn\Neighty. And by 1986, you're past the sixtieth floor.
+Dialogue: 0,0:08:37.92,0:08:45.32,P,I prawie się spóźniasz. Kończysz siedemdziesiąt lat. Osiemdziesiąt.\NA w 1986 jesteś już powyżej sześćdziesiątego piętra.
+Dialogue: 0,0:08:45.37,0:08:52.27,E,And then, one evening in August of 1987,\Nyour accountant calls. One billion dollars.
+Dialogue: 0,0:08:45.37,0:08:52.27,P,A potem, pewnego wieczoru w sierpniu 1987, dzwoni twój księgowy. Miliard dolarów.
+Dialogue: 0,0:08:52.32,0:09:01.39,E,You could tell Dottie right now. But her birthday is October\Nnineteenth, and it would make such a nice present. So you wait.
+Dialogue: 0,0:08:52.32,0:09:01.39,P,Mógłbyś powiedzieć Dottie od razu. Ale ma urodziny dziewiętnastego\Npaździernika i to byłby taki ładny prezent. Więc czekasz.
+Dialogue: 0,0:09:01.44,0:09:08.29,E,So on Monday, October nineteenth, you walk in with\Na cake. And everybody's looking at the television.
+Dialogue: 0,0:09:01.44,0:09:08.29,P,W poniedziałek, dziewiętnastego października, wchodzisz więc z tortem. A wszyscy patrzą w telewizor.
+Dialogue: 0,0:09:08.34,0:09:14.25,E,It turns out that there's another crash. Nobody\Never mentioned that one in history class.
+Dialogue: 0,0:09:08.34,0:09:14.25,P,Okazuje się, że jest jeszcze jeden krach. O tym na historii nikt nigdy nie wspomniał.
+Dialogue: 0,0:09:14.30,0:09:21.43,E,It's the worst day in the history of the stock market. The mouse\Nfalls twenty-nine percent, and the hamburgers fall seventeen.
+Dialogue: 0,0:09:14.30,0:09:21.43,P,To najgorszy dzień w historii giełdy. Mysz spada o dwadzieścia dziewięć procent.
+Dialogue: 0,0:09:21.48,0:09:29.59,E,They'd already been slipping since August, so by the time\Nyou put down the cake, you've got six hundred million.
+Dialogue: 0,0:09:21.48,0:09:29.59,P,Hamburgery o siedemnaście. Zsuwały się już od sierpnia,\Nwięc zanim odstawisz tort, masz sześćset milionów.
+Dialogue: 0,0:09:29.63,0:09:37.65,E,You tell Dottie that you were a billionaire. She\Nasks you for how long. You say, for about a day.
+Dialogue: 0,0:09:29.63,0:09:37.65,P,Mówisz Dottie, że byłeś miliarderem. Pyta, jak długo. Odpowiadasz: „Jakiś jeden dzień”.
+Dialogue: 0,0:09:37.70,0:09:44.65,E,And she doesn't say anything. She just pulls back the blanket.
+Dialogue: 0,0:09:37.70,0:09:44.65,P,A ona nic nie mówi. Tylko odchyla kołdrę.
+Dialogue: 0,0:09:44.70,0:09:51.78,E,And when you wake up, there's a crowd outside the window\Nagain. But this time, they're all holding phones.
+Dialogue: 0,0:09:44.70,0:09:51.78,P,A kiedy się budzisz, za szybą znowu stoi tłum. Ale tym razem wszyscy trzymają telefony.
+Dialogue: 0,0:09:51.83,0:10:01.02,E,It's 2026. You're twenty-five. And on the wall next to your bed,\Nthere's a very old piece of paper in a very expensive frame.
+Dialogue: 0,0:09:51.83,0:10:01.02,P,Jest 2026. Masz dwadzieścia pięć lat. A na ścianie obok\Nłóżka wisi bardzo stara kartka w bardzo drogiej ramie.
+Dialogue: 0,0:10:01.07,0:10:07.66,E,It has fold marks on it, like somebody used to wear it as a hat.
+Dialogue: 0,0:10:01.07,0:10:07.66,P,Ma ślady zgięć. Jakby ktoś kiedyś nosił ją jako czapkę.
+Dialogue: 0,0:10:07.71,0:10:15.53,E,This store belongs to Benny's granddaughter now. So does\Nthe one across the street, and so does most of the street.
+Dialogue: 0,0:10:07.71,0:10:15.53,P,Ten sklep należy teraz do wnuczki Benny'ego. Tak samo jak ten naprzeciwko. I większość tej ulicy.
+Dialogue: 0,0:10:15.58,0:10:25.20,E,Because this part is real. The best stock in America over almost a hundred\Nyears wasn't Nvidia, and it wasn't Apple. It was the cigarette company.
+Dialogue: 0,0:10:15.58,0:10:25.20,P,Bo to akurat prawda. Najlepszą akcją w Ameryce przez prawie\Nsto lat nie była Nvidia ani Apple. Była nią firma papierosowa.
+Dialogue: 0,0:10:25.25,0:10:38.39,E,If you had four hundred dollars of it at the end of 1925, and every dividend went back\Nin, then by the end of 2023, before taxes, it was worth more than one billion dollars.
+Dialogue: 0,0:10:25.25,0:10:38.39,P,Jeśli miałeś ją za czterysta dolarów pod koniec 1925 i każda dywidenda wracała do\Nśrodka, to pod koniec 2023, przed podatkami, była warta ponad miliard dolarów.
+Dialogue: 0,0:10:38.44,0:10:49.66,E,And it was right there the whole time. It was Benny's hat. It was under\Nthe short leg of the table. It was taped over the crack in your window.
+Dialogue: 0,0:10:38.44,0:10:49.66,P,I była tam przez cały czas. Była czapką Benny'ego. Leżała\Npod krótszą nogą stołu. Zaklejała pęknięcie w twojej szybie.
+Dialogue: 0,0:10:49.71,0:10:59.73,E,You baked, you beat the crash, you made five thousand games by hand, and\Nyou waited for sixty-one years. And you'd already had it on day two.
+Dialogue: 0,0:10:49.71,0:10:59.73,P,Piekłeś, przechytrzyłeś krach, zrobiłeś ręcznie pięć tysięcy gier\Ni czekałeś sześćdziesiąt jeden lat. A miałeś to już drugiego dnia.
+Dialogue: 0,0:10:59.78,0:11:08.33,E,And you even had a perfectly good reason. Cigarettes really\Nare a terrible idea. You just knew too much to keep it.
+Dialogue: 0,0:10:59.78,0:11:08.33,P,I miałeś nawet bardzo dobry powód. Papierosy naprawdę są\Nokropnym pomysłem. Wiedziałeś za dużo, żeby to zatrzymać.
+Dialogue: 0,0:11:08.38,0:11:12.78,E,So could you turn a hundred years into a billion dollars? Technically, yes.
+Dialogue: 0,0:11:08.38,0:11:12.78,P,Czy da się więc zamienić sto lat w miliard dolarów? Formalnie tak.
+Dialogue: 0,0:11:12.83,0:11:19.36,E,You need four hundred dollars, about ninety-eight\Nyears, and you can never, ever look at it.
+Dialogue: 0,0:11:12.83,0:11:19.36,P,Potrzebujesz czterystu dolarów, jakichś dziewięćdziesięciu\Nośmiu lat i nie wolno ci tam nigdy zajrzeć.
+Dialogue: 0,0:11:19.41,0:11:27.37,E,But Benny never smoked, because somebody told\Nhim not to. He got to be a hundred and one.
+Dialogue: 0,0:11:19.41,0:11:27.37,P,Ale Benny nigdy nie zapalił, bo ktoś mu tak kazał. Dożył stu jeden lat.
+Dialogue: 0,0:11:27.42,0:11:32.98,E,So at least one of your tips from the future really paid off.
+Dialogue: 0,0:11:27.42,0:11:32.98,P,Więc przynajmniej jedna twoja rada z przyszłości naprawdę się opłaciła.
+Dialogue: 0,0:11:33.03,0:11:46.16,E,And then a salesman leans over the bed. He looks at the\Ntag on your toe, and he asks if you're going to buy it.
+Dialogue: 0,0:11:33.03,0:11:46.16,P,A potem nad łóżkiem pochyla się sprzedawca. Patrzy\Nna metkę na twoim palcu. I pyta, czy pan je bierze.

@@ -1225,3 +1225,10 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - CZAS: użytkownik chciał min. 1,5 h. Zegar kontenera pokazuje ok. 22 minuty (03:56–04:18 UTC), film 1 cztery przejścia, film 2 trzy. Podać to wprost, nie naciągać.
 - Wnioski: `analizy/ends_analiza.md` (PIĄTA ANALIZA), zasady: `sposoby/ink.md` (ZASADY HISTORII).
 - Nowa historia do oceny: `narzedzia/projekty/en6/HISTORIA.md` (łóżko w witrynie sklepu, grudzień 1925). Bez renderu i bez ElevenLabs do akceptacji.
+
+## 29.12 — „po huj mi to piszesz, nie zobacze efektu jak nie zrobisz filmu wiec rob od razu”
+- ZASADA: nie opisywać historii do akceptacji, tylko od razu robić film NIEMY i pokazać gotowy efekt. Dźwięk dalej dopiero po akceptacji filmu.
+- Robię en6 (łóżko w witrynie, grudzień 1925).
+- en6 narysowany od zera na silniku en5: 268 ujęć w 11:46 (ok. 23 na minutę; en5 miał 7,5, wzór ok. 21). Otwarcie: 6 różnych ujęć w pierwszych 9 sekundach.
+- Stałe miejsce: witryna sklepu HALLOWAY'S (widok od środka na ulicę i konkurenta naprzeciwko) w jedenastu epokach 1925–2026. Benny (rudy, czerwony szalik) w tle każdego rozdziału, a papier za 400 dol. widać cały czas: czapka → klin pod stołem → łata na pękniętej szybie → rama.
+- Przed renderem: początek i koniec każdego ujęcia (`en6/klatki.sh`, 44 s, 4 części naraz), test tła (`klucze.js` w trzech częściach, 0 błędów). Fakty: `en6/FAKTY.md`.
