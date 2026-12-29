@@ -29,7 +29,7 @@ WHAT'S REAL
 • In 1928, shares of the Radio Corporation of America went from about $85 to $420.
 • The Bank of United States closed on December 11, 1930. It had about 400,000 depositors.
 • Lizzie Magie patented The Landlord's Game in 1904, about thirty years before Monopoly, and she was paid $500.
-• October 19, 1987 is still the worst single day in the history of the US stock market.
+• October 19, 1987 is still the worst day in the history of the US stock market, measured in percent.
 • The $400 at the end of the film is real too: it assumes that every dividend was reinvested from the end of 1925 to the end of 2023, before taxes and fees.
 
 WHAT'S MADE UP
