@@ -1245,3 +1245,8 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Pliki: `kanal/film4_1925/` (miniatury A/B/C 1920×1080, `publikacja.md`). Skrypt: `narzedzia/projekty/en6/thumb6.js`. Główna A „STUCK IN 1925 / MAKE $1 BILLION”.
 - Tytuł: „Could You Turn 100 Years Into a Billion Dollars?” (tytuł kanału wzorcowego „…If You Woke Up in 1920?” omijamy).
 - Lekcja: twarz musi być odsłonięta, napis u góry i u dołu, akcja w środku; zawsze sprawdzać w 168×94.
+
+## 29.12 — en6 Z DŹWIĘKIEM: GOTOWE
+- `billionaire_1925.mp4` (720p, 96 MB, w repo), HQ 1080p 386 MB wysłany w rozmowie; napisy `billionaire_1925_napisy_EN.srt`; teksty i miniatury `kanal/film4_1925/`.
+- 11:14 (674,17 s, 20 225 klatek), −15,3 LUFS, szczyt −1,0 dBFS, bez czarnych i zamrożonych klatek, cały tekst zrozumiały w miksie (rozpoznawanie mowy).
+- Głos: Mark (ElevenLabs), 3944 kredyty. Dźwięk: `muzyka6.py`, `efekty6.py`, `tlo6.py`, `mk_sound.py`, `dzwiek.sh`; montaż `final_v.sh`. Muzyka zmienia się z epoką (ragtime 1925 → rock'n'roll 1961 → funk 1972 → syntezatory 1987 → lo-fi 2026); motyw „czapki” wraca przy każdej kartce akcji.
