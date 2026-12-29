@@ -1239,3 +1239,9 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 
 ## 29.12 — „dobrze dodaj dzwiek”
 - en6 (witryna 1925) ZAAKCEPTOWANY jako film niemy. Robię głos ElevenLabs, muzykę i efekty.
+
+## 29.12 — użytkownik: miniatura, tytuł i opis do filmu 1925 (en6)
+- Zasada od użytkownika NA STAŁE: na miniaturze ma się DUŻO DZIAĆ (dopamina), a napis ma tłumaczyć, o czym jest film. Zakaz jednego losowego słowa w stylu „WHAT”, „OH NO”, „NOPE”.
+- Pliki: `kanal/film4_1925/` (miniatury A/B/C 1920×1080, `publikacja.md`). Skrypt: `narzedzia/projekty/en6/thumb6.js`. Główna A „STUCK IN 1925 / MAKE $1 BILLION”.
+- Tytuł: „Could You Turn 100 Years Into a Billion Dollars?” (tytuł kanału wzorcowego „…If You Woke Up in 1920?” omijamy).
+- Lekcja: twarz musi być odsłonięta, napis u góry i u dołu, akcja w środku; zawsze sprawdzać w 168×94.

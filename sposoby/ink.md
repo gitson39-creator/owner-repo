@@ -143,3 +143,4 @@ Kolejność: tekst.py → tts.py 1 → voqa.py/voshow.py → assemble.py (czasy 
 - Przegląd: `en6/klatki.sh katalog` (początek i koniec każdego ujęcia), `en6/ujecia.py` (jeden zakres), `node klucze.js 0:.36` (część ujęć).
 - Rodzaje ujęć na zmianę: miejsce szeroko → zbliżenie twarzy → duży rekwizyt na promieniach (`GAG`) → karta „TRUE STORY” w sepii (`TRUE6`) dla prawdziwych wydarzeń.
 - Licznik majątku zmienia się dopiero na słowie, na którym obraz to pokazuje (`NWT`), inaczej zdradza puentę.
+- Miniatury (29.12): dużo akcji w kadrze + napis, z którego wiadomo o czym film (cel i stawka, np. „STUCK IN 1925 / MAKE $1 BILLION”). Nie jedno losowe słowo. Wzór: `narzedzia/projekty/en6/thumb6.js`, kontrola w 168×94.
