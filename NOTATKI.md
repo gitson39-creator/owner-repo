@@ -1303,3 +1303,7 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Widok 3D: 4 zestawy kadrów (mieszkanie, dach, oba też w stanie deweloperskim) + kadry pośrednie; makieta zawsze mieści się nad paskiem; kółko i przeciąganie działają też na etykietach.
 - Miasto: nowe elewacje bez malowanych balkonów (`fac2.py` + `facfix.py`), teren i dachy przeliczone do nowych brył (`ground.py`).
 - Testy: komputer, telefon, ramka jak na claude.ai, stan deweloperski: 0 błędów strony; tekstury 911 MB (było 1828). Awarii nie odtworzono na sprzęcie użytkownika, przyczyna wywnioskowana z pomiarów.
+
+## 30.12 — użytkownik o wersji 3 spaceru: „przestrzen na zewntarz miasto jest idealna”
+- Miasto i okolica ZAAKCEPTOWANE: nie zmieniać ich bez prośby.
+- Pytanie: czy z pełnego nagrania lub zdjęć apartamentu da się zrobić spacer fotorealistyczny jak Google Street View. Odpowiedź w rozmowie; czekać na materiał (zdjęcia 360 / zdjęcia / film).
