@@ -1284,7 +1284,7 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
   - taras: nowe żywopłoty, sosna, oliwki, klony i gładkie lampy (`js/taras.js`). Uwaga: stare siatki muszą powstać w tej samej liczbie wierzchołków, bo po niej rozpoznawana jest mapa światła; dopiero potem są podmieniane.
   - Dalej umowne: układ ulic i domów wokół (nie znam adresu). Nie sprawdzone na prawdziwej karcie graficznej ani telefonie.
 
-### 30.12 — użytkownik po wersji 2 (w trakcie)
+### 30.12 — użytkownik po wersji 2 (GOTOWE)
 - Cytat: „nie dziala widok 3d kompletnie wypierdala strone, i jakbys mogl jeszcze bloki dopracowac bo sa kwadratowe i nie wiem jak moze cos wymyslisz zeby ten widok 3d wygladal lepiej bo wyglada jak roblox nawet jak jakosc jest fajna”.
 - Przyczyna wywalania: wejście w Widok 3D kompilowało naraz 31 shaderów, w pamięci było ok. 2,1 GB tekstur i całe miasto w pełnej gęstości ekranu (utrata grafiki → przeładowanie strony).
 - Rozwiązanie: Widok 3D = gotowe kadry ze śledzeniem promieni (Blender Cycles, `ovr/kadr.py`; 48 kątów mieszkanie, 48 dach, po 24 stan deweloperski + kadry pośrednie do ruchu), `js/widok.js`, scena 3D wtedy stoi. Tekstury mebli zmniejszone (1828 → 911 MB pamięci na średnim poziomie, 54 MB mniej do pobrania).
@@ -1298,3 +1298,8 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 ## 30.12 — użytkownik: „wyslij mi opis do poprzedniego filmu z bilionem bo nie wyslales”
 - Chodzi o film 1925 (en6, „Billion Dollars”). Opis z `kanal/film4_1925/publikacja.md` wysłany wprost w rozmowie; czasy rozdziałów sprawdzone z napisami wersji z głosem.
 - ZASADA: tytuł, opis, komentarz i tagi wklejać zawsze w treść wiadomości, nie tylko do pliku w repo.
+
+## 30.12 — Spacer 3D, wersja 3 GOTOWA (wersja artefaktu 1798617706-3101)
+- Widok 3D: 4 zestawy kadrów (mieszkanie, dach, oba też w stanie deweloperskim) + kadry pośrednie; makieta zawsze mieści się nad paskiem; kółko i przeciąganie działają też na etykietach.
+- Miasto: nowe elewacje bez malowanych balkonów (`fac2.py` + `facfix.py`), teren i dachy przeliczone do nowych brył (`ground.py`).
+- Testy: komputer, telefon, ramka jak na claude.ai, stan deweloperski: 0 błędów strony; tekstury 911 MB (było 1828). Awarii nie odtworzono na sprzęcie użytkownika, przyczyna wywnioskowana z pomiarów.

@@ -48,8 +48,8 @@ export function createView({ phone, onMove }) {
     return i;
   };
 
-  const fit = () => Math.min(innerHeight * 1.12, innerWidth * RATIO * 1.18);   // wysokość kadru na ekranie; brzegi kadru to samo tło
-  const geom = () => { const h = fit() * zoom, w = h / RATIO; return { w, h, x: innerWidth / 2 - w / 2 + px, y: innerHeight / 2 - h / 2 + py - (innerHeight > innerWidth ? innerHeight * 0.02 : 10) }; };
+  const fit = () => Math.min((innerHeight - 92) / 0.92, innerWidth * RATIO * 1.14);   // wysokość kadru na ekranie; brzegi kadru to samo tło
+  const geom = () => { const h = fit() * zoom, w = h / RATIO; return { w, h, x: innerWidth / 2 - w / 2 + px, y: innerHeight / 2 - h / 2 + py - (33 + fit() * 0.015) }; };
   function limit() { const h = fit() * zoom, w = h / RATIO, mx = Math.max(0, w * 0.86 - innerWidth) / 2 + 40, my = Math.max(0, h * 0.86 - innerHeight) / 2 + 40; px = Math.min(mx, Math.max(-mx, px)); py = Math.min(my, Math.max(-my, py)); }
   function resize() { const r = Math.min(devicePixelRatio, 2); cv.width = Math.round(innerWidth * r); cv.height = Math.round(innerHeight * r); dirty = true; }
   function draw() {
@@ -78,7 +78,8 @@ export function createView({ phone, onMove }) {
   // przeciąganie obraca, kółko i dwa palce przybliżają, prawy przycisk lub dwa palce przesuwają
   const ptr = new Map(); let zx = 0, zy = 0, pinch = 0, lt = 0;
   const step = () => N() / Math.max(520, innerWidth * 0.9);            // przeciągnięcie przez ekran = pełny obrót
-  box.addEventListener('pointerdown', (e) => { box.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }); va = 0; pinch = 0; lt = performance.now(); box.classList.add('drag'); });
+  const grab = (e) => { box.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }); va = 0; pinch = 0; lt = performance.now(); box.classList.add('drag'); };
+  box.addEventListener('pointerdown', grab);
   box.addEventListener('pointermove', (e) => {
     const p = ptr.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
@@ -93,7 +94,14 @@ export function createView({ phone, onMove }) {
   const up = (e) => { if (!ptr.delete(e.pointerId)) return; pinch = 0; if (performance.now() - lt > 80) va = 0; dirty = true; if (!ptr.size) box.classList.remove('drag'); };
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
   box.addEventListener('contextmenu', (e) => e.preventDefault());
-  box.addEventListener('wheel', (e) => { e.preventDefault(); zx = e.clientX; zy = e.clientY; tz = Math.min(2.8, Math.max(1, tz * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)))); }, { passive: false });
+  const wheel = (e) => { e.preventDefault(); zx = e.clientX; zy = e.clientY; tz = Math.min(2.8, Math.max(1, tz * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)))); };
+  box.addEventListener('wheel', wheel, { passive: false });
+  // etykiety pokoi nie blokują kółka ani przeciągania zaczętego na nich
+  const lab = document.getElementById('labels'); let hold = null;
+  lab.addEventListener('wheel', (e) => { if (open) wheel(e); }, { passive: false });
+  lab.addEventListener('pointerdown', (e) => { if (open) hold = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+  addEventListener('pointermove', (e) => { if (hold?.id === e.pointerId && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 7) { hold = null; if (open) grab(e); } });
+  addEventListener('pointerup', () => { hold = null; }); addEventListener('pointercancel', () => { hold = null; });
   box.addEventListener('dblclick', (e) => { zx = e.clientX; zy = e.clientY; tz = tz > 1.3 ? 1 : 2.2; });
   addEventListener('keydown', (e) => { if (!open) return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { a = Math.round(a) + d; va = 0; dirty = true; } });
   addEventListener('resize', () => { if (open) { resize(); limit(); } });
