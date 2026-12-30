@@ -120,8 +120,13 @@
   #ov-floor button.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
   #ov-close { border: 0; border-radius: 7px; padding: 8px 14px; background: var(--text); color: #fff; font-weight: 600; font-size: 13px; }
   body.overview #ov-bar { display: flex; }
+  #ov-bar span { white-space: nowrap; }
   body.overview #menu, body.overview .planbox, body.overview #where, body.overview #hint, body.overview .tools { display: none; }
-  body.overview #gl { cursor: grab; }
+  #ov-view { position: fixed; inset: 0; display: none; background: rgb(212, 208, 205); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #ov-view.drag { cursor: grabbing; }
+  #ov-c { display: block; width: 100%; height: 100%; }
+  body.overview #ov-view { display: block; }
+  body.overview #gl { visibility: hidden; }
   #ov-close { white-space: nowrap; }
 
   /* the look of the reference tour: a clean picture, the plan as a blueprint top left, two buttons top right */
@@ -198,10 +203,11 @@
 
 <div class="card" id="caption" aria-live="polite"><small id="caption-step">1 / 9</small><p id="caption-text"></p></div>
 
+<div id="ov-view" aria-label="Makieta mieszkania, przeciągnij, aby obrócić"><canvas id="ov-c"></canvas></div>
 <div id="labels"></div>
 <div class="card" id="ov-bar">
   <div id="ov-floor"><button type="button" data-f="flat">Mieszkanie</button><button type="button" data-f="roof">Dach</button></div>
-  <span>Przeciągnij, aby obrócić · kliknij pomieszczenie, aby wejść</span>
+  <span>Przeciągnij, aby obrócić · kółko przybliża · kliknij pokój</span>
   <button type="button" id="ov-close">Wróć do spaceru</button>
 </div>
 

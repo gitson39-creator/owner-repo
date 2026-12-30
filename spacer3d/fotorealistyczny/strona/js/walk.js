@@ -8,7 +8,6 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { pbrStart, pbrWait, pbrSetLevel, pbrMemoryMB } from './pbr.js';
 import { makeRealTextures } from './realtex.js';
@@ -17,6 +16,7 @@ import { loadBake, applyBake, bakedMaterials, bakeState } from './bake.js';
 import { buildMirrors } from './mirrors.js';
 import { loadCity } from './city2.js';
 import { buildTerrace, dropRoof } from './taras.js';
+import { createView } from './widok.js';
 import { Steady, steadyFrame } from './ostrosc.js';
 import { buildFlat, buildCity, roomAt, showBareRooms, ROOMS, STOPS, RF, SPIRAL } from './flat.js';
 
@@ -35,7 +35,6 @@ catch (err) {
 }
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.autoUpdate = false;                          // the sun stands still: shadows are drawn once, and again only when the scene changes
-renderer.localClippingEnabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 // AgX keeps bright windows and the sky from clipping to flat white and holds the hue of warm wood and stone;
 // it reads flatter than ACES, so exposure goes up and the grade pass below gives back contrast and colour.
@@ -358,7 +357,7 @@ ssrPass.uniforms.uProjInv.value = camera.projectionMatrixInverse;
 // reflections; middle = half-res AO, FXAA, 1K maps, 4096 shadows; low = no AO, 512 maps, 2048 shadows.
 let N8AOPass = null, sunLight = null;
 let quality = START_Q ?? (PHONE || ((WEAK_GPU || APPLE) && !FILM) ? 1 : 2), ceiling = START_Q ?? (WEAK_GPU && !FILM ? 1 : 2), hemi = null, hemiBase = 1, beams = null;
-const maxSamples = () => Math.min(8, renderer.capabilities.maxSamples || 0);
+const maxSamples = () => Math.min(renderer.getPixelRatio() > 1.4 ? 4 : 8, renderer.capabilities.maxSamples || 0);
 async function post() {
   try { ({ N8AOPass } = await import('n8ao')); } catch (e) { console.warn('N8AO not available', e); }
   applyQuality(quality);
@@ -913,16 +912,12 @@ function tourTick(dt) {
 tourBtn.addEventListener('click', () => { closeMenuOnPhone(); startTour(); });
 
 // ───────── "Widok 3D": the flat as a model seen from above, roof cut away, rooms named ─────────
-let overview = false, orbit = null, flatMats = [], ovFloor = 'flat';
-const cutPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 2.7);
-const labels = $('labels');
-function setCut(on) {
-  for (const m of flatMats) { m.clippingPlanes = on ? [cutPlane] : null; m.needsUpdate = true; }
-}
+let overview = false, flatMats = [], ovFloor = 'flat';
 function overviewLabels() {
   labels.innerHTML = '';
   const roof = ovFloor === 'roof';
-  for (const r of ROOMS) {
+  const big = (r) => (r.x && r.z ? (r.x[1] - r.x[0]) * (r.z[1] - r.z[0]) : 0);
+  for (const r of [...ROOMS].sort((a, b) => big(b) - big(a))) {
     if (r.spiral || !!r.roof !== roof || r.name === 'Taras na dachu') continue;
     const b = document.createElement('button');
     b.type = 'button';
@@ -933,40 +928,35 @@ function overviewLabels() {
     labels.append(b);
   }
 }
+// gotowe kadry zamiast liczenia na żywo: wejście w widok nie obciąża karty graficznej, a scena spaceru w tym czasie stoi
+const view = createView({ phone: PHONE, onMove: placeLabels });
+const viewSet = () => ovFloor + (bare.visible ? '_b' : '');
+let ovBusy = false;
 async function enterOverview() {
-  if (overview) return;
+  if (overview || ovBusy) return;
+  ovBusy = true;
   stopTour();
   autoWalk = null; keys.clear();
   fade.classList.add('on');
   await new Promise((r) => setTimeout(r, 260));
   ovFloor = me.y > RF - 0.4 ? 'roof' : 'flat';
-  setCut(ovFloor === 'flat');
-  if (!orbit) {
-    orbit = new OrbitControls(camera, canvas);
-    orbit.enableDamping = true;
-    orbit.maxPolarAngle = 1.25;
-    orbit.minDistance = 10; orbit.maxDistance = 70;
-  }
-  orbit.enabled = true;
-  overview = true;
-  camera.near = 1; camera.updateProjectionMatrix();             // z daleka dokładniejsza głębia
-  document.body.classList.add('overview');
-  orbit.target.set(11.4, ovFloor === 'roof' ? RF : 0, 8.2);
-  // from the window side, high enough to read the plan; on a narrow phone further back, so the whole flat fits
-  const far = Math.max(1, 13.2 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) / 25);
-  camera.position.set(11.4, (ovFloor === 'roof' ? RF : 0) + 21 * far, 8.2 - 13.7 * far);
-  orbit.update();
-  overviewLabels();
-  for (const b of document.querySelectorAll('#ov-floor button')) b.classList.toggle('on', b.dataset.f === ovFloor);
+  try {
+    await view.enter(viewSet());
+    overview = true;
+    document.body.classList.add('overview');
+    overviewLabels();
+    for (const b of document.querySelectorAll('#ov-floor button')) b.classList.toggle('on', b.dataset.f === ovFloor);
+  } catch (e) { console.warn('widok 3D się nie wczytał:', e.message); view.leave(); overview = false; document.body.classList.remove('overview'); labels.innerHTML = ''; }
   fade.classList.remove('on');
+  ovBusy = false;
 }
 async function leaveOverview(spot) {
+  if (!overview || ovBusy) return;
+  ovBusy = true;
   fade.classList.add('on');
   await new Promise((r) => setTimeout(r, 260));
   overview = false;
-  orbit.enabled = false;
-  camera.near = 0.08; camera.updateProjectionMatrix();
-  setCut(false);
+  view.leave();
   document.body.classList.remove('overview');
   labels.innerHTML = '';
   if (spot) { const [x, z] = pushOut(spot.x, spot.z, spot.y, STEP); place({ ...spot, x, z }); }
@@ -974,7 +964,9 @@ async function leaveOverview(spot) {
   step(0);
   await frame();
   fade.classList.remove('on');
+  ovBusy = false;
 }
+addEventListener('keydown', (e) => { if (overview && e.key === 'Escape') leaveOverview(null); });
 $('ov-open').addEventListener('click', () => { closeMenuOnPhone(); enterOverview(); });
 
 // furnished (a sample staging) or empty (the shell the flat is sold in): the furniture and its colliders go together
@@ -996,21 +988,22 @@ function setFurnished(on) {
 for (const b of document.querySelectorAll('#furn button')) b.addEventListener('click', () => setFurnished(b.dataset.f === 'on'));
 $('ov-close').addEventListener('click', () => leaveOverview(null));
 for (const b of document.querySelectorAll('#ov-floor button')) b.addEventListener('click', () => {
-  ovFloor = b.dataset.f;
-  setCut(ovFloor === 'flat');
-  orbit.target.set(11.4, ovFloor === 'roof' ? RF : 0, 8.2);
-  overviewLabels();
-  for (const o of document.querySelectorAll('#ov-floor button')) o.classList.toggle('on', o === b);
+  if (ovFloor === b.dataset.f) return;
+  const was = ovFloor; ovFloor = b.dataset.f;
+  const mark = () => { for (const o of document.querySelectorAll('#ov-floor button')) o.classList.toggle('on', o.dataset.f === ovFloor); };
+  mark(); labels.innerHTML = '';
+  view.show(viewSet()).catch(() => { ovFloor = was; mark(); }).then(() => { if (overview) overviewLabels(); });
 });
 const lp = new THREE.Vector3();
-function placeLabels() {
+function placeLabels(at) {
+  const taken = [];                                              // podpisy, które by na siebie zachodziły, czekają na przybliżenie
   for (const b of labels.children) {
-    lp.copy(b._pos).project(camera);
-    const vis = lp.z < 1 && Math.abs(lp.x) < 1.1 && Math.abs(lp.y) < 1.1;
+    const [x, y] = at(lp.copy(b._pos));
+    if (!b._w) { b.style.display = ''; b._w = b.offsetWidth; b._h = b.offsetHeight; }
+    const hw = b._w / 2 + 4, hh = b._h / 2 + 2, sx = Math.max(hw, Math.min(innerWidth - hw, x));   // never cut by the edge
+    const vis = x > -20 && y > 0 && x < innerWidth + 20 && y < innerHeight - 60 && !taken.some((q) => Math.abs(q[0] - sx) < q[2] + hw && Math.abs(q[1] - y) < q[3] + hh);
     b.style.display = vis ? '' : 'none';
-    if (vis && !b._w) b._w = b.offsetWidth;
-    const hw = (b._w || 0) / 2 + 4, sx = Math.max(hw, Math.min(innerWidth - hw, ((lp.x + 1) / 2) * innerWidth));   // never cut by the edge
-    if (vis) b.style.transform = `translate(${sx}px, ${((1 - lp.y) / 2) * innerHeight}px) translate(-50%, -50%)`;
+    if (vis) { taken.push([sx, y, hw, hh]); b.style.transform = `translate(${sx}px, ${y}px) translate(-50%, -50%)`; }
   }
 }
 
@@ -1052,8 +1045,8 @@ function hookBake(root) {
 const EXPO = +(QS.get('exp') ?? 1.9);
 function exposure(dt) {
   if (USE_ACES || !baked) return;
-  const p = camera.position, n = overview ? '' : roomAt(p.x, p.y - EYE, p.z).name;
-  const k = overview ? 0.62 : p.y > RF + 0.5 ? 0.58 : n.startsWith('Loggia') ? 0.72 : 1;
+  const p = camera.position, n = roomAt(p.x, p.y - EYE, p.z).name;
+  const k = p.y > RF + 0.5 ? 0.58 : n.startsWith('Loggia') ? 0.72 : 1;
   const e = renderer.toneMappingExposure;
   renderer.toneMappingExposure = e + (EXPO * k - e) * Math.min(1, dt * 1.8);
 }
@@ -1145,22 +1138,23 @@ async function boot() {
   ready = true;
   start.classList.add('ready');
   window.__ready = true;
+  setTimeout(() => view.preload(), 6000);
 }
 
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   if (!ready) return;
+  if (overview) { clock.getDelta(); return; }                     // nad sceną leżą gotowe kadry
   const raw = clock.getDelta(), dt = Math.min(raw, 0.05);
   if (camera.view?.enabled) camera.clearViewOffset();
-  if (overview && orbit) { orbit.update(); placeLabels(); }
-  else if (walking && !travelling) { edgeTurn(dt); tourTick(dt); step(dt); updateRing(); }
+  if (walking && !travelling) { edgeTurn(dt); tourTick(dt); step(dt); updateRing(); }
   autoQuality(Math.min(raw, 0.5));                              // the real frame time: dt is capped and would never show < 20 fps
   hud();
   grade.uniforms.uTime.value = (grade.uniforms.uTime.value + 0.37) % 100;
   skyDome.position.copy(camera.position);
-  mirrors?.tick(camera, !overview && quality > 0);
+  mirrors?.tick(camera, quality > 0);
   exposure(dt);
-  beams.group.visible = !overview;
+  beams.group.visible = true;
   beams.tick(window.__filmTime ?? clock.elapsedTime);
   if (window.__city?.updateTrees(camera.position, quality)) steady?.reset();
   // znacznik na podłodze się rusza: krótsza średnia, żeby nie ciągnął smugi
@@ -1190,19 +1184,18 @@ window.__walk = {
   quality: (q) => { fixedQuality = true; applyQuality(q); },
   get beams() { return beams; },
   camera,
-  get orbit() { return orbit; },
+  view,
   scene, SUN,
   // recording: stop the loop and draw one frame on demand, exactly as the loop would
   pauseLoop() { renderer.setAnimationLoop(null); },
   renderNow(t) {
     hud();
-    if (overview && orbit) { orbit.update(); placeLabels(); }
-    beams.group.visible = !overview;
+    beams.group.visible = true;
     beams.tick(t);
     window.__filmTime = t;
     grade.uniforms.uTime.value = (t * 9.25) % 100;
     skyDome.position.copy(camera.position);
-  mirrors?.tick(camera, !overview && quality > 0);
+  mirrors?.tick(camera, quality > 0);
   exposure(9);
     if (camera.view?.enabled) camera.clearViewOffset();
     window.__city?.updateTrees(camera.position, quality);

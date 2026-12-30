@@ -3,6 +3,7 @@
 // tylko je wyświetla. Kolory zapisane jako pierwiastek z luminancji (zakres podany przy każdej teksturze).
 import * as THREE from 'three';
 import { buildCars } from './auta.js';
+import { buildDetails } from './bryly.js';
 import { loadTreeData, treeGeometry, treeMaterial } from './drzewa.js';
 
 const DIR = 'assets/city/', Y0 = -25.6;
@@ -250,6 +251,9 @@ export async function loadCity(renderer, SUN, { small = false } = {}) {
   for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2, r = 1 / Math.sqrt(pond(Math.cos(a), Math.sin(a))); sh[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, -Math.sin(a) * r); }
   const pm = new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2), water); pm.position.set(150, Y0 + 0.04, -40); root.add(pm);
   const rv = new THREE.Mesh(new THREE.PlaneGeometry(360, 12000).rotateX(-Math.PI / 2), water); rv.position.set(980, Y0 + 0.06, 0); root.add(rv);
+
+  // balkony, gzymsy, lukarny, kominy: bez nich domy byłyby pudełkami; gdy plik się nie wczyta, miasto zostaje bez nich
+  await buildDetails(DIR + 'domy.bin', { mat, Y0, sky, small, tint: (a, b) => TINT[a][b % TINT[a].length] }).then((d) => root.add(d)).catch((e) => console.warn('okolica się wczytała bez balkonów:', e.message));
 
   root.add(buildCars(L.C, { mat, sky, out: OUT, Y0 }));
 

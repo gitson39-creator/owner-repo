@@ -1289,3 +1289,8 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Przyczyna wywalania: wejście w Widok 3D kompilowało naraz 31 shaderów, w pamięci było ok. 2,1 GB tekstur i całe miasto w pełnej gęstości ekranu (utrata grafiki → przeładowanie strony).
 - Rozwiązanie: Widok 3D = gotowe kadry ze śledzeniem promieni (Blender Cycles, `ovr/kadr.py`; 48 kątów mieszkanie, 48 dach, po 24 stan deweloperski + kadry pośrednie do ruchu), `js/widok.js`, scena 3D wtedy stoi. Tekstury mebli zmniejszone (1828 → 911 MB pamięci na średnim poziomie, 54 MB mniej do pobrania).
 - Bloki: `bryly.py` robi z pudełek segmenty, uskoki, ryzality, oficyny i ok. 20 tys. elementów 3D (balkony, gzymsy, lukarny, kominy), `js/bryly.js` je rysuje.
+
+### Etap 1 wgrany (30.12, wersja artefaktu 1798612282-bf07)
+- Widok 3D = 48 + 48 gotowych kadrów (mieszkanie, dach), paczki json w `assets/widok/`; sprawdzone: komputer, telefon, ramka jak na claude.ai, 0 błędów strony.
+- Tekstury mebli zmniejszone (pamięć 1828 → 911 MB), pierwsza wersja brył domów (`domy.bin`).
+- Zostało: kadry stanu deweloperskiego, kadry pośrednie (płynniejszy obrót), nowe elewacje bez malowanych balkonów, nowy teren z dachami → druga aktualizacja.
