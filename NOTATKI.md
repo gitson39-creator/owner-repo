@@ -1261,8 +1261,14 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - WYNIK PRÓBY: `spacer3d/{kuchnia,salon,lazienka}_przed_po.jpg` (1600×900, ok. 5 min na kadr na 4 rdzeniach). Dodane przeze mnie: lampy sufitowe w holu, korytarzach i łazience. Do poprawy: widok za oknem, powtarzalne słoje na szafie, fugi trawertynu w łazience zniknęły w renderze.
 - Lekcja: zrzuty „przed” trzymać pod inną nazwą niż rendery i robić po wczytaniu wszystkich mebli (186 siatek), w `?q=2`.
 
-### 29.12 — „rob” + nowa prośba o Widok 3D i okolicę (w trakcie)
+### 29.12 — „rob” + nowa prośba o Widok 3D i okolicę (GOTOWE 30.12)
 - Użytkownik: **„rob”** (działająca wersja testowa pod osobnym adresem, obecna strona nietknięta) oraz **„popraw tez zeby widok 3d byl fotorealistyczny, na okolo teren najlepiej tez nie taki robloxowy”**.
 - Plan: światło odbite i nieba liczone w Blenderze (Cycles) i zapisane w teksturach, słońce na żywo (ostre cienie); osobna mapa dla mieszkania urządzonego i dla stanu deweloperskiego.
 - Okolica: drzewa z prawdziwych skanów (Poly Haven, CC0) w 64 kierunkach, teren i dachy z renderu z góry (z cieniami drzew), elewacje z renderu okien i balkonów, prawdziwe niebo HDRI, mgiełka w oddali. Układ okolicy zostaje umowny, bo adresu budynku nie da się pewnie ustalić.
 - Publikacja: prywatna strona testowa, link dla użytkownika, zrzuty ekranu w repo.
+- **GOTOWE 30.12.** Wersja testowa: https://claude.ai/artifact/9C8drXT2DLH3nrKLzYuchc (prywatna, 162 pliki; slug 4256ff09-8e5b-49e3-86a5-33f3d01a598f). Obecna strona spacerpowisle.pages.dev NIE była ruszana.
+- **Ograniczenie adresu:** pliki .bin i .hdr nie są tam wydawane gościom z linku publicznego, więc publiczny link nie pokaże spaceru poprawnie. Do pokazywania klientom wgrać folder `spacer3d/fotorealistyczny/strona/` na zwykły hosting (np. nowy projekt Cloudflare Pages). Największy plik ma poniżej 20 MB.
+- Pełna strona ze wszystkimi zasobami: `spacer3d/fotorealistyczny/strona/` (sumy kontrolne zgodne z wersją testową). Narzędzia i testy: `spacer3d/fotorealistyczny/blender/`. Zrzuty Full HD: `spacer3d/fotorealistyczny/*.jpg`.
+- Sprawdzone: wszystkie pokoje urządzone i stan deweloperski, Widok 3D (mieszkanie i dach), taras, okolica, telefon 390 px, test gościa, działanie w ramce z ograniczeniami (rozglądanie przez przeciąganie). NIE sprawdzone: płynność na komputerze z kartą graficzną i na prawdziwym telefonie.
+- Lekcje: przed wypalaniem światła `shade_flat()`; ukryte ściany biorą światło z najbliższego widocznego miejsca; duże pliki wysyłać w kilku paczkach (do 64 MB).
+- Higgsfield nie był użyty (niepotrzebny, zero wydanych kredytów).

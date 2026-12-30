@@ -67,7 +67,7 @@ b1=((xs-p0[:,0])*(p2[:,1]-p0[:,1])-(p2[:,0]-p0[:,0])*(ys-p0[:,1]))/de;b2=((p1[:,
 pp=tr[fi,0]*b0[:,None]+tr[fi,1]*b1[:,None]+tr[fi,2]*b2[:,None]
 from smp import samples
 f_,p_,u_=samples(tr,uv,q['A'],cn[isl]>=6);x_=np.clip((u_[:,0]*N).astype(int),0,N-1);y_=np.clip(((1-u_[:,1])*N).astype(int),0,N-1);h_=ok[y_,x_]&(I[y_,x_]==isl[f_]);p_,x_,y_=p_[h_],x_[h_],y_[h_]
-dd,ii=cKDTree(p_).query(pp,k=8,workers=4);dd=dd+.08*(np.abs((q['no'][f_[h_]][ii]*q['no'][fi][:,None]).sum(2))>.9);wg=1/(dd+.02)**2;F[ys,xs]=(X[y_,x_][ii]*wg[...,None]).sum(1)/wg.sum(1)[:,None];w[ys,xs]=1;print('zasłonięte teksele',len(ys),time.time()-t0,flush=True)
+dd,ii=cKDTree(p_).query(pp,k=16,workers=4);dd=dd+.08*(np.abs((q['no'][f_[h_]][ii]*q['no'][fi][:,None]).sum(2))>.9);cx=X[y_,x_][ii];lx=np.where(dd<dd.min(1)[:,None]+.07,cx.sum(2),1e9);b_=np.argsort(lx,1)[:,:2];rr=np.arange(len(b_));c0=cx[rr,b_[:,0]];c1=cx[rr,b_[:,1]];F[ys,xs]=np.where((lx[rr,b_[:,1]]<1.4*lx[rr,b_[:,0]])[:,None],(c0+c1)/2,c0);w[ys,xs]=1;print('zasłonięte teksele',len(ys),time.time()-t0,flush=True)
 rosnij(8)
 def down(x,w):return x.reshape(x.shape[0]//2,2,-1,2,3).sum((1,3)),w.reshape(w.shape[0]//2,2,-1,2).sum((1,3))
 lv=[(F,w)];x,ww=F,w

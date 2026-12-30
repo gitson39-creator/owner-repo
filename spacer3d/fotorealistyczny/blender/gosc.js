@@ -1,0 +1,9 @@
+const {chromium}=require('playwright'),fs=require('fs');const V='/tmp/claude-0/s/020109963714/scratchpad/sp2/site/vendor/cdn.jsdelivr.net';(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:900,height:520}});const er=[];
+p.on('pageerror',e=>er.push('ERR '+e.message));p.on('console',m=>['error','warning'].includes(m.type())&&er.push(m.type()+' '+m.text().slice(0,200)));p.on('response',r=>r.status()>399&&er.push(r.status()+' '+r.url()));
+await p.route('https://cdn.jsdelivr.net/**',r=>{const f=V+new URL(r.request().url()).pathname;fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}):r.continue()});
+const T=Date.now(),L=(...a)=>console.log(((Date.now()-T)/1000).toFixed(1),...a);
+await p.goto('http://127.0.0.1:8123/?q=0');await p.waitForFunction(()=>window.__ready,null,{timeout:80000});await p.click('#go');await p.waitForTimeout(1500);const pos=()=>p.evaluate(()=>window.__walk.camera.position.toArray().map(v=>+v.toFixed(2)));L('start',await pos());
+await p.keyboard.down('w');await p.waitForTimeout(3000);await p.keyboard.up('w');L('po W',await pos());
+await p.evaluate(()=>document.exitPointerLock());await p.waitForTimeout(500);await p.click('#furn button[data-f=off]');await p.waitForTimeout(3000);await p.screenshot({path:'g1.png'});await p.click('#furn button[data-f=on]');await p.waitForTimeout(2000);
+await p.click('#ov-open');await p.waitForTimeout(2500);L('widok3d',await pos());await p.click('#ov-floor button[data-f=roof]');await p.waitForTimeout(1500);await p.screenshot({path:'g2.png'});await p.click('#ov-close');await p.waitForTimeout(2000);L('powrót',await pos(),'near',await p.evaluate(()=>window.__walk.camera.near));await p.screenshot({path:'g3.png'});
+L('błędy',JSON.stringify([...new Set(er)],null,1));await b.close()})()

@@ -122,10 +122,12 @@
   body.overview #ov-bar { display: flex; }
   body.overview #menu, body.overview .planbox, body.overview #where, body.overview #hint, body.overview .tools { display: none; }
   body.overview #gl { cursor: grab; }
+  #ov-close { white-space: nowrap; }
 
   /* the look of the reference tour: a clean picture, the plan as a blueprint top left, two buttons top right */
   .brand, #where, #menu, .planbox header, .tools .sep, #tour, #help, #full { display: none !important; }
   .planbox { left: 16px; top: 16px; right: auto; bottom: auto; padding: 0; border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; overflow: hidden; background: #163463; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); display: block !important; }
+  body.overview .planbox { display: none !important; }
   #plan { width: 288px; height: 240px; border-radius: 0; }
   .tools { background: rgba(14, 22, 40, .55); border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 28px rgba(0, 0, 0, .3); padding: 5px; gap: 6px; }
   .tools .seg { background: rgba(255, 255, 255, .12); }

@@ -1,4 +1,4 @@
-// Prawdziwe lustra: scena rysowana drugi raz z odbitej kamery, tylko gdy lustro jest blisko i widać jego front.
+// Prawdziwe lustra: scena rysowana drugi raz z odbitej kamery, tylko dla najbliższego lustra, które widać w kadrze od frontu.
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
@@ -23,10 +23,11 @@ export function buildMirrors() {
   add(new THREE.PlaneGeometry(1.48, 0.78), 6.5, 1.5, 11.888, Math.PI, 1.5, 0.8);        // łazienka
   add(new THREE.PlaneGeometry(0.54, 1.74), 3.8175, 0.9, 14.25, Math.PI / 2, 0.8, 1.74);  // garderoba
   add(new THREE.CircleGeometry(0.45, 48), 15.95, 1.62, 8.98, Math.PI, 0.9, 0.9);         // hol
-  const v = new THREE.Vector3();
+  const v = new THREE.Vector3(), fr = new THREE.Frustum(), pm = new THREE.Matrix4(), ball = new THREE.Sphere();
   return { root, tick(camera, on) {
-    let best = null, bd = 6.5;
-    for (const e of list) { e.m.visible = false; if (!on) continue; v.subVectors(camera.position, e.m.position); const d = v.length(); if (v.dot(e.n) > 0.02 && d < bd) { bd = d; best = e; } }
+    let best = null, bd = 14;
+    fr.setFromProjectionMatrix(pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    for (const e of list) { e.m.visible = false; if (!on) continue; v.subVectors(camera.position, e.m.position); const d = v.length(); if (v.dot(e.n) > 0.02 && d < bd && fr.intersectsSphere(ball.set(e.m.position, 0.9))) { bd = d; best = e; } }
     if (best) best.m.visible = true;
   } };
 }

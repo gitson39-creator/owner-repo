@@ -1,0 +1,5 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:1});const p=await c.newPage();const err=[];p.on('pageerror',e=>err.push('ERR '+e.message));p.on('console',m=>m.type()=='error'&&err.push(m.text()));p.on('response',r=>r.status()>399&&err.push(r.status()+' '+r.url()));
+await p.goto('http://127.0.0.1:8123/index.html?q=0');await p.waitForFunction(()=>window.__walk&&window.__baked!==undefined,{timeout:90000}).catch(e=>err.push('czekanie'));await p.waitForTimeout(3000);await p.click('#go');await p.waitForTimeout(4000);await p.screenshot({path:'t_start.png',timeout:60000});
+await p.evaluate(()=>window.__walk.enterOverview());await p.waitForTimeout(3000);await p.screenshot({path:'t_ov.png',timeout:60000});
+console.log(err.join('\n'),await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.id+'|'+b.innerText.slice(0,20)).join(' ; ')));await b.close()})()
