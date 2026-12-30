@@ -82,25 +82,29 @@ def hip(x0,x1,z0,z1,y,H,mi):
     for q in f[2:]:v=np.array(q)-A;al=v@e;pr=np.linalg.norm(v-al*e);uv.append((al/2.4,np.hypot(pr,H)/2.4))
     quad(pts,mi,uv)
 lim=sub[2]/2+60
+DC=[(min(1,c[0]),)*0+tuple(c) for c in L['PAL']];nD=len(RM);RM+=[plain('d%d'%i,c,.8) for i,c in enumerate(DC)]
+blisko=lambda x0,x1,z0,z1:math.hypot((x0+x1)/2-11,(z0+z1)/2-8)<330
 for i,(x0,x1,z0,z1,h,t,ti,rf) in enumerate(L['B']):
   if abs((x0+x1)/2-sub[0])>lim+40 or abs((z0+z1)/2-sub[1])>lim+40:continue
   y=Y0+h;q=np.random.default_rng(i)
   if rf==1:
     box(x0,x1,z0,z1,Y0,y,6);hip(x0,x1,z0,z1,y,min(x1-x0,z1-z0)*.30,[5,3,11,4,12,11][ti%6])
-    for _ in range(int((x1-x0)*(z1-z0)/90)+1):x=x0+2+q.random()*(x1-x0-4);z=z0+2+q.random()*(z1-z0-4);box(x-.4,x+.4,z-.25,z+.25,y,y+min(x1-x0,z1-z0)*.34,7)
+    for _ in range(0 if blisko(x0,x1,z0,z1) else int((x1-x0)*(z1-z0)/90)+1):x=x0+2+q.random()*(x1-x0-4);z=z0+2+q.random()*(z1-z0-4);box(x-.4,x+.4,z-.25,z+.25,y,y+min(x1-x0,z1-z0)*.34,7)
     if S<2000:
       for _ in range(int((x1-x0)*(z1-z0)/70)):x=x0+2+q.random()*(x1-x0-4);sd=z0+(z1-z0)*(.25 if q.random()<.5 else .75)
   else:
     box(x0,x1,z0,z1,Y0,y-.5,[0,1,2,0,8,2,1][t] if ti%3 else [0,0,1,5,8,2,1][t],6)
     e=.35
     for b in((x0,x1,z0,z0+e),(x0,x1,z1-e,z1),(x0,x0+e,z0,z1),(x1-e,x1,z0,z1)):box(*b,y-.5,y,6)
-    n=int((x1-x0)*(z1-z0)/60)+1
+    n=0 if blisko(x0,x1,z0,z1) else int((x1-x0)*(z1-z0)/60)+1
     for _ in range(n):
       k=q.random();x=x0+1.8+q.random()*(x1-x0-3.6);z=z0+1.8+q.random()*(z1-z0-3.6)
       if k<.25:box(x-1.3,x+1.3,z-1.1,z+1.1,y-.5,y+1.9,2,6)
       elif k<.5:box(x-.55,x+.55,z-.35,z+.35,y-.5,y+.5,8)
       elif k<.75:box(x-.5,x+.5,z-.5,z+.5,y-.5,y-.1,9,8)
       else:box(x-.3,x+.3,z-.3,z+.3,y-.5,y+.8,7)
+for d in L['D']:
+  if S<2000 and d[7]!=1 and abs(d[0]-sub[0])<lim and abs(d[2]-sub[1])<lim:box(*d[:6],nD+d[6])
 for x0,x1,z0,z1,h0,h1,t in L['SK']:box(x0,x1,z0,z1,Y0+h0,Y0+h1,8 if t==4 else 2,6)
 mesh('domy',V0,F0,RM,MI,UV)
 V0.clear();F0.clear();MI.clear();UV.clear();box(-.2,22.9,-.15,9.3,Y0,3.1,1);box(-.2,8.9,9.3,16.65,Y0,3.1,1);box(8.9,26,9.3,18,Y0,3.3,1);box(-.2,26,9.3,18,Y0,-.3,1);mesh('nasz',V0,F0,RM,MI)

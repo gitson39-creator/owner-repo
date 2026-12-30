@@ -1,0 +1,5 @@
+// co dzieje się przy wejściu do widoku 3D: kompilacje shaderów i czas pierwszej klatki
+process.chdir('/tmp/claude-0/s/020109963714/scratchpad/sp2');const {open}=require('../lib.js');(async()=>{const {b,p}=await open('q=2',{width:320,height:200});
+console.log(JSON.stringify(await p.evaluate(async()=>{const w=window.__walk,P=WebGL2RenderingContext.prototype,o=P.linkProgram;let c=0;P.linkProgram=function(x){c++;return o.call(this,x)};
+const go=n=>{const a=c,t=performance.now();w.renderNow(n);return {linki:c-a,ms:Math.round(performance.now()-t)}};const r={};r.spacer1=go(1);r.spacer2=go(1);await w.enterOverview();r.wejscie=go(1);r.wejscie2=go(1);r.obrot=go(1);
+let s=0,n=0;const seen=new Set();w.scene.traverse(m=>{if(m.isMesh){for(const M of [].concat(m.material))for(const k in M){const t=M[k];if(t?.isTexture&&!seen.has(t)){seen.add(t);const i=t.image;const W=i?.width??0,H=i?.height??0;s+=W*H*(i?.depth||1)*4*(t.generateMipmaps?1.33:1);n++}}}});r.tekstury=[n,Math.round(s/1e6)+' MB (materiały, bez uniformów)'];return r})));await b.close()})()

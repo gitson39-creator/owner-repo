@@ -26,3 +26,7 @@ for c,s0 in zip(L['C'],cs):
   C.append([*c,sun])
 L['C']=C
 json.dump(dict(B=out,SK=[q for s in L['SK'] for q in s],T=tr,C=[q for c in L['C'] for q in c]),open(R+'site/assets/city/layout.json','w'),separators=(',',':'));print(len(out)//12,len(tr)//7,'w cieniu',(sh>.5).mean())
+
+D=L['D'];P=np.array([d[:6] for d in D]);m=np.c_[(P[:,0]+P[:,1])/2,(P[:,2]+P[:,3])/2];sd=shadow(m[:,0],m[:,1])
+r=np.zeros(len(D),dtype=[('p','<i2',6),('k','u1',4)]);r['p']=np.round((P-[0,0,0,0,-25.6,-25.6])/.02).astype(np.int16);r['k'][:,0]=[d[6] for d in D];r['k'][:,1]=[d[7] for d in D];r['k'][:,2]=np.clip(sd/.2,0,255).astype(np.uint8);r['k'][:,3]=[d[8] for d in D]
+r.tofile(R+'site/assets/city/domy.bin');print('elementy',len(D),r.nbytes)

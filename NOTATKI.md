@@ -1283,3 +1283,9 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
   - teren, dachy, krawężniki policzone od nowa; tynki z zaciekami, wieżowce ze szkła, nowe auta (`js/auta.js`);
   - taras: nowe żywopłoty, sosna, oliwki, klony i gładkie lampy (`js/taras.js`). Uwaga: stare siatki muszą powstać w tej samej liczbie wierzchołków, bo po niej rozpoznawana jest mapa światła; dopiero potem są podmieniane.
   - Dalej umowne: układ ulic i domów wokół (nie znam adresu). Nie sprawdzone na prawdziwej karcie graficznej ani telefonie.
+
+### 30.12 — użytkownik po wersji 2 (w trakcie)
+- Cytat: „nie dziala widok 3d kompletnie wypierdala strone, i jakbys mogl jeszcze bloki dopracowac bo sa kwadratowe i nie wiem jak moze cos wymyslisz zeby ten widok 3d wygladal lepiej bo wyglada jak roblox nawet jak jakosc jest fajna”.
+- Przyczyna wywalania: wejście w Widok 3D kompilowało naraz 31 shaderów, w pamięci było ok. 2,1 GB tekstur i całe miasto w pełnej gęstości ekranu (utrata grafiki → przeładowanie strony).
+- Rozwiązanie: Widok 3D = gotowe kadry ze śledzeniem promieni (Blender Cycles, `ovr/kadr.py`; 48 kątów mieszkanie, 48 dach, po 24 stan deweloperski + kadry pośrednie do ruchu), `js/widok.js`, scena 3D wtedy stoi. Tekstury mebli zmniejszone (1828 → 911 MB pamięci na średnim poziomie, 54 MB mniej do pobrania).
+- Bloki: `bryly.py` robi z pudełek segmenty, uskoki, ryzality, oficyny i ok. 20 tys. elementów 3D (balkony, gzymsy, lukarny, kominy), `js/bryly.js` je rysuje.
