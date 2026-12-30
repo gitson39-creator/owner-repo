@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),fs=require('fs');const V='/tmp/claude-0/s/020109963714/scratchpad/sp2/site/vendor/cdn.jsdelivr.net';
+exports.open=async(q='q=2',vp={width:480,height:270})=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:vp});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>['error'].includes(m.type())&&console.log(m.type(),m.text().slice(0,900)));
+await p.route('https://cdn.jsdelivr.net/**',r=>{const f=V+new URL(r.request().url()).pathname;fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}):r.continue()});
+await p.goto('http://127.0.0.1:8123/?'+q,{waitUntil:'domcontentloaded',timeout:60000});await p.waitForFunction(()=>window.__ready,null,{timeout:150000});await p.evaluate(()=>{document.getElementById('go').click()});
+let n=0,same=0;for(let i=0;i<30&&same<4;i++){await p.waitForTimeout(1000);const k=await p.evaluate(()=>{let c=0;window.__walk.scene.traverse(o=>o.isMesh&&c++);return c});same=k===n?same+1:0;n=k}
+await p.evaluate(q=>{window.__walk.pauseLoop();const k=/q=(\d)/.exec(q);window.__walk.quality(k?+k[1]:2)},q);await p.waitForTimeout(2500);return{b,p,n}}

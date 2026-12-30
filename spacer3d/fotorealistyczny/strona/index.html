@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Spacer 3D – wersja testowa</title>
+<meta name="claude:search" content="Spacer 3D po apartamencie na ósmym piętrze z tarasem na dachu: chodzenie po pokojach myszką, klawiaturą lub palcem, przełącznik mieszkanie urządzone / stan deweloperski oraz Widok 3D z góry. Światło, drzewa i okolica policzone w Blenderze. Wirtualny spacer, virtual tour, architectural walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.33.4/build/index.js",
+  "n8ao": "https://cdn.jsdelivr.net/npm/n8ao@1.9.4/dist/N8AO.js"
+} }
+</script>
+<style>
+  /* A clean listing-style interface: white panels, thin borders, one typeface, the picture comes first. */
+  :root {
+    --text: #17191c; --muted: #6a6f76; --line: rgba(23, 25, 28, .1); --panel: rgba(255, 255, 255, .96);
+    --accent: #17191c; --chip: #f2f3f5;
+    --shadow: 0 2px 10px rgba(16, 20, 28, .1);
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e9e8e5; color: var(--text); font: 14px/1.4 var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; cursor: grab; }
+  body.dragging #gl { cursor: none; }
+  .ui { opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+  body.walking .ui { opacity: 1; pointer-events: auto; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+
+  /* top left: whose tour this is */
+  .brand { position: fixed; left: 16px; top: 16px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; }
+  .brand i { width: 26px; height: 26px; border-radius: 7px; background: var(--text); color: #fff; display: grid; place-items: center; font: 700 11px/1 var(--sans); font-style: normal; letter-spacing: -.02em; }
+  .brand b { display: block; font-weight: 600; font-size: 13px; }
+  .brand span { display: block; font-size: 11.5px; color: var(--muted); }
+
+  /* top right: one toolbar */
+  .tools { position: fixed; right: 16px; top: 16px; display: flex; align-items: center; gap: 4px; padding: 4px; }
+  .tools button { height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .tools button:hover { background: var(--chip); }
+  .tools .icon { width: 32px; padding: 0; font-size: 15px; color: var(--muted); }
+  .tools .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+  .tools .pill.on { background: var(--text); color: #fff; }
+  .tools .pill i { display: none; }
+  .seg { display: flex; padding: 2px; border-radius: 8px; background: var(--chip); }
+  .seg button { height: 28px; padding: 0 11px; border-radius: 6px; font-size: 12.5px; color: var(--muted); }
+  .seg button:hover { background: transparent; color: var(--text); }
+  .seg button.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+
+  /* bottom left: where you are */
+  #where { position: fixed; left: 16px; bottom: 16px; padding: 10px 16px 11px; min-width: 190px; }
+  #where small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+  #where strong { display: block; font-weight: 600; font-size: 20px; letter-spacing: -.01em; margin: 1px 0; }
+  #where span { font-size: 12.5px; color: var(--muted); }
+
+  /* bottom centre: the rooms, one tap away */
+  #menu { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); max-width: calc(100vw - 600px); padding: 5px; }
+  #menu h2, #menu-toggle { display: none; }
+  #places { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  #places::-webkit-scrollbar { display: none; }
+  #places .group { display: none; }
+  #places button { flex: none; padding: 7px 12px; border: 0; border-radius: 7px; background: transparent; font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--muted); }
+  #places button:hover { background: var(--chip); color: var(--text); }
+  #places button.here { background: var(--text); color: #fff; }
+
+  /* bottom right: the plan */
+  .planbox { position: fixed; right: 16px; bottom: 16px; padding: 8px 8px 6px; }
+  .planbox header { display: flex; justify-content: space-between; align-items: baseline; margin: 0 4px 6px; }
+  .planbox header b { font-weight: 600; font-size: 12px; }
+  .planbox header span { font-size: 11px; color: var(--muted); }
+  #plan { display: block; width: 168px; height: 140px; cursor: pointer; border-radius: 6px; }
+
+  /* top centre: how to move, once, then it fades */
+  #hint { position: fixed; left: 50%; bottom: 68px; transform: translate(-50%, 6px); display: flex; gap: 6px 16px; align-items: center; padding: 8px 14px; font-size: 12.5px; color: var(--muted); opacity: 0; transition: opacity .5s ease, transform .5s ease; pointer-events: none; white-space: nowrap; }
+  #hint.on { opacity: 1; transform: translate(-50%, 0); }
+  #hint div { display: flex; align-items: center; gap: 6px; }
+  #hint div + div::before { content: "·"; margin-right: 10px; color: var(--line); }
+  .phone-only, #hint .phone-only { display: none; }
+
+  #fade { position: fixed; inset: 0; background: #f3f3f1; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  #fade.on { opacity: 1; }
+
+  /* the start screen */
+  #start { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(240, 240, 238, .92); z-index: 5; transition: opacity .6s ease; }
+  #start.off, #start.off * { opacity: 0; pointer-events: none !important; }
+  #start.gone { display: none; }
+  .welcome { width: min(460px, calc(100vw - 32px)); padding: 30px 30px 24px; }
+  .welcome small { display: inline-block; padding: 4px 8px; border-radius: 6px; background: var(--chip); font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+  .welcome h1 { margin: 14px 0 6px; font-weight: 700; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+  .welcome p.lead { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; }
+  .facts { display: flex; gap: 18px; margin: 0 0 22px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .facts div { font-size: 12px; color: var(--muted); }
+  .facts b { display: block; font-size: 16px; color: var(--text); }
+  #go { width: 100%; padding: 13px; border: 0; border-radius: 8px; background: var(--text); color: #fff; font-weight: 600; font-size: 15px; opacity: .35; pointer-events: none; transition: opacity .3s; }
+  #start.ready #go { opacity: 1; pointer-events: auto; }
+  .load { height: 3px; margin: 0 0 8px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  #load-bar { display: block; height: 100%; width: 0; background: var(--text); transition: width .3s ease; }
+  #load-label { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  #start.ready .load, #start.ready #load-label { display: none; }
+  .note { margin: 14px 0 0; font-size: 11.5px; color: var(--muted); }
+
+  #caption { position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 12px); max-width: min(560px, calc(100vw - 32px)); padding: 12px 18px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .5s ease, transform .5s ease; z-index: 3; }
+  #caption.on { opacity: 1; transform: translate(-50%, 0); }
+  #caption small { font-size: 11px; font-weight: 600; color: var(--muted); }
+  #caption p { margin: 3px 0 0; font-weight: 500; font-size: 16px; }
+  #labels { position: fixed; inset: 0; pointer-events: none; }
+  #labels button { position: absolute; left: 0; top: 0; pointer-events: auto; border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; background: #fff; box-shadow: var(--shadow); text-align: center; line-height: 1.2; white-space: nowrap; }
+  #labels button:hover { background: var(--text); color: #fff; }
+  #labels b { display: block; font-weight: 600; font-size: 12px; }
+  #labels span { font-size: 11px; color: var(--muted); }
+  #ov-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: none; align-items: center; gap: 14px; padding: 5px 5px 5px 6px; font-size: 12.5px; color: var(--muted); }
+  #ov-floor { display: flex; gap: 2px; background: var(--chip); border-radius: 8px; padding: 2px; }
+  #ov-floor button { border: 0; background: transparent; padding: 6px 13px; border-radius: 6px; font-weight: 500; font-size: 13px; color: var(--muted); }
+  #ov-floor button.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+  #ov-close { border: 0; border-radius: 7px; padding: 8px 14px; background: var(--text); color: #fff; font-weight: 600; font-size: 13px; }
+  body.overview #ov-bar { display: flex; }
+  body.overview #menu, body.overview .planbox, body.overview #where, body.overview #hint, body.overview .tools { display: none; }
+  body.overview #gl { cursor: grab; }
+
+  /* the look of the reference tour: a clean picture, the plan as a blueprint top left, two buttons top right */
+  .brand, #where, #menu, .planbox header, .tools .sep, #tour, #help, #full { display: none !important; }
+  .planbox { left: 16px; top: 16px; right: auto; bottom: auto; padding: 0; border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; overflow: hidden; background: #163463; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); display: block !important; }
+  #plan { width: 288px; height: 240px; border-radius: 0; }
+  .tools { background: rgba(14, 22, 40, .55); border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 28px rgba(0, 0, 0, .3); padding: 5px; gap: 6px; }
+  .tools .seg { background: rgba(255, 255, 255, .12); }
+  .tools .seg button { color: rgba(255, 255, 255, .78); height: 32px; padding: 0 14px; font-size: 13px; }
+  .tools .seg button:hover { color: #fff; }
+  .tools .seg button.on { background: #fff; color: #10172a; }
+  .tools #ov-open { color: #fff; height: 36px; padding: 0 16px; font-size: 13px; font-weight: 600; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px; }
+  .tools #ov-open:hover { background: rgba(255, 255, 255, .14); }
+  #hint { background: rgba(14, 22, 40, .55); color: rgba(255, 255, 255, .85); border-color: rgba(255, 255, 255, .18); bottom: 16px; }
+  @media (max-width: 1180px) { #menu { max-width: calc(100vw - 440px); } .planbox { display: none; } #menu { left: auto; right: 16px; transform: none; max-width: calc(100vw - 260px); } }
+  @media (max-width: 760px) {
+    .brand { display: none; }
+    .tools { left: auto; right: 12px; top: 12px; justify-content: flex-end; }
+    .planbox { left: 12px; top: 66px; }
+    body.overview .planbox { display: none !important; }
+    #plan { width: 126px; height: 105px; }
+    .tools .seg button { padding: 0 8px; font-size: 11.5px; height: 30px; }
+    .tools #ov-open { padding: 0 10px; height: 34px; font-size: 12px; }
+    .tools .pill span { font-size: 12px; }
+    .tools #help, .tools #full, .tools .sep { display: none; }
+    .tools { overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 3px; }
+    .tools button { padding: 0 8px; font-size: 12px; }
+    .seg button { padding: 0 7px; font-size: 11.5px; }
+    #where { left: 12px; bottom: 64px; min-width: 0; padding: 8px 12px; }
+    #where strong { font-size: 17px; }
+    #menu { left: 12px; right: 12px; bottom: 12px; transform: none; max-width: none; }
+    #hint { top: auto; bottom: 16px; white-space: normal; width: calc(100vw - 24px); justify-content: center; }
+    #hint .desk-only { display: none; }
+    #hint .phone-only { display: flex; }
+    #ov-bar span { display: none; }
+    #ov-close { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="ui">
+  <div class="card brand"><i>3D</i><div><b>Spacer3D</b><span>Próbka demo · apartament 191 m²</span></div></div>
+  <div class="card" id="where"><small id="where-lvl">MIESZKANIE</small><strong id="where-name">Hol</strong><span id="where-sub"></span></div>
+  <div class="card tools">
+    <div class="seg" id="furn" role="group" aria-label="Wyposażenie"><button type="button" data-f="on" class="on">Urządzony</button><button type="button" data-f="off">Stan deweloperski</button></div>
+    <span class="sep"></span>
+    <button class="pill" id="ov-open" type="button"><i></i><span>Widok 3D</span></button>
+    <button class="pill" id="tour" type="button"><i></i><span>Oprowadź</span></button>
+    <button class="icon" id="help" type="button" title="Jak się poruszać" aria-label="Jak się poruszać">?</button>
+    <button class="icon" id="full" type="button" title="Pełny ekran" aria-label="Pełny ekran">⤢</button>
+  </div>
+
+  <nav class="card" id="menu" aria-label="Pomieszczenia">
+    <button id="menu-toggle" type="button">Pomieszczenia</button>
+    <h2>Pomieszczenia</h2>
+    <div id="places"></div>
+  </nav>
+
+  <div class="card planbox">
+    <header><b>Plan</b><span id="plan-floor">Mieszkanie</span></header>
+    <canvas id="plan" aria-label="Plan: kliknij, aby tam przejść"></canvas>
+  </div>
+
+  <div class="card" id="hint" aria-live="polite">
+    <div class="desk-only">Przeciągnij, aby się rozejrzeć</div>
+    <div class="desk-only">Kliknij podłogę, aby przejść</div>
+    <div class="desk-only">Klawisze W A S D</div>
+    <div class="phone-only">Przesuń palcem, aby się rozejrzeć · stuknij podłogę, aby przejść</div>
+  </div>
+</div>
+
+<div class="card" id="caption" aria-live="polite"><small id="caption-step">1 / 9</small><p id="caption-text"></p></div>
+
+<div id="labels"></div>
+<div class="card" id="ov-bar">
+  <div id="ov-floor"><button type="button" data-f="flat">Mieszkanie</button><button type="button" data-f="roof">Dach</button></div>
+  <span>Przeciągnij, aby obrócić · kliknij pomieszczenie, aby wejść</span>
+  <button type="button" id="ov-close">Wróć do spaceru</button>
+</div>
+
+<div id="fade"></div>
+
+<div id="start">
+  <div class="card welcome">
+    <small>PRÓBKA DEMO · SPACER 3D</small>
+    <h1>Apartament z tarasem na dachu</h1>
+    <p class="lead">Wirtualny spacer zbudowany z rzutu mieszkania. Obejrzyj wnętrza z aranżacją albo w stanie deweloperskim i zajrzyj na dach.</p>
+    <div class="facts"><div><b>191 m²</b>powierzchnia</div><div><b>8 piętro</b>ostatnie</div><div><b>Taras</b>na dachu</div></div>
+    <div class="load"><i id="load-bar"></i></div>
+    <p id="load-label">Wczytuję…</p>
+    <button id="go" type="button">Rozpocznij spacer</button>
+    <p class="note">Wyposażenie to przykładowa aranżacja (wizualizacja). Układ ścian i okien odpowiada rzutowi mieszkania.</p>
+  </div>
+</div>
+
+<script type="module" src="js/walk.js"></script>
+</body>
+</html>
