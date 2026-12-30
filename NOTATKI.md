@@ -1294,3 +1294,7 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Widok 3D = 48 + 48 gotowych kadrów (mieszkanie, dach), paczki json w `assets/widok/`; sprawdzone: komputer, telefon, ramka jak na claude.ai, 0 błędów strony.
 - Tekstury mebli zmniejszone (pamięć 1828 → 911 MB), pierwsza wersja brył domów (`domy.bin`).
 - Zostało: kadry stanu deweloperskiego, kadry pośrednie (płynniejszy obrót), nowe elewacje bez malowanych balkonów, nowy teren z dachami → druga aktualizacja.
+
+## 30.12 — użytkownik: „wyslij mi opis do poprzedniego filmu z bilionem bo nie wyslales”
+- Chodzi o film 1925 (en6, „Billion Dollars”). Opis z `kanal/film4_1925/publikacja.md` wysłany wprost w rozmowie; czasy rozdziałów sprawdzone z napisami wersji z głosem.
+- ZASADA: tytuł, opis, komentarz i tagi wklejać zawsze w treść wiadomości, nie tylko do pliku w repo.
