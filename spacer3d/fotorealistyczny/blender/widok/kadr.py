@@ -8,6 +8,7 @@ import bmesh
 WALL=set()
 for o in list(bpy.data.objects):
   if o.type!='MESH':bpy.data.objects.remove(o);continue
+  if ST=='flat' and KIND=='gole' and o.name in('s_m34','s_m35'):bpy.data.objects.remove(o);continue   # klimatyzator i kanały wiszące pod odciętym sufitem
   o.data=o.data.copy() if o.data.users>1 else o.data
   c=[o.matrix_world@mu.Vector(v) for v in o.bound_box];lo=min(q.z for q in c);hi=max(q.z for q in c)
   if ST=='flat' and lo>2.95:bpy.data.objects.remove(o);continue
