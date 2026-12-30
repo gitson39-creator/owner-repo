@@ -34,8 +34,8 @@ const waiters = [];
 
 // level: 0 = 512 px, 1 = 1024 px, 2 = 2048 px (loads the 2K files)
 export function pbrStart(renderer, { low: startLow = false, level: startLevel } = {}) {
-  level = startLow ? 0 : (startLevel ?? 1);
-  low = level === 0;
+  level = startLevel ?? 1;
+  low = startLow || level === 0;
   maxAniso = renderer?.capabilities?.getMaxAnisotropy?.() ?? 4;
   for (const [name, f] of Object.entries(FILES)) for (const m of f.maps) entry(name, m);
 }

@@ -1,0 +1,14 @@
+<!DOCTYPE html><base href="/"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><body style="margin:0"><script type="module">
+import * as THREE from 'three';import {loadTreeData,treeGeometry,treeMaterial} from '/js/drzewa.js';
+const r=new THREE.WebGLRenderer({preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);r.toneMapping=THREE.AgXToneMapping;r.toneMappingExposure=1.9*.72;
+const D=await loadTreeData();const SUN=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(62),THREE.MathUtils.degToRad(145));
+const U={uHaze:{value:new THREE.Color().setRGB(.62,.72,.92,THREE.LinearSRGBColorSpace)},uHazeSun:{value:new THREE.Color(1,.98,1)},uSunDir:{value:SUN},uDens:{value:1/5200}};
+const common=`uniform vec3 uHaze,uHazeSun,uSunDir;uniform float uDens;vec3 haze(vec3 c,vec3 w){return c;}`,out=`gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>`;
+window.D=D;window.go=async(o)=>{const s=new THREE.Scene();s.background=new THREE.Color().setRGB(.55,.68,1.0,THREE.LinearSRGBColorSpace);
+ const g=new THREE.Mesh(new THREE.PlaneGeometry(400,400).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color().setRGB(.12,.16,.06,THREE.LinearSRGBColorSpace)}));s.add(g);
+ for(const [k,l,x,z,h,t] of o.t){const G=treeGeometry(D.shapes[k].lod[l],1);G.getAttribute('iP').setXYZW(0,x,z,h,t);G.getAttribute('iC').setXYZW(0,0,1,1,0);G.instanceCount=1;const m=new THREE.Mesh(G,treeMaterial({tex:D.tex,sp:D.shapes[k].sp,common,uniforms:U,out,Y0:0}));m.frustumCulled=false;s.add(m)}
+ const c=new THREE.PerspectiveCamera(o.fov??40,innerWidth/innerHeight,.1,2000);c.position.set(...o.p);c.lookAt(...o.a);
+ // wygładzanie: 16 przesuniętych klatek
+ const w=innerWidth,h=innerHeight,cv=document.createElement('canvas');cv.width=w;cv.height=h;const n=o.n??12,acc=new Float32Array(w*h*3),px=new Uint8Array(w*h*4),gl=r.getContext();
+ for(let i=0;i<n;i++){c.setViewOffset(w,h,(i*.7548)%1-.5,(i*.5698)%1-.5,w,h);r.render(s,c);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,px);for(let j=0;j<w*h;j++)for(let q=0;q<3;q++)acc[j*3+q]+=px[j*4+q]}
+ const x=cv.getContext('2d'),d=x.createImageData(w,h);for(let y=0;y<h;y++)for(let j=0;j<w;j++){const a=((h-1-y)*w+j)*3,b=(y*w+j)*4;for(let q=0;q<3;q++)d.data[b+q]=acc[a+q]/n;d.data[b+3]=255}x.putImageData(d,0,0);document.body.replaceChildren(cv)};window.ok=1</script>

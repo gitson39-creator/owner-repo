@@ -7,12 +7,12 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const UP = V(0, 1, 0);
 const ALPHA_TEST = 0.45;
 
 // ───────── leaf atlases ─────────
-function rng(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+export function rng(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 function hex(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function mixc(a, b, t) { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; }
 
@@ -120,6 +120,35 @@ const DRAW = {
       }
     }
   },
+  // pęd sosny: igły wokół gałązki, ku górze coraz bardziej do przodu
+  sosna(c, h, T, r) {
+    const p = twigPts(r, T * 0.5, T - 3, T * 0.62, (r() - 0.5) * 0.4, 6);
+    twig(c, h, p, 2.6, 1.4, '#6a5140');
+    for (let i = 0; i < 150; i++) {
+      const t = Math.pow(r(), 0.75), [x, y, a0] = along(p, t), a = a0 + (r() < 0.5 ? -1 : 1) * (0.12 + (1.25 - 0.75 * t) * r()), len = T * (0.26 + r() * 0.16);
+      const ex = x + Math.sin(a) * len, ey = y - Math.cos(a) * len, col = mixc('#33492b', '#7f9a55', r() * 0.65 + 0.35 * t * r());
+      for (const [ctx, isH] of [[c, false], [h, true]]) {
+        ctx.strokeStyle = isH ? '#ffffff' : col; ctx.lineWidth = 1.15; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.sin(a) * len * 0.5, y - Math.cos(a) * len * 0.5 - 3, ex, ey - 2); ctx.stroke();
+      }
+    }
+  },
+  // gałązka bukszpanu: krótkie pędy z parami drobnych, owalnych listków, młode jaśniejsze na końcach
+  bukszpan(c, h, T, r) {
+    const m = twigPts(r, T * (0.44 + r() * 0.12), T - 4, T * 0.78, (r() - 0.5) * 0.5, 6), all = [m];
+    for (let k = 0; k < 5; k++) { const [x, y, a] = along(m, 0.12 + k * 0.17); all.push(twigPts(r, x, y, T * (0.40 - k * 0.045), (k % 2 ? -1 : 1) * -0.35, 5, a + (k % 2 ? 1 : -1) * (0.75 + r() * 0.3))); }
+    for (const p of all) twig(c, h, p, 1.8, 0.9, '#5d5a35');
+    for (const p of all) {
+      const n = p === m ? 13 : 8;
+      for (let i = 0; i <= n; i++) {
+        const t = 0.06 + 0.94 * i / n, [x, y, a] = along(p, t), young = t > 0.78 && r() < 0.6;
+        for (const s of i === n ? [0] : [-1, 1]) {
+          const l = T * (0.105 + r() * 0.03) * (1.08 - 0.3 * t);
+          leaf(c, h, x, y, a + s * (0.65 + r() * 0.45), l, l * (0.27 + r() * 0.05), young ? mixc('#6f8c3c', '#9db55c', r()) : mixc('#2b4420', '#587640', r()), { shape: 0.62, rib: 'rgba(235,245,200,0.22)' });
+        }
+      }
+    }
+  },
   // Japanese maple: palmate, deeply cut, toothed leaves on fine red twigs, held flat
   maple(c, h, T, r) {
     const main = twigPts(r, T * 0.5, T - 4, T * 0.7, (r() - 0.5) * 0.8, 6, (r() - 0.5) * 0.4);
@@ -145,7 +174,7 @@ const DRAW = {
   },
   // boxwood: a dense clump of small oval leaves, a few fresh light ones
   box(c, h, T, r) {
-    for (let i = 0; i < 260; i++) {
+    for (let i = 0; i < 300; i++) {
       const a = r() * Math.PI * 2, d = Math.sqrt(r()) * T * 0.44;
       const x = T / 2 + Math.cos(a) * d, y = T / 2 + Math.sin(a) * d * 0.95;
       const fresh = r() < 0.12;
@@ -191,9 +220,9 @@ function mipChain(base, N) {
 }
 
 const atlases = {};
-function atlas(kind) {
+export function atlas(kind) {
   if (atlases[kind]) return atlases[kind];
-  const N = kind === 'box' || kind === 'herb' ? 256 : 512, T = N / 2;
+  const N = kind === 'herb' ? 256 : 512, T = N / 2;
   const mk = () => { const cv = document.createElement('canvas'); cv.width = cv.height = N; return cv.getContext('2d', { willReadFrequently: true }); };
   const c = mk(), h = mk();
   h.fillStyle = '#000'; h.fillRect(0, 0, N, N);
@@ -266,7 +295,7 @@ function leafMat(kind, color, env = 0.7, rough = 0.78) {
 }
 
 // ───────── card geometry ─────────
-class Cards {
+export class Cards {
   constructor() { this.p = []; this.n = []; this.u = []; }
   // a quad from its bottom centre `a`, growing along `up`, `side` across, lit with normal `ln`, atlas tile 0..3
   quad(a, up, side, w, h, ln, tile) {
@@ -288,7 +317,7 @@ class Cards {
 }
 
 // a tube that thins from r0 to r1 (TubeGeometry rings sit at curve.getPointAt(i / seg))
-function taperTube(pts, r0, r1, seg = 8, radial = 5) {
+export function taperTube(pts, r0, r1, seg = 8, radial = 5) {
   const curve = new THREE.CatmullRomCurve3(pts);
   const g = new THREE.TubeGeometry(curve, seg, 1, radial, false);
   const p = g.attributes.position, c = V(), v = V();
@@ -385,7 +414,9 @@ export function makePlants(kit) {
 
   // ── olive: two sinuous stems, 7 tapering limbs, 2 twigs each, an airy silvery crown ──
   // crown inside a 0.9·s radius, from 1.64·s to 2.8·s above the pot base (the same footprint as before)
+  const outdoor = [], note = (y, ...a) => { if (y > 2.5) outdoor.push([a[0], plants.phase, ...a.slice(1)]); };
   function olive(x, yb, z, s) {
+    note(yb, 'olive', x, yb, z, s);
     const bark = [], out = new Cards(), inn = new Cards();
     const E = { c: V(x, yb + 2.22 * s, z), r: V(0.9 * s, 0.58 * s, 0.9 * s) };
     const stems = [];
@@ -420,6 +451,7 @@ export function makePlants(kit) {
   // ── umbrella pine: four slender trunks splaying out of the planter, branches out to a broad flat canopy of
   // needle tufts, from 2.44·s to 3.16·s above the deck, within 1.6·s of the centre ──
   function pine(x, yb, z, s) {
+    note(yb, 'pine', x, yb, z, s);
     const bark = [], out = new Cards(), inn = new Cards();
     const E = { c: V(x, yb + 2.8 * s, z), r: V(1.6 * s, 0.36 * s, 1.6 * s) };
     const tips = [];
@@ -443,6 +475,7 @@ export function makePlants(kit) {
   // ── Japanese maple: five slender stems from the pot, fine twigs, flat layered pads of red leaves ──
   // (same stems and pads as before: tips 0.5 m out at 1.7–1.85 m, an upper tier at 2.15 m)
   function maple(x, yb, z) {
+    note(yb, 'maple', x, yb, z);
     const bark = [], deep = new Cards(), warm = new Cards();
     const E = { c: V(x, yb + 1.95, z), r: V(1.0, 0.52, 1.0) };
     const pads = [];
@@ -494,6 +527,7 @@ export function makePlants(kit) {
 
   // ── hedge: a shell of boxwood cards on a box's top and sides, sticking out at most ~4 cm ──
   function hedge(x0, x1, y0, y1, z0, z1, density = 60) {
+    note(y0, 'hedge', x0, x1, y0, y1, z0, z1);
     const out = new Cards();
     const faces = [
       { n: V(0, 1, 0), area: (x1 - x0) * (z1 - z0), at: () => V(x0 + rnd() * (x1 - x0), y1, z0 + rnd() * (z1 - z0)) },
@@ -529,7 +563,8 @@ export function makePlants(kit) {
     flushCards(out, L.boxOut);
   }
 
-  return { olive, pine, maple, shrub, hedge, materials: L, stats };
+  const plants = { olive, pine, maple, shrub, hedge, materials: L, stats, outdoor, phase: 'root' };
+  return plants;
 }
 
 // ───────── scanned pot plants (Poly Haven, CC0), loaded after the flat is built ─────────

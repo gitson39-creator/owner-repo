@@ -24,7 +24,7 @@ const PIECES = typeof location !== 'undefined' && new URLSearchParams(location.s
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
 export function buildFlat(T) {
-  const root = new THREE.Group();
+  const root = new THREE.Group(), soft = [];
   const colliders = [];
   const windows = [];           // openings that let daylight in: { x, y, z, w, h, nx, nz }
 
@@ -524,13 +524,22 @@ export function buildFlat(T) {
     g.translate(x, y, z);
     return add(g, mat, { collide });
   }
+  // na dachu te same bryły jeszcze raz, z gładkim profilem (walk.js podmienia je po podpięciu światła)
+  function softLathe(x, y, z, pr) {
+    const c = new THREE.SplineCurve(pr.slice(1, -1).map(([a, b]) => new THREE.Vector2(a, b))).getPoints(36);
+    const g = new THREE.LatheGeometry([new THREE.Vector2(0, pr[0][1]), ...c, new THREE.Vector2(0, pr[pr.length - 1][1])], 72).toNonIndexed();
+    g.translate(x, y, z); worldUV(g); soft.push(g);
+  }
   function vase(x, z, r, h, mat = M.wickerLight) {
+    softLathe(x, DECK, z, [[0, 0], [r * 0.55, 0], [r * 0.9, h * 0.18], [r, h * 0.45], [r * 0.85, h * 0.78], [r * 0.5, h * 0.97], [r * 0.45, h], [0, h]]);
     lathe(x, DECK, z, [[0, 0], [r * 0.55, 0], [r * 0.9, h * 0.18], [r, h * 0.45], [r * 0.85, h * 0.78], [r * 0.5, h * 0.97], [r * 0.45, h], [0, h]], mat);
   }
   function tableLamp(x, z, y) {
+    softLathe(x, y, z, [[0, 0], [0.09, 0], [0.13, 0.12], [0.14, 0.26], [0.1, 0.4], [0.05, 0.44], [0, 0.44]]);
     lathe(x, y, z, [[0, 0], [0.09, 0], [0.13, 0.12], [0.14, 0.26], [0.1, 0.4], [0.05, 0.44], [0, 0.44]], M.wickerLight, false);
   }
   function floorLamp(x, z, h) {
+    softLathe(x, DECK, z, [[0, 0], [0.16, 0], [0.22, h * 0.25], [0.23, h * 0.55], [0.17, h * 0.85], [0.08, h], [0, h]]);
     lathe(x, DECK, z, [[0, 0], [0.16, 0], [0.22, h * 0.25], [0.23, h * 0.55], [0.17, h * 0.85], [0.08, h], [0, h]], M.wickerLight);
   }
   function drum(x, z, r, h) {
@@ -586,6 +595,7 @@ export function buildFlat(T) {
   if (PIECES) PIECES.tag = 'interior';
   const kit = { THREE, root, colliders, M, T, B, R, cyl, add, lathe, rnd, lumpy, mergeGeometries, WT, RF, DECK, SPIRAL, P, later: (fn) => later.push(fn) };
   // everything they add goes in its own group, so the walk can show the flat furnished or as it is sold
+  P.phase = 'staged';
   const n0 = root.children.length, c0 = colliders.length;
   buildInterior(kit);
   if (PIECES) PIECES.tag = 'roof';
@@ -595,6 +605,7 @@ export function buildFlat(T) {
   for (const m of root.children.slice(n0)) staged.add(m);
   for (const c of colliders.slice(c0)) c.staged = true;
   // shown empty, the roof is as it is today: the hedge closes the gap to the gravel again
+  P.phase = 'bare';
   const n1 = root.children.length, c1 = colliders.length;
   hedge(4.8, 5.55, 5.3, 6.5);
   // and the AC cassette and ducts in the hall ceiling, which a finished flat would hide
@@ -616,7 +627,7 @@ export function buildFlat(T) {
     if (PIECES) console.info('plants', P.stats);
     return staged;
   });
-  return { root, staged, bare, colliders, windows, materials: M, stagedReady, plants: P.stats };
+  return { root, staged, bare, colliders, windows, materials: M, stagedReady, plants: P.stats, outdoor: P.outdoor, soft };
 }
 
 // One mesh per material: hundreds of boxes become a few dozen draw calls. Collisions are kept separately,

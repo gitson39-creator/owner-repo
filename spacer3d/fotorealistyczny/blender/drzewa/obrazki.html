@@ -1,0 +1,12 @@
+<!DOCTYPE html><base href="/"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><body><script type="module">
+import * as THREE from 'three';import {loadTreeData,treeGeometry,treeMaterial} from '/js/drzewa.js';
+const r=new THREE.WebGLRenderer();r.setSize(16,16);const D=await loadTreeData(8);const SUN=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(62),THREE.MathUtils.degToRad(145));
+const U={uSunDir:{value:SUN}},common='uniform vec3 uSunDir; uniform float uFr;';
+window.shoot=async(k,P,n)=>{const sh=D.shapes[k],R=sh.r,G=treeGeometry(sh.lod[0],1);G.getAttribute('iP').setXYZW(0,0,0,1,.5);G.getAttribute('iC').setXYZW(0,0,1,1,0);G.instanceCount=1;const m=new THREE.Mesh(G,treeMaterial({tex:D.tex,sp:sh.sp,common,uniforms:U,out:'',Y0:0,raw:true}));m.frustumCulled=false;const s=new THREE.Scene();s.add(m);
+ const Q=P*2,t=new THREE.WebGLRenderTarget(Q,Q,{type:THREE.FloatType,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});r.setClearColor(0,0);const buf=new Float32Array(Q*Q*4),out=new Float32Array(8*P*8*P*4);
+ for(let j=0;j<8;j++)for(let i=0;i<8;i++){const u=i/7*2-1,v=j/7*2-1,p=(u+v)/2,q=(u-v)/2,d=new THREE.Vector3(p,Math.max(1-Math.abs(p)-Math.abs(q),0),q).normalize();
+  const c=new THREE.OrthographicCamera(-R,R,R,-R,.01,20),C=new THREE.Vector3(0,.52,0);c.up.set(0,1,0);if(d.y>.999)c.up.set(0,0,-1);c.position.copy(C).addScaledVector(d,8);c.lookAt(C);
+  // dla widoku prosto z góry oś X ma iść na wschód, jak basis() na stronie
+  for(let a=0;a<n;a++){c.setViewOffset(Q,Q,(a*.7548)%1-.5,(a*.5698)%1-.5,Q,Q);r.setRenderTarget(t);r.clear();r.render(s,c);r.readRenderTargetPixels(t,0,0,Q,Q,buf);
+   for(let y=0;y<Q;y++)for(let x=0;x<Q;x++){const e=(y*Q+x)*4;if(buf[e+3]<.5)continue;const o=((j*P+P-1-(y>>1))*8*P+i*P+(x>>1))*4;for(let z=0;z<4;z++)out[o+z]+=buf[e+z]/(4*n)}}}
+ t.dispose();const H=new Uint16Array(out.length);for(let i=0;i<out.length;i++)H[i]=Math.min(65535,out[i]*20000);let b='';const B=new Uint8Array(H.buffer);for(let i=0;i<B.length;i+=32768)b+=String.fromCharCode(...B.subarray(i,i+32768));return btoa(b)};window.ok=1</script>

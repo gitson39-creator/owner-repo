@@ -16,6 +16,8 @@ import { buildSunbeams } from './sunbeams.js';
 import { loadBake, applyBake, bakedMaterials, bakeState } from './bake.js';
 import { buildMirrors } from './mirrors.js';
 import { loadCity } from './city2.js';
+import { buildTerrace, dropRoof } from './taras.js';
+import { Steady, steadyFrame } from './ostrosc.js';
 import { buildFlat, buildCity, roomAt, showBareRooms, ROOMS, STOPS, RF, SPIRAL } from './flat.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -49,7 +51,9 @@ const PHONE = !FILM && matchMedia('(pointer: coarse)').matches && Math.min(scree
 // them drop the WebGL context and leave a white page. They start one tier lower; after a lost context the page
 // reloads itself on the lowest tier (?q=0) instead of staying white.
 const GPU = (() => { try { const gl = document.createElement('canvas').getContext('webgl'); const e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; } catch { return ''; } })();
-const WEAK_GPU = /Intel|HD Graphics|UHD|Iris|Mali|Adreno|PowerVR|Apple GPU|SwiftShader|llvmpipe|Basic Render/i.test(GPU);
+const WEAK_GPU = /Intel|HD Graphics|UHD|Iris|Mali|Adreno|PowerVR|SwiftShader|llvmpipe|Basic Render/i.test(GPU);
+// Safari pokazuje każdą kartę Apple jako „Apple GPU”: start na średnim poziomie, ale z pełną gęstością ekranu i prawem wejścia wyżej
+const APPLE = /Apple GPU/i.test(GPU);
 const kept = (() => { try { return sessionStorage.getItem('spacer-q'); } catch { return null; } })();   // po utracie grafiki strona wraca na najlżejszym poziomie
 const START_Q = QS.has('q') ? +QS.get('q') : kept !== null ? +kept : null;
 canvas.addEventListener('webglcontextlost', (e) => {
@@ -267,7 +271,7 @@ const grade = new ShaderPass({
       c.rgb *= uWarm;                                                     // warm, but white walls stay white-ish (sun and bounce are warm already)
       c.rgb *= 1.0 - dot(d, d) * 0.55;
       float n = fract(sin(dot(vUv * vec2(1123.0, 733.0) + uTime, vec2(12.9898, 78.233))) * 43758.5453);
-      c.rgb += (n - 0.5) * 0.01 * (c.r + c.g + c.b);
+      c.rgb += (n - 0.5) * 0.003 * (c.r + c.g + c.b);
       gl_FragColor = c;
     }`,
 });
@@ -353,15 +357,25 @@ ssrPass.uniforms.uProjInv.value = camera.projectionMatrixInverse;
 // 8x MSAA, render scale up to the screen's pixel ratio, 2K photo maps, 8192 soft (PCSS) sun shadows and floor
 // reflections; middle = half-res AO, FXAA, 1K maps, 4096 shadows; low = no AO, 512 maps, 2048 shadows.
 let N8AOPass = null, sunLight = null;
-let quality = START_Q ?? (PHONE || (WEAK_GPU && !FILM) ? 1 : 2), ceiling = START_Q ?? (WEAK_GPU && !FILM ? 1 : 2), hemi = null, hemiBase = 1, beams = null;
+let quality = START_Q ?? (PHONE || ((WEAK_GPU || APPLE) && !FILM) ? 1 : 2), ceiling = START_Q ?? (WEAK_GPU && !FILM ? 1 : 2), hemi = null, hemiBase = 1, beams = null;
 const maxSamples = () => Math.min(8, renderer.capabilities.maxSamples || 0);
 async function post() {
   try { ({ N8AOPass } = await import('n8ao')); } catch (e) { console.warn('N8AO not available', e); }
   applyQuality(quality);
 }
+// Gęstość obrazu: ostro od pierwszej klatki (do 2 pikseli na punkt ekranu). Słaby sprzęt najpierw dostaje trochę
+// mniejszą gęstość w ruchu (resScale), a gdy kamera stanie, wraca pełna.
+let ringKey = 0, resScale = 1, fullRes = false, steady = null, fxaaPass = null;
 function pixelRatioFor(q) {
-  if (q === 2) return FILM ? ((SS || 1.5) * 1920) / innerWidth : (SS || Math.min(devicePixelRatio, 2));
-  return q === 1 ? 1 : 0.9;
+  if (q === 2 && FILM) return ((SS || 1.5) * 1920) / innerWidth;
+  if (q === 2 && SS) return SS;
+  const top = q === 0 ? Math.min(devicePixelRatio, 1.5) : Math.min(devicePixelRatio, 2);
+  return fullRes ? top : Math.max(top * resScale, Math.min(devicePixelRatio, 0.75));
+}
+function setDensity() {
+  const r = pixelRatioFor(quality);
+  if (!composer || Math.abs(r - renderer.getPixelRatio()) < 0.01) return;
+  renderer.setPixelRatio(r); composer.setPixelRatio(r); resize(); beams?.setQuality(quality, r); steady?.reset();
 }
 // the sun's shadow: drawn once, so its size costs memory, not frames
 function shadowsFor(q) {
@@ -384,11 +398,11 @@ function shadowsFor(q) {
 }
 function applyQuality(q) {
   quality = q;
-  pbrSetLevel(PHONE ? 0 : q);                                     // photo maps: 2K / 1K / 512 px
+  pbrSetLevel(PHONE ? Math.min(q, 1) : q);                                     // photo maps: 2K / 1K / 512 px
   renderer.setPixelRatio(pixelRatioFor(q));
   renderer.setSize(innerWidth, innerHeight, false);
   const w = innerWidth, h = innerHeight;
-  for (const p of composer?.passes ?? []) if (p !== grade && p !== ssrPass) p.dispose?.();
+  for (const p of composer?.passes ?? []) if (p !== grade && p !== ssrPass && p !== steady) p.dispose?.();
   composer?.dispose?.();
   const useAO = !!N8AOPass && q > 0;
   composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: q === 2 && !useAO ? maxSamples() : 0 }));
@@ -419,27 +433,38 @@ function applyQuality(q) {
   if (q < 2) {                                                    // the top tier has real multisampling; here edges and thin cords are smoothed after the fact
     const fxaa = new ShaderPass(FXAAShader);
     fxaa.uniforms.resolution.value.set(1 / (w * renderer.getPixelRatio()), 1 / (h * renderer.getPixelRatio()));
-    composer.addPass(fxaa);
+    composer.addPass(fxaa); fxaaPass = fxaa;
   }
+  steady?.dispose();
+  steady = new Steady(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
+  composer.addPass(steady);
   composer.addPass(grade);
   shadowsFor(q);
   beams?.setQuality(q, renderer.getPixelRatio());
   if (hemi) hemi.intensity = hemiBase * (q === 0 ? 0.86 : 1);     // without ambient occlusion the rooms read paler
 }
-// frame rate over about two seconds; the top tier is left only when it really stutters (< 18 fps), and once
-// left it is not tried again by itself, so a machine on the edge does not flip back and forth
-const fpsLog = [];
-let fixedQuality = false;
+// Płynność mierzona co około 2 s z typowej (środkowej) klatki, więc jedno przycięcie przy wczytywaniu niczego nie psuje.
+// Pierwsze 3 s po wejściu i chwila po każdej zmianie się nie liczą. Najpierw maleje gęstość, dopiero potem poziom.
+const dts = [];
+let fixedQuality = false, warm = 3, good = 0;
 function autoQuality(dt) {
-  if (fixedQuality || !walking) return;
-  fpsLog.push(dt);
-  const sum = fpsLog.reduce((a, b) => a + b, 0);
-  if (fpsLog.length < 90 && sum < 2) return;
-  const fps = fpsLog.length / sum;
-  fpsLog.length = 0;
-  if (quality === 2 && fps < 18) { ceiling = 1; applyQuality(fps < 8 ? 0 : 1); }
-  else if (quality === 1 && fps < 24) applyQuality(0);
-  else if (fps > 55 && quality < Math.min(ceiling, PHONE ? 1 : 2)) applyQuality(quality + 1);   // weak GPUs never climb to the top tier on their own
+  if (fixedQuality || !walking || document.hidden) return;
+  if (warm > 0) { warm -= Math.min(dt, 0.1); dts.length = 0; return; }
+  if (fullRes) return;                                              // stojący obraz w pełnej gęstości nie świadczy o płynności chodzenia
+  dts.push(dt);
+  if (dts.length < 100 && dts.reduce((a, b) => a + b, 0) < 2) return;
+  const fps = 1 / dts.sort((a, b) => a - b)[dts.length >> 1];
+  dts.length = 0;
+  const change = (q) => { applyQuality(q); warm = 1.5; good = 0; };
+  if (fps < 28) {
+    if (resScale > 0.6 && !(quality === 2 && fps < 12)) { resScale = resScale > 0.85 ? 0.8 : 0.6; setDensity(); warm = 1; good = 0; }
+    else if (quality > 0) { ceiling = quality - 1; resScale = 0.8; change(quality - 1); }
+  } else if (fps > 52) {
+    if (++good < 3) return;
+    good = 0;
+    if (resScale < 1) { resScale = resScale < 0.7 ? 0.8 : 1; setDensity(); warm = 1; }
+    else if (quality < Math.min(ceiling, PHONE ? 1 : 2)) change(quality + 1);
+  } else good = 0;
 }
 
 // ───────── the visitor ─────────
@@ -956,7 +981,7 @@ $('ov-open').addEventListener('click', () => { closeMenuOnPhone(); enterOverview
 let staged = null, bare = null, allColliders = [];
 function setFurnished(on) {
   if (!staged) return;
-  staged.visible = on;
+  staged.visible = on; steady?.reset();
   bakeState(on);
   renderer.shadowMap.needsUpdate = true;
   bare.visible = !on;
@@ -1005,6 +1030,7 @@ function resize() {
   composer?.setSize(innerWidth, innerHeight);
   aoPass?.setSize?.(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio());
   ssrPass.uniforms.uRes.value.set(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio());
+  fxaaPass?.uniforms.resolution.value.set(1 / (innerWidth * renderer.getPixelRatio()), 1 / (innerHeight * renderer.getPixelRatio()));
 }
 addEventListener('resize', resize);
 
@@ -1037,7 +1063,7 @@ async function boot() {
   const bar = $('load-bar'), label = $('load-label');
   const progress = (p, text) => { bar.style.width = `${Math.round(p * 100)}%`; if (text) label.textContent = text; };
   progress(0.02, 'Przygotowuję materiały…'); await frame();
-  pbrStart(renderer, { low: PHONE, level: quality });           // the photo textures download meanwhile (2K on the top tier)
+  pbrStart(renderer, { low: PHONE, level: PHONE ? Math.min(quality, 1) : quality });           // the photo textures download meanwhile (2K on the top tier)
   const T = await makeRealTextures(renderer, (p) => progress(p * 0.6));
   progress(0.65, 'Buduję mieszkanie…'); await frame();
   const flat = buildFlat(T);
@@ -1060,6 +1086,20 @@ async function boot() {
     newDome = city.dome;
     // ściany sąsiada tuż przy naszych loggiach: gładki tynk z bliska zamiast zdjęcia elewacji
     const tynk = flat.materials.speckle.clone(); tynk.envMapIntensity = 0.35;
+    tynk.onBeforeCompile = (sh) => {      // płyty ze szczelinami, zacieki spod obróbki dachu i nierówny odcień, jak na prawdziwej ścianie
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSw = (modelMatrix * vec4(position, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+        varying vec3 vSw; float sH(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float sN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(sH(i), sH(i + vec2(1.0, 0.0)), f.x), mix(sH(i + vec2(0.0, 1.0)), sH(i + 1.0), f.x), f.y); }`)
+        .replace('#include <map_fragment>', `#include <map_fragment>
+        { float a = vSw.x + vSw.z, y = 3.42 - vSw.y;
+          float st = sN(vec2(a * 6.0, y * 0.35)) * 0.6 + sN(vec2(a * 17.0, y * 0.8)) * 0.4;
+          float cl = sN(vec2(a * 0.7, y * 0.5)) * 0.6 + sN(vec2(a * 2.3, y * 1.9)) * 0.4;
+          diffuseColor.rgb *= (0.80 + 0.12 * cl) * mix(1.0, 0.72 + 0.36 * st, exp(-y * 0.55) * 0.9 + 0.12) * vec3(1.0, 0.985, 0.955);
+          float jy = abs(mod(y + 0.35, 3.2) - 1.6), jx = abs(mod(a - 0.05, 1.55) - 0.775), w = fwidth(y) + fwidth(a);
+          float j = max(1.0 - smoothstep(0.008, 0.012 + w, 1.6 - jy), 1.0 - smoothstep(0.006, 0.010 + w, 0.775 - jx));
+          diffuseColor.rgb *= 1.0 - 0.62 * j * clamp(0.02 / max(w, 1e-4), 0.25, 1.0); }`);
+    };
     for (const [x0, x1, y0, y1, z0, z1] of [[22.88, 26.02, -25.6, 3.42, 9.27, 9.31], [8.87, 8.91, -25.6, 3.42, 16.6, 18.02]]) {
       const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), q = g.attributes.uv, w = Math.max(x1 - x0, z1 - z0);
       for (let i = 0; i < q.count; i++) q.setXY(i, q.getX(i) * w, q.getY(i) * (y1 - y0));
@@ -1085,6 +1125,17 @@ async function boot() {
       flat.stagedReady?.then(() => hookBake(flat.root));
     } catch (e) { console.warn('bez mapy światła', e); }
   }
+  try {                                                              // taras: nowe rośliny i gładkie lampy zamiast kanciastych
+    const M = flat.materials, old = new Set([M.hedge, M.bark, M.wickerLight]);
+    dropRoof(flat.root, (m) => old.has(m) || /^(leaf-(olive|pine|maple|box)|taras-stare)$/.test(m.name));
+    flat.root.traverse((o) => { if (o.isMesh && /^leaf-olive$/.test(o.material.name) && !o.material.userData.jasniej) { o.material.userData.jasniej = 1; o.material.color.multiplyScalar(1.3); } });   // oliwki w pokojach: liście przepuszczają światło
+    const T = buildTerrace(flat.outdoor, M, flat.soft, PHONE || quality === 0);
+    for (const [k, g] of Object.entries(T)) {
+      (k === 'root' ? flat.root : flat[k]).add(g);
+      g.traverse((o) => { if (o.isMesh && !flatMats.includes(o.material)) flatMats.push(o.material); });
+    }
+    renderer.shadowMap.needsUpdate = true;
+  } catch (e) { console.warn('taras zostaje w starej wersji', e); }
   await post();
   resize();
   place(STOPS[0]);
@@ -1100,6 +1151,7 @@ const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   if (!ready) return;
   const raw = clock.getDelta(), dt = Math.min(raw, 0.05);
+  if (camera.view?.enabled) camera.clearViewOffset();
   if (overview && orbit) { orbit.update(); placeLabels(); }
   else if (walking && !travelling) { edgeTurn(dt); tourTick(dt); step(dt); updateRing(); }
   autoQuality(Math.min(raw, 0.5));                              // the real frame time: dt is capped and would never show < 20 fps
@@ -1110,6 +1162,16 @@ renderer.setAnimationLoop(() => {
   exposure(dt);
   beams.group.visible = !overview;
   beams.tick(window.__filmTime ?? clock.elapsedTime);
+  if (window.__city?.updateTrees(camera.position, quality)) steady?.reset();
+  // znacznik na podłodze się rusza: krótsza średnia, żeby nie ciągnął smugi
+  const rk = ring.visible ? ring.position.x * 7 + ring.position.z : 0;
+  if (rk !== ringKey) { ringKey = rk; if (steady) steady.n = Math.min(steady.n, 2); }
+  const idle = steadyFrame(camera, renderer, steady, innerWidth, innerHeight, raw);
+  if (resScale < 1 && !fixedQuality) {                            // słabszy sprzęt: po chwili bezruchu pełna gęstość, w ruchu znów lżej
+    const want = idle > 0.35;
+    if (want !== fullRes) { fullRes = want; setDensity(); }
+  } else fullRes = false;
+  if (window.__city) window.__city.haze.uFr.value = idle > 0 && steady ? (steady.n % 32) * 5.588 : 0;   // wzór przejścia drzew zmienia się co klatkę, więc w średniej znika
   composer.render(dt);
   drawSun();
 });
@@ -1142,7 +1204,10 @@ window.__walk = {
     skyDome.position.copy(camera.position);
   mirrors?.tick(camera, !overview && quality > 0);
   exposure(9);
-    composer.render(1 / 30);
+    if (camera.view?.enabled) camera.clearViewOffset();
+    window.__city?.updateTrees(camera.position, quality);
+    const N = window.__steady ?? 1; steady?.reset();
+    for (let i = 0; i < N; i++) { steadyFrame(camera, renderer, steady, innerWidth, innerHeight, 0); if (window.__city) window.__city.haze.uFr.value = i * 5.588; composer.render(1 / 30); camera.clearViewOffset(); }
     drawSun();
   },
   setQ: (q) => applyQuality(q), composer: () => composer, mirrors: () => mirrors,
@@ -1150,6 +1215,7 @@ window.__walk = {
   begin, setFurnished, enterOverview, leaveOverview, startTour, floorPointAt,
   clickWalk(x, z) { autoWalk = { x, z, stuck: 0, last: Infinity }; },
   get autoWalk() { return autoWalk; },
+  stan: () => ({ q: quality, gestosc: +renderer.getPixelRatio().toFixed(2), skala: resScale, pelna: fullRes, klatki: steady?.n, trojkaty: renderer.info.render.triangles }),
   debug: { colliders: () => C, pushOut, groundAt, STEP, R, HGT },
 };
 

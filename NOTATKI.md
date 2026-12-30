@@ -1272,3 +1272,14 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 - Sprawdzone: wszystkie pokoje urządzone i stan deweloperski, Widok 3D (mieszkanie i dach), taras, okolica, telefon 390 px, test gościa, działanie w ramce z ograniczeniami (rozglądanie przez przeciąganie). NIE sprawdzone: płynność na komputerze z kartą graficzną i na prawdziwym telefonie.
 - Lekcje: przed wypalaniem światła `shade_flat()`; ukryte ściany biorą światło z najbliższego widocznego miejsca; duże pliki wysyłać w kilku paczkach (do 64 MB).
 - Higgsfield nie był użyty (niepotrzebny, zero wydanych kredytów).
+### 30.12 — użytkownik po obejrzeniu wersji testowej (GOTOWE, strona zaktualizowana 30.12)
+- **„jest spoko, tylko na wejsciu od razu hest troche pikseloza a otoczenie dalej jest robloxowe drzewa itp napraw to zeby wygladaly tez fotorealistycznie. i sprawdz mi i bapisz na koncu jak to wyglada z tym higgsfieldem. szukaj info w internecie nie musisz robic probek”** → naprawić ostrość od wejścia, drzewa i otoczenie fotorealistyczne, na końcu raport o Higgsfieldzie z internetu (bez próbek, bez kredytów).
+- Przyczyna pikselozy: poziom jakości 1 rysował w gęstości 1 (Safari na Macu i telefony mają ekran 2–3×), a jedno przycięcie na starcie obniżało jakość na stałe.
+- Przyczyna „robloxowych” drzew: z bliska to płaskie obrazki 384 px. Plan: blisko prawdziwa geometria z liśćmi z fotografii, obrazki dopiero daleko.
+- **Raport Higgsfield wysłany 30.12** (na prośbę „jak masz juz raport o higgsfieldzie to mozesz wyslac”): robi filmy i zdjęcia, nie interaktywny spacer. Property Studio (beta): rzut → film 45 s–4 min, śr. 1500–2000 kredytów. Starter 19 $/270, Plus 59 $/1200, Ultra 129 $/3000 (rocznie 19/30/45 $ mies.). Ujęcie 5 s 720p Seedance 2.0 = 30 kredytów. Ryzyko: AI zmienia okna/drzwi. Rada: spacer na naszym silniku, Higgsfield ewentualnie do krótkich ujęć reklamowych.
+- **Zrobione 30.12 (wersja 2 testowej strony, ten sam adres):**
+  - ostrość: pełna gęstość ekranu od pierwszej klatki (do 2 pikseli na punkt; Mac 2×, telefon 2×, wcześniej 1×), „Apple GPU” nie jest już traktowane jak słaba karta, jedno przycięcie nie obniża jakości na stałe, przy stojącej kamerze uśrednianie do 32 klatek (`js/ostrosc.js`);
+  - drzewa: 8 kształtów z prawdziwych liści (skany ambientCG CC0), blisko pełna geometria, dalej obrazki z tych samych drzew (`js/drzewa.js`, `js/city2.js`; generator w `blender/drzewa/`);
+  - teren, dachy, krawężniki policzone od nowa; tynki z zaciekami, wieżowce ze szkła, nowe auta (`js/auta.js`);
+  - taras: nowe żywopłoty, sosna, oliwki, klony i gładkie lampy (`js/taras.js`). Uwaga: stare siatki muszą powstać w tej samej liczbie wierzchołków, bo po niej rozpoznawana jest mapa światła; dopiero potem są podmieniane.
+  - Dalej umowne: układ ulic i domów wokół (nie znam adresu). Nie sprawdzone na prawdziwej karcie graficznej ani telefonie.

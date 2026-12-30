@@ -103,7 +103,7 @@ for Z in ROADZ:
     if min(abs(x-q) for q in ROADX)<13 or 50<x<336:continue
     for s in(-1,1):
       if r()<.5:C.append([round(float(x+r()*.5),2),round(Z+s*4.55,2),90 if r()<.5 else 270,int(r()*9),int(r()*2)])
-json.dump(dict(B=B,SK=SK,T=T,C=C),open(R+'layout.json','w'));print('budynki',len(B),'drzewa',len(T),'auta',len(C),'blisko<120m',sum(np.hypot(t[0]-11,t[1]-8)<120 for t in T))
+json.dump(dict(B=B,SK=SK,T=T,C=C),open(R+'layout_nowy.json','w'));print('budynki',len(B),'drzewa',len(T),'auta',len(C),'blisko<120m',sum(np.hypot(t[0]-11,t[1]-8)<120 for t in T))
 # ── maski: R=typ (0 trawa,1 asfalt,2 chodnik,3 ścieżka,4 woda,5 podwórko, 6 znaki)
 def mask(cx,cz,size,N,fn):
   k=N/size;im=Image.new('L',(N,N),0);d=ImageDraw.Draw(im);q=lambda x,z:((x-cx+size/2)*k,(z-cz+size/2)*k);rc=lambda x0,z0,x1,z1,c:d.rectangle([*q(x0,z0),*q(x1,z1)],fill=c)
@@ -122,6 +122,8 @@ def mask(cx,cz,size,N,fn):
     for s in(-1,1):rc(-big,Z+s*7.4-.75,big,Z+s*7.4+.75,7)
   for X in XR:
     for Z in ROADZ:rc(X-9.2,Z-9.2,X+9.2,Z+9.2,2)
+  for X in XR:rc(X-5.92,-big,X+5.92,big,8)
+  for Z in ROADZ:rc(-big,Z-5.92,big,Z+5.92,8)
   for X in XR:rc(X-5.7,-big,X+5.7,big,1)
   for Z in ROADZ:rc(-big,Z-5.7,big,Z+5.7,1)
   if size<1300:

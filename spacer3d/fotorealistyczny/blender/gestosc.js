@@ -1,0 +1,9 @@
+// gęstość obrazu i trójkąty: node gestosc.js mac|pc|tel
+const {chromium,devices}=require('playwright'),fs=require('fs');const V='/tmp/claude-0/s/020109963714/scratchpad/sp2/site/vendor/cdn.jsdelivr.net';const k=process.argv[2];
+const O={mac:{viewport:{width:720,height:450},deviceScaleFactor:2},pc:{viewport:{width:960,height:540},deviceScaleFactor:1},tel:devices['iPhone 13']}[k],G={mac:'Apple GPU',pc:'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060)',tel:'Apple GPU'}[k];
+(async()=>{const t=Date.now(),L=(...s)=>console.log(k,((Date.now()-t)/1000).toFixed(0)+'s',...s);const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const c=await b.newContext(O),p=await c.newPage();p.on('pageerror',e=>{L('ERR',e.message);process.exit(1)});p.on('console',m=>(m.type()=='error'||/taras zostaje|okolica się|bez mapy/.test(m.text()))&&L(m.text().slice(0,500)));
+await p.addInitScript(G=>{for(const C of [WebGL2RenderingContext,WebGLRenderingContext]){const o=C.prototype.getParameter;C.prototype.getParameter=function(x){return x===37446?G:o.call(this,x)}}},G);
+await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({path:V+new URL(r.request().url()).pathname,contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}));
+await p.goto('http://127.0.0.1:8123/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ready,null,{timeout:80000});
+const st=()=>p.evaluate(()=>{const c=document.querySelector('canvas');return {...window.__walk.stan(),obraz:c.width+'x'+c.height,ekran:innerWidth*devicePixelRatio+'x'+innerHeight*devicePixelRatio}});
+L('gotowe',JSON.stringify(await st()));await p.evaluate(()=>document.getElementById('go').click());await p.waitForTimeout(1500);L('po wejściu',JSON.stringify(await st()));await p.screenshot({path:`g_${k}.png`,timeout:60000});L('zrzut',JSON.stringify(await st()));await b.close()})()
