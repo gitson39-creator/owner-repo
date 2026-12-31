@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Spacer po willi</title>
+<meta name="claude:search" content="Interaktywny spacer 360 stopni po willi z ogrodem w Karpaczu, w stylu Google Street View. Rozglądasz się przeciąganiem, przechodzisz strzałkami między ogrodem, sauną, salonem, kuchnią, sypialniami i łazienkami albo wybierasz miejsce z paska miniatur. Pełnoekranowe zdjęcia z ciemnozielonym interfejsem i przełącznikiem pokazującym, które fragmenty są dorobione.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--tlo:#0f211a;--szklo:rgb(13 30 23/.86);--jasny:#f5f3ea;--cichy:#c3cdc2;--roz:#ff9ccb;--l:env(safe-area-inset-left,0px);--p:env(safe-area-inset-right,0px);--zolty:#ffd15c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--tlo);color:var(--jasny);font:500 16px/1.4 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#widok{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#widok.trzyma{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--roz);outline-offset:2px}
+[hidden]{display:none!important}
+#pasek{position:fixed;inset:0 0 auto;height:3px;background:var(--roz);transform:scaleX(0);transform-origin:0 0;transition:transform .25s,opacity .5s .2s;z-index:6}
+
+header{position:fixed;top:calc(14px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));max-width:min(60vw,560px);pointer-events:none;text-shadow:0 1px 3px rgb(0 0 0/.75),0 0 22px rgb(0 0 0/.55)}
+h1{font-size:clamp(23px,3.1vw,38px);line-height:1.08;font-weight:600;margin:0;text-wrap:balance}
+header p{margin:5px 0 0;font-size:15px}
+
+#narzedzia{position:fixed;top:calc(14px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));display:flex;gap:8px}
+#narzedzia button{min-height:44px;min-width:44px;border-radius:22px;background:var(--szklo);display:grid;place-items:center;transition:background .15s}
+#narzedzia svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#dorobione{padding:0 18px}#dorobione[aria-pressed=true]{background:var(--roz);color:#2b0d1c}
+@media(hover:hover){#narzedzia button:hover{background:#1d4031}#narzedzia #dorobione[aria-pressed=true]:hover{background:#ffb5d8}}
+#legenda{position:fixed;top:calc(68px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));width:min(330px,calc(100vw - 24px));background:rgb(13 30 23/.96);border-radius:16px;padding:14px 16px;font-size:15px;font-weight:400}
+#legenda p{margin:0 0 10px}#legenda ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#legenda li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}#legenda i{width:22px;height:22px;border-radius:6px;background:var(--k)}
+
+#przejscia{position:fixed;inset:0;pointer-events:none;overflow:hidden;transition:opacity .2s}#przejscia.ukryte{opacity:0}#przejscia.ukryte *{pointer-events:none}
+.strz{position:absolute;left:0;top:0;width:128px;display:grid;justify-items:center;gap:3px;pointer-events:auto;touch-action:none;visibility:hidden;will-change:transform}
+.strz svg{width:92px;height:50px;overflow:visible;filter:drop-shadow(0 2px 5px rgb(0 0 0/.5))}
+.strz ellipse{fill:rgb(255 255 255/.24);stroke:#fff;stroke-width:3;transition:fill .15s}.strz path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.strz span{background:var(--szklo);border-radius:13px;padding:4px 11px;font-size:14px;line-height:1.2;text-align:center}
+@media(hover:hover){.strz:hover ellipse{fill:rgb(255 156 203/.62)}}.strz:active ellipse{fill:rgb(255 156 203/.8)}
+.strz.bok{width:max-content;max-width:none;display:block}.strz.bok svg{display:none}.strz.bok span{display:flex;white-space:nowrap;align-items:center;gap:7px;min-height:40px;border-radius:20px;padding:5px 15px 5px 11px;font-size:14.5px;text-align:left}
+.strz.bok span::before{content:"";width:9px;height:9px;flex:none;border:solid var(--roz);border-width:0 0 3px 3px;rotate:45deg;margin-left:3px}.strz.bok.prawo span{flex-direction:row-reverse;padding:5px 11px 5px 15px;text-align:right}.strz.bok.prawo span::before{rotate:225deg;margin:0 3px 0 0}
+@media(hover:hover){.strz.bok:hover span{background:#1d4031}}
+
+footer{position:fixed;inset:auto 0 0;padding:26px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgb(8 20 15/.82) 46%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;pointer-events:none}
+footer>button{width:44px;height:80px;margin-top:27px;pointer-events:auto;display:grid;place-items:center}footer>button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#lista{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:4px 4px 5px;position:relative;overscroll-behavior-x:contain}#lista::-webkit-scrollbar{display:none}
+#lista section{flex:none}#lista h2{font-size:15px;font-weight:600;margin:0 0 7px;position:sticky;left:4px;width:max-content}
+#lista ul{display:flex;gap:9px;list-style:none;margin:0;padding:0}
+#lista li button{position:relative;width:124px;height:80px;border-radius:11px;overflow:hidden;display:block;text-align:left;font-size:13px;line-height:1.15;color:#fff}
+#lista img{width:100%;height:100%;object-fit:cover;display:block;background:#1d3a2d}
+#lista li span{position:absolute;inset:auto 0 0;padding:20px 8px 6px;background:linear-gradient(transparent,rgb(6 16 12/.88) 55%);text-wrap:balance}
+#lista [aria-current=true]{box-shadow:0 0 0 3px var(--roz)}
+@media(hover:hover){#lista button:hover img{filter:brightness(1.14)}}
+
+#wskazowka{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top));translate:-50% 0;background:var(--szklo);border-radius:22px;padding:11px 18px;font-size:15px;pointer-events:none;text-align:center;width:max-content;max-width:calc(100vw - 48px);animation:znik .6s 6s forwards}#wskazowka.ukryte{display:none}
+@keyframes znik{to{opacity:0;visibility:hidden}}
+#blad{position:fixed;inset:0;margin:auto;width:min(360px,calc(100vw - 40px));height:max-content;background:var(--tlo);border-radius:18px;padding:22px;text-align:center;z-index:7}
+#blad p{margin:0 0 14px}#ponow{min-height:44px;padding:0 22px;border-radius:22px;background:var(--roz);color:#2b0d1c;font-weight:600}
+@media(max-width:760px){header{max-width:calc(100vw - 32px)}header p{font-size:14px}#narzedzia{top:calc(74px + env(safe-area-inset-top));right:auto;left:calc(12px + env(safe-area-inset-left))}#wskazowka{top:calc(134px + env(safe-area-inset-top))}#plus,#minus,#pelny{display:none!important}#legenda{top:calc(126px + env(safe-area-inset-top));right:auto;left:12px}footer{grid-template-columns:minmax(0,1fr);padding-top:26px}footer>button{display:none}#lista{padding-inline:14px;gap:20px}#lista li button{width:112px;height:72px}#lista h2{left:0;font-size:14px;margin-bottom:5px}.strz{width:118px}.strz svg{width:80px;height:44px}}
+@media(max-height:480px){#lista h2{display:none}#lista li button{width:98px;height:56px}footer{padding-top:14px}footer>button{margin-top:0;height:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="widok" aria-label="Widok 360 stopni, przeciągnij albo użyj strzałek, żeby się rozejrzeć"></canvas>
+<div id="pasek"></div>
+<div id="przejscia"></div>
+<header><h1 id="tytul" aria-live="polite">Spacer po willi</h1><p>Zielony Zakątek, Karpacz. Próba ze zdjęć z ogłoszeń</p></header>
+<div id="narzedzia">
+  <button id="dorobione" type="button" aria-pressed="false">Co jest dorobione?</button>
+  <button id="minus" type="button" aria-label="Oddal"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="plus" type="button" aria-label="Przybliż"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button id="pelny" type="button" aria-label="Pełny ekran" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<div id="legenda" hidden>
+  <p id="opis"></p>
+  <ul>
+    <li style="--k:linear-gradient(135deg,#8fa58f,#d9d2b8)"><i></i>Bez koloru: oryginalne zdjęcie</li>
+    <li style="--k:var(--zolty)"><i></i>Żółte: inne zdjęcie tego obiektu, wklejone w to miejsce</li>
+    <li style="--k:var(--roz)"><i></i>Różowe: dorobione z faktur i wymiarów ze zdjęć, może się różnić od rzeczywistości</li>
+  </ul>
+</div>
+<div id="wskazowka">Przeciągnij, żeby się rozejrzeć. Strzałki prowadzą dalej.</div>
+<footer>
+  <button id="lewo" type="button" aria-label="Przewiń miejsca w lewo"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <nav id="lista" aria-label="Miejsca"></nav>
+  <button id="prawo" type="button" aria-label="Przewiń miejsca w prawo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</footer>
+<div id="blad" role="alert" hidden><p>Nie udało się wczytać tego miejsca.</p><button id="ponow" type="button">Spróbuj ponownie</button></div>
+<script src="dane.js"></script>
+<script src="spacer.js"></script>
+</body>
+</html>
