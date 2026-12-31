@@ -1307,3 +1307,8 @@ Cytat: „bez sensu jest »musisz jechac droga 66« niech bedzie taki film jak b
 ## 30.12 — użytkownik o wersji 3 spaceru: „przestrzen na zewntarz miasto jest idealna”
 - Miasto i okolica ZAAKCEPTOWANE: nie zmieniać ich bez prośby.
 - Pytanie: czy z pełnego nagrania lub zdjęć apartamentu da się zrobić spacer fotorealistyczny jak Google Street View. Odpowiedź w rozmowie; czekać na materiał (zdjęcia 360 / zdjęcia / film).
+
+## 30–31.12 — spacer ze zdjęć 360° i willa w Karpaczu
+- Użytkownik ma iPhone'a i pytał o aplikację do zdjęć 360°. Polecone: „Teleport: 360° Camera”, zapasowo „360 Photo Cam” (nietestowane). Umówiona próbka: 2 zdjęcia 360° z salonu, ok. 2 m od siebie → działający fragment spaceru.
+- Pytanie: „czy mozesz zrobic taki spacer 3d fotorealistyczny tej willi?” (Zielony Zakątek Karpacz, Miłków, ul. Karpacka 21; cała willa 120 m², 5 sypialni, 2 łazienki, ogród, sauna, jacuzzi, siłownia). Booking blokuje automaty; opis i 40 zdjęć (do 1024 px) obejrzane przez gites.fr. Brak planu i zdjęć 360°, po 1–2 kadry na pokój, brak schodów i korytarzy.
+- Wniosek: prawdziwy „Street View” tylko ze zdjęć 360° na miejscu; z samych zdjęć z ogłoszenia możliwy model 3D wzorowany na wnętrzach, układ zgadywany (plan bardzo by pomógł). Cudzych zdjęć nie wrzucać do repo; na 14–17 są dzieci, nie używać.
